@@ -23,6 +23,7 @@ Un jeu de foot en 3D dans le navigateur, dessiné comme un dessin animé japonai
 | Tir | Espace, deux fois : le côté, puis la hauteur | toucher, deux fois | frappe du pied |
 | Super tir | ↑ | glisser vers le haut | tenir la pose affichée, puis frapper |
 | Pause | Échap ou P | bouton en bas à droite | les bras en croix |
+| Plein écran | F | bouton à l'accueil | – |
 
 ## Jouer avec la caméra
 

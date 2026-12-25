@@ -163,7 +163,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 #poseb{position:absolute;right:var(--side);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;width:clamp(120px,15vw,190px);text-align:center;font-size:clamp(15px,1.6vw,19px);line-height:1.2;text-shadow:none;color:var(--navy);background:linear-gradient(0deg,var(--c,var(--sun)) var(--p,0%),var(--paper) 0);border:4px solid var(--navy);border-radius:18px;padding:12px 10px}
 #poseb[hidden]{display:none}#poseb svg{width:70%}#poseb b{display:block;font:400 1.15em/1.1 var(--big);margin-bottom:3px}#poseb.go{animation:beat .3s ease-in-out infinite alternate;transform:none;top:30%}
 #hand{position:fixed;left:0;top:0;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;padding:7px;pointer-events:none;z-index:9;background:conic-gradient(var(--red) var(--k,0%),#1a244638 0);color:#fff}#hand[hidden]{display:none}#hand svg{display:block;width:50px;height:50px;padding:9px;border-radius:50%;background:var(--navy)}
-#menu button.hov,#camd button.hov,#over :is(button,.go-line).hov{outline:5px solid var(--sun);outline-offset:3px;border-radius:12px}
+#menu button.hov,#camd button.hov,:is(#over,#title) :is(button,.go-line).hov{outline:5px solid var(--sun);outline-offset:3px;border-radius:12px}
 #why{max-width:44ch;margin-inline:auto}
 #note{background:#bf3b2d1a;border-radius:10px;padding:10px 14px;margin-bottom:12px}
 /* écran d'entraînement : lu à deux ou trois mètres, donc peu de mots, en grand */
@@ -190,7 +190,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .atelier #pipbox{display:none!important}
 @media(max-width:700px){#camd[data-step=live] .see{grid-template-columns:1fr}#labv{width:38vw;top:auto;bottom:calc(var(--bot) + 90px)}#labs{grid-template-columns:1fr}}
 #pipbox{position:fixed;left:var(--side);top:calc(var(--top) + 62px);width:clamp(88px,9.5vw,128px);border-radius:12px;overflow:hidden;background:#1a2446b3;border:3px solid var(--navy);pointer-events:none;display:none}
-.cam.playing #pipbox{display:block}#pip{display:block;width:100%}.lost #pipbox{border-color:var(--red)}
+.cam:is(.playing,.demo) #pipbox{display:block}.cam.demo #pipbox{left:auto;right:var(--side);top:auto;bottom:calc(var(--bot) + 58px)}.cam #title .keys,.cam #camb{display:none}#title .arms{display:inline-block;background:linear-gradient(90deg,var(--sun) var(--h,0%),#fff3b8 0);margin-bottom:14px;max-width:min(100%,34em)}#pip{display:block;width:100%}.lost #pipbox{border-color:var(--red)}
 #pipbox span{position:absolute;left:8px;bottom:4px;font-size:13px;display:flex;align-items:center;gap:6px}#pipbox span::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--red)}
 @media(max-width:700px){#camd .see,#camd[data-step=lesson] .see{grid-template-columns:1fr}#mirror{max-height:38vh;margin:auto}#camd[data-step=lesson] :is(#coach,#mirror){max-height:25vh}#camd[data-step=lesson]{width:calc(100vw - 24px)}#camd[data-step=lesson] button{padding:.4em .8em;font-size:16px}}
 @media(max-height:500px){#camd[data-step=lesson]{width:min(760px,calc(100vw - 24px));padding:10px 16px;max-height:calc(100% - 12px)}#camd[data-step=lesson] h2{font-size:22px;margin:0}#camd #lesp{font-size:15px;margin:0 0 5px}#camd[data-step=lesson] :is(#coach,#mirror){max-height:40vh}#camd[data-step=lesson] :is(#camst,#coachbox p){display:none}#camd #lesm{font-size:20px;margin:6px 0;padding:.25em .5em}#camd[data-step=lesson] button{min-height:44px;padding:.2em .9em;font-size:16px}}
@@ -203,6 +203,8 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 @media(prefers-reduced-motion:reduce){#cut .rays,#superb{animation:none}}
 @media(min-aspect-ratio:1/1){#title{align-items:flex-start;text-align:left}#title p,#title .more{margin-inline:0}#title .keys,#title .more{justify-content:flex-start}}
 @media(max-height:480px) and (min-aspect-ratio:1/1){#title{padding-top:calc(var(--top) + 5vh);padding-bottom:var(--bot)}h1{font-size:clamp(48px,24vh,96px)}#title p{font-size:16px;margin-top:.5em}#title .keys{margin-bottom:8px}#title .more{margin-top:12px;gap:8px;flex-wrap:nowrap}#title .soft{padding:.5em .8em;font-size:15px}#title .big{display:none}#title .go-line{font-size:20px}}
+@media(max-height:480px) and (min-aspect-ratio:1/1){#title .more{gap:7px;padding-right:64px}#title .more button{padding-inline:11px;font-size:14.5px}}
+@media(min-height:481px){.cam #title{--w:min(100%,clamp(310px,50vh,520px))}.cam #title>div>p{display:none}.cam #title .more{display:grid;grid-template-columns:1fr 1fr;gap:clamp(6px,1.3vh,14px);width:var(--w);margin-top:clamp(8px,1.5vh,16px)}.cam #title .more button{grid-column:span 2;font-size:clamp(17px,2.7vh,28px);padding:.42em .8em}.cam #title #fsb,.cam #title #camx{grid-column:auto;font-size:14.5px;padding:.55em .4em}.cam #title .go-line{display:block;width:var(--w);box-sizing:border-box;text-align:center}.cam #title .arms{box-sizing:border-box;width:var(--w);max-width:none;font-size:clamp(17px,2.7vh,28px);line-height:1.2;margin-bottom:clamp(8px,1.5vh,14px)}}@media(max-height:480px){.cam.demo #pipbox{top:var(--top);bottom:auto}}.cam #over>div:last-child{display:grid;gap:clamp(8px,1.6vh,16px)}.cam #over>div:last-child button{font-size:clamp(17px,2.7vh,28px);padding:.42em .9em}@media(max-width:620px){.cam.demo #pipbox{top:calc(var(--top) + 19vh);bottom:auto}.cam #title{padding-bottom:calc(var(--bot) + 58px)}}@media(min-height:481px) and (max-aspect-ratio:1/1){.cam #title .go-line,.cam #title .more{margin-inline:auto}}
 #pop.mal{top:13%;text-shadow:3px 0px 0 #fff,-3px 0px 0 #fff,0px 3px 0 #fff,0px -3px 0 #fff,2.1px 2.1px 0 #fff,-2.1px 2.1px 0 #fff,2.1px -2.1px 0 #fff,-2.1px -2.1px 0 #fff,6px 0px 0 var(--navy),-6px 0px 0 var(--navy),0px 6px 0 var(--navy),0px -6px 0 var(--navy),4.2px 4.2px 0 var(--navy),-4.2px 4.2px 0 var(--navy),4.2px -4.2px 0 var(--navy),-4.2px -4.2px 0 var(--navy)}#pop.mal small{color:#fff;text-shadow:2px 0px 0 var(--navy),-2px 0px 0 var(--navy),0px 2px 0 var(--navy),0px -2px 0 var(--navy),1.4px 1.4px 0 var(--navy),-1.4px 1.4px 0 var(--navy),1.4px -1.4px 0 var(--navy),-1.4px -1.4px 0 var(--navy)}
 @media(max-width:620px){#pop.mal{top:19%}}
 
@@ -244,8 +246,8 @@ kbd{border-radius:3px 5px 3px 4px;box-shadow:none}h1::after{-webkit-text-stroke-
 </div>
 <div id="title" class="layer">
   <div><h1 aria-label="FouFoot"><b>FouFoot</b></h1><p class="ink">Remonte le terrain de passe en passe, puis fais trembler les filets.</p></div>
-  <div class="ink"><div class="keys"><span class="k"><kbd>←</kbd> <kbd>→</kbd> passer</span><span class="k"><kbd>↑</kbd> lober, super tir</span><span class="k"><kbd>Espace</kbd> feinter, tirer</span><span class="f">Glisse sur le côté pour passer, vers le haut pour lober</span><span class="f">Touche pour feinter et tirer</span></div>
-    <span class="go-line">Coup d'envoi</span><p class="more"><button class="soft" id="camb">Jouer avec la caméra</button> <button class="soft" id="lecb">Leçon caméra</button> <button class="soft" id="labb">Atelier de tir</button> <button class="soft" id="aideb">Toutes les commandes</button></p><p class="big ink">La caméra se joue mieux sur un ordinateur ou une tablette</p></div>
+  <div class="ink"><div class="keys"><span class="k"><kbd>←</kbd> <kbd>→</kbd> passer</span><span class="k"><kbd>↑</kbd> lober, super tir</span><span class="k"><kbd>Espace</kbd> feinter, tirer</span><span class="f">Glisse sur le côté pour passer, vers le haut pour lober</span><span class="f">Touche pour feinter et tirer</span></div><div class="arms b">Montre un bouton, ou garde les deux bras levés pour jouer</div>
+    <span class="go-line">Coup d'envoi</span><p class="more"><button class="soft" id="camb">Jouer avec la caméra</button> <button class="soft" id="lecb">Leçon caméra</button> <button class="soft" id="labb">Atelier de tir</button> <button class="soft" id="aideb">Toutes les commandes</button> <button class="soft fs" id="fsb">Plein écran</button> <button class="soft b" id="camx">Arrêter la caméra</button></p><p class="big ink">La caméra se joue mieux sur un ordinateur ou une tablette</p></div>
 </div>
 <div id="over" class="layer" hidden><h2 class="ink">Coup de sifflet final</h2><p id="sum"></p><p id="why"></p><div><span class="go-line">Rejouer</span></div><div class="b"><span class="arms" style="display:inline-block">Montre un bouton avec la main, ou garde les deux bras levés pour rejouer</span></div><div><button class="soft b" id="garde" style="background:#ffffff26">Enregistrer mes gestes</button> <button class="soft" id="homeb" style="background:#ffffff26">Retour à l'accueil</button></div></div>
 <button id="superb" hidden>Super<br>tir</button>
@@ -262,6 +264,7 @@ kbd{border-radius:3px 5px 3px 4px;box-shadow:none}h1::after{-webkit-text-stroke-
       <button class="main aide" data-act="close">Compris</button>
       <div class="arms b jeu">Montre un bouton avec la main, ou garde les deux bras levés pour reprendre</div>
       <button data-act="son"></button>
+      <button class="fs" data-act="plein">Plein écran</button>
       <button class="jeu b" id="firmb"></button>
       <button class="jeu b" data-act="garder">Enregistrer mes gestes</button>
       <button class="jeu b" data-act="camoff">Arrêter la caméra</button>
@@ -291,6 +294,7 @@ kbd{border-radius:3px 5px 3px 4px;box-shadow:none}h1::after{-webkit-text-stroke-
     <dl class="k">
       <dt><kbd>Échap</kbd> <kbd>P</kbd></dt><dd>Pause</dd>
       <dt><kbd>M</kbd></dt><dd>Son</dd>
+      <dt class="fs"><kbd>F</kbd></dt><dd class="fs">Plein écran</dd>
     </dl>
   </div>
 </dialog>
@@ -1128,7 +1132,7 @@ const slotZ=i=>(S.demo?[0,2.4,3.4,5,6]:[0,-3.2,-5.4,-7,-8.2])[abs(i-S.carrier)];
 let titleT=0;
 function tidy(){ labOff(); clip.stop(); Object.assign(S,{party:false,fade:0,fadeTo:0,slowT:0,shake:0,punch:0,duel:null,netWas:!!S.shot}); ballM.scale.set(1,1,1); ballOnTop(false); aura.forEach(a=>a.visible=false); trails.forEach(t=>t.p.length=0); for(const id of ['card','cut','pop']) $(id).classList.remove('go'); }
 const keepBest=()=>{ if(S.lab) return false; const rec=S.score>S.best; if(rec){ S.best=S.score; store.set(sk('best'),S.best); } store.set(sk('learn'),JSON.stringify(S.learn)); return rec; };
-function home(){ if(S.phase!=='over') keepBest(); camStop(); tidy(); robot=null; Object.assign(S,{demo:true,level:1,R:levelRules(1),rival:RIVALS[0],total:99,done:0,lives:3,score:0,combo:0,pts:0,stars:0,speed:9}); setPhase('attack'); applyTheme(0); rivals.forEach(r=>r.f.pal=rivalPal(S.rival,r.i)); keeper.f.pal=keeperPal(RIVALS.indexOf(S.rival)); kickoff(99);
+function home(){ if(S.phase!=='over') keepBest(); if(!body.on||!mains()) camStop(); tidy(); /* revenu avec la main : la caméra reste allumée, pour choisir la suite sans toucher l'écran */ robot=null; Object.assign(S,{demo:true,level:1,R:levelRules(1),rival:RIVALS[0],total:99,done:0,lives:3,score:0,combo:0,pts:0,stars:0,speed:9}); setPhase('attack'); applyTheme(0); rivals.forEach(r=>r.f.pal=rivalPal(S.rival,r.i)); keeper.f.pal=keeperPal(RIVALS.indexOf(S.rival)); kickoff(99);
   clearTimeout(titleT); $('hud').hidden=true; $('over').hidden=true; $('superb').hidden=true; delete shown.sup; $('title').hidden=false; $('title').style.opacity=1; }
 function newGame(){ tidy(); S.demo=false; S.bodyGame=body.on; S.best=+store.get(sk('best'),0)||0; S.level=0; S.lives=3; S.score=0; S.combo=0; S.pts=0; S.stars=0; S.why={}; S.passes={}; S.learn=learnt(); S.tut=S.learn.pass?2:0; S.seed=(Math.random()*1e9)|0; rnd=mulberry(S.seed); $('title').style.opacity=0; $('over').hidden=true; clearTimeout(titleT); titleT=setTimeout(()=>$('title').hidden=true,260); $('hud').hidden=false; sfx.whistle(2); clip.play('intro',.75); startLevel(1); if(body.on&&!mains()) attendre(.8); }
 function startLevel(L){ S.level=L; S.R=rulesFor(L); S.rival=RIVALS[(L-1)%RIVALS.length]; S.done=0; S.total=S.left=S.R.waves; S.ready=false; setPhase('intro'); card(`Niveau ${L}`,S.rival); }
@@ -1451,7 +1455,7 @@ function render(rt){ stretch(rt);
   BG.uBt.value=T%60; { const B=BG.uBg.value, on=st===1||st===2; B.x=damp(B.x,on?1:0,on?9:26,rt); if(!on&&B.x<.22) B.x=0; if(on){ B.y=FX.uC.value.x; B.z=FX.uC.value.y; const q=SHOTS[u.n].bg; if(!flashWas){ BG.uBa.value.set(q[0]); BG.uBb.value.set(q[1]); } } if(B.x<.01) B.x=0; }
 FX.uI.value=0; { const q=st===2&&!calm&&u.t>=SUP.sole?u.t-SUP.sole:9, f=q<.075?1:q<.135?2:q<.2?1:0; if(f!==flashWas){ if(f===1){ BG.uBa.value.set(0xffffff); BG.uBb.value.set(0xffffff); LIT.uKey.value.set(0); LIT.uFill.value.set(0); LIT.uRim.value.w=0; } else if(f===2){ BG.uBa.value.set(0x05060f); BG.uBb.value.set(0x05060f); LIT.uKey.value.setScalar(9); LIT.uFill.value.setScalar(3); } else { const T=THEMES[S.theme||0]; LIT.uKey.value.set(T.key); LIT.uFill.value.set(T.fill); LIT.uRim.value.w=T.rimK; } BG.uInk.value.set(f===2?0xffffff:0x050310); flashWas=f; } }
   const F=FX.uF.value; if(S.fade>.01) F.set(.03,.07,.2,S.fade); else F.w=max(0,F.w-rt*4); fx.visible=FX.uL.value>.01||FX.uI.value>0||F.w>0;
-  put('play',!S.demo&&S.phase!=='over',v=>document.body.classList.toggle('playing',v)); hud(); drums(); renderer.render(scene,camera); }
+  put('play',!S.demo&&S.phase!=='over',v=>document.body.classList.toggle('playing',v)); put('demo',S.demo,v=>document.body.classList.toggle('demo',v)); hud(); drums(); renderer.render(scene,camera); }
 
 /* ============ 14. Entrées ============ */
 const KEYS={ ArrowLeft:'left', KeyA:'left', ArrowRight:'right', KeyD:'right', Space:'act', Enter:'act', ArrowUp:'super', KeyW:'super', KeyX:'super' };
@@ -1464,13 +1468,18 @@ const sonLabel=()=>menu.querySelector('[data-act=son]').textContent=snd.on?'Son 
 const menu=$('menu'), playing=()=>!S.demo&&S.phase!=='over'; let paused=false, hold=0, place=null; // place : lancé d'un clic en mode caméra, on attend que le joueur se soit replacé
 const freeze=v=>{ paused=v; document.body.classList.toggle('paused',v); if(snd.ctx) v?snd.ctx.suspend():snd.ctx.resume(); };
 function openMenu(kind,note=''){ if(menu.open) return; $('note').textContent=note; $('note').hidden=!note; grab=null; hold=0; place=null; $('ready').hidden=true; menu.dataset.kind=kind; $('menut').textContent=kind==='pause'?'Pause':'Commandes'; menu.dataset.next=''; sonLabel(); if(kind==='pause') freeze(true); menu.showModal(); menu.scrollTop=0; menu.querySelector(kind==='pause'?'.main.jeu':'.main.aide').focus(); }
-menu.addEventListener('click',e=>{ const a=e.target.closest?.('button')?.dataset.act; if(!a) return; if(a==='son'){ audioInit(); mute(); return; } if(a==='garder'){ $('note').textContent=saveTrace(); $('note').hidden=false; return; } menu.dataset.next=a; menu.close(); });
+menu.addEventListener('click',e=>{ const a=e.target.closest?.('button')?.dataset.act; if(!a) return; if(a==='son'){ audioInit(); mute(); return; } if(a==='plein') return pleinEcran(); if(a==='garder'){ $('note').textContent=saveTrace(); $('note').hidden=false; return; } menu.dataset.next=a; menu.close(); });
 menu.addEventListener('close',()=>{ const a=menu.dataset.next; view.focus({preventScroll:true}); if(menu.dataset.kind!=='pause') return; if(a==='restart'||a==='home'){ freeze(false); if(a==='home') home(); else { keepBest(); newGame(); } } else { if(a==='camoff'){ if(S.lab){ freeze(false); return home(); } camStop(); } body.seen=performance.now(); attendre(body.on&&mains()?1.6:.8); } });
 function attendre(s){ hold=s; place=body.on&&!mains()?recule():null; freeze(true); pret(0); $('ready').hidden=false; }
 function pret(d){ if(place&&(!body.on||enPlace(place))) place=null; put('pret',place?body.feet||performance.now()-body.seen>450?'Replace-toi':'Recule encore':'Prêt ?',v=>$('ready').textContent=v); if(!place&&(hold-=d)<=0){ $('ready').hidden=true; freeze(false); } }
 const autoPause=()=>{ if(playing()&&!manual&&!menu.open) openMenu('pause'); };
 document.addEventListener('visibilitychange',()=>{ if(document.hidden) autoPause(); }); addEventListener('blur',autoPause);
-addEventListener('keydown',e=>{ if(e.metaKey||e.ctrlKey||e.altKey) return; if(camd.open) return; const l=e.key.toLowerCase(); // P et M : la lettre du clavier, pas sa place (AZERTY)
+// Plein écran : touche F, accueil ou menu pause. Échap en sort (le navigateur la prend avant nous) : en match, on met alors en pause
+const plein=()=>!!document.fullscreenElement; let sortie=false;
+function pleinEcran(){ if(!document.fullscreenEnabled) return; if(plein()){ sortie=true; document.exitFullscreen().catch(()=>{}); } else document.documentElement.requestFullscreen({navigationUI:'hide'}).catch(()=>{ if(menu.open){ $('note').textContent='Le plein écran demande un vrai clic, ou la touche F'; $('note').hidden=false; } }); } // la main devant la caméra ne compte pas comme un clic pour le navigateur
+document.addEventListener('fullscreenchange',()=>{ const t=plein()?'Quitter le plein écran':'Plein écran'; $('fsb').textContent=t; menu.querySelector('[data-act=plein]').textContent=t; if(plein()) return; const voulu=sortie; sortie=false; if(!voulu) autoPause(); });
+if(!document.fullscreenEnabled) document.querySelectorAll('.fs').forEach(x=>x.style.display='none'); // iPhone, page intégrée ailleurs
+addEventListener('keydown',e=>{ if(e.metaKey||e.ctrlKey||e.altKey) return; const l=e.key.toLowerCase(); if(l==='f'){ if(!e.repeat) pleinEcran(); return; } if(camd.open) return; // P et M : la lettre du clavier, pas sa place (AZERTY)
   if(menu.open){ if(l==='p'&&!e.repeat){ e.preventDefault(); menu.close(); } else if(l==='m'&&!e.repeat) mute(); else if(e.code==='ArrowDown'||e.code==='ArrowUp'){ e.preventDefault(); const b=[...menu.querySelectorAll('button')].filter(x=>x.offsetParent), i=b.indexOf(document.activeElement); b[(i+(e.code==='ArrowDown'?1:-1)+b.length)%b.length].focus(); } return; }
   if((e.key==='Escape'||l==='p')&&playing()){ e.preventDefault(); if(!e.repeat) openMenu('pause'); return; }
   if(l==='m'){ if(!e.repeat){ audioInit(); mute(); } return; }
@@ -1479,7 +1488,7 @@ addEventListener('pointerdown',e=>{ if(e.target instanceof Element&&e.target.clo
 addEventListener('pointermove',e=>{ if(!grab||grab.used||e.pointerId!==grab.id) return; const x=e.clientX-grab.x,y=e.clientY-grab.y; if(hypot(x,y)<26) return; grab.used=true; if(abs(x)>abs(y)) press(x<0?'left':'right'); else if(y<0) press('super'); });
 addEventListener('pointerup',e=>{ if(grab&&e.pointerId===grab.id&&!grab.used) press('act'); grab=null; }); addEventListener('pointercancel',()=>grab=null);
 $('superb').addEventListener('pointerdown',e=>{ e.stopPropagation(); audioInit(); press('super'); }); $('mute').addEventListener('click',()=>{ audioInit(); mute(); view.focus({preventScroll:true}); });
-$('pauseb').addEventListener('click',()=>openMenu('pause')); $('aideb').addEventListener('click',()=>openMenu('aide')); $('camb').addEventListener('click',()=>openCam()); $('lecb').addEventListener('click',()=>openCam(true)); $('labb').addEventListener('click',()=>openCam(false,true)); $('garde').addEventListener('click',()=>{ $('why').textContent=saveTrace(); }); $('homeb').addEventListener('click',()=>{ home(); view.focus({preventScroll:true}); });
+$('pauseb').addEventListener('click',()=>openMenu('pause')); $('aideb').addEventListener('click',()=>openMenu('aide')); $('fsb').addEventListener('click',()=>{ pleinEcran(); view.focus({preventScroll:true}); }); $('camb').addEventListener('click',()=>openCam()); $('lecb').addEventListener('click',()=>openCam(true)); $('labb').addEventListener('click',()=>openCam(false,true)); $('camx').addEventListener('click',()=>{ camStop(); view.focus({preventScroll:true}); }); $('garde').addEventListener('click',()=>{ $('why').textContent=saveTrace(); }); $('homeb').addEventListener('click',()=>{ home(); view.focus({preventScroll:true}); });
 addEventListener('contextmenu',e=>e.preventDefault()); addEventListener('resize',resize);
 if(matchMedia('(pointer: coarse)').matches) mode(true); if(!snd.on){ snd.on=true; mute(); }
 
@@ -1613,11 +1622,11 @@ const mains=()=>performance.now()-body.act<300; // lancé avec le corps : il est
 function recule(){ const g=body.g, h=g&&performance.now()-body.seen<450&&!mains()?g.tall:0; if(g&&!mains()){ g.still=0; g.P.length=0; } return { h }; } // h : sa taille à l'écran au moment du clic
 const enPlace=(p,pieds)=>{ const g=body.g; return !!g&&performance.now()-body.seen<300&&(!p.h||g.tall<p.h*.85||g.still>3)&&(g.has?g.still>.3:!pieds&&g.still>3.5); }; // plus loin qu'au clic, ou immobile depuis longtemps
 
-/* ---- caméra : seulement après un clic, coupée dès qu'on quitte ---- */
+/* ---- caméra : seulement après un clic ; coupée quand on quitte à la souris, gardée à l'accueil quand on y revient avec la main ---- */
 const camd=$('camd'), video=$('camv'); let camRun=0, stream=null, worker=null, busy=false, lastV=-1, lastTs=1, capT=0, lags=[];
 const WHY={ NotAllowedError:"La caméra est bloquée pour cette page. Autorise-la dans ton navigateur (et dans les réglages de ton appareil), puis réessaie.", fichier:"Sur téléphone, le navigateur refuse la caméra à une page ouverte comme un fichier. Il faut l'ouvrir depuis un lien qui commence par https. Tu peux jouer au doigt en attendant.", NotFoundError:"Aucune caméra trouvée. Branches-en une, puis réessaie.", NotReadableError:"La caméra est déjà utilisée par une autre application. Ferme-la, puis réessaie.", load:"La détection n'a pas pu se charger. Vérifie ta connexion, ou essaie avec Chrome." };
 const step=s=>{ camd.dataset.step=s; $('camt').textContent=s==='live'?'Essaie les gestes':'Joue avec ton corps'; }; let wantLesson=false, wantLab=false;
-function openCam(leçon=false,atelier=false){ wantLesson=leçon; wantLab=atelier; audioInit(); step('ask'); $('camerr').textContent=''; camd.querySelectorAll('.ok').forEach(e=>e.classList.remove('ok')); camd.showModal(); camd.scrollTop=0; camd.querySelector('[data-c=on]').focus(); }
+function openCam(leçon=false,atelier=false){ wantLesson=leçon; wantLab=atelier; audioInit(); if(body.live){ if(atelier) return labStart('tir'); if(!leçon) return camPlay(); camd.showModal(); return lessonStart(); } step('ask'); $('camerr').textContent=''; camd.querySelectorAll('.ok').forEach(e=>e.classList.remove('ok')); camd.showModal(); camd.scrollTop=0; camd.querySelector('[data-c=on]').focus(); }
 function startPose(){ return new Promise((ok,no)=>{ const url=URL.createObjectURL(new Blob([poseWorker],{type:'text/javascript'})), w=worker=new Worker(url); const k=setTimeout(()=>no(new Error('load')),180000); let up=false; busy=false;
   w.onerror=()=>{ clearTimeout(k); no(new Error('load')); };
   w.onmessage=({data:d})=>{ if(w!==worker) return; if(d.ok){ clearTimeout(k); URL.revokeObjectURL(url); up=true; ok(); return; } busy=false; if(d.err){ if(!up){ clearTimeout(k); no(new Error('load')); } return; }
@@ -1633,7 +1642,7 @@ async function camStart(){ const id=++camRun; $('camerr').textContent=''; step('
     if(video.requestVideoFrameCallback){ const f=(n,m)=>{ if(stream!==s) return; if(!busy) capT=m.captureTime??0; video.requestVideoFrameCallback(f); }; video.requestVideoFrameCallback(f); }
   }catch(e){ if(id!==camRun) return; camStop(); if(camd.open){ step('ask'); $('camerr').textContent=WHY[e.name!=='NotReadableError'&&/Android|iPhone|iPad/.test(navigator.userAgent)&&!/^https/.test(location.protocol)&&e.message!=='load'?'fichier':e.name]??WHY[e.message]??WHY.NotReadableError; } } }
 let lock=null; const awake=async()=>{ try{ lock??=await navigator.wakeLock.request('screen'); lock.onrelease=()=>lock=null; if(!stream){ lock?.release(); } }catch{} }; // l'écran reste allumé : on joue sans le toucher
-document.addEventListener('visibilitychange',()=>{ if(!document.hidden&&stream) awake(); });
+document.addEventListener('visibilitychange',()=>{ if(!document.hidden&&stream) awake(); if(document.hidden&&S.demo&&body.on&&!camd.open) camStop(); });
 function camStop(){ lock?.release().catch(()=>{}); if(S.duel?.body) { Object.assign(S.duel,{body:false,cd:0,wait:false,ready:false,hold:0}); if(me().f.act?.name==='pose') me().f.act=null; } camRun++; body.on=body.live=false; body.lm=body.foot=null; document.body.classList.remove('cam','lost','nofeet'); delete shown.nofeet; stream?.getTracks().forEach(t=>t.stop()); stream=null; video.srcObject=null; if(worker){ const w=worker; worker=null; w.postMessage({bye:1}); setTimeout(()=>w.terminate(),1500); } }
 function camPlay(){ if(!body.live) return; body.on=true; document.body.classList.add('cam'); body.seen=performance.now(); camd.close(); view.focus({preventScroll:true}); newGame(); }
 camd.addEventListener('close',()=>{ if(!body.on) camStop(); });
@@ -1644,15 +1653,15 @@ const LIMBS=[[11,12],[11,13],[13,15],[12,14],[14,16],[11,23],[12,24],[23,24],[23
 function sketch(c,W,H,lw,asp=0,l=body.lm,hot=body.flash&&performance.now()-body.flash[1]<350){ /* asp : cadrage carré, centré sur l'image */ c.clearRect(0,0,W,H); if(!l) return; const P=i=>[asp?W/2+(.5-l[i*3])*H*asp:(1-l[i*3])*W,l[i*3+1]*H]; c.lineCap=c.lineJoin='round';
   for(const [col,k] of [['#12235c',lw*1.9],[hot?'#ffd21f':'#fff',lw]]){ c.strokeStyle=c.fillStyle=col; c.lineWidth=k; c.beginPath(); for(const [a,b] of LIMBS) if(l[a*3+2]>.3&&l[b*3+2]>.3){ c.moveTo(...P(a)); c.lineTo(...P(b)); } c.stroke(); const [x,y]=P(0), r=abs(l[33]-l[36])*(asp?H*asp:W)*.28+k*.5; c.beginPath(); c.arc(x,y,r,0,7); c.fill(); } }
 /* ---- la main dans les menus : elle déplace un rond, rester sur un bouton le choisit ---- */
-const hand={ x:.5, y:.5, box:null, b:null, t:new Map, rest:0, h:null, miss:0 }, handE=$('hand'), CAREFUL=['restart','home','homeb'], SKIP=['back','camoff','quitter']; // à la main, on ne coupe pas la caméra : on ne pourrait plus rien choisir
+const hand={ x:.5, y:.5, box:null, b:null, t:new Map, rest:0, h:null, miss:0 }, handE=$('hand'), CAREFUL=['restart','home','homeb','quitter'], SKIP=['back','camoff','camx','plein','fsb']; // à la main, on ne coupe pas la caméra : on ne pourrait plus rien choisir. Le plein écran demande un vrai clic
 function handOff(){ if(!hand.box) return; hand.b?.classList.remove('hov'); hand.box=hand.b=hand.h=null; hand.t.clear(); handE.hidden=true; }
-function handFrame(d,gone){ const box=menu.open?menu:camd.open?(camd.dataset.step==='live'?camd:null):S.lab?(S.lab.done?$('labe'):null):S.phase==='over'&&S.t>.8?$('over'):null, h0=gone||!box||body.g.foot?null:body.g.hand; hand.miss=h0?0:hand.miss+d; const h=h0??(box&&box===hand.box&&hand.miss<.35?hand.h:null); if(!h) return handOff(); hand.h=h;
-  const B=[...box.querySelectorAll('button,.go-line')].filter(e=>e.offsetParent&&!SKIP.includes(e.dataset.act??e.dataset.c)).map(e=>({e,r:e.getBoundingClientRect()})); if(!B.length) return handOff();
-  if(hand.box!==box){ hand.box=box; hand.x=h.x; hand.y=h.y; hand.b=null; hand.t.clear(); hand.rest=.35; box.append(handE); handE.hidden=false; } hand.x=damp(hand.x,h.x,9,d); hand.y=damp(hand.y,h.y,9,d);
-  const x0=min(...B.map(b=>b.r.left))-40, x1=max(...B.map(b=>b.r.right))+40, y0=min(...B.map(b=>b.r.top))-40, y1=max(...B.map(b=>b.r.bottom))+40, x=clamp(lerp(x0,x1,hand.x),12,innerWidth-12), y=clamp(lerp(y0,y1,hand.y),12,innerHeight-12);
+function handFrame(d,gone){ const box=menu.open?menu:camd.open?(camd.dataset.step==='live'?camd:null):S.lab?(S.lab.done?$('labe'):null):S.phase==='over'&&S.t>.8?$('over'):S.demo&&body.on?$('title'):null, h0=gone||!box||body.g.foot?null:body.g.hand; hand.miss=h0?0:hand.miss+d; const h=h0??(box&&box===hand.box&&hand.miss<.35?hand.h:null); if(!h) return handOff(); hand.h=h;
+  const B=[...box.querySelectorAll('button,.go-line')].filter(e=>e.offsetParent&&!SKIP.includes(e.dataset.act??e.dataset.c??e.id)).map(e=>({e,r:e.getBoundingClientRect()})); if(!B.length) return handOff();
+  if(hand.box!==box){ hand.b?.classList.remove('hov'); hand.box=box; hand.x=h.x; hand.y=h.y; hand.b=null; hand.t.clear(); hand.rest=max(hand.rest,.35); box.append(handE); handE.hidden=false; } hand.x=damp(hand.x,h.x,9,d); hand.y=damp(hand.y,h.y,9,d);
+  const x0=min(...B.map(b=>b.r.left))-28, x1=max(...B.map(b=>b.r.right))+28, y0=min(...B.map(b=>b.r.top))-14, y1=max(...B.map(b=>b.r.bottom))+14, /* même dans un angle, le rond reste à moins de 46 px d'un bouton */ x=clamp(lerp(x0,x1,hand.x),12,innerWidth-12), y=clamp(lerp(y0,y1,hand.y),12,innerHeight-12);
   const far=({r})=>hypot(max(r.left-x,0,x-r.right),max(r.top-y,0,y-r.bottom)), n=B.map(b=>[far(b)-(b.e===hand.b?34:0),b.e]).sort((p,q)=>p[0]-q[0])[0], b=n[0]<46?n[1]:null; if(b!==hand.b){ hand.b?.classList.remove('hov'); b?.classList.add('hov'); hand.b=b; }
   if((hand.rest-=d)<0){ for(const {e} of B) if(e!==b) hand.t.set(e,max(0,(hand.t.get(e)??0)-d*2)); if(b) hand.t.set(b,(hand.t.get(b)??0)+d); } const id=b?.dataset.act??b?.dataset.c??b?.dataset.l??b?.id??'', k=b?clamp((hand.t.get(b)??0)/(CAREFUL.includes(id)?1.7:1)):0; handE.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`; handE.style.setProperty('--k',(k*100).toFixed(0)+'%');
-  if(k>=1){ body.act=max(body.act,performance.now()); hand.t.clear(); hand.rest=.9; sfx.lock(); b.classList.contains('go-line')?press('act'):b.click(); } }
+  if(k>=1){ body.act=max(body.act,performance.now()); hand.t.clear(); hand.rest=1.4; sfx.lock(); b.classList.contains('go-line')?press('act'):b.click(); } }
 let handT=0, firm=store.get('franc')==='1'; // « Passes franches » : seuls les gestes nets comptent
 const firmLabel=()=>$('firmb').textContent='Passes : '+(firm?'gestes francs':'tous les gestes'); firmLabel();
 $('firmb').addEventListener('click',()=>{ firm=!firm; store.set('franc',firm?'1':'0'); firmLabel(); });
@@ -1661,12 +1670,13 @@ function bodyFrame(){ if(!body.live) return handOff(); const now=performance.now
   const gone=now-body.seen>450, setup=camd.open; if(setup){ const C=overC.canvas; if(video.videoWidth&&C.width!==video.videoWidth){ C.width=video.videoWidth; C.height=video.videoHeight; } sketch(overC,C.width,C.height,7); put('camst',gone?'Place-toi devant la caméra':body.feet?'Je te vois en entier':'Recule : je ne vois pas tes pieds',v=>$('camst').textContent=v);
     if(inLesson()){ lessonFrame(gone); const f=body.foot; put('aimx',f?Math.round(f.x/POST*50)+'/'+Math.round(f.h/BAR*90):'0/4',v=>{ const [x,y]=v.split('/'); $('aimbar').style.setProperty('--x',x+'%'); $('aimbar').style.setProperty('--y',y+'%'); }); } else if(!gone&&g.pose.deux>CHARGE.hold) tick4('pose'); }
   else if(body.on){ sketch(pipC,240,240,9,body.asp||4/3); document.body.classList.toggle('lost',gone); if(gone&&now-body.seen>1100&&playing()&&!paused&&!manual&&!(S.lab&&(S.lab.i<0||S.lab.done))) openMenu('pause','Je ne te vois plus. Reviens devant la caméra.'); }
+  if(body.on&&S.demo&&!setup&&now-body.seen>60000) return camStop(); // plus personne devant l'accueil : on éteint
   g.firm=firm&&!setup; g.keen=S.lab&&!setup?S.lab.mode==='passe'?2:0:setup?inLesson()&&['pass','lob'].includes(LESSON[lesson.i].g)?2:0:S.phase!=='attack'||!w0||S.ball.mode!=='feet'?0:w0.ttc<S.R.perfect+.2?2:w0.ttc<S.R.good?1:0; // un petit geste ne compte que quand le défenseur arrive
   if(gone) body.foot=null; else if(body.on&&!setup&&S.phase==='attack'&&!S.demo&&!paused&&g.pose.stop>1.3){ g.pose.stop=0; openMenu('pause'); } // temps mort
   handFrame(d,gone);
   if(!gone) put('nofeet',!body.feet,v=>{ document.body.classList.toggle('nofeet',v); note('pieds',{vus:+!v}); if(body.on&&!setup&&!S.lab&&S.phase!=='over') v?pop('Pieds hors cadre','tu joues avec les bras','#ff8a7d'):pop('Pieds visibles','tu joues au pied','#ffffff'); }); // sans les pieds, un bras suffit : le dire, sinon les passes semblent partir seules
   // deux bras tenus en l'air : commencer, reprendre, rejouer
-  const ask=setup?(inLesson()?'':'play'):menu.open?(body.on&&menu.dataset.kind==='pause'?'resume':''):body.on&&S.phase==='over'&&S.t>.8?'again':'', h=ask&&!gone?clamp(g.hold/(setup?1.5:1.1)):0; put('armh',Math.round(h*50),v=>document.body.style.setProperty('--h',v*2+'%'));
+  const ask=setup?(inLesson()?'':'play'):menu.open?(body.on&&menu.dataset.kind==='pause'?'resume':''):body.on&&(S.demo||(S.phase==='over'&&S.t>.8))?'again':'', h=ask&&!gone?clamp(g.hold/(setup?1.5:1.1)):0; put('armh',Math.round(h*50),v=>document.body.style.setProperty('--h',v*2+'%'));
   if(h>=1&&!g.used){ g.used=true; body.act=max(body.act,now); if(ask==='play') camPlay(); else if(ask==='resume'){ menu.dataset.next='resume'; menu.close(); } else press('act'); } }
 
 
