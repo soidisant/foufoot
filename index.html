@@ -451,8 +451,9 @@ float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h2(i)
 const toon=(color,o={})=>{ const c=new THREE.Color(color), d=shadeOf(c), t=new THREE.Color(d.r/max(.02,c.r),d.g/max(.02,c.g),d.b/max(.02,c.b)); return curved(new THREE.MeshToonMaterial({color,gradientMap:ramp,...o}),s=>{ Object.assign(s.uniforms,LIT,{uTint:{value:t}}); s.fragmentShader='uniform vec3 uTint;\n'+s.fragmentShader.replace('#include <shadowmap_pars_fragment>',CELPARS).replace(OUTLIGHT,celMain('diffuseColor.rgb','diffuseColor.rgb*uTint')); }); };
 const flat=(color,o={},x)=>curved(new THREE.MeshBasicMaterial({color,...o}),x);
 const INK=0x15101a;
-const inkOn=(n)=>s=>{ s.vertexShader=s.vertexShader.replace('#include <skinning_vertex>',`#include <skinning_vertex>
-  float od=distance((modelMatrix*vec4(transformed,1.)).xyz,cameraPosition); transformed+=normalize(${n})*clamp(.00225*od,.0036,.050)${n==='objectNormal'?'*(.95+.42*sin(position.x*31.+position.y*17.+position.z*23.))*(aSlot>10.5&&position.y<1.60?1.45:aSlot>.5&&aSlot<1.5&&aUv.x>.4&&abs(position.x)<.190&&position.y>1.22?.35:aSlot>11.5?.2:aSlot<.5&&abs(position.x)>.145&&position.y<.95&&position.y>.75?.5:aSlot>7.5&&aSlot<8.5&&position.y<.05?.3:1.)':''};`);
+const TRAIT={value:.0016}; // épaisseur du contour, en part de la hauteur de l'image : la même à l'accueil, en match et en gros plan
+const inkOn=(n)=>s=>{ s.uniforms.uTrait=TRAIT; s.vertexShader='uniform float uTrait;\n'+s.vertexShader.replace('#include <skinning_vertex>',`#include <skinning_vertex>
+  float od=distance((modelMatrix*vec4(transformed,1.)).xyz,cameraPosition); transformed+=normalize(${n})*clamp(uTrait*od*2./projectionMatrix[1][1],.0018,.050)${n==='objectNormal'?'*(.96+.36*sin(position.x*31.+position.y*17.+position.z*23.))*(aSlot>10.5&&position.y<1.60?1.45:aSlot>.5&&aSlot<1.5&&aUv.x>.4&&abs(position.x)<.190&&position.y>1.22?.35:aSlot>11.5?.2:aSlot<.5&&abs(position.x)>.145&&position.y<.95&&position.y>.75?.5:aSlot>7.5&&aSlot<8.5&&position.y<.05?.3:1.)':''};`);
   if(n==='objectNormal') s.vertexShader='attribute float aSlot;attribute vec2 aUv;\n'+s.vertexShader; };
 const inkBody=flat(INK,{side:THREE.BackSide}); { const e=inkOn('objectNormal'); inkBody.onBeforeCompile=s=>{ s.uniforms.uCurve=K; s.uniforms.uDroit=DROIT; s.vertexShader='uniform float uDroit;\n'+curveGLSL+s.vertexShader.replace('#include <project_vertex>',CURVED+REDRESSE+'\nif(aSlot>5.5&&aSlot<6.2||aSlot>.5&&aSlot<1.5&&abs(position.x)>.10&&position.y>1.18){ vec4 vv=viewMatrix*wp; vec4 qq=projectionMatrix*vec4(vv.xyz*(1.+.055/length(vv.xyz)),1.); gl_Position.z=qq.z/qq.w*gl_Position.w; }'); e(s); }; inkBody.customProgramCacheKey=()=>'inkBody'; }
 const inkProp=flat(INK,{side:THREE.BackSide}); { const e=inkOn('normal'); inkProp.onBeforeCompile=s=>{ s.uniforms.uCurve=K; s.vertexShader=curveGLSL+s.vertexShader.replace('#include <project_vertex>',CURVED); e(s); }; inkProp.customProgramCacheKey=()=>'inkProp'; }
@@ -683,16 +684,18 @@ function drawAtlas(c){
     c.fillStyle='#00f'; c.beginPath(); tr(haut); c.lineTo(X+270,520); c.lineTo(X-270,520); c.fill(); c.strokeStyle=N; c.lineWidth=4.4; c.lineJoin='miter'; c.miterLimit=3; c.beginPath(); tr(haut); c.stroke();
     // fenêtre autour de la bouche, puis la mouche sous la lèvre
     const F=[...poils([[-108,360],[-72,356],[-34,353],[0,347],[34,352],[72,353],[110,354]],-4.5,15,.8),...poils([[110,354],[117,374],[115,396+b*.4],[104,417+b*.6],[88,434+b*.6],[74,442+b*.6]],-7,14,1.15),...cr([[74,442+b*.6],[60,432+b*.8],[50,420+b],[44,411+b]],6),...cr([[-44,411+b],[-50,420+b],[-60,432+b*.8],[-74,442+b*.6]],6),...poils([[-74,442+b*.6],[-88,434+b*.6],[-104,417+b*.6],[-115,398+b*.4],[-117,378],[-108,360]],-7,14,-.15)];
+    if(o.mouth==='clos') for(const p of F) if(p[1]>352){ p[0]*=.80; p[1]=352+(p[1]-352)*.70; } // lèvres fermées : la fenêtre de peau se resserre
     c.fillStyle='#0f0'; c.beginPath(); tr(F); c.closePath(); c.fill(); c.strokeStyle=N; c.lineWidth=4; c.stroke(); c.lineJoin='round';
     const br=(P,w,col=N,a=.08,z=.05)=>brush(c,P.map(([x,y])=>[X+x,y]),w,col,a,z);
-    br([[-62,408+b],[-52,418+b],[-40,414+b]],8,'#00a000',.1,.2); br([[62,408+b],[52,418+b],[40,414+b]],8,'#00a000',.1,.2); br([[-60,407+b],[0,413+b],[60,406+b]],6.5,N,.1,.1);
+    if(o.mouth==='clos'){ br([[-66,373],[-12,386],[62,371]],8.5,N,.16,.14); br([[-30,398],[0,404],[30,397]],7,'#00a000',.1,.1); br([[-72,366],[-66,374],[-63,383]],6,N,.1,.1); br([[69,363],[63,372],[61,381]],6,N,.1,.1); } else {
+    br([[-62,408+b],[-52,418+b],[-40,414+b]],8,'#00a000',.1,.2); br([[62,408+b],[52,418+b],[40,414+b]],8,'#00a000',.1,.2); br([[-60,407+b],[0,413+b],[60,406+b]],6.5,N,.1,.1); }
     for(const [x,y,l,q] of [[-196,372,34,14],[-168,420,30,16],[-138,398,26,8],[136,400,28,-8],[170,414,32,-16],[200,366,34,-14],[-24,436,18,3],[14,440,16,-2]]) br([[x,y+b*.3],[x+q*.3,y+l*.5],[x+q,y+l]],5,'#000058',.05,.05);
     const bo=(f,L)=>{ c.beginPath(); c.moveTo(X+L[0][0],L[0][1]); for(let i=1;i<L.length;i+=3) c.bezierCurveTo(X+L[i][0],L[i][1],X+L[i+1][0],L[i+1][1],X+L[i+2][0],L[i+2][1]); c.closePath(); if(f){ c.fillStyle=f; c.fill(); } }, trait=(w=5.4)=>{ c.strokeStyle=N; c.lineWidth=w; c.lineJoin='round'; c.stroke(); }, D_='#fcfcf8';
-    if(o.mouth==='rire'||o.mouth==='cri'){ const L=o.mouth==='rire'?[[-92,368],[-50,376],[34,376],[88,360],[84,398],[52,427],[2,428],[-48,428],[-82,402],[-92,368]]:[[-74,370],[-40,361],[34,360],[74,367],[82,404],[52,440],[2,440],[-50,440],[-82,406],[-74,370]];
+    if(o.mouth==='clos'); else if(o.mouth==='rire'||o.mouth==='cri'){ const L=o.mouth==='rire'?[[-92,368],[-50,376],[34,376],[88,360],[84,398],[52,427],[2,428],[-48,428],[-82,402],[-92,368]]:[[-74,370],[-40,361],[34,360],[74,367],[82,404],[52,440],[2,440],[-50,440],[-82,406],[-74,370]];
       bo('#7a1424',L); c.save(); c.clip(); c.fillStyle='#e8808c'; c.beginPath(); c.ellipse(X+2,o.mouth==='rire'?436:450,42,24,0,0,7); c.fill(); c.fillStyle=D_; c.beginPath(); c.moveTo(X-110,350); c.lineTo(X+110,350); c.lineTo(X+92,376); c.quadraticCurveTo(X,o.mouth==='rire'?404:392,X-94,382); c.fill(); c.strokeStyle=N; c.lineWidth=2.6; c.stroke(); c.restore(); bo(0,L); trait(); }
     else { const s_=o.mouth==='serre', L=s_?[[-86,388],[-66,366],[-26,364],[2,366],[34,364],[70,360],[86,376],[80,398],[40,404],[0,403],[-40,404],[-76,408],[-86,388]]:[[-94,370],[-48,377],[30,377],[88,361],[76,391],[42,405],[0,405],[-44,405],[-78,394],[-94,370]];
       bo(D_,L); c.save(); c.clip(); if(s_){ br([[-88,389],[0,383],[88,379]],4.5,N,.3,.3); for(const [x,a,z] of [[-54,366,402],[-24,366,400],[8,366,400],[38,364,398],[64,364,394]]) br([[x,a],[x+1,(a+z)/2],[x,z]],3.6,N,.3,.3); } else { br([[-82,384],[-62,388],[-40,388]],4.2,N,.3,.05); br([[34,386],[56,384],[76,377]],4.2,N,.05,.3); br([[-90,372],[-70,392],[-36,402]],7,'#cfcfcb',.1,.1); } c.restore(); bo(0,L); trait(); }
-    if(o.mouth!=='cri'){ br([[-103,361],[-95,368],[-84,377]],9,N,.1,.1); br([[97,352],[89,361],[80,373]],8,N,.1,.1); }
+    if(o.mouth!=='cri'&&o.mouth!=='clos'){ br([[-103,361],[-95,368],[-84,377]],9,N,.1,.1); br([[97,352],[89,361],[80,373]],8,N,.1,.1); }
     // nez : l'arête d'un côté, puis le dessous, les narines et un éclat
     c.fillStyle='#8a3a2055'; c.beginPath(); c.moveTo(X+12,232); c.lineTo(X+19,284); c.quadraticCurveTo(X+34,276,X+31,252); c.quadraticCurveTo(X+30,238,X+22,230); c.fill(); br([[11,232],[17,258],[19,286]],4.6,'#3a1810',.05,.5);
     c.fillStyle='#a03c2466'; c.beginPath(); c.moveTo(X-42,302); c.quadraticCurveTo(X-54,314,X-40,326); c.lineTo(X-4,331); c.quadraticCurveTo(X-22,318,X-42,302); c.fill(); c.beginPath(); c.moveTo(X+25,298); c.quadraticCurveTo(X+42,308,X+32,321); c.lineTo(X+6,331); c.quadraticCurveTo(X+30,316,X+25,298); c.fill();
@@ -712,7 +715,8 @@ function drawAtlas(c){
     else { const L=M==='rire'?[[-68,366],[-34,376],[28,376],[70,358],[67,396],[42,426],[2,427],[-38,427],[-62,400],[-68,366]]:[[-60,370],[-32,360],[30,359],[62,367],[70,404],[44,440],[2,440],[-42,440],[-68,406],[-60,370]]; bo('#7a1424',L); c.save(); c.clip(); c.fillStyle='#e8808c'; c.beginPath(); c.ellipse(X+2,M==='rire'?436:450,34,23,0,0,7); c.fill(); c.fillStyle=D_; c.beginPath(); c.moveTo(X-90,345); c.lineTo(X+90,345); c.lineTo(X+76,374); c.quadraticCurveTo(X,M==='rire'?400:389,X-76,380); c.fill(); c.strokeStyle=N; c.lineWidth=2.6; c.stroke(); c.restore(); bo(0,L); trait(); if(M==='rire'){ br([[-77,358],[-69,366],[-65,377]],7,N,.1,.1); br([[76,349],[70,358],[64,368]],6.5,N,.1,.1); } br([[-18,M==='rire'?442:455],[3,M==='rire'?447:460],[24,M==='rire'?441:454]],5,'#4a2216',.1,.1); }
     c.fillStyle='#a8492c70'; c.beginPath(); c.moveTo(X-6,322); c.quadraticCurveTo(X+16,317,X+37,309); c.quadraticCurveTo(X+38,326,X+25,334); c.quadraticCurveTo(X+8,337,X-6,330); c.fill();
     br([[26,238],[23,262],[31,284]],4.8,'#2a120c',.05,.45); br([[31,283],[46,300],[36,317]],5.6,'#2a120c',.4,.3); br([[37,314],[29,335],[0,331]],7.2,'#1c0c0c',.3,.1); br([[4,294],[5,303],[8,312]],6.5,'#ffe9cf',.3,.3); };
-  const face=(i,o)=>{ noter(i,o); c.save(); c.translate((i%4)*512,(i<8?floor(i/4):floor(i/4)+1)*512); c.beginPath(); c.rect(0,0,512,512); c.clip(); eye(1,o); if(o.clos){ brush(c,[[300,262],[346,236],[392,240]],12,'#0b0a12',.4,.3); brush(c,[[304,262],[340,262],[382,274]],8,'#0b0a12',.4,.1); brush(c,[[286,222],[330,196],[404,190]],o.brow,o.hair,.7,.2); } else eye(-1,o);
+  const face=(i,o)=>{ if(i<21) noter(i,o); // 21 à 23 ne prêtent que leur bouche
+    c.save(); c.translate((i%4)*512,(i<8?floor(i/4):floor(i/4)+1)*512); c.beginPath(); c.rect(0,0,512,512); c.clip(); eye(1,o); if(o.clos){ brush(c,[[300,262],[346,236],[392,240]],12,'#0b0a12',.4,.3); brush(c,[[304,262],[340,262],[382,274]],8,'#0b0a12',.4,.1); brush(c,[[286,222],[330,196],[404,190]],o.brow,o.hair,.7,.2); } else eye(-1,o);
     if(o.barbe) barbu(o); else if(o.jeune) jeune(o); else { c.fillStyle='#8a3f2466'; c.beginPath(); c.moveTo(263,262); c.lineTo(284,322); c.lineTo(254,333); c.lineTo(262,312); c.fill(); brush(c,[[264,248],[270,286],[284,320]],4,'#5a2a18',.02,.7); brush(c,[[284,317],[279,331],[252,331]],6,'#5a2a18',.6,.1); // arête et ombre du nez
     const M=o.mouth; if(M==='cri'){ c.fillStyle='#7d1626'; c.beginPath(); c.moveTo(196,364); c.quadraticCurveTo(256,350,316,364); c.quadraticCurveTo(312,440,256,446); c.quadraticCurveTo(200,440,196,364); c.fill(); c.save(); c.clip(); c.fillStyle='#fff'; c.fillRect(190,350,132,27); c.fillStyle='#e8788a'; c.beginPath(); c.ellipse(256,446,38,28,0,0,7); c.fill(); c.restore(); c.strokeStyle='#0b0e1c'; c.lineWidth=5.5; c.beginPath(); c.moveTo(192,362); c.quadraticCurveTo(256,348,320,362); c.stroke(); c.lineWidth=4; c.beginPath(); c.moveTo(196,366); c.quadraticCurveTo(202,440,256,446); c.quadraticCurveTo(310,440,316,366); c.stroke(); }
     else if(M==='dents'){ c.fillStyle='#fff'; c.strokeStyle='#0b0e1c'; c.lineWidth=5; c.beginPath(); c.moveTo(206,386); c.quadraticCurveTo(256,366,308,382); c.quadraticCurveTo(306,410,256,410); c.quadraticCurveTo(210,412,206,386); c.fill(); c.stroke(); c.lineWidth=2.5; c.beginPath(); c.moveTo(210,395); c.lineTo(304,393); c.stroke(); }
@@ -734,6 +738,7 @@ function drawAtlas(c){
   face(20,{...D,...N9,mouth:'serre',up:25,open:.62,iris:.9,pli:1,clos:1});
   face(16,{...D,...N7,mouth:'calme',up:9,open:.88}); face(17,{...D,...N7,mouth:'franc',up:6,open:.94,brow:21}); face(18,{...D,...N7,mouth:'cri',bas:20,up:21,open:.94,iris:.94,pli:1}); face(19,{...D,...N7,mouth:'serre',up:25,open:.62,iris:.9,pli:1,clos:1});
   face(1,{...D,mouth:'cri',open:.92,up:25,iris:.92,pli:1}); face(6,{...D,...BR,mouth:'cri',open:1,up:12,iris:.98});
+  face(21,{...D,...N9,mouth:'calme'}); face(22,{...D,...N10,mouth:'clos'}); face(23,{...D,...N8,mouth:'sourire'}); // lèvres fermées, entre deux syllabes
   face(2,{...D,...AD,mouth:'ferme'}); face(9,{...D,...AD,mouth:'dents',open:.72,up:27});
   c.textAlign='center'; c.textBaseline='alphabetic'; c.font='400 176px "Dela Gothic One","Arial Black",Impact,sans-serif';
   for(let n=1;n<=11;n++){ const x=((n-1)%8)*256+128,y=1024+floor((n-1)/8)*256; c.save(); c.translate(x,y+196); const w=c.measureText(n).width; c.scale(min(1.12,216/w),1.12); c.lineWidth=26; c.strokeStyle='#0f0'; c.strokeText(n,0,0); c.fillStyle='#ff0'; c.fillText(n,0,0); c.restore(); }
@@ -917,12 +922,13 @@ const ACTS={
 };
 /* Visages vivants : clignement, regard, parole. Tout avance par dessins tenus deux images, comme à la télé. f.parle(durée) fait parler ; f.regard = -1 (vers +x), 0 ou 1 (vers -x) quand il court devant lui ; FIGE coupe tout (planches d'essai) */
 const CRIS={0:15,4:15,15:15,20:15,3:6,5:6,6:6,8:1,7:1,1:1,11:13,12:13,13:13,14:13,16:18,17:18,18:18,19:18,2:1,9:1,10:1}, HURLE={1:1,6:1,13:1,15:1,18:1}, MAL={10:1,14:1,19:1,20:1}, FIGE={ v:false };
-const SYL=[0,.72,.55,.90,0,.78,.58,1,0,.66]; // 0 : lèvres closes, la bouche au repos
+const SYL=[-1,.72,1,-1,.62,1,.76,-1,1,.60]; // -1 : lèvres fermées ; sinon l'ouverture. Trois dessins bien distincts, sinon un grand sourire a l'air figé quand il parle
+const FERME={0:21,4:21,15:21,11:22,12:22,13:22,7:23,8:23,3:3,5:23,6:23,16:16,17:16,18:16,2:2,9:2};
 function visage(f,dt){ const v=f.vie, u=f.u, i=f.visage, al=()=>(v.g=v.g*16807%2147483647)/2147483647; if(FIGE.v){ u.uPau.value.z=0; u.uBou.value.z=0; return; } if(dt<=0) return; v.t+=dt;
   v.b=up(v.b-dt); if((v.cl-=dt)<=0){ v.b=.17; v.cl=al()<.22?.30:1.4+3.2*al(); if(f.regard==null&&al()<.6) v.r=al()<.45?0:al()<.5?-1:1; }
   v.rire=up(v.rire-dt); const B=BANDES[i]||{}, r=f.regard??v.r, e=v.rire>0&&B.rit?'rit':v.b>.135||v.b>0&&v.b<.035?'mi':v.b>0?'clos':r<0?'g':r>0?'d':'', b=MAL[i]?null:B[e]; if(b) u.uPau.value.copy(b); else u.uPau.value.z=0;
-  v.p=up(v.p-dt); let s=0; if(!MAL[i]){ const n=floor(v.t*11); if(v.p>0) s=v.p<.05?0:SYL[(n+(v.g%7))%SYL.length]; else if(HURLE[i]) s=.86+.14*(n%2); } // un cri tremble, une phrase ouvre et ferme
-  if(s>0){ const o=faceRect(CRIS[i]??1); u.uBou.value.set(o.x,o.y,1,s); } else u.uBou.value.z=0; }
+  v.p=up(v.p-dt); let s=0, k=CRIS[i]??1; if(!MAL[i]){ const n=floor(v.t*9.5); if(v.p>0) s=v.p<.05?0:SYL[(n+(v.g%7))%SYL.length]; else if(HURLE[i]) s=.86+.14*(floor(v.t*11)%2); if(s<0){ k=FERME[i]??i; s=k===i?0:1; } } // un cri tremble, une phrase ouvre et ferme
+  if(s>0){ const o=faceRect(k); u.uBou.value.set(o.x,o.y,1,s); } else u.uBou.value.z=0; }
 const dire=(f,t=.7)=>{ f.vie.p=max(f.vie.p,t); }, rit=(f,t=.7)=>{ f.vie.rire=t; };
 const OUVERTE={pass:1,hop:1,spin:1,slide:1,dive:1,hold:1,fall:1,blown:1,leap:1,windup:1,volee:1};
 function pose(f,dt){
@@ -1299,7 +1305,9 @@ function mark(w,lane){ w.marks.add(lane); const m=mates[lane], r=takeRival(m.x+(
 const PARADES=['passe','roulette','saut','passe'], SEUIL={passe:.33,roulette:.36,saut:.35}, GLISSE={yaw:.85,passe:1.0,saut:.8,roulette:.9,v:.80,k:3.2,z:-.45,h:.80}; // GLISSE : où finit le tacleur, pour que son corps ne croise jamais à l'écran celui qu'il vise
 function accourt(w,r,dt){ const c=me(), t=max(0,w.ttc), f=r.f; r.x=damp(r.x,c.x+w.dir*(1.15+max(0,t-.36)*3.5),t>1?30:14,dt); r.z=damp(r.z,c.z+GLISSE.z+max(0,t-.36)*1.5,20,dt); f.pace=11; f.rage=1; f.lean=damp(f.lean,w.dir*.12,8,dt);
   f.yaw=damp(f.yaw,w.dir*(t<.38?GLISSE.yaw:.62),t<.38?18:8,dt); if(t<.38&&f.act?.name!=='slide'){ f.play('slide',1.2,{stay:true}); dire(f,.45); puff(r.x,.04,r.z-.2,3,{s:.15,c:0xf6f3e0,v:1.4,l:.5}); } }
-function vitrine(){ S.left=99; const w=head(), m=me(), b=S.ball; if(!w||b.mode!=='feet'||S.phase!=='attack') return; if(!w.esq){ let n=S.parade??-1; n=(n+1+(art()<.25))%PARADES.length; S.parade=n; w.esq=PARADES[n]; }
+function vitrine(dt){ S.left=99; const w=head(), m=me(), b=S.ball;
+  if((S.cause=(S.cause??.4)-dt)<=0){ const V=mates.filter(o=>o!==m&&abs(o.i-m.i)<3), o=V[floor(art()*V.length)], [q,a]=(S.tour=!S.tour)?[m,o]:[o,m], n=.8+.8*art(); dire(q.f,n); q.f.vie.r=a.x>q.x?-1:1; a.f.vie.r=-q.f.vie.r; S.cause=n+.15+.35*art(); } // ils se répondent, le porteur une fois sur deux
+  if(!w||b.mode!=='feet'||S.phase!=='attack') return; if(!w.esq){ let n=S.parade??-1; n=(n+1+(art()<.25))%PARADES.length; S.parade=n; w.esq=PARADES[n]; }
   if(!w.vu&&w.ttc<.95){ w.vu=1; m.f.regard=w.dir>0?-1:1; mates.forEach(o=>o!==m&&art()<.5&&dire(o.f,.6)); } if(w.ttc>SEUIL[w.esq]) return; const r=w.r, d=w.dir; m.f.regard=null; rit(m.f,.9);
   if(w.esq==='passe'){ const o=sides(), v=S.carrier+d; doPass((d<0||camera.aspect<1)&&o.includes(v)?d:o[floor(art()*o.length)]>S.carrier?1:-1); /* venu du bord du cadre, il reste à l'image si la passe part de son côté */ m.hop=-1; m.f.play('hop',.62,{h:.55}); dire(me().f,.5); }
   else { beat(w,2); S.punch=.6; if(w.esq==='saut'){ m.f.play('hop',.66,{h:GLISSE.h}); Object.assign(b,{mode:'fly',lob:false,t:0,d:.56,q:2,fx:b.x,fy:b.y,fz:b.z,to:m,arc:1.15}); slow(.5,.3); } else { m.f.play('spin',.56); m.off=-d*1.2; } puff(m.x,.05,m.z,5,{s:.07,k:2,c:0x5d8a3c,v:2.2,up:1.6}); }
@@ -1391,7 +1399,7 @@ const bots={ good(){ const w=head(), R=S.R; if(S.phase==='attack'&&w&&S.ball.mod
 let demoWas=true; // à l'accueil, l'équipe court serrée
 function tick(rt){ if(S.demo!==demoWas){ demoWas=S.demo; resize(); }
   S.clock=(S.clock||0)+rt; S.t+=rt; const R=S.R, b=S.ball;
-  if(S.demo) vitrine(); else if(robot){ const a=bots[robot](); if(a) press(a); }
+  if(S.demo) vitrine(rt); else if(robot){ const a=bots[robot](); if(a) press(a); }
   // échelle de temps : arrêts sur image et tutoriel comptent en temps réel
   let ts=1; if(S.slowT>0){ S.slowT-=rt; ts=S.slowK; }
   const w0=head(); if(!S.demo&&S.phase==='attack'&&w0&&b.mode==='feet'&&w0.ttc<R.perfect+.1&&(S.tut<2||(!S.learn.out&&closed(w0)))) ts=min(ts,w0.ttc<.1?0:.16); // la première fois, le jeu attend la touche
@@ -1415,7 +1423,7 @@ function tick(rt){ if(S.demo!==demoWas){ demoWas=S.demo; resize(); }
   if(S.phase==='box') box(dt,rt);
   if(S.phase==='shot'||S.phase==='super') (S.phase==='shot'?shotTick:superTick)(dt,rt);
   if(S.lab) labTick(dt,rt);
-  if(S.phase==='goal'&&!S.lab){ S.net+=dt; if(S.t>1.15&&!S.party){ S.party=true; S.cam.cut=true; const m=S.scorer=me(); m.f.face=1; m.f.yaw=0; m.f.play('joy',2.4,{stay:true,n:0}); m.x=S.shot.n?m.x:clamp(m.x,-4,4); let rang=0; m.f.face=cri(m.d); mates.forEach((o,i)=>{ o.f.on=true; if(o!==m){ const r=++rang; o.f.play('joy',2.4+i*.13,{stay:true,n:r}); o.f.face=r%3===1?cri(o.d):JOIE[o.d.face]; if(r%3===2) dire(o.f,1.6); else rit(o.f,2.2); o.x=m.x+(r%2?-1.34:1)*(r>2?2.95:1.55)-.1; o.z=m.z+(r>2?1.15:.7)+(r%2)*.3; o.f.yaw=clamp((o.x-m.x)*.16,-.5,.5); } }); rivals.forEach(dropRival); confetti(m.x,2.6,m.z,130); } if(S.t>3.2){ S.party=false; startLevel(S.level+1); } }
+  if(S.phase==='goal'&&!S.lab){ S.net+=dt; if(S.t>1.15&&!S.party){ S.party=true; S.cam.cut=true; const m=S.scorer=me(); m.f.face=1; m.f.yaw=0; m.f.play('joy',2.4,{stay:true,n:0}); m.x=S.shot.n?m.x:clamp(m.x,-4,4); let rang=0; m.f.face=cri(m.d); mates.forEach((o,i)=>{ o.f.on=true; if(o!==m){ const r=++rang; o.f.play('joy',2.4+i*.13,{stay:true,n:r}); o.f.face=r%3===1?cri(o.d):JOIE[o.d.face]; if(r%3!==1) dire(o.f,1.6); else rit(o.f,2.2); o.x=m.x+(r%2?-1.34:1)*(r>2?2.95:1.55)-.1; o.z=m.z+(r>2?1.15:.7)+(r%2)*.3; o.f.yaw=clamp((o.x-m.x)*.16,-.5,.5); } }); rivals.forEach(dropRival); confetti(m.x,2.6,m.z,130); } if(S.t>3.2){ S.party=false; startLevel(S.level+1); } }
   if(S.phase==='saved'&&!S.lab){ if(S.t>1.25) S.fadeTo=1; if(S.t>1.7){ if(S.lives<=0) gameOver(); else { S.left=min(3,R.waves); S.done=S.total-S.left; buildTrack(); kickoff(S.left); S.speed=R.speed*.7; setPhase('attack'); } S.fadeTo=0; } }
   S.fade=damp(S.fade,S.fadeTo,S.fadeTo?14:6,rt);
 
@@ -1563,7 +1571,7 @@ film.u={ t:{value:film.rt.texture}, uP:{value:new THREE.Vector2(1,1)}, uG:{value
 renderer.render=(s,c)=>{ if(!film.on||s!==scene||renderer.getRenderTarget()) return film.raw(s,c); film.u.uG.value=floor((S.clock||0)*12)%64; renderer.setRenderTarget(film.rt); film.raw(s,c); renderer.setRenderTarget(null); film.raw(film.scene,film.cam); };
 film.size=()=>{ const v=BG.uRes.value, k=v.y/(v.x<v.y?1180:720); film.rt.setSize(v.x,v.y); film.u.uP.value.set(k/v.x,k/v.y); film.u.uL.value=Math.log2(k*26); };
 
-function resize(){ const w=innerWidth,h=innerHeight,a=w/h; renderer.setPixelRatio(min(devicePixelRatio||1,S.dpr||(film.on?1.6:2))); renderer.setSize(w,h,false); camera.aspect=a; S.gapX=S.demo?2.1:a<.8?2.8:a<1.15?3.2:3.8; cam.tall=a<1?clamp(1/a*.72,1,1.5):1; cam.D=a>=1.3?5.6:lerp(8.4,5.6,clamp((a-.46)/.84)); cam.base=clamp(2*Math.atan((S.gapX+.85)/((cam.D+3.2)*a))*180/PI,50,68); FX.uA.value=a; BG.uBg.value.w=a; renderer.getDrawingBufferSize(BG.uRes.value); film.size(); S.cam.cut=true; }
+function resize(){ const w=innerWidth,h=innerHeight,a=w/h; renderer.setPixelRatio(min(devicePixelRatio||1,S.dpr||(film.on?1.6:2))); renderer.setSize(w,h,false); TRAIT.value=max(.0016,1.2/(h*renderer.getPixelRatio())); camera.aspect=a; S.gapX=S.demo?2.1:a<.8?2.8:a<1.15?3.2:3.8; cam.tall=a<1?clamp(1/a*.72,1,1.5):1; cam.D=a>=1.3?5.6:lerp(8.4,5.6,clamp((a-.46)/.84)); cam.base=clamp(2*Math.atan((S.gapX+.85)/((cam.D+3.2)*a))*180/PI,50,68); FX.uA.value=a; BG.uBg.value.w=a; renderer.getDrawingBufferSize(BG.uRes.value); film.size(); S.cam.cut=true; }
 function aimCamera(rt){ const m=me(), b=S.ball, u=S.sup, T=cam.tall; let rate=6, fov=cam.base, roll=0;
   tp.set(m.x*.93,2,cam.D); tl.set(m.x*.93,1.32,-9);
   if(S.demo){ const n=camera.aspect<1; tp.set(m.x+(n?.25:.35),n?.62:.5,m.z-(n?7.4:5.1)); tl.set(m.x+(n?0:1.05),n?.42:1.2,m.z); fov=n?46.5:36; roll=n?0:-.05; rate=2.2; } // l'accueil les montre de face
@@ -1843,6 +1851,7 @@ function bodyFrame(){ if(!body.live) return handOff(); const now=performance.now
 
 
 /* ============ 15 bis. La leçon : un joueur montre chaque geste, on l'imite ============ */
+const filme=c=>{ const t=TRAIT.value; TRAIT.value=.0027; c.r.render(c.scene,c.cam); TRAIT.value=t; }; // petite image : contour proportionnellement plus fort
 // Poses décrites côté droit de l'écran ; miroir() donne l'autre côté. Ce sont des gestes que la détection reconnaît, pas les animations du jeu.
 const REPOS={L:.16,R:.16,legR:0,kneeR:-.08,legL:0,kneeL:-.08,outR:0,outL:0,Rf:0,x:0,lean:0}, HAUT={L:2.75,R:2.75}, SORTI={outR:.62,legR:.3,kneeR:-.15};
 const miroir=p=>{ const o={}; for(const k in p){ const e=k.slice(-1), b=k.slice(0,-1); o[e==='R'?b+'L':e==='L'?b+'R':k]=k==='x'||k==='lean'?-p[k]:p[k]; } return o; };
@@ -1904,14 +1913,14 @@ function coachInit(){ const c=coach, d=TEAM[2], f=c.f=new Fighter({style:d.style
   const s=c.scene=new THREE.Scene(), sunC=new THREE.DirectionalLight(0xffffff,2.5), disc=(r,col,y)=>{ const m=new THREE.Mesh(new THREE.CircleGeometry(r,40).rotateX(-PI/2),flat(col)); m.position.y=y; return m; };
   s.background=coachBack(); sunC.position.set(-4,8,-7); c.shade=disc(.4,0x1f4a28,.012); c.shadeB=disc(.15,0x1f4a28,.014); c.stage=new THREE.Group();
   c.ball=ballM.clone(); c.ball.scale.setScalar(1); c.ball.renderOrder=0; c.ball.castShadow=false; c.stage.add(f.group,c.ball,c.shade,c.shadeB); s.add(new THREE.HemisphereLight(0xffffff,0xb8d8a8,1.5),sunC,c.stage);
-  c.cam=new THREE.PerspectiveCamera(40,4/3,.1,120); c.cam.position.set(0,1.15,-3.9); c.cam.lookAt(0,.93,0); c.r=new THREE.WebGLRenderer({canvas:$('coach'),antialias:true}); c.r.setPixelRatio(min(devicePixelRatio||1,2)); c.r.setSize(320,240,false); c.r.render(c.scene,c.cam); }
+  c.cam=new THREE.PerspectiveCamera(40,4/3,.1,120); c.cam.position.set(0,1.15,-3.9); c.cam.lookAt(0,.93,0); c.r=new THREE.WebGLRenderer({canvas:$('coach'),antialias:true}); c.r.setPixelRatio(min(devicePixelRatio||1,2)); c.r.setSize(320,240,false); filme(c); }
 function coachFrame(dt){ const c=coach, L=lesson, e=$('coach'), w=e.clientWidth, h=e.clientHeight; if(!w||!h) return; if(c.w!==w||c.h!==h){ c.w=w; c.h=h; c.r.setSize(w,h,false); c.cam.aspect=w/h; c.cam.updateProjectionMatrix(); }
   const D=DEMO[LESSON[L.i].g][+L.arms]??DEMO[LESSON[L.i].g][0], f=c.f, b=f.bones, joy=!!f.act; c.t=(c.t+dt)%D.d; let p=REPOS; if(!joy) for(const [t,o] of D.k) if(c.t>=t) p={...p,...o}; if(L.side<0) p=miroir(p);
   const q=c.cur, k=1-exp(-dt*11); for(const i in q) q[i]=lerp(q[i],p[i],k);
   f.yaw=D.tour&&!joy?2*PI*ease(clamp((c.t-D.tour[0])/D.tour[1])):0; f.tick(dt); c.stage.rotation.y=damp(c.stage.rotation.y,D.yaw??0,8,dt); f.group.position.x=c.shade.position.x=-q.x;
   if(!joy){ b[1].rotation.z=q.lean; b[4].rotation.set(0,0,-q.L); b[5].rotation.x=b[7].rotation.x=.12; b[6].rotation.set(q.Rf,0,q.R); b[8].rotation.set(q.legL,0,-q.outL); b[9].rotation.x=q.kneeL; b[11].rotation.set(q.legR,0,q.outR); b[12].rotation.x=q.kneeR; }
   const on=!!D.at&&!joy, u=max(0,c.t-(D.hit??99)), B=c.ball; B.visible=c.shadeB.visible=on; if(on){ const v=D.v??[0,0,0]; B.position.set((D.at[0]+v[0]*u)*L.side,CFG.ball+max(0,v[1]*u-4.9*u*u),D.at[1]+v[2]*u); B.rotation.set(v[2]*u*3,0,-v[0]*u*L.side*3); c.shadeB.position.x=B.position.x; c.shadeB.position.z=B.position.z; }
-  c.r.render(c.scene,c.cam); }
+  filme(c); }
 /* ============ 15 ter. L'atelier : s'entraîner, voir ce que le jeu a compris, garder une trace ============ */
 /* Trace des sept dernières minutes : les points du corps et ce que le jeu en a fait, jamais l'image. Elle reste en mémoire, sauf si on demande un fichier. */
 const trace={ F:[], E:[] };
@@ -1975,7 +1984,7 @@ function frame(t){ requestAnimationFrame(frame); const d=min(.05,(t-last)/1000||
 applyTheme(0); S.seed=(Math.random()*1e9)|0; rnd=mulberry(S.seed); resize(); lineUp(); S.camZ=cam.D; S.tail=.8; for(let i=0;i<30;i++) tick(CFG.step);
 window.__game={ S, film, THREE, scene, camera, renderer, cam, mates, rivals, keeper, press, step(n=1){ for(let i=0;i<n;i++) tick(CFG.step); render(CFG.step*min(n,30)); return S.phase; },
   sim(n=1){ for(let i=0;i<n;i++) tick(CFG.step); return S.phase; }, // sans dessiner : pour les mesures
-  setSeed(s){ S.seed=s; rnd=mulberry(s); }, debug:{ GLISSE, FIGE, dire, rit, enPlace, attendre, trace, saveTrace, labStart, labNext, lesson, coach, lessonGo, manual(v){ manual=v; }, bot(b){ robot=b; }, lobTo, closed, judge, home, openMenu, clip, snd, body, POSE, openCam, camStop, readBody, newPose, bodyRules, startPose, rules:levelRules, level(L){ S.demo=false; $('title').hidden=true; $('hud').hidden=false; $('over').hidden=true; startLevel(L); }, box(){ clearWaves(); S.left=0; S.done=S.total; }, head, sides, goalDist, laneX } };
+  setSeed(s){ S.seed=s; rnd=mulberry(s); }, debug:{ TRAIT, GLISSE, FIGE, dire, rit, enPlace, attendre, trace, saveTrace, labStart, labNext, lesson, coach, lessonGo, manual(v){ manual=v; }, bot(b){ robot=b; }, lobTo, closed, judge, home, openMenu, clip, snd, body, POSE, openCam, camStop, readBody, newPose, bodyRules, startPose, rules:levelRules, level(L){ S.demo=false; $('title').hidden=true; $('hud').hidden=false; $('over').hidden=true; startLevel(L); }, box(){ clearWaves(); S.left=0; S.done=S.total; }, head, sides, goalDist, laneX } };
 requestAnimationFrame(t=>{ last=t; $('load').remove(); frame(t); });
 </script>
 <script type="application/json" id="sons">
