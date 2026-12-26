@@ -14,6 +14,7 @@ Un jeu de foot en 3D dans le navigateur, dessiné comme un dessin animé japonai
 - **Saute par-dessus les tacles.** Dès le niveau 3, des défenseurs se jettent de loin. Sous la pluie, ils glissent encore plus vite.
 - **Tire.** Chaque remontée du terrain finit face au gardien.
 - **Gagne des étoiles.** Les belles passes remplissent jusqu'à trois étoiles, et chacune débloque un super tir plus puissant.
+- **Regagne tes vies.** Quand il t'en manque une, une cible apparaît dans un coin du but. La toucher rend une vie, mais le gardien la protège et un super tir ne compte pas.
 - **Monte de niveau.** Les équipes adverses sont de plus en plus rapides et nombreuses.
 
 ## Les commandes

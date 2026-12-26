@@ -8,12 +8,14 @@
 <meta name="theme-color" content="#1f5f8c">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=M+PLUS+Rounded+1c:wght@800&display=swap">
-<link rel="stylesheet" href="css/foufoot.css?v=0a05bd72">
+<link rel="stylesheet" href="css/foufoot.css?v=28f67d30">
 <script>
 // La langue : ?lang=… dans l'adresse, sinon le dernier choix, sinon celle du navigateur, sinon l'anglais. Seul son tableau de textes est chargé.
 const LANGS={fr:'Français',en:'English',es:'Español',ja:'日本語',zh:'简体中文'}, LANG=(()=>{ let c; try{ c=localStorage.getItem('foufoot.langue'); }catch{} for(const l of [new URLSearchParams(location.search).get('lang'),c,...(navigator.languages||[navigator.language])]){ const k=String(l||'').toLowerCase().split('-')[0]; if(LANGS[k]) return k; } return 'en'; })();
+/* L'enregistrement des gestes a servi à régler la caméra. Il est éteint et caché ; pour s'en resservir : ajouter ?gestes à l'adresse */
+const TRACE=new URLSearchParams(location.search).has('gestes'); document.documentElement.classList.toggle('trace',TRACE);
 document.documentElement.lang=LANG==='zh'?'zh-Hans':LANG;
-if(LANG!=='fr'){ document.documentElement.classList.add('attend'); document.write('<script defer src="'+{en:"js/langues/en.js?v=b3bae8f4",es:"js/langues/es.js?v=bf88a226",ja:"js/langues/ja.js?v=85906359",zh:"js/langues/zh.js?v=50c7f404"}[LANG]+'"><\/script>'); }
+if(LANG!=='fr'){ document.documentElement.classList.add('attend'); document.write('<script defer src="'+{en:"js/langues/en.js?v=686027fb",es:"js/langues/es.js?v=fa4c63ee",ja:"js/langues/ja.js?v=1d383add",zh:"js/langues/zh.js?v=4abceb55"}[LANG]+'"><\/script>'); }
 if(LANG==='zh') document.write('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@900&display=swap">');
 </script>
 <script type="importmap">
@@ -50,7 +52,7 @@ if(LANG==='zh') document.write('<link rel="stylesheet" href="https://fonts.googl
     <span class="go-line">Coup d'envoi</span><p class="more"><button class="soft" id="camb">Jouer avec la caméra</button> <button class="soft" id="lecb">Leçon caméra</button> <button class="soft" id="labb">Atelier de tir</button> <button class="soft" id="aideb">Toutes les commandes</button> <button class="soft fs" id="fsb">Plein écran</button> <button class="soft b" id="camx">Arrêter la caméra</button></p><p class="big ink">La caméra se joue mieux sur un ordinateur ou une tablette</p></div>
   <div id="coin"><button class="soft" id="musb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg><span>Musique</span></button><label class="soft" id="langb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3.2 3 3.2 15 0 18M12 3c-3.2 3-3.2 15 0 18"/></svg><select id="langue"></select></label></div>
 </div>
-<div id="over" class="layer" hidden><h2 class="ink">Coup de sifflet final</h2><p id="sum"></p><p id="why"></p><div><span class="go-line">Rejouer</span></div><div class="b"><span class="arms" style="display:inline-block">Montre un bouton avec la main, ou garde les deux bras levés pour rejouer</span></div><div><button class="soft b" id="garde" style="background:#ffffff26">Enregistrer mes gestes</button> <button class="soft" id="homeb" style="background:#ffffff26">Retour à l'accueil</button></div></div>
+<div id="over" class="layer" hidden><h2 class="ink">Coup de sifflet final</h2><p id="sum"></p><p id="why"></p><div><span class="go-line">Rejouer</span></div><div class="b"><span class="arms" style="display:inline-block">Montre un bouton avec la main, ou garde les deux bras levés pour rejouer</span></div><div><button class="soft b tr" id="garde" style="background:#ffffff26">Enregistrer mes gestes</button> <button class="soft" id="homeb" style="background:#ffffff26">Retour à l'accueil</button></div></div>
 <button id="superb" hidden>Super<br>tir</button>
 <button id="mute" aria-label="Couper le son"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path id="wave" d="M16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/></svg></button>
 <button id="pauseb" aria-label="Mettre en pause"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="4" width="5" height="16" rx="1.6"/><rect x="14" y="4" width="5" height="16" rx="1.6"/></svg></button>
@@ -67,7 +69,7 @@ if(LANG==='zh') document.write('<link rel="stylesheet" href="https://fonts.googl
       <button data-act="son"></button>
       <button class="fs" data-act="plein">Plein écran</button>
       <button class="jeu b" id="firmb"></button>
-      <button class="jeu b" data-act="garder">Enregistrer mes gestes</button>
+      <button class="jeu b tr" data-act="garder">Enregistrer mes gestes</button>
       <button class="jeu b" data-act="camoff">Arrêter la caméra</button>
       <button class="jeu" data-act="restart">Recommencer au niveau 1</button>
       <button class="jeu" data-act="home">Retour à l'accueil</button>
@@ -86,6 +88,7 @@ if(LANG==='zh') document.write('<link rel="stylesheet" href="https://fonts.googl
       <dt class="k"><kbd>Espace</kbd></dt><dt class="f">Toucher</dt><dd class="nb">Choisir le côté, puis la hauteur</dd><dt class="b"><span class="std">Coup de pied</span><span class="alt">Lever un bras</span></dt><dd class="b">Tirer : le ballon part où va ton pied</dd><dt class="b">Pas de côté</dt><dd class="b">Se décaler</dd>
       <dt class="k"><kbd>←</kbd> <kbd>→</kbd></dt><dt class="f">Glisser sur le côté</dt><dd class="nb">Se décaler</dd>
       <dt class="k"><kbd>↑</kbd></dt><dt class="f">Glisser vers le haut</dt><dt class="b"><span class="std">Tenir la pose, puis frapper</span><span class="alt">Tenir les deux bras levés</span></dt><dd>Super tir, dès une étoile</dd>
+      <dt>Toucher la cible</dt><dd>Regagner une vie, sans super tir</dd>
     </dl>
     <h3 class="b">Dans les menus</h3>
     <dl class="b">
@@ -104,7 +107,7 @@ if(LANG==='zh') document.write('<link rel="stylesheet" href="https://fonts.googl
 <section id="atelier" class="layer" hidden aria-label="Atelier">
   <p id="labt" class="ink"></p><p id="labq" class="ink"></p><p id="labr" role="status"></p>
   <div id="labv"><canvas id="labc" width="480" height="480" aria-hidden="true"></canvas><span id="labl"></span></div>
-  <div id="labe" hidden><ul id="labs"></ul><p id="labw" role="status"></p><div><button class="main" data-l="garder">Enregistrer mes gestes</button><button data-l="refaire">Refaire</button><button data-l="autre"></button><button data-l="quitter">Accueil</button></div></div>
+  <div id="labe" hidden><ul id="labs"></ul><p id="labw" role="status"></p><div><button class="main tr" data-l="garder">Enregistrer mes gestes</button><button data-l="refaire">Refaire</button><button data-l="autre"></button><button data-l="quitter">Accueil</button></div></div>
 </section>
 <dialog id="disques" aria-labelledby="dist">
   <h2 id="dist">Musique</h2>
@@ -132,7 +135,7 @@ if(LANG==='zh') document.write('<link rel="stylesheet" href="https://fonts.googl
     <p>Pose ton écran à hauteur de poitrine, puis recule de deux ou trois mètres : la caméra doit voir ta tête et tes pieds.</p>
     <p>L'image est analysée sur ton appareil. Elle n'est ni enregistrée, ni envoyée.</p>
     <p>La détection vient de Google (MediaPipe). Google reçoit des statistiques d'utilisation, jamais l'image. Premier chargement : environ 10 Mo.</p>
-    <p>Le jeu garde en mémoire les points de ton corps des sept dernières minutes. Il n'en fait un fichier que si tu le demandes.</p>
+    <p class="tr">Le jeu garde en mémoire les points de ton corps des sept dernières minutes. Il n'en fait un fichier que si tu le demandes.</p>
     <p id="camerr" role="alert"></p>
     <div class="acts"><button class="main" data-c="on">Accepter et activer la caméra</button><button data-c="back">Retour</button></div>
   </div>
@@ -162,14 +165,14 @@ if(LANG==='zh') document.write('<link rel="stylesheet" href="https://fonts.googl
 <script defer src="js/langue.js?v=b46a4419"></script>
 <script type="module">import * as THREE from 'three'; window.THREE=THREE;</script>
 <script defer src="js/personnages.js?v=aebdf2e8"></script>
-<script defer src="js/monde.js?v=ec658217"></script>
+<script defer src="js/monde.js?v=8e470cb9"></script>
 <script defer src="js/son.js?v=c32a3478"></script>
-<script defer src="js/jeu.js?v=155442ce"></script>
-<script defer src="js/ecran.js?v=af2a7db6"></script>
+<script defer src="js/jeu.js?v=b42532d4"></script>
+<script defer src="js/ecran.js?v=2ebcdf85"></script>
 <script defer src="js/disques.js?v=4563fc36"></script>
 <script defer src="js/camera.js?v=9405c6ed"></script>
 <script defer src="js/lecon.js?v=016f9cb2"></script>
-<script defer src="js/atelier.js?v=e0bfda89"></script>
+<script defer src="js/atelier.js?v=ef6d94f7"></script>
 <script defer src="js/boucle.js?v=a7c77eb2"></script>
 </body>
 </html>

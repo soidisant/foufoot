@@ -1,10 +1,11 @@
 'use strict';
 /* ============ 15 ter. L'atelier : s'entraîner, voir ce que le jeu a compris, garder une trace ============ */
-/* Trace des sept dernières minutes : les points du corps et ce que le jeu en a fait, jamais l'image. Elle reste en mémoire, sauf si on demande un fichier. */
+/* Les points du corps et ce que le jeu en a fait, jamais l'image. D'ordinaire, seules les dernières secondes sont gardées, pour le ralenti de l'atelier ;
+   avec ?gestes dans l'adresse, les sept dernières minutes restent en mémoire et les boutons « Enregistrer mes gestes » reviennent. */
 const trace={ F:[], E:[] };
-function noteFrame(t,lm,asp){ trace.asp=asp; trace.F.push({t,lm,keen:body.g.keen,firm:body.g.firm}); while(trace.F[0].t<t-420) trace.F.shift(); while(trace.E.length&&trace.E[0][0]<trace.F[0].t) trace.E.shift(); }
+function noteFrame(t,lm,asp){ trace.asp=asp; trace.F.push({t,lm,keen:body.g.keen,firm:body.g.firm}); while(trace.F[0].t<t-(TRACE?420:12)) trace.F.shift(); while(trace.E.length&&trace.E[0][0]<trace.F[0].t) trace.E.shift(); }
 function note(k,v){ if(!body.live) return; const o={}; for(const i in v) if(v[i]!==undefined&&typeof v[i]!=='object') o[i]=typeof v[i]==='number'?+v[i].toFixed(3):v[i]; trace.E.push([+(performance.now()/1000).toFixed(3),k,o]); }
-function saveTrace(){ if(!trace.F.length) return ''; const n=new Date, nom=`foufoot-gestes-${n.getHours()}h${String(n.getMinutes()).padStart(2,'0')}m${String(n.getSeconds()).padStart(2,'0')}.json`;
+function saveTrace(){ if(!TRACE||!trace.F.length) return ''; const n=new Date, nom=`foufoot-gestes-${n.getHours()}h${String(n.getMinutes()).padStart(2,'0')}m${String(n.getSeconds()).padStart(2,'0')}.json`;
   const F=trace.F.map(f=>[f.t,f.keen||0,+!!f.firm,...(f.lm?Array.from(f.lm,(v,i)=>Math.round(v*(i<99?i%3===2?100:1e4:1e3))):[])]), a=document.createElement('a'), u=URL.createObjectURL(new Blob([JSON.stringify({v:1,asp:trace.asp,lag:body.lag,F,E:trace.E})],{type:'application/json'}));
   a.href=u; a.download=nom; document.body.append(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(u),9e3); return `Fichier ${nom} enregistré dans tes téléchargements : les points de ton corps, sans image.`; }
 
@@ -27,7 +28,7 @@ function labScene(){ kickoff(0); setPhase('box'); S.guards=[]; S.speed=0; S.scor
 function labNext(){ const L=S.lab, l=SERIES[L.mode].l; L.i++; Object.assign(L,{pk:null,rep:null,got:null,tb:0,up:0,quiet:.5}); if(L.i>=l.length) L.done=true; labScene(); if(L.done) return labEnd(); L.q=l[L.i]; note('consigne',{...L.q,texte:consigne(L.mode,L.q)}); $('labt').textContent=`${SERIES[L.mode].nom}, ${L.i+1} sur ${l.length}`; $('labq').textContent=consigne(L.mode,L.q); labSay('À toi'); }
 function labEnd(){ const L=S.lab, n=L.res.filter(r=>r.ok).length; $('labt').textContent=SERIES[L.mode].nom; $('labq').textContent=`${n} sur ${L.res.length} comme demandé`; labSay('');
   $('labs').innerHTML=''; for(const r of L.res){ const e=document.createElement('li'); e.className=r.ok?'ok':''; const b=document.createElement('b'); b.textContent=r.q; e.append(b,` ${r.g}`); $('labs').append(e); }
-  $('labe').querySelector('[data-l=autre]').textContent=L.mode==='tir'?'Passes et lobs':'Tirs'; $('labw').textContent='Le fichier contient les points de ton corps, sans image. Il reste sur ton appareil.'; $('labe').hidden=false; $('labe').querySelector('[data-l=garder]').focus({preventScroll:true}); }
+  $('labe').querySelector('[data-l=autre]').textContent=L.mode==='tir'?'Passes et lobs':'Tirs'; $('labw').textContent=TRACE?'Le fichier contient les points de ton corps, sans image. Il reste sur ton appareil.':''; $('labe').hidden=false; const re=$('labe').querySelector('[data-l=refaire]'); re.classList.toggle('main',!TRACE); (TRACE?$('labe').querySelector('[data-l=garder]'):re).focus({preventScroll:true}); }
 // ce que le jeu a compris, comparé à la consigne
 function labGot(ok,g,why=''){ const L=S.lab; if(L.got) return; L.got={ok,g}; L.res.push({ok,g,q:$('labq').textContent}); note('compris',{ok:+ok,texte:g}); labSay(g+(why?`. ${why}`:''),ok?'ok':'no'); (ok?sfx.good:sfx.early)(); }
 const labBusy=()=>!!S.lab&&(S.lab.done||S.lab.i<0||S.lab.quiet>0||!!S.lab.got||!!S.lab.tb);
