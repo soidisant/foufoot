@@ -229,5 +229,6 @@ kbd{border-radius:3px 5px 3px 4px;box-shadow:none}h1::after{-webkit-text-stroke-
 /* téléphone couché : le titre prend presque toute la largeur, le coin en haut à droite se fait petit */
 @media(max-height:480px) and (min-aspect-ratio:1/1){#title #coin .soft{padding:0 .6em;font-size:14px}#title #coin #langue{min-height:40px;min-width:0}#title #musb{min-height:40px}}
 @media(max-height:480px) and (min-aspect-ratio:1/1) and (max-width:800px){#title #musb{min-width:44px;justify-content:center}#musb span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#langb svg{display:none}}
-/* et tout doit tenir en hauteur, jusqu'à la rangée de boutons */
-@media(max-height:480px) and (min-aspect-ratio:1/1) and (max-width:800px){h1{font-size:clamp(44px,19vh,96px)}#title p{font-size:15px;margin-top:.3em}#title .keys{font-size:14px;padding:.4em .8em;gap:.2em 1em;margin-bottom:6px}#title .go-line{font-size:18px;padding-block:.35em}#title .more{margin-top:8px}#title .more button{font-size:13.5px;padding:.4em 9px;line-height:1.2}}
+/* couché, on laisse la place aux joueurs : le rappel des gestes est dans « Toutes les commandes », et les premiers conseils arrivent en match */
+@media(max-height:480px) and (min-aspect-ratio:1/1){#title .keys{display:none}}
+@media(max-height:480px) and (min-aspect-ratio:1/1) and (max-width:800px){#title .more button{font-size:13.5px;padding:.4em 9px;line-height:1.2}}
