@@ -79,7 +79,7 @@ h1::after{-webkit-text-stroke:.085em #fff;color:#fff;text-shadow:none}h1 b{z-ind
 #title .more{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;max-width:none;margin-top:16px}
 #title p{font-size:clamp(17px,2.2vw,24px);max-width:30ch;margin:.7em auto 0}
 .keys{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 22px;margin-bottom:14px;width:fit-content;max-width:100%;padding:.6em 1em;border-radius:14px;background:#1a2446d9;text-shadow:none}
-.go-line{display:inline-block;font:400 clamp(20px,3.2vw,34px)/1.1 var(--big);background:var(--red);padding:.5em .9em .55em;border-radius:.5em;box-shadow:0 6px 0 #6e2119}
+.go-line{display:inline-block;pointer-events:auto;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none;font:400 clamp(20px,3.2vw,34px)/1.1 var(--big);background:var(--red);padding:.5em .9em .55em;border-radius:.5em;box-shadow:0 6px 0 #6e2119}
 #over{display:grid;place-content:center;text-align:center;gap:16px;background:#0d1430d9;padding:var(--side)}
 #over h2{font:400 clamp(38px,8vw,96px)/1 var(--big);color:var(--sun)}
 #over p{font-size:clamp(18px,2.4vw,24px)}
@@ -232,3 +232,9 @@ kbd{border-radius:3px 5px 3px 4px;box-shadow:none}h1::after{-webkit-text-stroke-
 /* couché, on laisse la place aux joueurs : le rappel des gestes est dans « Toutes les commandes », et les premiers conseils arrivent en match */
 @media(max-height:480px) and (min-aspect-ratio:1/1){#title .keys{display:none}}
 @media(max-height:480px) and (min-aspect-ratio:1/1) and (max-width:800px){#title .more button{font-size:13.5px;padding:.4em 9px;line-height:1.2}}
+/* le navigateur attend un geste pour laisser jouer la musique : le bouton le dit */
+#musb span{white-space:nowrap}#musb .lance,.muette #musb .ouvre{display:none}.muette #musb .lance{display:inline}
+.muette #title #musb{background:#e9b93c;color:var(--navy);text-shadow:none;animation:beat .5s ease-in-out infinite alternate;transform-origin:100% 50%}
+@media(min-aspect-ratio:1/1){.muette #coin{flex-direction:column-reverse;align-items:flex-end}} /* sous la langue : à côté, il toucherait le titre */
+@media(prefers-reduced-motion:reduce){.muette #title #musb{animation:none}}
+@media(max-width:420px){.muette #title #coin .soft{padding:0 .5em;gap:.3em;font-size:14px}.muette #langb svg{display:none}}

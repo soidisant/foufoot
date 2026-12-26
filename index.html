@@ -8,14 +8,14 @@
 <meta name="theme-color" content="#1f5f8c">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=M+PLUS+Rounded+1c:wght@800&display=swap">
-<link rel="stylesheet" href="css/foufoot.css?v=28f67d30">
+<link rel="stylesheet" href="css/foufoot.css?v=14e8a3f4">
 <script>
 // La langue : ?lang=… dans l'adresse, sinon le dernier choix, sinon celle du navigateur, sinon l'anglais. Seul son tableau de textes est chargé.
 const LANGS={fr:'Français',en:'English',es:'Español',ja:'日本語',zh:'简体中文'}, LANG=(()=>{ let c; try{ c=localStorage.getItem('foufoot.langue'); }catch{} for(const l of [new URLSearchParams(location.search).get('lang'),c,...(navigator.languages||[navigator.language])]){ const k=String(l||'').toLowerCase().split('-')[0]; if(LANGS[k]) return k; } return 'en'; })();
 /* L'enregistrement des gestes a servi à régler la caméra. Il est éteint et caché ; pour s'en resservir : ajouter ?gestes à l'adresse */
 const TRACE=new URLSearchParams(location.search).has('gestes'); document.documentElement.classList.toggle('trace',TRACE);
 document.documentElement.lang=LANG==='zh'?'zh-Hans':LANG;
-if(LANG!=='fr'){ document.documentElement.classList.add('attend'); document.write('<script defer src="'+{en:"js/langues/en.js?v=686027fb",es:"js/langues/es.js?v=fa4c63ee",ja:"js/langues/ja.js?v=1d383add",zh:"js/langues/zh.js?v=4abceb55"}[LANG]+'"><\/script>'); }
+if(LANG!=='fr'){ document.documentElement.classList.add('attend'); document.write('<script defer src="'+{en:"js/langues/en.js?v=5d94a1c3",es:"js/langues/es.js?v=96863393",ja:"js/langues/ja.js?v=47ecb755",zh:"js/langues/zh.js?v=9cadfd49"}[LANG]+'"><\/script>'); }
 if(LANG==='zh') document.write('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@900&display=swap">');
 </script>
 <script type="importmap">
@@ -50,7 +50,7 @@ if(LANG==='zh') document.write('<link rel="stylesheet" href="https://fonts.googl
   <div><h1 aria-label="FouFoot"><b>FouFoot</b></h1><p class="ink">Remonte le terrain de passe en passe, puis fais trembler les filets.</p></div>
   <div class="ink"><div class="keys"><span class="k"><kbd>←</kbd> <kbd>→</kbd> passer</span><span class="k"><kbd>↑</kbd> lober, super tir</span><span class="k"><kbd>↓</kbd> sauter</span><span class="k"><kbd>Espace</kbd> feinter, tirer</span><span class="f">Glisse sur le côté pour passer, vers le haut pour lober, vers le bas pour sauter</span><span class="f">Touche pour feinter et tirer</span></div><div class="arms b">Montre un bouton, ou garde les deux bras levés pour jouer</div>
     <span class="go-line">Coup d'envoi</span><p class="more"><button class="soft" id="camb">Jouer avec la caméra</button> <button class="soft" id="lecb">Leçon caméra</button> <button class="soft" id="labb">Atelier de tir</button> <button class="soft" id="aideb">Toutes les commandes</button> <button class="soft fs" id="fsb">Plein écran</button> <button class="soft b" id="camx">Arrêter la caméra</button></p><p class="big ink">La caméra se joue mieux sur un ordinateur ou une tablette</p></div>
-  <div id="coin"><button class="soft" id="musb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg><span>Musique</span></button><label class="soft" id="langb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3.2 3 3.2 15 0 18M12 3c-3.2 3-3.2 15 0 18"/></svg><select id="langue"></select></label></div>
+  <div id="coin"><button class="soft" id="musb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg><span class="ouvre">Musique</span><span class="lance">Lancer la musique</span></button><label class="soft" id="langb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3.2 3 3.2 15 0 18M12 3c-3.2 3-3.2 15 0 18"/></svg><select id="langue"></select></label></div>
 </div>
 <div id="over" class="layer" hidden><h2 class="ink">Coup de sifflet final</h2><p id="sum"></p><p id="why"></p><div><span class="go-line">Rejouer</span></div><div class="b"><span class="arms" style="display:inline-block">Montre un bouton avec la main, ou garde les deux bras levés pour rejouer</span></div><div><button class="soft b tr" id="garde" style="background:#ffffff26">Enregistrer mes gestes</button> <button class="soft" id="homeb" style="background:#ffffff26">Retour à l'accueil</button></div></div>
 <button id="superb" hidden>Super<br>tir</button>
@@ -166,10 +166,10 @@ if(LANG==='zh') document.write('<link rel="stylesheet" href="https://fonts.googl
 <script type="module">import * as THREE from 'three'; window.THREE=THREE;</script>
 <script defer src="js/personnages.js?v=aebdf2e8"></script>
 <script defer src="js/monde.js?v=8e470cb9"></script>
-<script defer src="js/son.js?v=c32a3478"></script>
+<script defer src="js/son.js?v=a6f392d4"></script>
 <script defer src="js/jeu.js?v=b42532d4"></script>
-<script defer src="js/ecran.js?v=2ebcdf85"></script>
-<script defer src="js/disques.js?v=4563fc36"></script>
+<script defer src="js/ecran.js?v=df978118"></script>
+<script defer src="js/disques.js?v=ce23b037"></script>
 <script defer src="js/camera.js?v=9405c6ed"></script>
 <script defer src="js/lecon.js?v=016f9cb2"></script>
 <script defer src="js/atelier.js?v=ef6d94f7"></script>

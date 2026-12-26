@@ -404,6 +404,7 @@ const TEXTES={
 
   // Page Musique
   "Musique": "Music",
+  "Lancer la musique": "Play the music",
   "« FouFoot, toujours plus haut ! », le générique du jeu": "“FouFoot, Always Higher!”, the game's theme song",
   "Version japonaise": "Japanese version",
   "Version française": "French version",

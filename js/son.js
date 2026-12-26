@@ -108,25 +108,30 @@ function drums(){ generique(); const c=snd.ctx; if(!c||c.state!=='running') retu
   const chante=gen.v>.2&&S.phase!=='intro'&&S.phase!=='attack', fete=chante&&S.phase==='goal'&&S.t>1; // au but, la tribune explose, puis elle passe derrière le refrain
   snd.out.gain.setTargetAtTime(!snd.on?0:S.demo?.3:fete?.27:chante?.5:.8,c.currentTime,fete?.35:.08); }
 
-/* ============ Le générique : un fichier à part, téléchargé au premier geste seulement, lu pendant qu'il arrive ============
+/* ============ Le générique : un fichier à part, demandé une fois la page affichée, lu pendant qu'il arrive ============
    Il joue à l'accueil, au coup d'envoi, après chaque but (un refrain, qui s'éteint en douceur sur le début du niveau suivant) et à la fin. Pendant l'action il se tait : on doit entendre le jeu.
-   Sans le fichier, ou si le navigateur le refuse, le jeu continue sans musique. */
+   À l'ouverture, on tente la musique tout de suite. Beaucoup de navigateurs la refusent avant un premier geste : le bouton « Musique » devient alors
+   « Lancer la musique », et un premier appui à côté des boutons la lance aussi, sans commencer le match.
+   Sans le fichier, le jeu continue sans musique. */
 // deux versions de la même chanson, au même tempo : 150 temps par minute, une mesure = 1,6 s. Dans chaque refrain, « FouFoot ! FouFoot ! » arrive deux secondes après l'instant donné ici.
 const CHANSONS={ fr:{ src:'musique/generique.m4a', refrains:[38.4,88], final:129.6 }, ja:{ src:'musique/generique-ja.m4a', refrains:[53.16,104.36], final:147.56 } };
-const gen={ a:null, v:0, k:'', tour:0, t:0, panne:false, c:CHANSONS[store.get('chanson','')]?store.get('chanson',''):'ja' }, air=()=>CHANSONS[gen.c];
+const gen={ a:null, bloque:false, eveil:-9e3, v:0, k:'', tour:0, t:0, panne:false, c:CHANSONS[store.get('chanson','')]?store.get('chanson',''):'ja' }, air=()=>CHANSONS[gen.c];
 function generique(){ const n=performance.now()/1000, dt=min(.1,n-gen.t); gen.t=n; if(gen.panne) return; const G=S.phase;
   if(!gen.a){ if(!(navigator.userActivation?navigator.userActivation.hasBeenActive:snd.ctx)||!snd.on) return; ouvreMusique(); }
+  if(gen.bloque){ gen.v=0; gen.k=''; return; }
   const a=gen.a, coupe=!snd.on||document.hidden||(paused&&!S.demo)||$('disques').open, k=S.lab?'':S.demo?'accueil':G==='intro'&&S.level===1?'envoi':G==='goal'&&S.t>.3?'but':G==='over'&&S.t>1.5?'fin':'';
   if(k&&k!==gen.k){ // on n'interrompt pas ce qui joue déjà, sauf pour lancer un refrain
     const joue=!a.paused&&gen.v>.05; if(k==='but') aller(S.shot?.n||S.shot?.top?air().final:air().refrains[gen.tour++%2]); else if(k==='fin') aller(air().final); else if(!joue) aller(0); }
-  gen.k=k; gen.suite=k==='but'||(gen.suite&&(G==='intro'||G==='attack'));
-  const vise=coupe?0:k==='accueil'?($('camd').open?.16:.5):k==='envoi'?.4:k==='but'?.66:k==='fin'?.5:0, vite=coupe?9:vise>gen.v?(k==='but'?5:1.6):gen.suite?.152:k||G==='intro'?.5:.9, v0=gen.v; gen.v+=clamp(vise-gen.v,-vite*dt*.62,vite*dt*.62);
+  gen.k=k; gen.suite=k==='but'||k==='envoi'||(gen.suite&&(G==='intro'||G==='attack'));
+  const vise=coupe?0:k==='accueil'?($('camd').open?.16:.5):k==='envoi'?.5:k==='but'?.66:k==='fin'?.5:0, vite=coupe?9:vise>gen.v?(k==='but'?5:1.6):gen.suite?.152:k||G==='intro'?.5:.9, v0=gen.v; gen.v+=clamp(vise-gen.v,-vite*dt*.62,vite*dt*.62);
   if(gen.fixe&&!coupe&&!vise&&v0>.01){ const m=floor((a.currentTime-air().final)/1.6), fini=m!==gen.mes&&(!gen.suite||(G==='attack'&&S.t>1.5)); gen.v=fini?0:max(gen.v,.02); gen.mes=m; } // sans réglage du volume, pas de fondu : on coupe à la fin d'une mesure
   const fort=clamp(gen.v*gen.v*1.5); a.volume=fort; if(fort<.9&&a.volume===1) gen.fixe=true; // l'oreille entend en logarithme
-  if(gen.v>.01){ gen.prep=-1; if(a.paused&&!gen.att){ gen.att=true; a.play().then(()=>gen.att=false,e=>{ gen.att=false; if(e.name==='NotSupportedError') gen.panne=true; }); } } else if(!a.paused){ if(!gen.att) a.pause(); } else if(G==='attack'&&!S.demo&&!coupe&&gen.prep!==air().refrains[gen.tour%2]) aller(gen.prep=air().refrains[gen.tour%2]); } // en silence, on prépare déjà le refrain du prochain but : une seule demande, car un navigateur qui se cale à peu près la verrait revenir à chaque image
+  if(gen.v>.01){ gen.prep=-1; if(a.paused&&!gen.att){ gen.att=true; a.play().then(()=>gen.att=false,e=>{ gen.att=false; if(e.name==='NotSupportedError') gen.panne=true; else if(e.name==='NotAllowedError') bloque(true); }); } } else if(!a.paused){ if(!gen.att) a.pause(); } else if(G==='attack'&&!S.demo&&!coupe&&gen.prep!==air().refrains[gen.tour%2]) aller(gen.prep=air().refrains[gen.tour%2]); } // en silence, on prépare déjà le refrain du prochain but : une seule demande, car un navigateur qui se cale à peu près la verrait revenir à chaque image
+function bloque(v){ if(gen.bloque&&!v) gen.eveil=performance.now(); gen.bloque=v; document.body.classList.toggle('muette',v); }
+addEventListener('load',()=>setTimeout(()=>{ if(gen.a||!snd.on||document.hidden) return; if(navigator.connection?.saveData) return bloque(true); ouvreMusique(); gen.a.volume=.02; gen.att=true; gen.a.play().then(()=>gen.att=false,e=>{ gen.att=false; if(e.name==='NotAllowedError'&&!gen.libre) bloque(true); }); },400)); // à zéro, certains navigateurs diraient oui puis couperaient
 function ouvreMusique(){ const a=gen.a=new Audio(); a.preload='auto'; a.loop=true; a.onplaying=()=>gen.libre=true; a.onerror=()=>{ gen.panne=true; gen.v=0; }; a.volume=0; a.src=air().src; }
 // changer de version : on part d'un refrain, sinon l'introduction sans paroles ne dirait pas laquelle joue
 function chanson(c){ gen.c=c; store.set('chanson',c); const a=gen.a; if(!a){ gen.panne=false; return; } gen.panne=false; gen.att=false; gen.prep=-1; a.src=air().src; aller(air().refrains[0]); if(gen.v>.01) a.play().catch(()=>{}); }
-for(const e of ['click','touchend','keydown']) addEventListener(e,()=>{ if(gen.libre||gen.panne||!snd.on||$('disques').open) return; if(!gen.a) ouvreMusique(); gen.a.play().catch(()=>{}); }); // certains navigateurs n'acceptent la musique que lancée dans le geste lui-même
+for(const e of ['click','touchend','keydown']) addEventListener(e,x=>{ if(x.key==='Escape') return; bloque(false); if(gen.libre||gen.panne||!snd.on||$('disques').open) return; if(!gen.a) ouvreMusique(); gen.a.play().catch(()=>{}); }); // certains navigateurs n'acceptent la musique que lancée dans le geste lui-même
 function aller(t){ if(abs(gen.a.currentTime-t)>.25) try{ gen.a.currentTime=t; }catch{} }
 document.addEventListener('visibilitychange',()=>{ if(document.hidden&&gen.a){ gen.a.pause(); gen.v=0; } });

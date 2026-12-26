@@ -12,6 +12,6 @@ for(const f of faces){ const c=f.dataset.v, r=f.querySelector('[type=range]');
   f.querySelector('.lire').addEventListener('click',()=>{ if(platine.c===c&&!platine.a.paused) platine.a.pause(); else lance(metDisque(c,platine.c===c?undefined:+r.value)); });
   r.addEventListener('input',()=>{ r.dataset.tenu=1; montreDisque(); }); r.addEventListener('change',()=>{ delete r.dataset.tenu; const a=metDisque(c,+r.value); if(a.paused) lance(a); montreDisque(); });
   f.querySelector('[type=radio]').addEventListener('change',()=>chanson(c)); }
-$('musb').addEventListener('click',()=>{ face(gen.c).querySelector('[type=radio]').checked=true; panneDisque(false); montreDisque(); disques.showModal(); disques.scrollTop=0; });
+$('musb').addEventListener('click',()=>{ if(gen.bloque||performance.now()-gen.eveil<700){ audioInit(); return; } face(gen.c).querySelector('[type=radio]').checked=true; panneDisque(false); montreDisque(); disques.showModal(); disques.scrollTop=0; });
 $('disf').addEventListener('click',()=>disques.close());
 disques.addEventListener('close',()=>{ platine.a?.pause(); view.focus({preventScroll:true}); });
