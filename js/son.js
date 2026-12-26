@@ -17,7 +17,7 @@ function bruit(c,d){ const b=c.createBuffer(1,c.sampleRate*d,c.sampleRate), x=b.
 /* ---- la foule : des voix, chacune avec sa hauteur, son accent et sa place dans la tribune, puis l'écho du stade ----
    Une voix = un son de gorge (dent de scie) et un peu de souffle, passés dans les résonances d'une voyelle. Calculé une fois, hors du jeu. */
 const VOY={ a:[720,1240,2500], o:[430,830,2400], e:[500,1750,2500], i:[320,2150,2900], ou:[330,760,2300] };
-async function choeur(d,dire,{sec=.45,fin=0,mains=0,souffle=.4,fri=[]}={}){
+async function choeur(d,dire,{sec=.45,mains=0,souffle=.4,fri=[]}={}){
   const O=window.OfflineAudioContext||window.webkitOfflineAudioContext, sr=32000, o=new O(2,Math.ceil(d*sr),sr), N=bruit(o,3), G=8, R=Math.random;
   const tout=o.createGain(), hp=o.createBiquadFilter(), lp=o.createBiquadFilter(), sc=o.createGain(), ec=o.createGain(), cv=o.createConvolver(); hp.type='highpass'; hp.frequency.value=170; lp.type='lowpass'; lp.frequency.value=4300; lp.Q.value=.3;
   const ir=o.createBuffer(2,sr*1.5,sr); for(let k=0;k<2;k++){ const x=ir.getChannelData(k); let y=0; for(let i=0;i<x.length;i++){ const t=i/sr; y+=.38*((R()*2-1)-y); x[i]=y*exp(-t*3.8)*(t<.018?0:1); } } cv.buffer=ir;
@@ -32,21 +32,29 @@ async function choeur(d,dire,{sec=.45,fin=0,mains=0,souffle=.4,fri=[]}={}){
       const s=o.createOscillator(), v=o.createGain(); s.type='sawtooth'; s.frequency.setValueCurveAtTime(q,0,d-.01); v.gain.setValueCurveAtTime(a,0,d-.01); s.connect(v); v.connect(e); s.start(); }
     const h=o.createGain(); for(let i=0;i<n;i++) air[i]*=souffle; h.gain.setValueCurveAtTime(air,0,d-.01); src(h,e).start(0,R()*2); if(g%3===2) await new Promise(r=>setTimeout(r)); } // on rend la main au jeu
   for(const t of fri) for(let g=0;g<10;g++){ const f=o.createBiquadFilter(), e=o.createGain(), t0=t+R()*.05; f.type='bandpass'; f.frequency.value=2600+R()*1300; f.Q.value=.7; e.gain.setValueAtTime(0,t0); e.gain.linearRampToValueAtTime(.55,t0+.045); e.gain.linearRampToValueAtTime(0,t0+.1); const s=src(e,f); f.connect(tout); s.start(t0,R()*2,.12); } // les « f » : de l'air entre les dents
-  if(fin){ const f=o.createBiquadFilter(), v=o.createGain(); f.type='lowpass'; f.frequency.value=420; v.gain.value=.07; src(v,f).start(); f.connect(tout); for(let t=0;t<d;t+=1.3) v.gain.linearRampToValueAtTime(.04+R()*.07,t+1.3); } // la rumeur du fond
-  let b=await o.startRendering();
-  if(fin){ const L=b.length-floor(fin*sr), r=o.createBuffer(2,L,sr), X=b.length-L; for(let k=0;k<2;k++){ const a=b.getChannelData(k), z=r.getChannelData(k); for(let i=0;i<L;i++) z[i]=i<X?a[i]*sqrt(i/X)+a[L+i]*sqrt(1-i/X):a[i]; } b=r; } // une boucle : la fin se fond dans le début
-  let e=0,m=0; for(let k=0;k<2;k++) for(const v of b.getChannelData(k)){ e+=v*v; if(abs(v)>m) m=abs(v); } const q=fin?.15/sqrt(e/b.length/2||1):.9/(m||1); for(let k=0;k<2;k++){ const x=b.getChannelData(k); for(let i=0;i<x.length;i++) x[i]*=q; } return b; }
+  const b=await o.startRendering();
+  let m=0; for(let k=0;k<2;k++) for(const v of b.getChannelData(k)) if(abs(v)>m) m=abs(v); const q=.9/(m||1); for(let k=0;k<2;k++){ const x=b.getChannelData(k); for(let i=0;i<x.length;i++) x[i]*=q; } return b; }
 const gorge=R=>R()<.74?95+R()*95:190+R()*130; // hommes, puis femmes et enfants
 const ensemble=(n,{v,retard,d,rel=.3,att=.05,f})=>(g,D,R)=>({ voyelles:v.map(([t,k])=>[t+R()*.05,k]), voix:Array.from({length:n},()=>{ const f0=gorge(R)*1.25*(.9+.2*R()); return [{t:R()*retard,l:min(D-retard-.05,d*(.85+.3*R())),g:.25+.5*R(),att,rel,f:k=>f0*f(k)}]; }) }); // tous le même cri, chacun un peu en avance ou en retard
-const brouhaha=(g,D,R)=>{ const V=['a','o','e','ou','a','o','e','i'], voyelles=[]; for(let t=0;t<D;t+=.5+R()*.9) voyelles.push([t,V[(R()*V.length)|0]]);
-  return { voyelles, voix:Array.from({length:5},(_,i)=>{ const pres=i===0, f0=gorge(R)*(pres?1.35:1), g0=pres?.95:.12+R()*.45, M=[]; let t=R()*(pres?3:.8); while(t<D-.5){ const l=.14+R()*(R()<(pres?.4:.15)?1.3:.35), p=.85+.4*R(), c=R()<.5?-.12:.16, houle=.55+.45*sin(t*2*PI/5.5+g*.35); M.push({t,l,g:g0*houle*(.5+.5*R()),att:.04,rel:.1,f:k=>f0*p*(1+c*sin(k*PI*.7))}); t+=l+(pres?.5+R()*2.6:.05+R()*(R()<.3?1.4:.25)); } return M; }) }; }; // la première voix de chaque coin est proche et crie ; la houle passe d'un bout à l'autre de la tribune
+/* La rumeur du match : la même foule qu'au but, en continu. Quelques voix qui traînent font penser à des fantômes ; ici, quatre éclats
+   de foule de dix à soixante voix se recouvrent à tout instant, pris au hasard dans la clameur et dans des gens qui parlent fort. Mesuré : à 3 éclats
+   par seconde, la même texture que la clameur ; au-delà de 6, on n'entend plus que du bruit blanc. */
+const bavards=(g,D,R)=>{ const V=['a','e','o','a','e','a','o','e'], voyelles=[]; for(let t=0;t<D;t+=.25+R()*.4) voyelles.push([t,V[(R()*V.length)|0]]);
+  return { voyelles, voix:Array.from({length:10},()=>{ const f0=gorge(R)*1.3, M=[]; let t=.02+R()*.3; while(t<D-.35){ const l=.12+R()*.3, p=.88+.3*R(), c=R()*.16-.08; M.push({t,l,g:.35+.6*R(),att:.025,rel:.06,f:k=>f0*p*(1+c*k)}); t+=l+.03+R()*.14; } return M; }) }; };
+async function rumeur(d,fin,sources){ const O=window.OfflineAudioContext||window.webkitOfflineAudioContext, sr=32000, T=d+fin, o=new O(2,Math.ceil(T*sr),sr), R=Math.random, lp=o.createBiquadFilter(), n=Math.round(T*3); lp.type='lowpass'; lp.frequency.value=5200; lp.Q.value=.3; lp.connect(o.destination);
+  for(let i=0;i<n;i++){ const [b,a,z]=sources[i%sources.length], l=.9+R()*.9, t=(i+R())/n*(T+l)-l, s=o.createBufferSource(), v=o.createGain(), p=o.createStereoPanner?.(), k=.8+.42*R(), t0=max(0,t), t1=min(T,t+l), g=(.55+.45*R())*(1+.22*sin(t*2*PI/d*2)); if(t1-t0<.1) continue; // la houle tombe juste au bout de la boucle
+    s.buffer=b; s.playbackRate.value=k; v.gain.setValueAtTime(t<0?g:0,t0); if(t>=0) v.gain.linearRampToValueAtTime(g,t0+min(.35,(t1-t0)*.45)); v.gain.setValueAtTime(g,max(t0+(t1-t0)*.5,t1-.4)); v.gain.linearRampToValueAtTime(0,t1); s.connect(v); if(p){ p.pan.value=R()*1.8-.9; v.connect(p); p.connect(lp); } else v.connect(lp); s.start(t0,a+R()*max(0,z-a-l*k)); s.stop(t1); }
+  return boucler(await o.startRendering(),fin); }
+// une boucle : la fin se fond dans le début ; puis on ramène au même niveau moyen
+function boucler(b,fin){ const sr=b.sampleRate, L=b.length-floor(fin*sr), r=(snd.ctx).createBuffer(2,L,sr), X=b.length-L; let e=0; for(let k=0;k<2;k++){ const a=b.getChannelData(k), z=r.getChannelData(k); for(let i=0;i<L;i++){ z[i]=i<X?a[i]*sqrt(i/X)+a[L+i]*sqrt(1-i/X):a[i]; e+=z[i]*z[i]; } } const q=.15/sqrt(e/L/2||1); for(let k=0;k<2;k++){ const x=r.getChannelData(k); for(let i=0;i<L;i++) x[i]*=q; } return r; }
 const scande=(g,D,R)=>({ voyelles:[[0,'ou']], voix:Array.from({length:7},()=>{ const f0=gorge(R)*1.3*(.93+.14*R()), r=R()*.05, g0=.3+.45*R(); return [{t:.09+r,l:.17,g:g0,att:.03,rel:.06,f:k=>f0*(1-.04*k)},{t:.40+r,l:.27,g:g0*1.15,att:.03,rel:.07,f:k=>f0*(1.17-.12*k)}]; }) }); // « Fou-Foot ! » : deux syllabes sèches, la seconde plus haute
-async function tribune(){ const c=snd.ctx, V=snd.voix, fond=await choeur(13,brouhaha,{sec:.62,fin:2,souffle:.13}), s=c.createBufferSource(); V.fond=s.buffer=fond; s.loop=true; s.connect(snd.crowd); s.start(0,Math.random()*9);
+async function tribune(){ const c=snd.ctx, V=snd.voix, s=c.createBufferSource();
+  V.ouais=await choeur(4.2,ensemble(8,{v:[[0,'ou'],[.12,'a'],[1.5,'e']],retard:.35,d:2.5,rel:1.3,att:.12,f:k=>1.1+.5*sin(min(1,k*2.2)*PI/2)-.22*k}));
+  V.fond=s.buffer=await rumeur(14,2,[[V.ouais,.35,2.7],[await choeur(3.6,bavards,{sec:.7,souffle:.45}),.3,3.3]]); s.loop=true; s.connect(snd.crowd); s.start(0,Math.random()*9);
   V.mains=await choeur(.9,null,{sec:.7,mains:30});
   V.he=await choeur(1,ensemble(5,{v:[[0,'e']],retard:.05,d:.24,rel:.14,att:.03,f:k=>1.25-.15*k}));
   V.ole=await choeur(1.7,ensemble(6,{v:[[0,'o'],[.2,'e']],retard:.07,d:.68,f:k=>k<.3?1:1.34-.1*k}));
   V.fou=await choeur(1.5,scande,{sec:.55,souffle:.25,fri:[.02,.33]});
-  V.ouais=await choeur(4.2,ensemble(8,{v:[[0,'ou'],[.12,'a'],[1.5,'e']],retard:.35,d:2.5,rel:1.3,att:.12,f:k=>1.1+.5*sin(min(1,k*2.2)*PI/2)-.22*k}));
   V.oh=await choeur(2.4,ensemble(6,{v:[[0,'o'],[.7,'ou']],retard:.16,d:1.15,rel:.6,att:.09,f:k=>1.32-.5*k})); }
 function foule(k,g,{at=0,d=0,ton=1}={}){ const c=snd.ctx, b=snd.voix[k]; if(!c||!b) return; const t=c.currentTime+at, s=c.createBufferSource(), v=c.createGain(); s.buffer=b; s.playbackRate.value=flou(ton,.03); v.gain.setValueAtTime(g,t); if(d){ v.gain.setValueAtTime(g,t+d*.7); v.gain.linearRampToValueAtTime(0,t+d); } s.connect(v); v.connect(snd.out); s.start(t); if(d) s.stop(t+d+.05); }
 
@@ -95,7 +103,7 @@ function drums(){ generique(); const c=snd.ctx; if(!c||c.state!=='running') retu
       if(but){ if(i%2===0) tam(.45+.55*(i/14)); if(i%4===0) foule('mains',.26,{at}); }                    // face au but : le tambour roule
       else if(chant){ if(i===0) foule('fou',.34+.16*chaud,{at}); if([0,3].includes(i)) tam(1); if([8,10,12].includes(i)){ tam(.8); foule('mains',.34+.14*chaud,{at}); } } // « Fou-Foot ! » clap clap clap
       else { if([0,6,8,11].includes(i)) tam(1); if(i===4||i===12||(i===14&&S.combo>5)) foule('mains',.22+.12*chaud,{at}); } } snd.next+=st; }
-  const ex=S.demo?.035:S.lab?.07:S.phase==='goal'?.34:S.phase==='super'||S.phase==='box'?.32:.22+min(S.combo,20)*.003+(S.phase==='attack'&&(head()?.ttc??9)<1?.06:0); // elle monte avec la série, et quand un tacle arrive
+  const ex=S.demo?.035:S.lab?.07:S.phase==='goal'?.34:S.phase==='super'?.32:S.phase==='box'?.42:.36+min(S.combo,20)*.003+(S.phase==='attack'&&(head()?.ttc??9)<1?.06:0); // elle monte avec la série, et quand un tacle arrive
   snd.crowd.gain.setTargetAtTime(ex,c.currentTime,.3); snd.rain.gain.setTargetAtTime(S.eau&&S.phase!=='super'?.055:0,c.currentTime,.4);
   const chante=gen.v>.2&&S.phase!=='intro'&&S.phase!=='attack', fete=chante&&S.phase==='goal'&&S.t>1; // au but, la tribune explose, puis elle passe derrière le refrain
   snd.out.gain.setTargetAtTime(!snd.on?0:S.demo?.3:fete?.27:chante?.5:.8,c.currentTime,fete?.35:.08); }
