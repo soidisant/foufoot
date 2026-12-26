@@ -82,7 +82,7 @@ const sfx={
   boom(){ cuir(1.5,.75); tone('sine',130,28,.7,.9); rafales(1.15,1.5,'lowpass',230,.7); rafales(1.05,.42,'bandpass',3700,.55,.02,1.4); }, // frappe spéciale : l'impact, puis le grondement
   fly(d){ siffle(d,1.3,900,4600,1300,4.5); rafales(d,.4,'lowpass',300,.6); },
   net(){ hiss(.3,.35,'highpass',2500,1500); clac(420,.2,.4,.8); },
-  encore(){ foule('ouais',.5,{d:2.4,ton:1.04}); },                                                   // la tribune reprend de plus belle
+  encore(){ foule('ouais',.36,{d:2.4,ton:1.04}); },                                                   // la tribune reprend de plus belle
   roar(d=2.4){ foule('ouais',.68,{d:max(1.4,d*1.25)}); },
   ole(){ foule('ole',.42); },
   groan(){ foule('oh',.45); },
@@ -95,9 +95,10 @@ function drums(){ generique(); const c=snd.ctx; if(!c||c.state!=='running') retu
       if(but){ if(i%2===0) tam(.45+.55*(i/14)); if(i%4===0) foule('mains',.26,{at}); }                    // face au but : le tambour roule
       else if(chant){ if(i===0) foule('fou',.34+.16*chaud,{at}); if([0,3].includes(i)) tam(1); if([8,10,12].includes(i)){ tam(.8); foule('mains',.34+.14*chaud,{at}); } } // « Fou-Foot ! » clap clap clap
       else { if([0,6,8,11].includes(i)) tam(1); if(i===4||i===12||(i===14&&S.combo>5)) foule('mains',.22+.12*chaud,{at}); } } snd.next+=st; }
-  const ex=S.demo?.035:S.lab?.07:S.phase==='goal'?.42:S.phase==='super'||S.phase==='box'?.32:.22+min(S.combo,20)*.003+(S.phase==='attack'&&(head()?.ttc??9)<1?.06:0); // elle monte avec la série, et quand un tacle arrive
+  const ex=S.demo?.035:S.lab?.07:S.phase==='goal'?.34:S.phase==='super'||S.phase==='box'?.32:.22+min(S.combo,20)*.003+(S.phase==='attack'&&(head()?.ttc??9)<1?.06:0); // elle monte avec la série, et quand un tacle arrive
   snd.crowd.gain.setTargetAtTime(ex,c.currentTime,.3); snd.rain.gain.setTargetAtTime(S.eau&&S.phase!=='super'?.055:0,c.currentTime,.4);
-  snd.out.gain.setTargetAtTime(!snd.on?0:S.demo?.3:gen.v>.2&&S.phase!=='intro'&&S.phase!=='attack'?.5:.8,c.currentTime,.08); }
+  const chante=gen.v>.2&&S.phase!=='intro'&&S.phase!=='attack', fete=chante&&S.phase==='goal'&&S.t>1; // au but, la tribune explose, puis elle passe derrière le refrain
+  snd.out.gain.setTargetAtTime(!snd.on?0:S.demo?.3:fete?.27:chante?.5:.8,c.currentTime,fete?.35:.08); }
 
 /* ============ Le générique : un fichier à part, téléchargé au premier geste seulement, lu pendant qu'il arrive ============
    Il joue à l'accueil, au coup d'envoi, après chaque but (un refrain, qui s'éteint en douceur sur le début du niveau suivant) et à la fin. Pendant l'action il se tait : on doit entendre le jeu.
@@ -111,7 +112,7 @@ function generique(){ const n=performance.now()/1000, dt=min(.1,n-gen.t); gen.t=
   if(k&&k!==gen.k){ // on n'interrompt pas ce qui joue déjà, sauf pour lancer un refrain
     const joue=!a.paused&&gen.v>.05; if(k==='but') aller(S.shot?.n||S.shot?.top?air().final:air().refrains[gen.tour++%2]); else if(k==='fin') aller(air().final); else if(!joue) aller(0); }
   gen.k=k; gen.suite=k==='but'||(gen.suite&&(G==='intro'||G==='attack'));
-  const vise=coupe?0:k==='accueil'?($('camd').open?.16:.5):k==='envoi'?.4:k==='but'?.62:k==='fin'?.5:0, vite=coupe?9:vise>gen.v?(k==='but'?5:1.6):gen.suite?.143:k||G==='intro'?.5:.9, v0=gen.v; gen.v+=clamp(vise-gen.v,-vite*dt*.62,vite*dt*.62);
+  const vise=coupe?0:k==='accueil'?($('camd').open?.16:.5):k==='envoi'?.4:k==='but'?.66:k==='fin'?.5:0, vite=coupe?9:vise>gen.v?(k==='but'?5:1.6):gen.suite?.152:k||G==='intro'?.5:.9, v0=gen.v; gen.v+=clamp(vise-gen.v,-vite*dt*.62,vite*dt*.62);
   if(gen.fixe&&!coupe&&!vise&&v0>.01){ const m=floor((a.currentTime-air().final)/1.6), fini=m!==gen.mes&&(!gen.suite||(G==='attack'&&S.t>1.5)); gen.v=fini?0:max(gen.v,.02); gen.mes=m; } // sans réglage du volume, pas de fondu : on coupe à la fin d'une mesure
   const fort=clamp(gen.v*gen.v*1.5); a.volume=fort; if(fort<.9&&a.volume===1) gen.fixe=true; // l'oreille entend en logarithme
   if(gen.v>.01){ gen.prep=-1; if(a.paused&&!gen.att){ gen.att=true; a.play().then(()=>gen.att=false,e=>{ gen.att=false; if(e.name==='NotSupportedError') gen.panne=true; }); } } else if(!a.paused){ if(!gen.att) a.pause(); } else if(G==='attack'&&!S.demo&&!coupe&&gen.prep!==air().refrains[gen.tour%2]) aller(gen.prep=air().refrains[gen.tour%2]); } // en silence, on prépare déjà le refrain du prochain but : une seule demande, car un navigateur qui se cale à peu près la verrait revenir à chaque image
