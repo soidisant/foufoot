@@ -103,10 +103,22 @@ const celMain=(lit,shade,flash='',seuil='.12')=>`
   { float nv=max(0.,dot(normal,normalize(vViewPosition))), rm=smoothstep(.62,.66,1.-nv)*smoothstep(.05,.12,dot(normal,sunV)); outgoingLight=mix(outgoingLight,max(outgoingLight,cL*uRim.rgb),rm*uRim.a); }
   ${flash}`;
 // Fond de super tir : dégradé radial et rayons d'encre, dessinés à la place du stade, derrière les joueurs
-const BG={ uBg:{value:new THREE.Vector4(0,.5,.5,1)}, uBa:{value:new THREE.Color()}, uBb:{value:new THREE.Color()}, uInk:{value:new THREE.Color(0x050310)}, uRes:{value:new THREE.Vector2(1,1)}, uBt:{value:0} };
-const BGGLSL=`uniform vec4 uBg;uniform vec3 uBa,uBb,uInk;uniform vec2 uRes;uniform float uBt;float bh(float n){return fract(sin(n*91.7)*43758.5);}
-vec3 bgp(vec3 c){ { float y=dot(c,vec3(.2126,.7152,.0722)), g=bh(dot(floor(gl_FragCoord.xy*.6),vec2(1.,57.)))-.5; c=mix(vec3(y),c,.97)*vec3(1.,.985,.95)*(1.+g*.03)+vec3(.004,.004,.005); } if(uBg.x<.004) return c; vec2 p=(gl_FragCoord.xy/uRes-uBg.yz)*vec2(uBg.w,1.); float r=length(p), a=(atan(p.y,p.x)/6.28318+.5)*210., i=floor(a), f=abs(fract(a)-.5)*2., s=bh(i+floor(uBt*12.)*13.);
-  vec3 k=mix(uBa,uBb,smoothstep(.04,.78,r)); float l=step(.38,s)*step(f,clamp((r-.24-s*.34)*1.5,0.,.62)); k=mix(k,uInk,l*.94); return mix(c,k,step(r,uBg.x*1.7)); }
+const BG={ uBg:{value:new THREE.Vector4(0,.5,.5,1)}, uBa:{value:new THREE.Color()}, uBb:{value:new THREE.Color()}, uInk:{value:new THREE.Color(0x050310)}, uRes:{value:new THREE.Vector2(1,1)}, uBt:{value:0}, uBm:{value:0} };
+// uBm : le motif, un par frappe (champ motif de la fiche) — 0 rayons droits, 1 éclats en étoile, 2 rayons qui ondulent et losanges d'écailles, 3 ronds mous, 4 tourbillon, 5 pluie de comètes
+const BGGLSL=`uniform vec4 uBg;uniform vec3 uBa,uBb,uInk;uniform vec2 uRes;uniform float uBt,uBm;float bh(float n){return fract(sin(n*91.7)*43758.5);}
+float bl(float d,float w){float a=max(fwidth(d),.0008);return 1.-smoothstep(w-a*.6,w+a*.6,abs(d));}
+float bz(float a,float n,float g){float x=a*n,i=floor(x),f=fract(x);float e=abs(2.*f-1.);return (.42+.58*bh((f<.5?i:mod(i+1.,n))+g))*(.34+.66*e*sqrt(e))+.02;}
+vec3 bgm(vec2 p){ float r=length(p), A=atan(p.y,p.x)/6.28318+.5, t=floor(uBt*12.), l=0.; vec3 k=mix(uBa,uBb,smoothstep(.04,.78,r));
+  if(uBm<.5||uBm>1.5&&uBm<2.5||uBm>3.5&&uBm<4.5){ // des traits d'encre qui filent vers le bord : droits, en serpent ou en spirale
+    float ond=uBm<.5?0.:uBm<2.5?.022*sin(r*11.-uBt*6.)*smoothstep(.10,.6,r):.20*log(r+.06)+uBt*.16; float n=uBm<.5?210.:uBm<2.5?90.:72., a=fract(A+ond)*n, i=floor(a), f=abs(fract(a)-.5)*2., s=bh(i+(uBm<3.?t*13.:floor(t*.5)*13.)); l=step(uBm<.5?.38:.30,s)*step(f,clamp((r-.24-s*.34)*1.5,0.,.62));
+    if(uBm>1.5&&uBm<2.5){ vec2 q=vec2(fract(A+ond)*28.,log(r+.02)*4.4-uBt*.7), g=abs(fract(vec2(q.x+q.y,q.x-q.y)*.5+.5)-.5)*2.; float d=max(g.x,g.y), e=smoothstep(.26,.50,r); k=mix(k,mix(uBa,uBb,.55),step(d,.80)*e*.55); k=mix(k,mix(uBa,vec3(.86,.60,.10),.45),step(d,.40)*e*.75); l*=step(.36,r)*.9; } // une peau de serpent, losange dans losange
+    if(uBm>3.5){ float b=fract(A+ond)*9., g=abs(fract(b)-.5)*2.; k=mix(k,mix(uBa,vec3(1.),.35),step(g,clamp((r-.16)*.9,0.,.34))*.55); } }
+  else if(uBm<1.5){ float j=floor(t*.34), R1=.40*bz(A,14.,j*7.)+.09, R2=.78*bz(A,18.,3.+j*5.)+.15, R3=1.25*bz(A,22.,9.+j*3.)+.22; vec3 m=mix(uBa,uBb,.45); k=r<R1?mix(uBa,vec3(1.),.55):r<R2?uBa:r<R3?m:uBb; l=max(max(bl(r-R1,.006),bl(r-R2,.008)),bl(r-R3,.011)); float a=A*150.,i=floor(a); l=max(l,step(R3,r)*step(.62,bh(i+t*7.))*step(abs(fract(a)-.5)*2.,clamp((r-R3)*1.6,0.,.7))); }
+  else if(uBm<3.5){ float w=r*(1.+.022*sin(A*18.85+uBt*4.)), q=pow(w,.8)*5.6-uBt*2., g=smoothstep(.02,.9,r); k=mix(uBa,uBb,clamp(g*.80+.26*step(.5,fract(q)),0.,1.)); k=mix(k,mix(uBa,vec3(1.),.5),step(.5,fract(q))*step(fract(q),.62)*.75); l=max(bl(fract(q)-.5,.030),bl(fract(q+.5)-.5,.030))*step(.12,r); } // des ronds dans l'eau, bombés, qui s'élargissent
+  else { float c=cos(.62),d=sin(.62); vec2 q=vec2(p.x*c-p.y*d,p.x*d+p.y*c); float n=46., v=q.x*n, i=floor(v), h=bh(i*1.7+3.), y=fract(q.y*(.42+.3*h)+h*7.-uBt*(1.1+1.6*h)), f=abs(fract(v)-.5)*2.; k=mix(uBa,uBb,smoothstep(.05,.62,r)); float e=smoothstep(.10,.34,r); // traits parallèles : le ciel tombe
+    l=step(.45,h)*step(f,.62*smoothstep(0.,.75,y)*step(y,.80))*e; float T=step(.62,bh(i*3.1+1.))*step(f,.80*smoothstep(.15,.92,y)*step(y,.94)); k=mix(k,mix(uBa,vec3(1.),.4),T*e); l*=1.-T; }
+  return mix(k,uInk,l*.94); }
+vec3 bgp(vec3 c){ { float y=dot(c,vec3(.2126,.7152,.0722)), g=bh(dot(floor(gl_FragCoord.xy*.6),vec2(1.,57.)))-.5; c=mix(vec3(y),c,.97)*vec3(1.,.985,.95)*(1.+g*.03)+vec3(.004,.004,.005); } if(uBg.x<.004) return c; vec2 p=(gl_FragCoord.xy/uRes-uBg.yz)*vec2(uBg.w,1.); if(length(p)>uBg.x*1.7) return c; return bgm(p); }
 `;
 const NOISE=`float h2(vec2 p){p=mod(p,vec2(512.,240.));return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h2(i),h2(i+vec2(1,0)),f.x),mix(h2(i+vec2(0,1)),h2(i+vec2(1,1)),f.x),f.y);}
