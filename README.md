@@ -6,7 +6,7 @@ Un jeu de foot en 3D dans le navigateur, dessiné comme un dessin animé japonai
 
 *A 3D football game that runs in your browser and looks like a 90s Japanese cartoon. Play with the keyboard, by touch, or with your own feet in front of the camera.*
 
-[![L'écran d'accueil de FouFoot : dans un grand stade, un joueur en bleu saute avec le ballon par-dessus un tacle](accueil.jpg)](https://soidisant.github.io/foufoot/)
+[![L'écran d'accueil de FouFoot : dans un grand stade, un joueur en bleu saute par-dessus un tacle, ses coéquipiers arrivent derrière lui](accueil.jpg)](https://soidisant.github.io/foufoot/)
 
 ## Le jeu
 
