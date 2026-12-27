@@ -501,6 +501,11 @@ const TEXTES={
   "Petit geste : le viseur suit ton doigt, lâche pour tirer": "小さくスワイプ：照準が指を追う。離してシュート",
   "Geste trop haut": "スワイプが高すぎ",
   "Geste un peu trop haut": "スワイプが少し高い",
+  "la jauge de {} monte": "{}のゲージアップ",
+  "Flèche dorée": "金の矢印",
+  "Le joueur le plus près de son super tir": "必殺シュートに一番近い選手",
+  "Marquer": "ゴールを決める",
+  "Remplir un peu la jauge du buteur, sans super tir": "決めた選手のゲージが少したまる（必殺シュート以外）",
 
   // Menu L'équipe
   "L'équipe": "チーム",

@@ -501,6 +501,11 @@ const TEXTES={
   "Petit geste : le viseur suit ton doigt, lâche pour tirer": "Small swipe: the aim follows your finger, let go to shoot",
   "Geste trop haut": "Swipe too high",
   "Geste un peu trop haut": "Swipe slightly too high",
+  "la jauge de {} monte": "{}'s gauge goes up",
+  "Flèche dorée": "Golden arrow",
+  "Le joueur le plus près de son super tir": "The player closest to a super shot",
+  "Marquer": "Score",
+  "Remplir un peu la jauge du buteur, sans super tir": "Fills the scorer's gauge a little, super shots don't count",
 
   // Menu L'équipe
   "L'équipe": "The team",

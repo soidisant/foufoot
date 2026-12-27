@@ -501,6 +501,11 @@ const TEXTES={
   "Petit geste : le viseur suit ton doigt, lâche pour tirer": "小幅滑动：准星跟随手指，松手射门",
   "Geste trop haut": "滑得太高",
   "Geste un peu trop haut": "滑得稍高",
+  "la jauge de {} monte": "{}的能量槽上升",
+  "Flèche dorée": "金色箭头",
+  "Le joueur le plus près de son super tir": "最接近超级射门的球员",
+  "Marquer": "进球",
+  "Remplir un peu la jauge du buteur, sans super tir": "为进球者的能量槽加一点，超级射门除外",
 
   // Menu L'équipe
   "L'équipe": "球队",

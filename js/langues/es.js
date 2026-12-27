@@ -501,6 +501,11 @@ const TEXTES={
   "Petit geste : le viseur suit ton doigt, lâche pour tirer": "Gesto pequeño: la mira sigue tu dedo, suelta para tirar",
   "Geste trop haut": "Gesto demasiado alto",
   "Geste un peu trop haut": "Gesto un poco alto",
+  "la jauge de {} monte": "sube el indicador de {}",
+  "Flèche dorée": "Flecha dorada",
+  "Le joueur le plus près de son super tir": "El jugador más cerca de su supertiro",
+  "Marquer": "Marcar",
+  "Remplir un peu la jauge du buteur, sans super tir": "Llena un poco el indicador del goleador, sin supertiro",
 
   // Menu L'équipe
   "L'équipe": "El equipo",

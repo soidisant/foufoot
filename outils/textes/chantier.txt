@@ -71,3 +71,8 @@ Tirer : le viseur suit ton doigt, lâcher tire. Si tu traînes, le gardien te li
 Petit geste : le viseur suit ton doigt, lâche pour tirer¦Small swipe: the aim follows your finger, let go to shoot¦Gesto pequeño: la mira sigue tu dedo, suelta para tirar¦小さくスワイプ：照準が指を追う。離してシュート¦小幅滑动：准星跟随手指，松手射门
 Geste trop haut¦Swipe too high¦Gesto demasiado alto¦スワイプが高すぎ¦滑得太高
 Geste un peu trop haut¦Swipe slightly too high¦Gesto un poco alto¦スワイプが少し高い¦滑得稍高
+la jauge de {} monte¦{}'s gauge goes up¦sube el indicador de {}¦{}のゲージアップ¦{}的能量槽上升
+Flèche dorée¦Golden arrow¦Flecha dorada¦金の矢印¦金色箭头
+Le joueur le plus près de son super tir¦The player closest to a super shot¦El jugador más cerca de su supertiro¦必殺シュートに一番近い選手¦最接近超级射门的球员
+Marquer¦Score¦Marcar¦ゴールを決める¦进球
+Remplir un peu la jauge du buteur, sans super tir¦Fills the scorer's gauge a little, super shots don't count¦Llena un poco el indicador del goleador, sin supertiro¦決めた選手のゲージが少したまる（必殺シュート以外）¦为进球者的能量槽加一点，超级射门除外
