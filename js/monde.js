@@ -86,7 +86,7 @@ function pose(f,dt){
   if(cote){ const r=J[3]+J[6], h=(t,k,z,m)=>(.41*cos(J[4]+t)+.41*cos(J[4]+t+k))*cos(r+z)-m*.092*sin(r)+.09; ground=max(h(J[18],J[20],J[19],-1),h(J[22],J[24],J[23],1)); } // jambes écartées et bassin penché : le pied d'appui touche vraiment
   // y négatif = « pose-toi au sol » ; on fond les deux régimes pour éviter les sauts
   f.air=damp(f.air??0,T[0]<0?0:1,net?1e5:24,dt); const base=T[0]<0?ground+(-T[0]-1):chute?max(T[0],ground-.07):T[0]; f.hy=damp(f.hy??.93,base,net?1e5:T[0]<0?(cote?lerp(40,240,f.net):40):26,dt);
-  b[0].position.y=f.hy+f.alt; f.bal=damp(f.bal||0,f.act?0:bal,20,dt); b[0].position.x=f.bal+(f.act?.dx||0); b[0].position.z=f.act?.dz||0; b[0].rotation.set(J[1]+J[4],J[2]+J[5],J[3]+J[6]);
+  b[0].position.y=f.hy+f.alt; f.bal=damp(f.bal||0,f.act?0:bal,20,dt); b[0].position.x=f.bal; if(f.act?.libre&&S.party===1){ f.group.position.x+=f.act.dx||0; f.group.position.z+=f.act.dz||0; } /* c'est tout le groupe qui bouge (la boucle le remet à sa place à chaque pas) : l'objectif est corrigé d'après sa position */ b[0].rotation.set(J[1]+J[4],J[2]+J[5],J[3]+J[6]);
   b[1].rotation.set(J[7],J[8],J[9]); b[2].rotation.set(J[10],J[11],0);
   for(const [m,i,h] of [[-1,12,4],[1,15,6]]){ const l=ease(clamp((.35-cos(J[i])*cos(J[i+1]))/1.25)), x=m*(.152-.016*l), y=.365+.046*l+(f.act?.hausse||0); b[h].position.x=b[m<0?18:19].position.x=x; b[h].position.y=b[m<0?18:19].position.y=y; } // la clavicule accompagne le bras
   f.plie=damp(f.plie||0,f.act?.name==='slide'?1:0,16,dt); b[18].rotation.set(J[12]*.5,J[26]*.5,J[13]*.5); b[19].rotation.set(J[15]*.5,J[27]*.5,J[16]*.5); b[4].rotation.set(J[12],J[26],J[13]); b[5].rotation.x=J[14]; b[6].rotation.set(J[15],J[27],J[16]); b[7].rotation.x=J[17];
@@ -379,7 +379,7 @@ Object.assign(ACTS,{
   etoile:(T,k,a)=>{ const t=a.t; cles(T,t,CLES.etoile); a.libre=1; a.ouv=t<.80||t>1.48&&t<1.70?1:0; saute(T,t,1.56,1.96,.50); }, // il cherche son étoile, la montre, l'attrape et la garde sur le cœur
 });
 const devant=p=>{ let s=1; if(S.fe&&S.party===1) for(const o of S.fe.duo?[S.scorer,S.fe.duo]:[S.scorer]){ const h=o.f.bones[2].matrixWorld.elements, c=camera.position, x=h[12]-c.x, y=h[13]+.17-c.y, z=h[14]-c.z, k=clamp(((p.x-c.x)*x+(p.y-c.y)*y+(p.z-c.z)*z)/(x*x+y*y+z*z)); if(k<1) s=min(s,clamp((hypot(p.x-c.x-x*k,p.y-c.y-y*k,p.z-c.z-z*k)/k-.20)/.16)); } return s; }; // 0 pour un papier qui passe entre l'objectif et un visage
-const brins=(x,z,n,o)=>{ puff(x,.05,z,n,{s:.06,k:2,c:0x6b9646,v:2.0,up:1.7,l:.5,...o}); if(art()<.4) puff(x,.05,z,1,{s:.05,k:3,c:0x5a4630,v:1.6,up:1.3,l:.4,...o}); }, pousse=(x,z,n=3)=>{ for(const c of [-1,1]) puff(x+c*.30,.03,z+.12,n>>1||1,{s:.075,c:0xf6f3e0,v:1.0,up:.5,vx:c*1.3,l:.4}); }, passe_=(t,av,at)=>t>=at&&av<at;
+const brins=(x,z,n,o)=>{ puff(x,.05,z,n,{s:.06,k:2,c:0x6b9646,v:2.0,up:1.7,l:.5,...o}); if(art()<.28) puff(x,.05,z,1,{s:.034,k:3,c:0x5a4630,v:1.6,up:1.3,l:.4,...o}); }, pousse=(x,z,n=3)=>{ for(const c of [-1,1]) puff(x+c*.30,.03,z+.12,n>>1||1,{s:.075,c:0xf6f3e0,v:1.0,up:.5,vx:c*1.3,l:.4}); }, passe_=(t,av,at)=>t>=at&&av<at;
 const FETES={
   bond:{ act:'joy' },
   chokbar:{ vide:true, gros:[-.30,-.30,1.50,-.10], large:[-.10,-.24,3.7,.60,1.26,46,.03], visages:[[0,'cri'],[1.98,'joie']], pas(m,t,av){ if(passe_(t,av,1.12)) pousse(m.x,m.z,4); if(t<1.1&&art()<.35) brins(m.x,m.z+(m.f.act.dz||0)+.3,1); if(passe_(t,av,2.34)) pousse(m.x,m.z); } },
