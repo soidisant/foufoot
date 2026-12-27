@@ -7,5 +7,5 @@ box(1,0); S.duel.step=1; S.duel.tx=.3; S.duel.u=.4; g.press('act'); g.sim(1); ou
 box(1,0); out.timeout=run()+' lives '+S.lives;
 for(const n of g.mates.map(m=>m.d.id)){ box(2,n); g.press('super'); g.sim(1); out['super '+n]=run()+' score '+S.score+' stars '+S.stars+' lvl '+S.level; }
 
-S.lives=1; g.setSeed(4); d.level(1); g.step(100); S.lives=1; let n=0; while(S.phase!=='over'&&n++<1200) g.sim(1); out.over=S.phase+' '+document.getElementById('sum').textContent; g.press('act'); out.guard=S.phase; g.step(60); g.press('act'); out.restart=S.phase+' lives '+S.lives+' score '+S.score;
+S.lives=1; g.setSeed(4); d.level(1); g.step(100); S.lives=1; let n=0; while(S.phase!=='over'&&n++<1200) g.sim(1); out.over=S.phase+' '+document.getElementById('sum').textContent; g.press('act'); out.guard=S.phase; g.step(140); g.press('act'); out.restart=S.phase+' lives '+S.lives+' score '+S.score;
 return JSON.stringify(out,null,1); })()

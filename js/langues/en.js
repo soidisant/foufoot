@@ -482,6 +482,8 @@ const TEXTES={
   "# but": "# goal",
   "# belle action": "# great play",
   "# belles actions": "# great plays",
+  "Super tir prêt !": "Super shot ready!",
+  "Glisse vers le haut : ballon pour {} !": "Swipe up: ball to {}!",
 
   // Menu L'équipe
   "L'équipe": "The team",

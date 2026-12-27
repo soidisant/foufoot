@@ -51,3 +51,5 @@ Star du match¦Star of the match¦Estrella del partido¦本日のヒーロー¦�
 # but¦# goal¦# gol¦#ゴール¦#个进球
 # belle action¦# great play¦# gran jugada¦#ナイスプレー¦#次精彩表现
 # belles actions¦# great plays¦# grandes jugadas¦#ナイスプレー¦#次精彩表现
+Super tir prêt !¦Super shot ready!¦¡Supertiro listo!¦必殺シュート準備OK！¦超级射门就绪！
+Glisse vers le haut : ballon pour {} !¦Swipe up: ball to {}!¦Desliza hacia arriba: ¡balón para {}!¦上にスワイプ：{}へパス！¦向上滑动：传给{}！

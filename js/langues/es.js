@@ -482,6 +482,8 @@ const TEXTES={
   "# but": "# gol",
   "# belle action": "# gran jugada",
   "# belles actions": "# grandes jugadas",
+  "Super tir prêt !": "¡Supertiro listo!",
+  "Glisse vers le haut : ballon pour {} !": "Desliza hacia arriba: ¡balón para {}!",
 
   // Menu L'équipe
   "L'équipe": "El equipo",

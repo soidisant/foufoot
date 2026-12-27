@@ -10,14 +10,14 @@ const gardeHumains=()=>store.set('humains',JSON.stringify(humains));
 /* ---- qui joue ? ---- */
 function tirsListe(garde){ const L=$('tirsl'); L.innerHTML=''; humains.forEach((h,i)=>{ const j=joueur(h.id), li=document.createElement('li'), im=document.createElement('img'), n=document.createElement('input'), q=document.createElement('span'), bt=(t,l,f)=>{ const b=document.createElement('button'); b.type='button'; b.textContent=t; b.setAttribute('aria-label',l); b.addEventListener('click',f); return b; };
     const change=s=>()=>{ const k=EFFECTIF.length, a=EFFECTIF.findIndex(d=>d.id===h.id); h.id=EFFECTIF[(a+s+k)%k].id; gardeHumains(); tirsListe([i,s<0?0:1]); };
-    im.src=portrait(j); im.alt=''; n.type='text'; n.maxLength=14; n.placeholder=nomDe(i); n.value=h.nom; n.setAttribute('aria-label',`Nom du joueur ${i+1}`); n.addEventListener('input',()=>{ h.nom=n.value.trim(); gardeHumains(); }); q.textContent=j.d.nom;
-    const moins=bt('✕','Retirer ce joueur',()=>{ humains.splice(i,1); gardeHumains(); tirsListe(); }); moins.className='ote'; moins.disabled=humains.length<2; li.append(bt('‹','Personnage précédent',change(-1)),im,bt('›','Personnage suivant',change(1)),n,q,moins); L.append(li); });
+    im.src=portrait(j); im.alt=''; n.type='text'; n.maxLength=14; n.placeholder=tr(nomDe(i)); n.enterKeyHint='go'; n.addEventListener('keydown',e=>{ if(e.key==='Enter'&&!e.isComposing){ e.preventDefault(); $('tirsg').click(); } }); n.value=h.nom; n.setAttribute('aria-label',`Nom du joueur ${i+1}`); n.addEventListener('input',()=>{ h.nom=n.value.trim(); gardeHumains(); }); q.textContent=j.d.nom;
+    const moins=bt('✕','Retirer ce joueur',()=>{ humains.splice(i,1); gardeHumains(); tirsListe(); const o=[...L.querySelectorAll('.ote')][min(i,humains.length-1)]; (o?.disabled||!o?$('tirsg'):o).focus(); }); moins.className='ote'; moins.disabled=humains.length<2; li.append(bt('‹','Personnage précédent',change(-1)),im,bt('›','Personnage suivant',change(1)),n,q,moins); L.append(li); });
   $('tirsp').disabled=humains.length>=TAB.max; $('tirsp').hidden=humains.length>=TAB.max; $('tirsr').textContent=humains.length>1?'Cinq tirs chacun, puis mort subite':'Tout seul : trois ratés, et c\'est fini'; if(garde) L.children[garde[0]]?.querySelectorAll('button')[garde[1]]?.focus(); }
 function ouvreTirs(){ tirsListe(); $('tirsc').hidden=body.live; tirs.showModal(); tirs.scrollTop=0; $('tirsg').focus(); }
 $('tirb').addEventListener('click',ouvreTirs);
-$('tirsp').addEventListener('click',()=>{ const pris=humains.map(h=>h.id), d=EFFECTIF.find(d=>!pris.includes(d.id))||EFFECTIF[0]; humains.push({nom:'',id:d.id}); gardeHumains(); tirsListe(); });
+$('tirsp').addEventListener('click',()=>{ const pris=humains.map(h=>h.id), d=EFFECTIF.find(d=>!pris.includes(d.id))||EFFECTIF[0]; humains.push({nom:'',id:d.id}); gardeHumains(); tirsListe(); if($('tirsp').hidden) $('tirsg').focus(); });
 $('tirsg').addEventListener('click',()=>{ tirs.close(); audioInit(); tabStart(); }); $('tirsc').addEventListener('click',()=>{ tirs.close(); openCam(false,false,true); }); $('tirsx').addEventListener('click',()=>tirs.close());
-tirs.addEventListener('close',()=>view.focus({preventScroll:true}));
+tirs.addEventListener('close',()=>(S.demo&&!body.on?$('tirb'):view).focus({preventScroll:true}));
 
 /* ---- la séance ---- */
 function tabOff(){ if(!S.tab) return; S.tab=null; document.body.classList.remove('tab'); for(const i of ['tabs','tabq','tabb']) $(i).hidden=true; aligne(titulaires()); }

@@ -482,6 +482,8 @@ const TEXTES={
   "# but": "#个进球",
   "# belle action": "#次精彩表现",
   "# belles actions": "#次精彩表现",
+  "Super tir prêt !": "超级射门就绪！",
+  "Glisse vers le haut : ballon pour {} !": "向上滑动：传给{}！",
 
   // Menu L'équipe
   "L'équipe": "球队",

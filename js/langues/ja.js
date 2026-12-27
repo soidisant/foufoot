@@ -482,6 +482,8 @@ const TEXTES={
   "# but": "#ゴール",
   "# belle action": "#ナイスプレー",
   "# belles actions": "#ナイスプレー",
+  "Super tir prêt !": "必殺シュート準備OK！",
+  "Glisse vers le haut : ballon pour {} !": "上にスワイプ：{}へパス！",
 
   // Menu L'équipe
   "L'équipe": "チーム",

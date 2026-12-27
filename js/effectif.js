@@ -22,7 +22,8 @@ const mates=DEPART.map((_,i)=>({ f:null, d:null, j:null, i, x:0, z:-3, off:0, ho
 const renforts=[]; // un joueur du banc venu le temps d'une frappe : même forme que mates, animé comme eux
 for(const d of EFFECTIF) NOMS.add(d.nom);
 function aligne(ids){ ids.forEach((id,i)=>{ const j=joueur(id); Object.assign(mates[i],{ j, d:j.d, f:j.f }); }); joueurs.forEach(j=>j.f.on=mates.some(m=>m.j===j)); }
-const titulaires=()=>{ let l=[]; try{ l=JSON.parse(store.get('equipe','[]')); }catch{} return Array.isArray(l)&&l.length===5&&new Set(l).size===5&&l.every(joueur)?l:DEPART; };
+let choix=null; // l'équipe de cette visite, même si le navigateur refuse de la garder
+const titulaires=()=>{ let l=choix; if(!l) try{ l=JSON.parse(store.get('equipe','[]')); }catch{} return Array.isArray(l)&&l.length===5&&new Set(l).size===5&&l.every(joueur)?l:DEPART; };
 // choisir les cinq qui jouent ; à appeler depuis l'accueil, jamais en plein match
-function choisitEquipe(ids){ store.set('equipe',JSON.stringify(ids)); aligne(titulaires()); lineUp(); jaugesNeuves(); }
+function choisitEquipe(ids){ choix=[...ids]; store.set('equipe',JSON.stringify(ids)); aligne(titulaires()); lineUp(); jaugesNeuves(); }
 aligne(titulaires());

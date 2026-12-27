@@ -15,7 +15,7 @@ let rnd=mulberry(1);
 /* Une jauge par joueur (j.jauge, de 0 à 1) : elle monte quand il REÇOIT une passe réussie, et reste d'un niveau à l'autre. Pleine, elle ouvre SA frappe, une fois.
    S.stars se lit comme avant : le numéro de la frappe du porteur si sa jauge est pleine, sinon 0. L'écrire remplit ou vide la jauge du porteur (essais). */
 // taille d'une jauge en passes parfaites reçues par vague du niveau, part perdue d'un niveau à l'autre quand elle n'est pas pleine, part gardée par celui qui se fait tacler
-const JAUGE={ taille:.95, oubli:.25, tacle:.5 };
+const JAUGE={ taille:.95, oubli:.25, tacle:.5, premier:2.2 };
 const pretM=m=>m.j.jauge>=1, videJauges=()=>joueurs.forEach(j=>j.jauge=0);
 Object.defineProperty(S,'stars',{ enumerable:true, get:()=>pretM(me())?tirDe(me().d.tir):0, set:v=>{ me().j.jauge=v?1:0; } });
 /* Avec la caméra : un geste est plus lent qu'une touche. La difficulté monte moins vite, une nouveauté à la fois, et les fenêtres comptent le retard mesuré. */
@@ -30,6 +30,7 @@ const laneX=i=>(i-2)*S.gapX, me=()=>mates[S.carrier], head=()=>S.waves.find(w=>!
 // cible du lob : deux couloirs plus loin ; depuis le centre, du côté opposé au défenseur
 function lobTo(dir){ const w=head(), c=S.carrier, d=dir||-(w?.dir??1); return [c+2*d,c-2*d].find(i=>i>=0&&i<5&&!w?.marks.has(i)); }
 const learnt=()=>{ try{ return JSON.parse(store.get(sk('learn'),'{}'))||{}; }catch{ return {}; } };
+const debute=()=>S.level===1&&S.tut<9&&!S.learn.shot; // n'a encore jamais marqué
 const setPhase=p=>{ S.phase=p; S.t=0; S.q.length=0; };
 const slow=(k,t)=>{ S.slowK=k; S.slowT=t; };
 
@@ -76,7 +77,7 @@ function setMarks(w){ // décide qui est marqué, en laissant toujours une issue
   if(nb.length===2&&a<S.R.pWall+S.R.pBlock) { const [g,d]=nb.map(i=>mates[i].j.jauge), cible=S.level>=5&&abs(g-d)>.3&&b>.15&&b<.85; /* dès le niveau 5, ils surveillent surtout celui dont la jauge est la plus pleine */ mark(w,nb[cible?g>d?0:1:b<.5?0:1]); }
   if(c<S.R.pFar){ const f=lobTo(); if(f!==undefined) mark(w,f); } }
 function beat(w,q){ w.beaten=true; w.q=q; S.done++; if(w.r){ w.r.leave=true; w.r.v=4.5; w.r.px=me().x+w.dir*.98; if(w.r.f.act?.name!=='slide') w.r.f.play('slide',1.1,{stay:true}); } w.blockers.forEach(b=>{ b.leave=true; b.v=0; b.lane=null; }); if(!S.demo) pip(S.done-1,q); }
-function addPts(n,m=me()){ const j=m.j, a=j.jauge; S.don=null; if(n<=0||a>=1) return; j.jauge=min(1,a+n/(2*JAUGE.taille*S.R.waves)+.004); S.don={j,a,n}; if(pretM(m)){ sfx.star(); S.stat.pretes=(S.stat.pretes||0)+1; pop('Super tir prêt !',`${m.d.nom}, ${SHOTS[tirDe(m.d.tir)].name}`,'#e9b93c'); } }
+function addPts(n,m=me()){ const j=m.j, a=j.jauge; S.don=null; if(n<=0||a>=1) return; j.jauge=min(1,a+n*(S.learn.sup||S.tut>8?1:JAUGE.premier)/(2*JAUGE.taille*S.R.waves)+.004); S.don={j,a,n}; if(pretM(m)){ sfx.star(); S.stat.pretes=(S.stat.pretes||0)+1; pop('Super tir prêt !',`${m.d.nom}, ${SHOTS[tirDe(m.d.tir)].name}`,'#e9b93c'); } }
 // le ballon a changé de destinataire en vol : ce que la passe rapportait le suit
 function suitDon(m){ const d=S.don; if(!d||d.j===m.j) return; d.j.jauge=d.a; addPts(d.n,m); }
 function gain(q,pts,word,sub){ S.combo++; { const j=me().j; j.belles=(j.belles||0)+1; } const mult=1+floor(S.combo/5); S.score+=(q===2?100:50)*mult; if(q===2) sfx.perfect(S.combo%10); else sfx.good();
@@ -98,6 +99,7 @@ function doPass(dir,voulu){ // voulu : côté demandé, quand la passe est renvo
 const pretProche=()=>mates.filter(m=>m!==me()&&pretM(m)).sort((a,b)=>abs(a.i-S.carrier)-abs(b.i-S.carrier))[0];
 function donneA(m){ const loin=abs(m.i-S.carrier)>1; kickTo(m.i); if(loin){ Object.assign(S.ball,{d:CFG.lob,arc:2.9,lob:true}); sfx.lob(); } S.ball.q=0; S.carrier=m.i; S.last=null; pop(`Pour ${m.d.nom} !`,'super tir prêt','#e9b93c'); }
 function doLob(dir){ // par-dessus la défense : sûr, mais remplit moins les étoiles
+  { const p=!dir&&S.phase==='box'&&!head()&&!pretM(me())&&pretProche(); if(p) return donneA(p); } // avant la surface : au coéquipier dont le super tir est prêt
   const from0=S.carrier, to=lobTo(dir), w=head(), R=S.R, m=me(); if(to===undefined){ sfx.early(); pop('Marqué !','personne au loin','#cfd8ff'); return; }
   const q=!w?0:w.ttc<=R.perfect?2:w.ttc<=R.good?1:0; if(q){ if(closed(w)) S.learn.out=1; m.hop=max(0,w.ttc-.24); beat(w,q); }
   kickTo(to); Object.assign(S.ball,{q,d:CFG.lob,arc:2.9,lob:true}); S.carrier=to; S.last=null; sfx.lob(); labFire(sign(to-from0),true);
@@ -118,7 +120,7 @@ const tally=k=>{ if(S.bodyGame) S.passes[k]=(S.passes[k]||0)+1; };
 const why=k=>{ if(S.bodyGame) S.why[k]=(S.why[k]||0)+1; }; // pour dire à la fin ce qui a coûté des ballons
 function lose(word,w){ note('perdu',{mot:word,gl:+!!w?.parti,niv:S.level}); const m=me(); why(word!=='Taclé !'?'inter':performance.now()-body.lastG<1300?'tard':'nonvu'); S.combo=0; if(!pretM(m)) m.j.jauge*=JAUGE.tacle; S.lives--; S.last=null; S.lostWave=w; S.shake=.5; S.stat.lost=(S.stat.lost||0)+1; sfx.tackle(); sfx.groan(); setPhase('lost'); pop(word,S.lives>0?`${S.lives} ${S.lives>1?'vies':'vie'}`:'','#ff3b30');
   if(word!=='Taclé !'&&w?.r){ w.r.px=m.x+w.dir*1.05; w.r.leave=true; w.r.v=2.2; } if(word==='Taclé !'){ m.f.play('fall',1.25,{stay:true}); m.f.face=m.d.chute; m.down=1; m.tx=m.x-w.dir*.95; m.tz=0; m.sens=w.dir; if(w.r){ w.r.px=m.x+w.dir*1.22; w.r.leave=true; w.r.v=1.5; if(w.r.f.act?.name!=='slide') w.r.f.play('slide',1.2,{stay:true}); } const b=S.ball; Object.assign(b,{mode:'loose',vx:w.dir*1,vy:4.8,vz:8}); for(const e of [-1,1]) puff(m.x+e*.5,.03,m.z-.1,3,{s:.15,c:0xf6f3e0,v:1.6,l:.55}); puff(m.x,.1,m.z-.3,12,{s:.06,k:2,c:0x5d8a3c,v:3.4,up:1.5}); slow(.3,.35); } }
-function press(a,v){ if(S.demo){ if(a!=='mute'&&!S.eq) newGame(); return; } if(S.phase==='over'){ if(S.t>.8) newGame(); return; } if(S.phase==='tour'){ if(S.t>.5) tabTir(); return; } if(S.phase==='bilan'){ if(S.t>1.5) tabStart(); return; }
+function press(a,v){ if(S.demo){ if(a!=='mute'&&!S.eq) newGame(); return; } if(S.phase==='over'){ if(S.t>(v==='voulu'?.8:2.2)) newGame(); return; } /* des touches martelées ne font pas disparaître le score */ if(S.phase==='tour'){ if(S.t>.5) tabTir(); return; } if(S.phase==='bilan'){ if(S.t>1.5) tabStart(); return; }
   if(S.phase==='faute'){ if(S.t>.9&&S.fa) S.fa.passe=1; return; } if(S.phase==='super'){ if(S.t>1.4&&S.t-(S.sup.asked||0)>.3) S.sup.fast=true; return; } if(S.phase==='goal'&&S.t>1.3){ S.t=max(S.t,FETE.fin+.1); return; } if(S.q.length<2) S.q.push({a,v,t:S.clock}); }
 
 /* ---- face au but : duel au ralenti, on choisit le côté puis la hauteur ---- */
@@ -194,14 +196,14 @@ function tick(rt){ if(S.eq&&equipeTick(rt)) return; if(S.demo!==demoWas){ demoWa
   if(S.demo) vitrine(rt); else if(robot){ const a=bots[robot](); if(a) press(a); }
   // échelle de temps : arrêts sur image et tutoriel comptent en temps réel
   let ts=1; if(S.slowT>0){ S.slowT-=rt; ts=S.slowK; }
-  const w0=head(); if(!S.demo&&S.phase==='attack'&&w0&&b.mode==='feet'&&w0.ttc<R.perfect+.1&&(S.tut<2||(!S.learn.out&&closed(w0))||(w0.parti&&S.learn.saut<3))) ts=min(ts,w0.ttc<.1?0:.16); // la première fois, le jeu attend la touche
+  const w0=head(); if(!S.demo&&S.phase==='attack'&&w0&&b.mode==='feet'&&w0.ttc<R.perfect+.1&&(S.tut<2||(!S.learn.out&&closed(w0))||(w0.parti&&S.learn.saut<3))) ts=min(ts,w0.ttc<.1?0:.16); else if(debute()&&w0&&!S.demo&&S.phase==='attack'&&b.mode==='feet'&&w0.ttc<R.good) ts=min(ts,.45); // la première fois, le jeu attend la touche ; puis il ralentit encore, jusqu'au premier but
   if(body.on&&S.phase==='attack'&&w0&&b.mode==='feet'&&w0.ttc<.7) ts=min(ts,lerp(.5,1,clamp((S.level-1)/7)),body.g?.foot&&!body.g.foot.used?.35:1); // caméra : le temps ralentit quand le tacle arrive, et pendant le geste
   if(S.phase==='box'&&S.duel) ts=.5; if(S.phase==='attack'&&body.on&&(body.g?.slim>.04||body.g?.bond)&&head()?.ttc<.45) ts=min(ts,.35); if(S.phase==='super') ts=superScale(); S.ts=ts; const dt=rt*ts;
 
   // vitesse du monde
   let v=R.speed; if(S.demo) v=9.5; if(S.phase==='box') v=S.duel?S.duel.wait||S.duel.pen?0:(CFG.duel-CFG.shootTo)*2/R.duel:R.speed; if(S.phase==='lost') v=S.t<.75?2.5:R.speed*.8; if(S.lab) v=0; if(['shot','saved','goal'].includes(S.phase)) v=S.phase==='shot'?3:0; if(S.phase==='faute') v=S.t<.75?2.5:0; if(S.phase==='over'||S.phase==='tour'||S.phase==='bilan') v=0; if(S.phase==='super') v=S.sup.stage<2?3.5:0;
   S.speed=S.phase==='super'?v:damp(S.speed,v,S.phase==='goal'||S.phase==='saved'||S.duel?9:3.4,dt);
-  S.feint=max(0,S.feint-dt); S.lock=max(0,S.lock-dt);
+  S.feint=max(0,S.feint-dt); S.lock=max(0,S.lock-(ts<.2?rt:dt)); /* quand le jeu attend la bonne touche, le temps est arrêté : le verrou, lui, continue */
 
   // actions : une touche pressée pendant une passe attend l'arrivée du ballon
   while(S.q.length){ const {a,t,v}=S.q[0]; if(b.mode==='fly'&&(S.phase==='attack'||S.phase==='box')){ if(S.clock-t<(body.on?.8:.22)) break; S.q.shift(); continue; }
