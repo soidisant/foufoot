@@ -15,5 +15,8 @@ face(); ev('pointerdown',0,0); ev('pointerup',2,1); pas(8); dit('un toucher : le
 face(5,()=>{ ev('pointerdown',0,0); }); dit('doigt posé avant le duel : rien ne part','box 0',t()); ev('pointermove',5,-5); geste(X*.6,-Y*.6); ev('pointerup',X*.6,-Y*.6); pas(); dit('… mais il peut viser et tirer','false',S.phase==='box');
 face(); ev('pointerdown',0,0); geste(X*.5,-Y*.5); let n=0; while(S.phase==='box'&&n++<900) pas(); const r=S.shot?.late; ev('pointerup',X*.5,-Y*.5); pas(3); dit('trop tard, puis lâcher : rien de plus','1 0',(r?1:0)+' '+S.q.length);
 face(); me().j.jauge=1; ev('pointerdown',0,0); geste(4,-90); ev('pointerup',4,-90); pas(2); dit('jauge pleine, vers le haut : super tir','super',S.phase);
+face(); me().j.jauge=1; ev('pointerdown',0,0); geste(X*.75,-Y*.65); ev('pointerup',X*.75,-Y*.65); pas(2); dit('jauge pleine, en biais : tir visé, pas super tir','shot 2.7',S.phase+' '+(S.shot?.tx??0).toFixed(1));
+const pen=()=>{ face(); penalty(); pas(10); };
+pen(); if(S.duel?.pen){ ev('pointerdown',0,0); geste(X*.7,-Y*.6); ev('pointerup',X*.7,-Y*.6); pas(); dit('penalty : lâcher tire là où on vise','2.6 1.5',t()); pen(); ev('pointerdown',0,0); geste(-X*.8,-2); ev('pointerup',-X*.8,-2); pas(); dit('penalty, geste à plat : tir au ras du sol','-2.9 0.2',t()); pen(); ev('pointerdown',0,0); geste(X*.5,-Y*.5); geste(0,0,3); ev('pointerup',1,1); pas(); dit('penalty, ramené au départ : on renonce','box 0',t()); } else out.push('NON penalty introuvable');
 face(); ev('pointerdown',0,0,{pointerType:'mouse'}); geste(X*.5,-Y*.5,6,{pointerType:'mouse'}); dit('souris : pas de visée','false',!!S.duel?.vise); ev('pointerup',X*.5,-Y*.5,{pointerType:'mouse'});
 performance.now=vrai; d.home(); return out.join('\n'); })()

@@ -128,8 +128,8 @@ function press(a,v){ if(S.demo){ if(a!=='mute'&&!S.eq) newGame(); return; } if(S
 /* ---- face au but : duel au ralenti, on choisit le côté puis la hauteur ---- */
 /* La cible : seule façon de regagner une vie. Elle apparaît dans un coin du but quand il en manque une, le gardien la protège et laisse l'autre côté plus libre,
    et un super tir ne compte pas : on assure le but, ou on tente la vie. Son tirage a son propre hasard, pour ne pas décaler celui du match. */
-const CIBLE={ haut:1.8, ras:.6, cam:{x:2.95,r:.55}, main:{x:2.85,r:.7}, garde:.15 }; // plus grande au clavier et au doigt, où viser est plus dur ; mesuré : la viser mène un joueur moyen au niveau 10, l'ignorer au niveau 6
-function poseCible(){ S.bonus=null; if(S.lives>=3||S.lab||S.demo) return; const { x:X, r }=body.on?CIBLE.cam:CIBLE.main, h=mulberry(S.seed+S.level*131+S.lives*17), x=h()<.5?-X:X, bas=h()<.4&&!S.R.wall&&!(body.on&&mates.some(pretM)); // à ras de terre, un défenseur la cacherait ; et avec une étoile, la caméra attend un geste franc
+const CIBLE={ haut:1.8, ras:.6, cam:{x:2.95,r:.55}, main:{x:2.85,r:.7}, doigt:{x:2.85,r:.58}, garde:.15 }; // plus grande au clavier, où viser est plus dur ; mesuré : la viser mène un joueur moyen au niveau 10, l'ignorer au niveau 6
+function poseCible(){ S.bonus=null; if(S.lives>=3||S.lab||S.demo) return; const { x:X, r }=body.on?CIBLE.cam:touch()?CIBLE.doigt:CIBLE.main, h=mulberry(S.seed+S.level*131+S.lives*17), x=h()<.5?-X:X, bas=h()<.4&&!S.R.wall&&!(body.on&&mates.some(pretM)); // à ras de terre, un défenseur la cacherait ; et avec une étoile, la caméra attend un geste franc
   S.bonus={ x, y:bas?CIBLE.ras:CIBLE.haut, r, a:0, hit:false }; }
 function openBox(){ setPhase('box'); S.duel=null; S.faute=fauteIci(); if(S.faute) S.bonus=null; else poseCible(); S.goalZ=-max(CFG.goalFrom,CFG.duel+S.R.speed*(body.on?3.8:3)); /* avant la surface, plus personne ne vient : trois secondes pour donner le ballon à celui qui tirera */ keeper.x=0; keeper.f.act=null; keeper.f.on=true; const k=S.faute?0:S.R.wall;
   S.guards=[0,1,2].slice(0,max(k,min(3,1+floor(S.level/2)))).map(i=>{ const block=i<k, x=block?(i?1.6:-1.2):[-5.4,5.4,-6.4][i], r=takeRival(x,S.goalZ+8); if(r){ r.guard=x; r.gz=block?6+i*1.7:9+i*1.5; r.block=block; r.ph=i*2.4+rnd()*2; } return r; }).filter(Boolean); }
@@ -151,7 +151,7 @@ function crochet(dir){ const D=S.duel; if(D.cd>0||D.step||D.pen) return; D.cd=.7
    Vif, le geste est moins précis mais surprend le gardien ; lent, il lui laisse le temps de lire le côté visé et d'y aller. Mesuré avec des doigts simulés : voir outils/essais/glisse.js */
 const DOIGT={ cote:.3, haut:.58, vu:.32, suit:.5, garde:2, lent:1.25, vif:1.2, mou:1.1, sec:3.2 };
 const viseDoigt=(dx,dy,s)=>({ x:dx/(s*DOIGT.cote)*POST, y:.2+max(0,-dy)/(s*DOIGT.haut)*(BAR-.2) });
-const duelLibre=()=>{ const D=S.duel; return S.phase==='box'&&!!D&&!D.body&&!D.step&&!S.stars&&S.ball.mode==='feet'; };
+const duelLibre=()=>{ const D=S.duel; return S.phase==='box'&&!!D&&!D.body&&!D.step&&S.ball.mode==='feet'; };
 function tirDoigt({x,y,v}){ if(!duelLibre()) return; const D=S.duel; Object.assign(D,{ vise:null, step:1, doigt:true, tx:x, p:clamp((v-DOIGT.mou)/(DOIGT.sec-DOIGT.mou)) }); S.aim=x; S.aimY=y; shoot(0); }
 function shoot(n){ const D=S.duel, d=goalDist(); if(S.ball.mode!=='feet') return; if(!D){ pop('Trop loin','','#cfd8ff'); return; } if(n&&!S.stars) return;
   if(!n&&!D.step){ D.step=1; D.tx=S.aim; D.u=0; S.aimY=0; sfx.lock(); return; }
