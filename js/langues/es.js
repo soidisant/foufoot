@@ -170,7 +170,6 @@ const TEXTES={
   "Tir": "Tiro",
   "Feuille morte": "Hoja seca",
   "La comète": "El cometa",
-  "Tornade jumelle": "Torbellino doble",
   "Les Roseaux": "Los Juncos",
   "Granit FC": "Granito FC",
   "Les Faucons": "Los Halcones",
@@ -447,7 +446,7 @@ const TEXTES={
   "super tir prêt": "supertiro listo",
 
   // Tirs au but
-  "Tirs au but": "Tanda de penaltis",
+  "Tirs au but": "Penaltis",
   "Chacun son tour face au gardien, sur le même écran.": "Por turnos contra el portero, en la misma pantalla.",
   "Cinq tirs chacun, puis mort subite": "Cinco tiros por jugador y luego muerte súbita",
   "Tout seul : trois ratés, et c'est fini": "En solitario: tres fallos y se acabó",
@@ -478,9 +477,36 @@ const TEXTES={
   "Revanche": "Revancha",
   "Changer les joueurs": "Cambiar jugadores",
 
+  // Menu L'équipe
+  "L'équipe": "El equipo",
+  "Sur le terrain": "En el campo",
+  "Sur le banc": "Banquillo",
+  "place # sur #": "puesto # de #",
+  "sur le banc": "en el banquillo",
+  "Voir la frappe": "Ver el tiro",
+  "Échanger": "Cambiar",
+  "Annuler": "Cancelar",
+  "Équipe de départ": "Equipo inicial",
+  "Sa pose devant la caméra": "La pose ante la cámara",
+  "Avec qui échanger {} ?": "¿Por quién cambias a {}?",
+  "{} entre, {} va sur le banc": "Entra {} y {} va al banquillo",
+  "{} et {} changent de place": "{} y {} cambian de sitio",
+  "L'équipe de départ est revenue": "Vuelve el equipo inicial",
+
+  // Super frappes
+
+  // Un mot sur chaque joueur
+  "Le ballon lui revient toujours, comme un chien fidèle. Avec son frérot Adrien, une passe se devine avant d'être faite.": "El balón siempre vuelve a sus pies, como un perro fiel. Con su hermanito Adrien, el pase se adivina antes de darlo.",
+  "Court après tous les ballons, même ceux du terrain d'à côté. Son frérot Ben ne regarde plus : il sait que la passe arrive.": "Corre tras todos los balones, hasta los del campo de al lado. Su hermanito Ben ya ni mira: sabe que el pase llega.",
+  "Prépare chaque tir comme une surprise d'anniversaire. Le gardien fait toujours la même tête.": "Prepara cada tiro como una fiesta sorpresa. El portero siempre pone la misma cara.",
+  "Avance en zigzag, même pour aller boire à la mi-temps. Les défenseurs en ont encore le tournis.": "Avanza en zigzag hasta para ir a beber en el descanso. Los defensas siguen mareados.",
+  "Repère toujours l'endroit où la défense s'endort. Le ballon passe par là, sur la pointe des pieds.": "Siempre ve dónde se duerme la defensa. El balón pasa por ahí, de puntillas.",
+  "Tire si haut que les oiseaux changent de route. Le ballon, lui, retrouve toujours le chemin du but.": "Tira tan alto que los pájaros cambian de ruta. El balón siempre encuentra el camino a la portería.",
+  "Laisse derrière chaque tir une belle trace dans l'herbe. Le jardinier du stade demande une petite pause.": "Deja una buena marca en el césped con cada tiro. El jardinero del estadio pide un descansito.",
+
   // Les super frappes des joueurs
-  "La frappe du python vaudou": "El tiro de la pitón vudú",
-  "La frappe du ventre mou": "El tiro de la barriga blanda",
+  "La frappe du python vaudou": "La pitón vudú",
+  "La frappe du ventre mou": "El panzazo",
   "La frappe chokbar": "El tiro chokbar",
-  "La frappe des frérots": "El tiro de los hermanos",
+  "La frappe des frérots": "El tiro de los hermanitos",
 };

@@ -170,7 +170,6 @@ const TEXTES={
   "Tir": "シュート",
   "Feuille morte": "枯れ葉シュート",
   "La comète": "彗星シュート",
-  "Tornade jumelle": "ふたご竜巻",
   "Les Roseaux": "葦原FC",
   "Granit FC": "グラニットFC",
   "Les Faucons": "ファルコンズ",
@@ -478,8 +477,35 @@ const TEXTES={
   "Revanche": "再戦",
   "Changer les joueurs": "プレイヤーを変更",
 
+  // Menu L'équipe
+  "L'équipe": "チーム",
+  "Sur le terrain": "スタメン",
+  "Sur le banc": "ベンチ",
+  "place # sur #": "#2人中#1番目",
+  "sur le banc": "ベンチ",
+  "Voir la frappe": "シュートを見る",
+  "Échanger": "交代",
+  "Annuler": "やめる",
+  "Équipe de départ": "最初のチーム",
+  "Sa pose devant la caméra": "カメラの前のポーズ",
+  "Avec qui échanger {} ?": "{}を誰と交代する？",
+  "{} entre, {} va sur le banc": "{}が入り、{}はベンチへ",
+  "{} et {} changent de place": "{}と{}がポジション交換",
+  "L'équipe de départ est revenue": "最初のチームに戻しました",
+
+  // Super frappes
+
+  // Un mot sur chaque joueur
+  "Le ballon lui revient toujours, comme un chien fidèle. Avec son frérot Adrien, une passe se devine avant d'être faite.": "ボールは忠犬のように必ず戻ってくる。兄弟Adrienとは、パスを出す前から通じ合っている。",
+  "Court après tous les ballons, même ceux du terrain d'à côté. Son frérot Ben ne regarde plus : il sait que la passe arrive.": "どんなボールも追いかける。となりのコートのボールまで。兄弟Benはもう見もしない。パスが来ると知っているから。",
+  "Prépare chaque tir comme une surprise d'anniversaire. Le gardien fait toujours la même tête.": "シュートはいつも、誕生日のサプライズのように準備する。キーパーの顔は毎回同じ。",
+  "Avance en zigzag, même pour aller boire à la mi-temps. Les défenseurs en ont encore le tournis.": "ハーフタイムの水飲みにもジグザグで向かう。ディフェンダーはまだ目が回っている。",
+  "Repère toujours l'endroit où la défense s'endort. Le ballon passe par là, sur la pointe des pieds.": "守備が居眠りしている場所を必ず見つける。ボールはそこを、つま先立ちで通りぬける。",
+  "Tire si haut que les oiseaux changent de route. Le ballon, lui, retrouve toujours le chemin du but.": "シュートが高すぎて、鳥たちが道を変える。それでもボールは必ずゴールへの道を見つける。",
+  "Laisse derrière chaque tir une belle trace dans l'herbe. Le jardinier du stade demande une petite pause.": "シュートのたびに、芝生に見事な跡が残る。スタジアムの庭師は、少し休みたいそうだ。",
+
   // Les super frappes des joueurs
-  "La frappe du python vaudou": "ヴードゥー大蛇シュート",
+  "La frappe du python vaudou": "ブードゥーパイソン",
   "La frappe du ventre mou": "ぽよぽよおなかシュート",
   "La frappe chokbar": "チョクバールシュート",
   "La frappe des frérots": "兄弟ツインシュート",

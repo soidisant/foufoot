@@ -14,7 +14,7 @@ Penalty !¦Penalty!¦¡Penalti!¦PKだ！¦点球！
 {} va tirer¦{} will take it¦Lo tirará {}¦キッカーは{}¦由{}主罚
 super tir prêt¦super shot ready¦supertiro listo¦必殺シュートOK¦超级射门就绪
 @ Tirs au but
-Tirs au but¦Penalty shootout¦Tanda de penaltis¦PK戦¦点球大战
+Tirs au but¦Penalty shootout¦Penaltis¦PK戦¦点球大战
 Chacun son tour face au gardien, sur le même écran.¦Take turns against the keeper, on the same screen.¦Por turnos contra el portero, en la misma pantalla.¦同じ画面で、順番にキーパーと対決。¦在同一屏幕上轮流挑战门将。
 Cinq tirs chacun, puis mort subite¦Five shots each, then sudden death¦Cinco tiros por jugador y luego muerte súbita¦1人5本、そのあとサドンデス¦每人五次，然后突然死亡
 Tout seul : trois ratés, et c'est fini¦On your own: three misses and it's over¦En solitario: tres fallos y se acabó¦1人なら、3回失敗で終了¦单人：失误三次即结束

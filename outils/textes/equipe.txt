@@ -1,0 +1,24 @@
+@ Menu L'équipe
+L'équipe¦The team¦El equipo¦チーム¦球队
+Sur le terrain¦On the pitch¦En el campo¦スタメン¦首发
+Sur le banc¦Bench¦Banquillo¦ベンチ¦替补
+place # sur #¦position # of #¦puesto # de #¦#2人中#1番目¦第#位，共#位
+sur le banc¦on the bench¦en el banquillo¦ベンチ¦替补席
+Voir la frappe¦See the shot¦Ver el tiro¦シュートを見る¦观看射门
+Échanger¦Swap¦Cambiar¦交代¦换人
+Annuler¦Cancel¦Cancelar¦やめる¦取消
+Équipe de départ¦Original team¦Equipo inicial¦最初のチーム¦初始阵容
+Sa pose devant la caméra¦The pose on camera¦La pose ante la cámara¦カメラの前のポーズ¦镜头前的姿势
+Avec qui échanger {} ?¦Who swaps with {}?¦¿Por quién cambias a {}?¦{}を誰と交代する？¦{}和谁交换？
+{} entre, {} va sur le banc¦{} comes on, {} goes to the bench¦Entra {} y {} va al banquillo¦{}が入り、{}はベンチへ¦{}上场，{}去替补席
+{} et {} changent de place¦{} and {} switch places¦{} y {} cambian de sitio¦{}と{}がポジション交換¦{}和{}互换位置
+L'équipe de départ est revenue¦The original team is back¦Vuelve el equipo inicial¦最初のチームに戻しました¦已恢复初始阵容
+@ Super frappes
+@ Un mot sur chaque joueur
+Le ballon lui revient toujours, comme un chien fidèle. Avec son frérot Adrien, une passe se devine avant d'être faite.¦The ball always comes back, like a loyal dog. With his bro Adrien, a pass is guessed before it is made.¦El balón siempre vuelve a sus pies, como un perro fiel. Con su hermanito Adrien, el pase se adivina antes de darlo.¦ボールは忠犬のように必ず戻ってくる。兄弟Adrienとは、パスを出す前から通じ合っている。¦球总会回到他脚下，像忠诚的小狗。和兄弟Adrien一起，传球还没出脚就心领神会。
+Court après tous les ballons, même ceux du terrain d'à côté. Son frérot Ben ne regarde plus : il sait que la passe arrive.¦Chases every ball, even the ones on the next pitch. His bro Ben no longer looks: he knows the pass is coming.¦Corre tras todos los balones, hasta los del campo de al lado. Su hermanito Ben ya ni mira: sabe que el pase llega.¦どんなボールも追いかける。となりのコートのボールまで。兄弟Benはもう見もしない。パスが来ると知っているから。¦什么球都追，连隔壁球场的也不放过。兄弟Ben看都不用看，知道传球一定会到。
+Prépare chaque tir comme une surprise d'anniversaire. Le gardien fait toujours la même tête.¦Plans every shot like a surprise birthday party. The keeper always makes the same face.¦Prepara cada tiro como una fiesta sorpresa. El portero siempre pone la misma cara.¦シュートはいつも、誕生日のサプライズのように準備する。キーパーの顔は毎回同じ。¦每次射门都像准备生日惊喜。门将每次都是同一副表情。
+Avance en zigzag, même pour aller boire à la mi-temps. Les défenseurs en ont encore le tournis.¦Moves in zigzags, even to get a drink at half-time. The defenders are still dizzy.¦Avanza en zigzag hasta para ir a beber en el descanso. Los defensas siguen mareados.¦ハーフタイムの水飲みにもジグザグで向かう。ディフェンダーはまだ目が回っている。¦走路都是之字形，中场去喝水也一样。后卫们到现在还头晕。
+Repère toujours l'endroit où la défense s'endort. Le ballon passe par là, sur la pointe des pieds.¦Always spots where the defence is dozing off. The ball slips through there, on tiptoe.¦Siempre ve dónde se duerme la defensa. El balón pasa por ahí, de puntillas.¦守備が居眠りしている場所を必ず見つける。ボールはそこを、つま先立ちで通りぬける。¦总能发现防线打瞌睡的地方。球就从那里踮着脚溜过去。
+Tire si haut que les oiseaux changent de route. Le ballon, lui, retrouve toujours le chemin du but.¦Shoots so high that birds change course. The ball still always finds its way to the goal.¦Tira tan alto que los pájaros cambian de ruta. El balón siempre encuentra el camino a la portería.¦シュートが高すぎて、鳥たちが道を変える。それでもボールは必ずゴールへの道を見つける。¦射得太高，连鸟儿都要改道。球却总能找到回球门的路。
+Laisse derrière chaque tir une belle trace dans l'herbe. Le jardinier du stade demande une petite pause.¦Leaves a fine trail in the grass after every shot. The groundskeeper is asking for a little break.¦Deja una buena marca en el césped con cada tiro. El jardinero del estadio pide un descansito.¦シュートのたびに、芝生に見事な跡が残る。スタジアムの庭師は、少し休みたいそうだ。¦每次射门都在草皮上留下一道漂亮的痕迹。球场园丁请求休息一下。

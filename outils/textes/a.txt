@@ -161,7 +161,6 @@ en haut¦high¦arriba¦高め¦高球
 Tir¦Shot¦Tiro¦シュート¦射门
 Feuille morte¦Falling Leaf¦Hoja seca¦枯れ葉シュート¦落叶球
 La comète¦The Comet¦El cometa¦彗星シュート¦彗星射门
-Tornade jumelle¦Double Whirlwind¦Torbellino doble¦ふたご竜巻¦双生旋风
 Les Roseaux¦The Reeds¦Los Juncos¦葦原FC¦芦苇队
 Granit FC¦Granite FC¦Granito FC¦グラニットFC¦花岗岩FC
 Les Faucons¦The Falcons¦Los Halcones¦ファルコンズ¦猎鹰队
