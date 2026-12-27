@@ -11,10 +11,13 @@ function saveTrace(){ if(!TRACE||!trace.F.length) return ''; const n=new Date, n
 
 // consignes : c = côté (-1 gauche, 1 droite), h = hauteur demandée, lob, bras = piège : lever un bras ne doit rien déclencher
 const SERIES={
-  tir:{ nom:'Atelier de tir', l:[{c:1},{c:-1},{c:0},{c:1,h:'haut'},{c:-1,h:'haut'},{c:0},{c:1,h:'ras'},{c:-1,h:'ras'},{c:0,h:'haut'},{c:1}] },
-  passe:{ nom:'Atelier de passe', l:[{c:1},{c:-1},{bras:1},{c:-1},{c:1},{c:1,lob:1},{bras:1},{c:-1,lob:1}] } };
+  tir:{ nom:'Atelier de tir', l:[{c:1},{c:-1},{c:0},{c:1,h:'haut'},{c:-1,h:'haut'},{c:0},{c:1,h:'ras'},{c:-1,h:'ras'},{c:0,h:'haut'},{c:1},...(TRACE?[1,-1,1,-1,1,-1].map(c=>({c,force:1})):[])] }, // en force : seulement quand on enregistre, pour étudier l'élan
+  passe:{ nom:'Atelier de passe', l:[{c:1},{c:-1},{bras:1},{c:-1},{c:1},{c:1,lob:1},{bras:1},{c:-1,lob:1},...(TRACE?[1,-1,1,-1].flatMap(c=>[{c,force:1},{c,lob:1,haut:1}]):[])] } };
+// version locale : la date du fichier s'affiche à l'accueil, pour ne pas la confondre avec le site
+if(LOCALE){ const e=document.createElement('p'), [,m,j,,h,n]=document.lastModified.match(/(\d+)\/(\d+)\/(\d+) (\d+):(\d+)/); e.id='verl'; e.textContent=`Version locale du ${j}/${m} à ${h} h ${n}`; $('title').append(e); }
+const HORS={ wide:'à côté du but', post:'sur le poteau', over:'au-dessus du but', bar:'sur la barre' }; // l'atelier ne ramène pas la frappe dans le cadre : on s'y entraîne à doser
 const COTE=c=>c<0?'à gauche':c>0?'à droite':'au milieu', HAUTEUR={ haut:'en haut', mi:'à mi-hauteur', ras:'à ras de terre' };
-const consigne=(m,q)=>m==='tir'?`Frappe ${COTE(q.c)}${q.h?`, ${HAUTEUR[q.h]}`:''}`:q.bras?'Lève juste un bras, pieds au sol':q.lob?`Lob ${COTE(q.c)} : bras en l'air et pied`:`Passe du pied ${COTE(q.c)}`;
+const consigne=(m,q)=>m==='tir'?q.force?`En force ${COTE(q.c)} : prends ton élan`:`Frappe ${COTE(q.c)}${q.h?`, ${HAUTEUR[q.h]}`:''}`:q.force?`Passe en force ${COTE(q.c)} : prends ton élan`:q.bras?'Lève juste un bras, pieds au sol':q.haut?`Lob ${COTE(q.c)}, sans le bras : finis le pied haut`:q.lob?`Lob ${COTE(q.c)} : bras en l'air et pied`:`Passe du pied ${COTE(q.c)}`;
 const labC=$('labc').getContext('2d'), cible=new THREE.Sprite(new THREE.SpriteMaterial({depthTest:false,transparent:true,map:canvasTex(256,256,c=>{ for(const [r,s] of [[120,'#0b1230'],[110,'#fff'],[80,'#bf3b2d'],[50,'#fff'],[22,'#bf3b2d']]){ c.fillStyle=s; c.beginPath(); c.arc(128,128,r,0,7); c.fill(); } })})); cible.renderOrder=aim.renderOrder-1; cible.visible=false; scene.add(cible);
 const labSay=(s,k='')=>{ $('labr').textContent=s; $('labr').dataset.k=k; };
 
@@ -37,8 +40,8 @@ function labGap(tb){ let b=null; for(const f of trace.F) if(f.k?.hit&&f.t>tb-.7&
 function labTick(dt,rt){ const L=S.lab, now=performance.now()/1000; keeper.x=99; keeper.f.on=false; if(S.phase==='goal') S.net+=dt; if(L.done) return;
   if(L.i<0){ L.ok=enPlace(L.pl,true)?L.ok+rt:0; put('labplace',body.feet&&body.g.mal?'Recule : ta tête sort de l\'image':body.feet?'Je t\'attends, prends ton temps':'Je dois voir tes pieds',v=>labSay(v)); if(L.ok>.4) labNext(); return; } L.quiet=max(0,L.quiet-rt);
   if(L.tb&&!L.got){ // le geste a été pris : on attend que le ballon arrive
-    if(L.mode==='passe'){ if(now-L.tb>.45) labGot(!L.q.bras&&(L.dir===L.q.c&&L.lob===!!L.q.lob),`Compris : ${L.lob?'lob':'passe'} ${COTE(L.dir)}`); }
-    else if(S.phase!=='shot'){ const s=S.shot, c=abs(s.tx)<.9?0:sign(s.tx), h=s.ty<.55?'ras':s.ty>1.5?'haut':'mi'; labGot(c===L.q.c&&(!L.q.h||L.q.h===h),`Compris : ${COTE(c)}, ${HAUTEUR[h]}`,labGap(L.tb)); } }
+    if(L.mode==='passe'){ if(now-L.tb>.78) labGot(!L.q.bras&&(L.dir===L.q.c&&(L.q.force||L.lob===!!L.q.lob)),`Compris : ${L.lob?'lob':'passe'} ${COTE(L.dir)}`); }
+    else if(S.phase!=='shot'){ const s=S.shot, c=abs(s.tx)<.9?0:sign(s.tx), h=s.ty<.55?'ras':s.ty>1.5?'haut':'mi'; const rate=HORS[s.res]; labGot((L.q.force||!rate)&&c===L.q.c&&(!L.q.h||L.q.h===h),`Compris : ${COTE(c)}, ${rate??HAUTEUR[h]}`,rate?TROP[s.res]:labGap(L.tb)); } }
   if(L.got){ L.wait+=rt; if(L.tb&&!L.rep&&L.wait>.25) L.rep={a:L.tb-.75,b:L.tb+.5,t:0}; const end=L.tb?4.4:1.6; if(L.wait>end-.35) S.fadeTo=1; if(L.wait>end) labNext(); return; }
   if(L.quiet>0||L.tb) return; const g=body.g, k=g?.K.live;
   if(L.mode==='tir'){ if(k&&(k.sc>.6||k.lift>.3)){ const p=L.pk??={sc:0,lift:0,dx:0,calm:0}; p.calm=0; p.sc=max(p.sc,k.sc); p.lift=max(p.lift,k.lift); if(abs(k.dx)>abs(p.dx)) p.dx=k.dx; } // un geste vu mais pas compté : dire pourquoi

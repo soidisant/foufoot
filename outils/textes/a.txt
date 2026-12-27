@@ -1,0 +1,194 @@
+@ Accueil
+Remonte le terrain de passe en passe, puis fais trembler les filets.¦Move upfield pass by pass, then make the net shake.¦Avanza por el campo pase a pase y haz temblar la red.¦パスをつないで攻め上がれ。そしてゴールネットを揺らせ！¦一脚一脚传上前场，然后让球网颤抖！
+passer¦pass¦pasar¦パス¦传球
+lober, super tir¦lob, super shot¦globo, supertiro¦ロブ、必殺シュート¦挑传、超级射门
+sauter¦jump¦saltar¦ジャンプ¦跳跃
+Espace¦Space¦Espacio¦スペース¦空格
+feinter, tirer¦feint, shoot¦regatear, tirar¦フェイント、シュート¦假动作、射门
+Glisse sur le côté pour passer, vers le haut pour lober, vers le bas pour sauter¦Swipe sideways to pass, up to lob, down to jump¦Desliza a un lado para pasar, hacia arriba para el globo y hacia abajo para saltar¦横スワイプでパス、上でロブ、下でジャンプ¦左右滑动传球，上滑挑传，下滑跳跃
+Touche pour feinter et tirer¦Tap to feint and shoot¦Toca para regatear y tirar¦タップでフェイントとシュート¦点按做假动作和射门
+Montre un bouton, ou garde les deux bras levés pour jouer¦Point at a button, or keep both arms up to play¦Señala un botón o mantén los dos brazos arriba para jugar¦ボタンを手で指すか、両手を上げたままでスタート¦伸手指向按钮，或保持双臂高举，即可开始比赛
+Coup d'envoi¦Kick-off¦Saque inicial¦キックオフ¦开球
+Jouer avec la caméra¦Play with the camera¦Jugar con la cámara¦カメラでプレー¦用摄像头玩
+Leçon caméra¦Camera lesson¦Lección con cámara¦カメラレッスン¦摄像头教学
+Atelier de tir¦Shooting practice¦Práctica de tiro¦シュート練習¦射门练习
+Toutes les commandes¦All controls¦Controles¦操作一覧¦全部操作
+Plein écran¦Full screen¦Pantalla completa¦全画面¦全屏
+Quitter le plein écran¦Exit full screen¦Salir de pantalla completa¦全画面を終了¦退出全屏
+Arrêter la caméra¦Turn off the camera¦Apagar la cámara¦カメラを止める¦关闭摄像头
+La caméra se joue mieux sur un ordinateur ou une tablette¦Camera mode works best on a computer or tablet¦Con la cámara se juega mejor en un ordenador o una tableta¦カメラプレーはパソコンかタブレットがおすすめ¦摄像头模式更适合电脑或平板
+Les joueurs entrent sur le terrain¦The players are walking out¦Los jugadores salen al campo¦選手入場中¦球员正在入场
+Le jeu ne se charge pas. Vérifie ta connexion, et garde ensemble tous les fichiers du jeu.¦The game won't load. Check your connection, and keep all the game files together.¦El juego no carga. Revisa tu conexión y mantén juntos todos los archivos del juego.¦ゲームを読み込めません。接続を確認し、ゲームのファイルはすべて同じ場所に置いてください。¦游戏无法加载。请检查网络，并把所有游戏文件放在一起。
+@ Fin de partie
+Coup de sifflet final¦Full time¦Pitido final¦試合終了¦终场哨响
+Rejouer¦Play again¦Jugar otra vez¦もう一度¦再来一局
+Montre un bouton avec la main, ou garde les deux bras levés pour rejouer¦Point at a button with your hand, or keep both arms up to play again¦Señala un botón con la mano o mantén los dos brazos arriba para jugar otra vez¦手でボタンを指すか、両手を上げたままでもう一度¦伸手指向按钮，或保持双臂高举，即可再来一局
+Enregistrer mes gestes¦Save my moves¦Guardar mis gestos¦動きを保存¦保存我的动作
+Retour à l'accueil¦Back to home¦Volver al inicio¦ホームに戻る¦返回首页
+Niveau #, # points.¦Level #, # points.¦Nivel #, # puntos.¦レベル#、#点。¦第#关，#分。
+Nouveau record !¦New record!¦¡Nuevo récord!¦新記録！¦新纪录！
+Record : #¦Best: #¦Récord: #¦最高記録：#¦最高纪录：#
+Ballons perdus : {}.¦Balls lost: {}.¦Balones perdidos: {}.¦ボールロスト：{}。¦丢失球权：{}。
+# tacle sans geste vu¦# tackle, no move seen¦# entrada, gesto no detectado¦動きが見えず奪われた#回¦#次被铲（未识别到动作）
+# tacles sans geste vu¦# tackles, no move seen¦# entradas, gesto no detectado¦動きが見えず奪われた#回¦#次被铲（未识别到动作）
+# tacle, geste trop tard¦# tackle, move too late¦# entrada, gesto tardío¦動きが遅れて奪われた#回¦#次被铲（动作太晚）
+# tacles, geste trop tard¦# tackles, move too late¦# entradas, gesto tardío¦動きが遅れて奪われた#回¦#次被铲（动作太晚）
+# passe interceptée¦# pass intercepted¦# pase interceptado¦パスをカットされた#回¦#次传球被断
+# passes interceptées¦# passes intercepted¦# pases interceptados¦パスをカットされた#回¦#次传球被断
+# tir manqué¦# shot missed¦# tiro fallado¦シュート失敗#回¦#次射门未进
+# tirs manqués¦# shots missed¦# tiros fallados¦シュート失敗#回¦#次射门未进
+Passes : #, dont # sur un petit mouvement.¦Passes: #, including # on a small movement.¦Pases: #, de ellos # con un gesto pequeño.¦パス：#本、うち小さな動き#本。¦传球：#次，其中#次来自小动作。
+Passes : #, dont # sur un petit mouvement et # renvoyée vers le joueur libre.¦Passes: #, including # on a small movement and # redirected to the free player.¦Pases: #, de ellos # con un gesto pequeño y # redirigido al jugador libre.¦パス：#本、うち小さな動き#本、フリーの味方へ変更#本。¦传球：#次，其中#次来自小动作，#次转给了空位队友。
+Passes : #, dont # sur un petit mouvement et # renvoyées vers le joueur libre.¦Passes: #, including # on a small movement and # redirected to the free player.¦Pases: #, de ellos # con un gesto pequeño y # redirigidos al jugador libre.¦パス：#本、うち小さな動き#本、フリーの味方へ変更#本。¦传球：#次，其中#次来自小动作，#次转给了空位队友。
+@ Affichage en match
+Feinte¦Feint¦Regate¦フェイント¦假动作
+Étoiles de super tir¦Super shot stars¦Estrellas de supertiro¦必殺シュートの星¦超级射门星星
+Super¦Super¦Súper¦必殺¦超级
+tir¦shot¦tiro¦シュート¦射门
+Niveau #¦Level #¦Nivel #¦レベル#¦第#关
+contre {}¦vs {}¦contra {}¦対 {}¦对阵 {}
+contre {}, sous la pluie¦vs {}, in the rain¦contra {}, bajo la lluvia¦雨の{}戦¦雨中对阵 {}
+à la suite¦Streak¦Racha¦連続¦连续
+# passes¦# passes¦# pases¦パス#本¦#次传球
+Glisse vers un coéquipier¦Swipe towards a teammate¦Desliza hacia un compañero¦味方のほうへスワイプ¦向队友方向滑动
+Passe !¦Pass!¦¡Pasa!¦パス！¦传球！
+Laisse venir le défenseur¦Let the defender come to you¦Deja que venga el defensa¦相手を引きつけろ¦等防守队员靠近
+Glisse vers le bas : saute !¦Swipe down: jump!¦Desliza abajo: ¡salta!¦下にスワイプでジャンプ！¦下滑：跳！
+Saute !¦Jump!¦¡Salta!¦ジャンプ！¦跳！
+Tacle glissé ! Prépare-toi à sauter¦Slide tackle! Get ready to jump¦¡Entrada por el suelo! Prepárate para saltar¦スライディングだ！ジャンプの準備¦滑铲！准备起跳
+Glisse vers le haut : lob !¦Swipe up: lob!¦Desliza arriba: ¡globo!¦上にスワイプでロブ！¦上滑：挑传！
+Lobe la défense !¦Lob the defence!¦¡Globo sobre la defensa!¦守備の頭上を越せ！¦挑过防线！
+Voisins marqués : lobe vers un coéquipier plus loin¦Nearest players marked: lob to a teammate further away¦Los de al lado están marcados: globo a un compañero más lejano¦となりはマークされてる！遠くの味方へロブ¦身边队友被盯防：挑传给更远的队友
+Croix rouge : ce coéquipier est marqué¦Red cross: this teammate is marked¦Cruz roja: ese compañero está marcado¦赤い×印の味方はマークされている¦红叉：这名队友被盯防
+Glisse vers le haut : super tir¦Swipe up: super shot¦Desliza arriba: supertiro¦上にスワイプで必殺シュート¦上滑：超级射门
+Super tir¦Super shot¦Supertiro¦必殺シュート¦超级射门
+Touche : la hauteur¦Tap: height¦Toca: la altura¦タップで高さを決める¦点按：高度
+La hauteur¦Height¦La altura¦高さ¦高度
+Touche : le côté¦Tap: side¦Toca: el lado¦タップで左右を決める¦点按：方向
+Le côté¦Side¦El lado¦左右¦方向
+Glisse sur le côté pour te décaler¦Swipe sideways to shift¦Desliza a un lado para moverte¦横スワイプで位置をずらす¦左右滑动调整站位
+pour te décaler¦to shift sideways¦para moverte¦で位置をずらす¦调整站位
+Passe du pied vers un coéquipier !¦Pass to a teammate with your foot!¦¡Pasa con el pie a un compañero!¦足で味方へパス！¦用脚传给队友！
+Tends le bras vers un coéquipier !¦Reach your arm towards a teammate!¦¡Extiende el brazo hacia un compañero!¦味方のほうへ腕を伸ばせ！¦向队友方向伸手！
+Tacle glissé ! Prépare-toi¦Slide tackle! Get ready¦¡Entrada por el suelo! Prepárate¦スライディングだ！かまえて¦滑铲！准备好
+Saute, ou passe !¦Jump, or pass!¦¡Salta o pasa!¦ジャンプかパス！¦跳起或传球！
+Marqués ! Prépare un lob¦Marked! Get a lob ready¦¡Marcados! Prepara un globo¦マークされてる！ロブの準備¦都被盯住了！准备挑传
+Lève les deux bras !¦Raise both arms!¦¡Levanta los dos brazos!¦両手を上げて！¦举起双臂！
+Maintenant, le pied !¦Now, the foot!¦¡Ahora, el pie!¦今だ、足で！¦现在，出脚！
+Lève un bras + pied !¦Arm up + foot!¦¡Brazo arriba + pie!¦片手を上げて、足も！¦举起手臂＋出脚！
+Frappe !¦Shoot!¦¡Dispara!¦シュート！¦射门！
+Frappe vers un côté du but, loin du gardien¦Shoot to one side, away from the keeper¦Dispara a un lado, lejos del portero¦キーパーから遠いサイドをねらえ¦射向球门一侧，避开门将
+Lève un bras : le ballon part de ce côté¦Raise an arm: the ball goes that way¦Levanta un brazo: el balón va hacia ese lado¦片手を上げると、そちらへボールが飛ぶ¦举起一只手臂：球就飞向那一侧
+Vise un côté du but, prends ton temps¦Aim for one side, take your time¦Apunta a un lado, sin prisa¦左右どちらかをねらって、落ち着いて¦瞄准球门一侧，不用着急
+les deux bras levés¦both arms up¦los dos brazos arriba¦両手を上げる¦双臂高举
+les bras en croix¦arms out wide¦los brazos en cruz¦両腕を横に広げる¦双臂平举
+un bras vers le ciel¦one arm to the sky¦un brazo hacia el cielo¦片手を空へ¦单臂指天
+@ Messages en match
+Étoile !¦Star!¦¡Estrella!¦星ゲット！¦获得星星！
+Super tir au maximum¦Super shot maxed out¦Supertiro al máximo¦必殺シュートMAX¦超级射门已蓄满
+Parfait !¦Perfect!¦¡Perfecto!¦完璧！¦完美！
+Bien¦Good¦Bien¦いいね¦不错
+score ×#¦score ×#¦puntos ×#¦スコア×#¦得分×#
+Olé !¦Olé!¦¡Olé!¦オーレ！¦漂亮！
+# de suite¦# in a row¦# seguidos¦#連続¦连续#次
+Touche !¦Out!¦¡Saque de banda!¦ラインの外！¦出界！
+personne de ce côté¦nobody on that side¦no hay nadie en ese lado¦そっちには誰もいない¦那边没有人
+Intercepté !¦Intercepted!¦¡Interceptado!¦カットされた！¦被断球！
+Personne {}¦Nobody {}¦Nadie {}¦{}には誰もいない¦{}没有人
+Marqué {} !¦Marked {}!¦¡Marcado {}!¦{}はマークされてる！¦{}被盯住！
+le ballon part {}¦the ball goes {}¦el balón va {}¦ボールは{}へ¦球传向{}
+Une-deux¦One-two¦Pared¦ワンツー¦二过一
+Une-deux !¦One-two!¦¡Pared!¦ワンツー！¦二过一！
+Trop tôt¦Too early¦Demasiado pronto¦早すぎる¦太早了
+attends le défenseur¦wait for the defender¦espera al defensa¦相手を引きつけて¦等防守队员过来
+attends le tacle¦wait for the tackle¦espera la entrada¦タックルを待って¦等对方铲球
+Marqué !¦Marked!¦¡Marcado!¦マークされてる！¦被盯住了！
+personne au loin¦nobody further out¦nadie más lejos¦遠くに味方がいない¦远处没有队友
+Lob parfait !¦Perfect lob!¦¡Globo perfecto!¦完璧なロブ！¦完美挑传！
+Lob !¦Lob!¦¡Globo!¦ロブ！¦挑传！
+Pas encore¦Not yet¦Todavía no¦まだだ¦还不行
+fais une passe¦make a pass¦haz un pase¦まずパスを¦先传一脚球
+Saut parfait !¦Perfect jump!¦¡Salto perfecto!¦完璧なジャンプ！¦完美起跳！
+Saut !¦Nice jump!¦¡Salto!¦かわした！¦跳过去了！
+Il glisse !¦He's sliding in!¦¡Va al suelo!¦スライディングが来る！¦滑铲来了！
+saute, ou passe le ballon¦jump, or pass the ball¦salta o pasa el balón¦ジャンプかパスで¦跳起或传球
+Feinte parfaite !¦Perfect feint!¦¡Regate perfecto!¦完璧なフェイント！¦完美假动作！
+Feinte !¦Feint!¦¡Regate!¦フェイント！¦假动作！
+Roulette !¦Spin!¦¡Ruleta!¦ルーレット！¦马赛回旋！
+Feinte pas prête¦Feint not ready¦Regate no disponible¦フェイントはまだ¦假动作还没准备好
+Taclé !¦Tackled!¦¡Te la quitan!¦奪われた！¦被抢断！
+# vie¦# life¦# vida¦残りライフ#¦剩#条命
+# vies¦# lives¦# vidas¦残りライフ#¦剩#条命
+Face au but !¦Through on goal!¦¡De cara a puerta!¦ゴール前だ！¦射门机会！
+Vise la cible pour regagner une vie¦Hit the target to win back a life¦Acierta en la diana para recuperar una vida¦的を狙えばライフが1つ回復¦射中靶子可恢复一条命
+Cible : une vie, mais sans super tir¦Target: one life, but not with a super shot¦Diana: una vida, pero sin supertiro¦的：ライフ回復（必殺シュートは対象外）¦靶子：恢复一条命，超级射门无效
+Dans la cible !¦Bullseye!¦¡En la diana!¦的に命中！¦正中靶心！
+une vie regagnée¦one life back¦una vida recuperada¦ライフ回復¦恢复一条命
+une vie regagnée, score ×#¦one life back, score ×#¦una vida recuperada, puntos ×#¦ライフ回復、スコア×#¦恢复一条命，得分×#
+Trop loin¦Too far¦Demasiado lejos¦遠すぎる¦太远了
+Lucarne !¦Top corner!¦¡Por la escuadra!¦上隅にズドン！¦打入死角！
+But !¦Goal!¦¡Gol!¦ゴール！¦进球了！
+Boulet de canon !¦Cannonball!¦¡Cañonazo!¦弾丸シュート！¦炮弹般的射门！
+le filet a craqué¦it tore through the net¦la red se ha roto¦ゴールネットが破れた¦球网被射穿了
+Arrêt !¦Saved!¦¡Parada!¦止められた！¦被扑出！
+Contré !¦Blocked!¦¡Bloqueado!¦ブロックされた！¦被封堵！
+Poteau !¦Off the post!¦¡Al palo!¦ポスト！¦中柱！
+Barre !¦Off the bar!¦¡Al larguero!¦クロスバー！¦中横梁！
+À côté !¦Wide!¦¡Fuera!¦枠の外！¦打偏了！
+Au-dessus !¦Over the bar!¦¡Por encima!¦枠の上！¦打高了！
+Trop tard !¦Too late!¦¡Demasiado tarde!¦遅かった！¦太迟了！
+Plus fort !¦Harder!¦¡Más fuerte!¦もっと強く！¦再用力点！
+lève bien le pied¦lift your foot high¦levanta bien el pie¦足をしっかり上げて¦把脚抬高
+Et le pied ?¦And the foot?¦¿Y el pie?¦足は？¦脚呢？
+sors-le bien pour lober¦stick it well out to lob¦sácalo bien para el globo¦大きく出せばロブになる¦脚伸远点才能挑传
+Lève un bras !¦Raise an arm!¦¡Levanta un brazo!¦片手を上げて！¦举起手臂！
+voisins marqués¦nearest players marked¦los de al lado, marcados¦となりはマークされてる¦身边队友被盯防
+Tête hors cadre¦Head out of frame¦Cabeza fuera de plano¦頭が画面の外¦头部出画了
+recule un peu¦step back a little¦retrocede un poco¦少し下がって¦往后退一点
+Pieds hors cadre¦Feet out of frame¦Pies fuera de plano¦足が画面の外¦双脚出画了
+tu joues avec les bras¦you're playing with your arms¦juegas con los brazos¦腕でプレー中¦现在用手臂操作
+Pieds visibles¦Feet in view¦Pies visibles¦足が見えた¦能看到双脚了
+tu joues au pied¦you're playing with your feet¦juegas con los pies¦足でプレー中¦现在用脚操作
+{} ×#¦{} ×#¦{} ×#¦{} ×#¦{} ×#
+@ Côtés et hauteurs
+à gauche¦to the left¦a la izquierda¦左¦左侧
+à droite¦to the right¦a la derecha¦右¦右侧
+au milieu¦down the middle¦al centro¦真ん中¦中间
+en haut¦high¦arriba¦高め¦高球
+à mi-hauteur¦mid-height¦a media altura¦中くらいの高さ¦半高球
+à ras de terre¦low¦a ras de suelo¦低め¦贴地球
+@ Tirs et équipes
+Tir¦Shot¦Tiro¦シュート¦射门
+Feuille morte¦Falling Leaf¦Hoja seca¦枯れ葉シュート¦落叶球
+La comète¦The Comet¦El cometa¦彗星シュート¦彗星射门
+Tornade jumelle¦Double Whirlwind¦Torbellino doble¦ふたご竜巻¦双生旋风
+Les Roseaux¦The Reeds¦Los Juncos¦葦原FC¦芦苇队
+Granit FC¦Granite FC¦Granito FC¦グラニットFC¦花岗岩FC
+Les Faucons¦The Falcons¦Los Halcones¦ファルコンズ¦猎鹰队
+AS Tempête¦AS Storm¦AS Tempestad¦ASテンペスト¦AS风暴
+Loups Noirs¦Black Wolves¦Lobos Negros¦ブラックウルブス¦黑狼队
+Union du Volcan¦Volcano United¦Unión Volcán¦ボルケーノユナイテッド¦火山联队
+Les Scorpions¦The Scorpions¦Los Escorpiones¦スコーピオンズ¦蝎子队
+Étoile Boréale¦Northern Star¦Estrella Boreal¦ノーザンスター¦北方之星
+@ Panneaux du stade
+UNE-DEUX¦ONE-TWO¦LA PARED¦ワンツー¦二过一
+TIKI-TAKA¦TIKI-TAKA¦TIKI-TAKA¦ティキタカ¦短传渗透
+LA LUCARNE¦TOP CORNER¦LA ESCUADRA¦ゴール上隅¦死角
+PETIT PONT¦NUTMEG¦EL CAÑO¦股抜き¦穿裆
+GRAND PONT¦KNOCK & RUN¦AUTOPASE¦裏街道¦人球分过
+COUP FRANC¦FREE KICK¦GOLPE FRANCO¦フリーキック¦任意球
+HORS-JEU¦OFFSIDE¦FUERA DE JUEGO¦オフサイド¦越位
+MI-TEMPS¦HALF-TIME¦DESCANSO¦ハーフタイム¦中场休息
+PLEINE AXE¦THROUGH THE MIDDLE¦POR EL CENTRO¦中央突破¦中路突破
+CONTRE-PIED¦WRONG-FOOTED¦A CONTRAPIÉ¦逆を突け¦声东击西
+LE VIRAGE¦HOME END¦EL FONDO¦ゴール裏¦主队看台
+ALLEZ FOUFOOT !¦GO FOUFOOT!¦¡VAMOS FOUFOOT!¦行け！FOUFOOT！¦FOUFOOT加油！
+PASSE ET VA¦PASS AND MOVE¦TOCA Y CORRE¦パス＆ゴー¦传跑配合
+ONZE ÉTOILES¦ELEVEN STARS¦ONCE ESTRELLAS¦十一の星¦十一颗星
+TOUS DERRIÈRE¦ALL BEHIND YOU¦TODOS CONTIGO¦心はひとつ¦众志成城
+@ Cas particuliers
+Personne à gauche¦Nobody on the left¦Nadie a la izquierda¦左には誰もいない¦左侧没有人
+Personne à droite¦Nobody on the right¦Nadie a la derecha¦右には誰もいない¦右侧没有人
+Marqué à gauche !¦Marked on the left!¦¡Marcado a la izquierda!¦左はマークされてる！¦左侧被盯住！
+Marqué à droite !¦Marked on the right!¦¡Marcado a la derecha!¦右はマークされてる！¦右侧被盯住！
+Terrain de jeu¦Playing field¦Campo de juego¦ゲーム画面¦比赛场地

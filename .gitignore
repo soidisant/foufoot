@@ -1,0 +1,32 @@
+# Include your project-specific ignores in this file
+# Read about how to use .gitignore: https://help.github.com/articles/ignoring-files
+# Useful .gitignore templates: https://github.com/github/gitignore
+node_modules
+dist
+.cache
+# gardé sur l'ordinateur, jamais publié
+inspiration/
+sounds/
+sauvegardes/
+essai-voix/
+.idea/
+*.iml
+.DS_Store
+index.v*.html
+__pycache__/
+
+# restes du modèle de projet de départ, sans rapport avec le jeu
+/404.html
+/LICENSE.txt
+/favicon.ico
+/icon.*
+/img/
+/css/style.css
+/js/app.js
+/js/vendor/
+/package.json
+/robots.txt
+/site.webmanifest
+/webpack.*
+/.editorconfig
+/.gitattributes

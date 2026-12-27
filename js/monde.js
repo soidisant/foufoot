@@ -246,10 +246,27 @@ const GOAL={ w:3.66,h:2.44,d:1.7 };
   const b=inked(new THREE.Mesh(bar(GOAL.w*2+.15).rotateZ(PI/2),white)); b.position.y=GOAL.h; b.castShadow=true; goalG.add(b); goalG.traverse(o=>o.frustumCulled=false); }
 const netTex=canvasTex(64,64,(c)=>{ c.clearRect(0,0,64,64); c.strokeStyle='#ffffff'; c.lineWidth=4.5; c.beginPath(); for(const o of [-64,0,64]){ c.moveTo(o,0); c.lineTo(o+64,64); c.moveTo(o+64,0); c.lineTo(o,64); } c.stroke(); }); netTex.wrapS=netTex.wrapT=THREE.RepeatWrapping; netTex.generateMipmaps=true;
 const netMat=(u,v,op=.55)=>{ const t=netTex.clone(); t.repeat.set(u,v); t.needsUpdate=true; return flat(0xd3dade,{map:t,transparent:true,opacity:op,side:THREE.DoubleSide,depthWrite:false}); };
-const netBack=new THREE.Mesh(new THREE.PlaneGeometry(GOAL.w*2,GOAL.h,26,10),netMat(30,10)); netBack.position.set(0,GOAL.h/2,-GOAL.d); goalG.add(netBack);
-const netRest=netBack.geometry.attributes.position.array.slice();
-{ const top=new THREE.Mesh(new THREE.PlaneGeometry(GOAL.w*2,GOAL.d,8,2).rotateX(-PI/2),netMat(30,7,.26)); top.position.set(0,GOAL.h,-GOAL.d/2); goalG.add(top);
-  for(const s of [-1,1]){ const m=new THREE.Mesh(new THREE.PlaneGeometry(GOAL.d,GOAL.h,2,2).rotateY(PI/2),netMat(7,10,.42)); m.position.set(s*GOAL.w,GOAL.h/2,-GOAL.d/2); goalG.add(m); } goalG.traverse(o=>o.frustumCulled=false); }
+const netBack=new THREE.Mesh(new THREE.PlaneGeometry(GOAL.w*2,GOAL.h,44,16),netMat(30,10)); netBack.position.set(0,GOAL.h/2,-GOAL.d); goalG.add(netBack);
+/* Le fond du filet est un vrai tissu : des nœuds reliés par des fils qui résistent quand on tire dessus. Le ballon le pousse, l'onde court jusqu'aux poteaux, puis il retombe.
+   Un tir en force, ou la Tornade jumelle, casse les fils autour du ballon, qui passe à travers. */
+const FIL={ nx:44, ny:16, pas:1/120, tours:4, raide:.5, mou:.985, g:7, frein:.988, touche:.3, entre:.1, tient:.3, craque:.075 };
+const filet=(()=>{ const N=netBack.geometry.attributes.position, I=netBack.geometry.index, P=N.array, repos=P.slice(), avant=P.slice(), faces=I.array.slice(), {nx,ny}=FIL, w=nx+1, libre=new Float32Array(w*(ny+1)), A=[],B=[],L=[],vif=[],bord=[]; // vif : le fil tient encore ; bord : les mailles qu'il borde
+  for(let y=0;y<=ny;y++) for(let x=0;x<=nx;x++){ const i=y*w+x; libre[i]=y===0||x===0||x===nx?0:y===ny?.25:1; if(x<nx){ A.push(i); B.push(i+1); L.push(GOAL.w*2/nx*FIL.mou); bord.push([y?(y-1)*nx+x:-1,y<ny?y*nx+x:-1]); } if(y<ny){ A.push(i); B.push(i+w); L.push(GOAL.h/ny*FIL.mou); bord.push([x?y*nx+x-1:-1,x<nx?y*nx+x:-1]); } }
+  const f={ b:null, k:0, reste:0, trou:false, fort:false, creux:1.15, bouge:false };
+  f.pose=()=>{ P.set(repos); avant.set(repos); I.array.set(faces); I.needsUpdate=N.needsUpdate=true; vif.length=0; for(let i=0;i<A.length;i++) vif.push(1); f.b=null; f.trou=f.bouge=false; for(const m of coteFilet) m.position.copy(m.userData.p); };
+  f.frappe=(x,y,creux,fort)=>{ f.pose(); Object.assign(f,{ b:{x,y:y-GOAL.h/2,z:.16,vx:0,vy:0,vz:0}, k:0, reste:0, fort, creux, bouge:true }); };
+  const dechire=()=>{ const b=f.b, bras=[0,1,2,3,4,5].map(i=>[i*1.047+art()*.7,.55+art()*.5]); f.trou=true; const parti=new Set; for(let y=0;y<ny;y++) for(let x=0;x<nx;x++){ const dx=(x+.5)/nx*GOAL.w*2-GOAL.w-b.x, dy=GOAL.h/2-(y+.5)/ny*GOAL.h-b.y, r=hypot(dx,dy), a=Math.atan2(dy,dx); if(r<.36+art()*.12||bras.some(([t,l])=>r<l&&abs(sin(a-t))*r<.09&&cos(a-t)>0)){ const c=y*nx+x; parti.add(c); for(let k=0;k<6;k++) I.array[c*6+k]=0; } }
+    I.needsUpdate=true; for(let i=0;i<A.length;i++) if(bord[i].every(c=>c<0||parti.has(c))) vif[i]=0; for(let i=0,j=0;i<libre.length;i++,j+=3){ const r=hypot(P[j]-b.x,P[j+1]-b.y); if(libre[i]&&r<1.1) avant[j+2]=P[j+2]+.05*(1.1-r); } /* les bords du trou claquent vers l'extérieur */ b.vz=-9; b.vy=1.1; b.vx=b.x*.25; puff(b.x,b.y+GOAL.h/2,S.goalZ-GOAL.d+b.z,14,{s:.05,k:2,c:0xf4f6f8,v:3.4,up:1.2,l:.9}); S.shake=max(S.shake,.6); };
+  const pas=h=>{ const b=f.b, R=CFG.ball; f.k+=h; const k=f.k;
+    if(!f.trou&&k<FIL.tient){ b.z=.16-f.creux*ease(min(1,k/FIL.entre)); if(f.fort&&k>FIL.craque) dechire(); if(k>FIL.entre){ b.y-=(k-FIL.entre)*h*2.2; } if(k+h>=FIL.tient) b.vz=2.4; }
+    else { b.vy-=9.8*h; b.x+=b.vx*h; b.y+=b.vy*h; b.z+=b.vz*h; b.vz*=1-(f.trou?.25:1.1)*h; const sol=R-GOAL.h/2; if(b.y<sol){ b.y=sol; b.vy*=-.42; b.vx*=.8; b.vz*=.86; } if(f.trou&&b.z<-6.2){ b.z=-6.2; b.vz*=-.25; } }
+    const G=FIL.g*h*h; for(let i=0,j=0;i<libre.length;i++,j+=3){ const m=libre[i]; if(!m) continue; for(let q=0;q<3;q++){ const v=(P[j+q]-avant[j+q])*FIL.frein; avant[j+q]=P[j+q]; P[j+q]+=v*(m<1?.6:1); } P[j+1]-=G*(m<1?0:1); if(m<1) for(let q=0;q<3;q++) P[j+q]+=(repos[j+q]-P[j+q])*.12; }
+    for(let n=0;n<FIL.tours;n++){ for(let i=0;i<A.length;i++){ if(!vif[i]) continue; const a=A[i]*3, c=B[i]*3, x=P[c]-P[a], y=P[c+1]-P[a+1], z=P[c+2]-P[a+2], d=sqrt(x*x+y*y+z*z); if(d<=L[i]) continue; const u=libre[A[i]], v=libre[B[i]], s=u+v; if(!s) continue; const e=(d-L[i])/d*FIL.raide/s; P[a]+=x*e*u; P[a+1]+=y*e*u; P[a+2]+=z*e*u; P[c]-=x*e*v; P[c+1]-=y*e*v; P[c+2]-=z*e*v; }
+      if(!f.trou&&b.z<.1) for(let i=0,j=0;i<libre.length;i++,j+=3){ if(!libre[i]) continue; const d=hypot(P[j]-b.x,P[j+1]-b.y); if(d<FIL.touche){ const z=b.z-R*sqrt(max(0,1-(d/FIL.touche)**2)); if(P[j+2]>z) P[j+2]=z; } } } };
+  f.tick=dt=>{ if(!f.b) return; f.reste=min(.1,f.reste+dt); while(f.reste>=FIL.pas){ pas(FIL.pas); f.reste-=FIL.pas; } const a=.11*exp(-f.k*2.6)*sin(f.k*19); coteFilet.forEach((m,i)=>{ m.position.copy(m.userData.p); if(i) m.position.x+=a*.6; else m.position.y+=a*.5; }); };
+  f.montre=()=>{ N.needsUpdate=true; }; return f; })();
+const coteFilet=[]; { const top=new THREE.Mesh(new THREE.PlaneGeometry(GOAL.w*2,GOAL.d,8,2).rotateX(-PI/2),netMat(30,7,.26)); top.position.set(0,GOAL.h,-GOAL.d/2); goalG.add(top); coteFilet.push(top);
+  for(const s of [-1,1]){ const m=new THREE.Mesh(new THREE.PlaneGeometry(GOAL.d,GOAL.h,2,2).rotateY(PI/2),netMat(7,10,.42)); m.position.set(s*GOAL.w,GOAL.h/2,-GOAL.d/2); goalG.add(m); coteFilet.push(m); } for(const m of coteFilet) m.userData.p=m.position.clone(); filet.pose(); goalG.traverse(o=>o.frustumCulled=false); }
 
 /* ============ 7. Ballon, traînées, flammes, poussière ============ */
 const ballTex=canvasTex(512,256,(c,w,h)=>{ // icosaèdre tronqué calculé pixel par pixel
