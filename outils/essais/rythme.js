@@ -1,0 +1,6 @@
+(()=>{ // combien de super tirs par niveau, pour un joueur moyen qui ne calcule rien et pour un joueur qui nourrit une jauge. RY={taille,oubli,malin,sig,n}
+const g=__game,S=g.S,d=g.debug,O=window.RY||{},out=[]; d.manual(true); Object.assign(g.JAUGE,{taille:O.taille??g.JAUGE.taille,oubli:O.oubli??g.JAUGE.oubli}); const T0=performance.now(); let niv=0,sup=0,prets=0,perte=0,pas=0; const ecarts=[];
+for(let k=0;k<(O.n||6);k++){ g.setSeed(100+k); g.joueurs.forEach(j=>j.jauge=0); S.stat={}; S.lives=3; S.score=0; S.combo=0; S.learn={feint:1,mark:1,saut:9,sup:1,shot:1,dec:1}; S.tut=9; S.sig=O.sig??.09; S.malin=O.malin||0; d.level(1); d.bot('human'); let der=1, vu=0, l0=1, n=0;
+ while(S.level<=12&&n++<150000&&performance.now()-T0<50000){ g.sim(1); if(S.lives<3) { perte+=3-S.lives; S.lives=3; } if((S.stat.supers||0)>vu){ vu=S.stat.supers; ecarts.push(S.level-der); der=S.level; } if(S.phase==='over') break; }
+ niv+=S.level-1; sup+=S.stat.supers||0; prets+=S.stat.pretes||0; } d.bot(null);
+return `taille ${g.JAUGE.taille} oubli ${g.JAUGE.oubli} ${O.malin?'malin':'moyen'} erreur ${O.sig??.09} : ${niv} niveaux, ${sup} super tirs (un tous les ${(niv/sup).toFixed(1)}), ${prets} jauges pleines, ${perte} ballons perdus, écarts ${ecarts.join(' ')}`; })()

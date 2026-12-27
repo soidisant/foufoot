@@ -23,7 +23,7 @@ const labSay=(s,k='')=>{ $('labr').textContent=s; $('labr').dataset.k=k; };
 
 function labOff(){ if(!S.lab) return; S.lab=null; cible.visible=false; $('atelier').hidden=true; document.body.classList.remove('atelier'); }
 function labStart(mode){ if(!body.live) return; body.on=true; document.body.classList.add('cam','atelier'); body.seen=performance.now(); if(camd.open) camd.close(); tidy();
-  Object.assign(S,{demo:false,bodyGame:true,level:1,R:rulesFor(1),lives:3,score:0,combo:0,pts:0,stars:0,why:{},passes:{},left:0,total:0,done:0,tut:9,learn:{out:1,sup:1,shot:1,mark:1,pass:1,dec:1}}); applyTheme(0);
+  Object.assign(S,{demo:false,bodyGame:true,level:1,R:rulesFor(1),lives:3,score:0,combo:0,why:{},passes:{},left:0,total:0,done:0,tut:9,learn:{out:1,sup:1,shot:1,mark:1,pass:1,dec:1}}); videJauges(); applyTheme(0);
   clearTimeout(titleT); for(const i of ['title','over','hud']) $(i).hidden=true; $('atelier').hidden=false; $('labe').hidden=true; view.focus({preventScroll:true});
   S.lab={ mode, pl:recule(), i:-1, res:[], ok:0, quiet:0, wait:0, pk:null, rep:null, got:null, tb:0, up:0 }; document.body.classList.add('atelier'); note('atelier',{mode}); labScene(); $('labt').textContent=SERIES[mode].nom; $('labq').textContent='Recule de deux ou trois mètres'; put('labplace','',()=>labSay('Je dois voir tes pieds')); }
 // même terrain, même caméra et mêmes règles qu'en match, mais sans gardien, sans défenseur et sans chrono

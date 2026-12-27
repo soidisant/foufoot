@@ -21,7 +21,6 @@ const levelRules = L => ({
   aimY:    Math.max(.95, 1.5-.05*(L-1)),
   duel:    Math.max(2.7, 4.3-.16*(L-1)),
   wall:    L<3 ? 0 : L<9 ? 1 : 2,
-  star:    7+Math.floor((L-1)*1.2),
   // tacles glissés lancés de loin : fréquence, instant du départ, vitesse ; la pluie les rend plus fréquents, plus longs et plus rapides
   ...glisse(L, 1, 0),
 });

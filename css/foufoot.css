@@ -20,8 +20,13 @@ canvas#view{position:fixed;inset:0;width:100%;height:100%;display:block;outline:
 #tally{text-align:right;font:400 clamp(17px,2.6vw,28px)/1.1 var(--big)}#lives{display:flex;justify-content:flex-end;gap:4px;margin-top:4px}
 #lives svg{width:19px;height:19px}#lives .off{opacity:.28}
 #power{position:absolute;right:calc(var(--side) + 56px);bottom:calc(var(--bot) - 4px);display:flex;align-items:center;gap:4px}
-#power svg{width:clamp(38px,5vw,54px);height:clamp(38px,5vw,54px);overflow:visible;transition:transform .25s cubic-bezier(.2,1.8,.4,1)}
-#power svg.on{transform:scale(1.14) rotate(-6deg)}
+/* jauges : un portrait par joueur, dans l'ordre du terrain ; l'anneau doré se remplit, l'étoile dit « prêt » */
+.jg{--k:0;position:relative;display:block;flex:none;width:var(--jg);height:var(--jg);border-radius:50%;padding:calc(var(--jg)*.1);background:conic-gradient(#f0bf3a calc(var(--k)*1turn),#14204acc 0);transition:transform .25s cubic-bezier(.2,1.8,.4,1)}
+#power{--jg:clamp(38px,4.2vw,58px)}
+.jg img{display:block;width:100%;height:100%;border-radius:50%;background:#7fb0c8;object-fit:cover}
+.jg svg{position:absolute;right:-14%;top:-16%;width:52%;height:52%;transform:scale(0);transition:transform .3s cubic-bezier(.2,1.8,.4,1)}
+.jg.on svg{transform:none}.jg.on img{background:#f0bf3a}
+.jg.moi{transform:translateY(-14%) scale(1.22);margin:0 5px}
 #feint{position:absolute;left:var(--side);bottom:var(--bot);display:flex;align-items:center;gap:8px}
 #feint i{--c:var(--sun);width:34px;height:34px;border-radius:50%;border:4px solid var(--navy);background:conic-gradient(var(--c) var(--p,100%),#1a2446cc 0)}#feint.wait i{--c:#fff}#feint.wait{opacity:.75}
 #chain{position:absolute;left:var(--side);bottom:calc(var(--bot) + 56px);font:400 clamp(20px,3.2vw,34px)/1 var(--big);transform-origin:0 100%}

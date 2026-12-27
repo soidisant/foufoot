@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#1f5f8c">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=M+PLUS+Rounded+1c:wght@800&display=swap">
-<link rel="stylesheet" href="css/foufoot.css?v=acb7b4ed">
+<link rel="stylesheet" href="css/foufoot.css?v=6117a250">
 <script>
 // La langue : ?lang=… dans l'adresse, sinon le dernier choix, sinon celle du navigateur, sinon l'anglais. Seul son tableau de textes est chargé.
 const LANGS={fr:'Français',en:'English',es:'Español',ja:'日本語',zh:'简体中文'}, LANG=(()=>{ let c; try{ c=localStorage.getItem('foufoot.langue'); }catch{} for(const l of [new URLSearchParams(location.search).get('lang'),c,...(navigator.languages||[navigator.language])]){ const k=String(l||'').toLowerCase().split('-')[0]; if(LANGS[k]) return k; } return 'en'; })();
@@ -37,7 +37,7 @@ if(LANG==='zh') document.write('<link rel="stylesheet" href="https://fonts.googl
   <div id="hint"></div>
   <div id="chain" class="ink"></div>
   <div id="feint" class="ink"><i></i>Feinte</div>
-  <div id="power" aria-label="Étoiles de super tir"></div>
+  <div id="power" role="img" aria-label="Jauges de super tir"></div>
   <div id="poseb" hidden></div>
 </div>
 <div id="card" class="layer"><span class="band"><canvas id="cardc" width="1200" height="260" aria-hidden="true"></canvas></span><div class="ink"></div></div>
@@ -164,17 +164,18 @@ if(LANG==='zh') document.write('<link rel="stylesheet" href="https://fonts.googl
 <!-- la langue passe avant le moteur : la page s'affiche traduite sans attendre son téléchargement -->
 <script defer src="js/langue.js?v=b46a4419"></script>
 <script type="module">import * as THREE from 'three'; window.THREE=THREE;</script>
-<script defer src="js/personnages.js?v=d9a50cb3"></script>
+<script defer src="js/personnages.js?v=80ad0c4f"></script>
 <script defer src="js/monde.js?v=bf553b3d"></script>
 <script defer src="js/son.js?v=a6f392d4"></script>
-<script defer src="js/effectif.js?v=c83c437e"></script>
-<script defer src="js/frappes.js?v=328d61a4"></script>
-<script defer src="js/jeu.js?v=247f0880"></script>
-<script defer src="js/ecran.js?v=b43c8939"></script>
+<script defer src="js/effectif.js?v=4922390f"></script>
+<script defer src="js/frappes.js?v=14c80948"></script>
+<script defer src="js/jeu.js?v=f23f44e4"></script>
+<script defer src="js/ecran.js?v=7823d876"></script>
+<script defer src="js/jauges.js?v=7399bffa"></script>
 <script defer src="js/disques.js?v=ce23b037"></script>
-<script defer src="js/camera.js?v=fb0bd3fe"></script>
+<script defer src="js/camera.js?v=9805e103"></script>
 <script defer src="js/lecon.js?v=f8c48b8a"></script>
-<script defer src="js/atelier.js?v=f88e02ee"></script>
-<script defer src="js/boucle.js?v=a7c77eb2"></script>
+<script defer src="js/atelier.js?v=303adcc0"></script>
+<script defer src="js/boucle.js?v=8f60f494"></script>
 </body>
 </html>

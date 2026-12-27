@@ -5,18 +5,21 @@ function pop(t,sub,col){ if(S.demo) return; const e=$('pop'); e.textContent=t; i
 function card(t,r,eau){ const e=$('card'), d=e.querySelector('div'), p=rivalPal(r,RIVALS.indexOf(r)), k=$('cardc'); e.style.setProperty('--a',r.a); e.style.setProperty('--b',r.b); drawCut(k.getContext('2d'),k.width,k.height,{skin:p[0],hair:p[6],num:3+RIVALS.indexOf(r),idx:RIVALS.indexOf(r),iris:r.a,mean:true}); d.textContent=t; const s=document.createElement('small'); s.textContent=`contre ${r.n}`+(eau?', sous la pluie':''); d.append(s); e.classList.remove('go'); void e.offsetWidth; e.classList.add('go'); }
 function cutin(n){ const e=$('cut'), d=me().d, hex=v=>'#'+v.toString(16).padStart(6,'0'); e.style.setProperty('--skin','#'+peau(d.skin).getHexString()); e.style.setProperty('--hair',hex(d.hair)); e.style.setProperty('--glow',SHOTS[n].glow); e.style.setProperty('--deep',hex(SHOTS[n].bg[1])); e.querySelector('h2').textContent=SHOTS[n].name; const k=$('cutc'); drawCut(k.getContext('2d'),k.width,k.height,d); e.classList.remove('go'); void e.offsetWidth; e.classList.add('go'); }
 const STAR='M20 2.5l5.3 11 12 1.6-8.8 8.3 2.2 12L20 29.6 9.3 35.4l2.2-12L2.7 15.1l12-1.6z', BALL='<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#fff" stroke="#1a2446" stroke-width="2.4"/><path d="M12 7.4l4.4 3.2-1.7 5.1H9.3l-1.7-5.1z" fill="#1a2446"/></svg>';
-$('power').innerHTML=[1,2,3].map(()=>`<svg viewBox="0 0 40 40" aria-hidden="true"><path d="${STAR}" fill="#1a2446cc" stroke="#1a2446" stroke-width="5" stroke-linejoin="round"/><path class="fill" d="${STAR}" fill="#e9b93c" style="clip-path:inset(100% 0 0 0)"/></svg>`).join('');
+const etoileTex=canvasTex(128,128,c=>{ c.scale(3.2,3.2); const p=new Path2D(STAR); c.lineJoin='round'; c.lineWidth=5; c.strokeStyle='#0b1230'; c.stroke(p); c.lineWidth=2.4; c.strokeStyle='#fff'; c.stroke(p); c.fillStyle='#f0bf3a'; c.fill(p); });
 $('lives').innerHTML=BALL.repeat(3);
 function buildTrack(){ $('track').innerHTML='<i></i>'.repeat(S.total)+'<svg viewBox="0 0 26 20" fill="none" stroke="#fff" stroke-width="2.6"><path d="M2 19V3h22v16"/><path d="M8 4v14M13 4v14M18 4v14M3 9h20M3 14h20" stroke-width="1" opacity=".7"/></svg>'; for(let i=0;i<S.done;i++) pip(i,1); }
 function pip(i,q){ const e=$('track').children[i]; if(e&&e.tagName==='I') e.className=q===2?'top':'ok'; }
 const shown={}; const put=(k,v,f)=>{ if(shown[k]!==v){ shown[k]=v; f(v); } };
 const key=k=>`<kbd>${k}</kbd>`;
 const twice=w=>w&&closed(w)&&!S.learn.out;
+// avant la surface : à qui donner le ballon
+function donneHint(){ if(S.stars) return ['b','Garde le ballon : super tir prêt !']; const m=mates.filter(pretM).sort((a,b)=>abs(a.i-S.carrier)-abs(b.i-S.carrier))[0]; return m?['b',`Donne le ballon à ${m.d.nom} : super tir prêt !`]:['','Choisis ton tireur']; }
 function hintText(){ const w=head(), t=touch(); if(body.on) return bodyHint(w); if(S.phase==='attack'&&w&&S.ball.mode==='feet'){ const close=w.ttc<S.R.perfect+.1;
     if(S.tut<2) return close?['b',t?'Glisse vers un coéquipier':`${key('←')} ${key('→')} Passe !`]:['','Laisse venir le défenseur'];
     if(w.parti&&S.learn.saut<4&&(S.learn.sauts||0)<3) return w.ttc<=S.R.good?['b',t?'Glisse vers le bas : saute !':`${key('↓')} Saute !`]:['b','Tacle glissé ! Prépare-toi à sauter'];
     if(twice(w)) return close?['b',t?'Glisse vers le haut : lob !':`${key('↑')} Lobe la défense !`]:['','Voisins marqués : lobe vers un coéquipier plus loin'];
     if(w.marks.size&&!S.learn.mark) return ['','Croix rouge : ce coéquipier est marqué']; }
+  if(S.phase==='box'&&!S.duel&&S.ball.mode==='feet') return donneHint();
   if(S.phase==='box'&&S.duel){ if(S.stars&&!S.learn.sup) return ['b',t?'Glisse vers le haut : super tir':`${key('↑')} Super tir`]; if(!S.learn.shot) return ['b',S.duel.step?(t?'Touche : la hauteur':`${key('Espace')} La hauteur`):(t?'Touche : le côté':`${key('Espace')} Le côté`)]; if(S.R.wall&&!S.learn.dec) return ['',t?'Glisse sur le côté pour te décaler':`${key('←')} ${key('→')} pour te décaler`]; }
   return null; }
 function bodyHint(w){ if(S.phase==='attack'&&w&&S.ball.mode==='feet'){ const close=w.ttc<S.R.perfect+.1;
@@ -24,13 +27,14 @@ function bodyHint(w){ if(S.phase==='attack'&&w&&S.ball.mode==='feet'){ const clo
     if(w.parti) return ['b',w.ttc>S.R.good?'Tacle glissé ! Prépare-toi':closed(w)?'Saute !':'Saute, ou passe !'];
     if(closed(w)) return ['b',w.ttc>S.R.good?'Marqués ! Prépare un lob':!body.feet?'Lève les deux bras !':body.g.t-(body.g.upAt??-9)<.4?'Maintenant, le pied !':'Lève un bras + pied !']; // à chaque fois : de loin, les croix rouges ne suffisent pas
     if(w.marks.size&&!S.learn.mark) return ['','Croix rouge : ce coéquipier est marqué']; }
+  if(S.phase==='box'&&!S.duel&&S.ball.mode==='feet') return donneHint();
   if(S.phase==='box'&&S.duel){ if(S.duel.ready) return ['b','Frappe !']; if(!S.stars&&!S.learn.shot) return ['b',body.feet?'Frappe vers un côté du but, loin du gardien':'Lève un bras : le ballon part de ce côté']; if(body.feet&&!S.stars&&dosee()&&!(S.learn.dose>1)) return ['b','Dose ton geste : trop large, le ballon sort']; }
   return null; }
 const ceilPct=v=>Math.ceil(v*20)*5;
 function hud(){ if(S.demo) return; put('cine',S.phase==='super'||(S.phase==='goal'&&S.party),v=>$('hud').classList.toggle('cine',v));
   put('lvl',S.level,v=>$('lvl').textContent=`Niveau ${v}`); put('riv',S.rival.n,v=>$('riv').textContent=v); put('score',S.score,v=>$('score').textContent=fmt(v));
   put('lives',S.lives,v=>[...$('lives').children].forEach((e,i)=>e.classList.toggle('off',i>=v)));
-  put('pow',S.stars+'/'+S.pts+'/'+S.R.star,()=>[...$('power').children].forEach((e,i)=>{ const k=i<S.stars?1:i===S.stars?S.pts/S.R.star:0; e.classList.toggle('on',k===1); e.querySelector('.fill').style.clipPath=`inset(${k===1?0:k?84-k*66:100}% 0 0 0)`; }));
+  jaugesHud();
   put('chain',S.combo>2?S.combo:0,v=>$('chain').innerHTML=v?`<small>à la suite</small>${v} passes`:'');
   const h=hintText(); if(h&&h[1].startsWith('Croix')&&S.t>4) S.learn.mark=1; put('hint',h?h.join('|'):'',()=>{ const e=$('hint'); e.style.opacity=h?1:0; if(h){ e.className=(h[0]?'big':'')+(body.on?' cam':''); e.innerHTML=h[1]; } });
   put('feint',S.feint>0?ceilPct(S.feint/(body.on?1.2:CFG.feintCd)):0,v=>{ $('feint').style.setProperty('--p',100-v+'%'); $('feint').classList.toggle('wait',v>0); });
@@ -85,7 +89,8 @@ function aimCamera(rt){ const m=me(), b=S.ball, u=S.sup, T=cam.tall; let rate=6,
     else if(u.stage===2){ const k=(u.t-SUP.sole)/(SUP.hit-SUP.sole), q=du?-1:1; const P=T>1?1.75:1; tp.set(b.x+q*(1.5+.1*k)*T*P,max(.22,b.y-.42),b.z-.5*P-.12*k); tl.set(b.x-q*.1,b.y+.12,b.z+(T>1?.72:.5)); fov=64; roll=q*-.14; rate=60; }
     else if(u.stage===3){ const k=u.k||0, z=max(b.z,S.goalZ+3.2), vue=k<.24?1:2; if(vue!==u.vue){ u.vue=vue; S.cam.cut=true; }
       if(vue===1){ const q=k/.24; tp.set(b.x+1.15-.5*q,max(.25,b.y-.55),b.z-lerp(2.5,4.4,q)*T); tl.set(b.x-.1,b.y+.05,b.z+1.5); fov=66; roll=.12; rate=60; } // il fonce sur nous
-      else { const e=ease(clamp((k-.3)/.6)), h=u.n===1; tp.set(lerp(b.x+(h?1.2:3),b.x*.5,e),lerp(h?.7:.95,1.5,e)+(h?b.y*.38:0),z+lerp(h?3.6:2.4,5.6,e)*T); tl.set(lerp(b.x,0,.25*e),h?lerp(b.y,1.2,k*k):lerp(b.y,1.15,e),b.z-lerp(h?6:1.2,6,e)); fov=lerp(66,54,e); rate=10; roll=sin(k*9)*.05; } } }
+      else { const e=ease(clamp((k-.3)/.6)), h=!!SHOTS[u.n].haut; tp.set(lerp(b.x+(h?1.2:3),b.x*.5,e),lerp(h?.7:.95,1.5,e)+(h?b.y*.38:0),z+lerp(h?3.6:2.4,5.6,e)*T); tl.set(lerp(b.x,0,.25*e),h?lerp(b.y,1.2,k*k):lerp(b.y,1.15,e),b.z-lerp(h?6:1.2,6,e)); fov=lerp(66,54,e); rate=10; roll=sin(k*9)*.05; }
+      const v=SHOTS[u.n].cam?.(u,S.shot,b,k,T,tp,tl); if(v){ fov=v.fov??fov; roll=v.roll??0; rate=v.rate??60; if(v.vue!==u.vue2){ u.vue2=v.vue; S.cam.cut=true; } } } }
   if(S.chute&&S.phase!=='lost'){ S.chute=0; S.cam.cut=true; } if(S.phase!=='shot'){ S.shotCam=0; S.shotCut=0; } if(S.phase!=='goal') S.derriere=0;
   if(S.phase==='attack'&&b.mode==='fly'&&b.lob){ const h=sin(PI*clamp(b.t/b.d)); const x=lerp(b.x,m.x,ease(clamp(b.t/b.d*1.15-.15)))*.93; tp.x=x; tl.x=x; tp.y+=.35*h; tp.z+=1.7*h; tl.y+=1.7*h; fov+=6*h; rate=9; } // le lob reste à l'image
   if(S.phase==='super'&&u.stage===0&&!u.set) return; 
@@ -108,6 +113,7 @@ function render(rt){ stretch(rt);
   const play=S.phase==='attack'&&!S.demo&&b.mode==='feet'; ringIn.visible=ringOut.visible=play&&!!w&&w.ttc<1.7; if(ringIn.visible){ const pf=w.ttc<=R.perfect, gd=w.ttc<=R.good, r=.64+max(0,w.ttc-R.perfect)*1.7; ringIn.position.x=ringOut.position.x=m.x; ringIn.position.z=ringOut.position.z=m.z; ringOut.scale.setScalar(r); const col=pf?0xe9b93c:gd?0xffffff:0xbcd0ff; ringOut.material.color.set(col); ringIn.material.color.set(pf?0xe9b93c:0xffffff); ringIn.scale.setScalar(pf?1.12+.08*sin(T*40):1); ringOut.material.opacity=gd?1:.55; }
   marks.slice(0,2).forEach((s,i)=>{ const l=S.carrier+(i?1:-1), on=!S.demo&&l>=0&&l<5&&b.mode==='feet'&&((S.phase==='attack'&&!!w)||(S.phase==='box'&&!S.duel)); s.visible=on; if(!on) return; const o=mates[l], bad=S.phase==='attack'&&w.marks.has(l), z=o.z; s.material.map=bad?BT.x:i?BT.r:BT.l; const k=(bad?.72:.6)*(w&&w.ttc<=R.good&&!bad?1.18+.08*sin(T*26):1)*(cam.D>7?1.25:1); s.scale.set(k,k,1); s.position.set(o.x,2.32-dip(o.x,z),z); });
   { const s=marks[2], l=play&&w?lobTo():undefined; s.visible=l!==undefined; if(s.visible){ const o=mates[l], hot=closed(w), d=c.z-o.z, hw=d*Math.tan(camera.fov*PI/360)*camera.aspect-.75, x=clamp(o.x,c.x-hw,c.x+hw), k=(hot?.86+.1*sin(T*22):.62)*(cam.D>7?1.25:1); s.material.map=l<S.carrier?BT.v:BT.u; s.scale.set(k,k,1); s.position.set(x,(x===o.x?2.4:3.6)-dip(x,o.z),o.z);  } }
+  jaugesTerrain(rt);
   { const g=S.bonus, on=!!g&&S.goalZ!==null&&(S.phase==='box'||S.phase==='shot'||(S.phase==='goal'&&g.hit&&S.t<.45)); cibleVie.visible=on; if(on){ const P=S.duel, sup=S.phase==='box'&&P&&(P.ready||P.hold>.08), z=S.goalZ-.02, e=g.hit?S.t/.45:0; g.a=min(1,g.a+.05); g.o=lerp(g.o??1,sup?.25:1,.2); // pendant la pose du super tir, elle s'efface : elle ne comptera pas
     const k=2*g.r*(1-(1-g.a)*(1-g.a))*(1+.05*sin(T*5))*(1+e*.9); cibleVie.scale.set(k,k,1); cibleVie.position.set(g.x,g.y-dip(g.x,z),z); cibleVie.material.opacity=g.o*(1-e); } }
   const D=S.phase==='box'&&b.mode==='feet'?S.duel:null; const live=D?.body&&!!body.foot; aim.visible=!!D; aimV.visible=!!D&&(!D.body||live); aimH.visible=!!D&&(D.step===1||live); aim.material.opacity=D?.body&&!live?.8:1; if(D){ const z=S.goalZ+.15, y=D.step||D.body?S.aimY:1.22, k=clamp((c.z-S.goalZ)*.05,.7,1.5)*(D.body?1.35:1), res=D.step?judge(D.tx,max(.2,S.aimY))[0]:null; aimV.position.set(S.aim,1.45,z); aimH.position.set(0,y,z); aim.scale.set(k,k,1); aim.position.set(S.aim,y-dip(S.aim,S.goalZ),z);
