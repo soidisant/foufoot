@@ -66,7 +66,7 @@ renderer.render=(s,c)=>{ if(!film.on||s!==scene||renderer.getRenderTarget()) ret
 film.size=()=>{ const v=BG.uRes.value, k=v.y/(v.x<v.y?1180:720); film.rt.setSize(v.x,v.y); film.u.uP.value.set(k/v.x,k/v.y); film.u.uL.value=Math.log2(k*26); };
 
 function resize(){ const w=innerWidth,h=innerHeight,a=w/h; renderer.setPixelRatio(min(devicePixelRatio||1,S.dpr||(film.on?1.6:2))); renderer.setSize(w,h,false); TRAIT.value=max(.0016,1.2/(h*renderer.getPixelRatio())); camera.aspect=a; S.gapX=S.demo?2.1:a<.8?2.8:a<1.15?3.2:3.8; cam.tall=a<1?clamp(1/a*.72,1,1.5):1; cam.D=a>=1.3?5.6:lerp(8.4,5.6,clamp((a-.46)/.84)); cam.base=clamp(2*Math.atan((S.gapX+.85)/((cam.D+3.2)*a))*180/PI,50,68); FX.uA.value=a; BG.uBg.value.w=a; renderer.getDrawingBufferSize(BG.uRes.value); film.size(); S.cam.cut=true; }
-function aimCamera(rt){ const m=me(), b=S.ball, u=S.sup, T=cam.tall; let rate=6, fov=cam.base, roll=0;
+function aimCamera(rt){ const m=me(), b=S.ball, u=S.sup, T=cam.tall; let rate=6, fov=cam.base, roll=0, sienne;
   tp.set(m.x*.93,2,cam.D); tl.set(m.x*.93,1.32,-9);
   if(S.eq&&S.demo) [fov,roll,rate]=cadreEquipe();
   else if(S.demo){ const n=camera.aspect<1; tp.set(m.x+(n?.25:.35),n?.62:.5,m.z-(n?7.4:5.1)); tl.set(m.x+(n?0:1.05),n?.42:1.2,m.z); fov=n?46.5:36; roll=n?0:-.05; rate=2.2; } // l'accueil les montre de face
@@ -81,7 +81,8 @@ function aimCamera(rt){ const m=me(), b=S.ball, u=S.sup, T=cam.tall; let rate=6,
   else if(S.phase==='goal'&&!S.party&&!S.lab){ const s=S.shot, k=clamp(S.t/1.1), e=sign(s.tx)||1; tp.set(s.tx-e*(T>1?.85:1.9-.35*k),lerp(.8,s.ty,.35)+.2*k,S.goalZ-GOAL.d-(3.3+.4*k)*(1+(T-1)*.6)); tl.set(s.tx-e*(T>1?.05:.12+.5*k),lerp(1.2,s.ty,.4),S.goalZ-GOAL.d+.4); fov=56; roll=.05*e; rate=20; { const v=SHOTS[s.n].camBut?.(s,S.t,T,tp,tl); if(v){ fov=v.fov??fov; roll=v.roll??0; } } if(!S.derriere){ S.derriere=1; S.cam.cut=true; } } // le but vu de derrière : le filet vient vers nous
   else if(S.phase==='shot'||S.phase==='saved'||(S.phase==='goal'&&!S.party)){ if(S.shotCut===2){ S.shotCut=3; S.cam.cut=true; } const sh=S.phase==='shot', back=sh?6.4:7.5, e=sh?ease(clamp((b.t/(S.shot?.d||1)-.35)/.5)):1; tp.set(lerp(m.x+(S.duel?.side||1)*1.75,b.x*.65,e),lerp(1.15,1.75,e),(sh?max(b.z,S.goalZ+3)+back*.8:S.goalZ+back)+(T-1)*4); tl.set(b.x*.6,1.15,S.goalZ-1); rate=S.phase==='shot'?4.5:3; if(S.shot?.n&&S.phase!=='shot'){ rate=5; } }
   else if(S.phase==='goal'&&S.plan!==(S.plan=S.t<FETE.large?1:S.t<FETE.visages?2:S.t<FETE.tous?3:4)&&(S.cam.cut=true,0)); // un plan par mesure de musique
-  else if(S.phase==='goal'&&S.plan===1){ const k=(S.t-FETE.gros)/(FETE.large-FETE.gros), h=m.f.bones[2].matrixWorld.elements; tp.set(m.x-.42+.1*k,1.38,m.z-1.42*T+.12*k); tl.set(m.x+.05,1.68,m.z); fov=44; roll=-.14; rate=60; }
+  else if(S.phase==='goal'&&(sienne=feteCadre(m,T,tp,tl))) ({fov,roll,rate}=sienne); // la fête propre au buteur
+  else if(S.phase==='goal'&&S.plan===1){ const k=(S.t-FETE.gros)/(FETE.large-FETE.gros); tp.set(m.x-.42+.1*k,1.38,m.z-1.42*T+.12*k); tl.set(m.x+.05,1.68,m.z); fov=44; roll=-.14; rate=60; }
   else if(S.phase==='goal'&&S.plan===3){ const k=ease(clamp((S.t-FETE.visages)/(FETE.tous-FETE.visages))), x=m.x+(T>1?lerp(-2.45,1.75,k):lerp(-3.3,2.3,k)); tp.set(x+(T>1?.1:.45),1.38,m.z-2.2*(1+(T-1)*1.5)); tl.set(x,1.5,m.z+.9); fov=42; roll=.03; rate=60; } // d'un visage à l'autre
   else if(S.phase==='goal'&&S.plan===4){ const k=ease(clamp((S.t-FETE.tous)/(FETE.fin-FETE.tous))); tp.set(m.x-.5+k,lerp(.45,1.8,k),m.z-lerp(4.5,5.4,k)*(1+(T-1)*1.1)); tl.set(m.x,lerp(1.7,1.6,k),m.z); fov=48; rate=60; } // toute l'équipe devant la tribune
   else if(S.phase==='goal'){ const a=.42+S.t*.16, r=4.5*T*(T>1?1.3:1); tp.set(m.x+sin(a)*r*.6,.85,m.z-r); tl.set(m.x,1.42,m.z); fov=46; rate=8; }
