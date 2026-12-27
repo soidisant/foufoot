@@ -39,7 +39,7 @@ Pas de côté¦Side step¦Paso lateral¦横に一歩¦横跨一步
 Se décaler¦Shift sideways¦Moverse a un lado¦位置をずらす¦调整站位
 Tenir la pose, puis frapper¦Hold the pose, then kick¦Mantener la pose y disparar¦ポーズをキープしてからキック¦保持姿势，再踢
 Tenir les deux bras levés¦Keep both arms up¦Mantener los dos brazos arriba¦両手を上げたままにする¦双臂举起不动
-Super tir, dès une étoile¦Super shot, with at least one star¦Supertiro, con al menos una estrella¦必殺シュート（星1つから）¦超级射门（至少一颗星）
+Super tir, quand l'étoile du tireur brille¦Super shot, when the shooter's star is lit¦Supertiro, cuando brilla la estrella de quien tira¦必殺シュート（シューターの星が光っているとき）¦超级射门（射手的星星亮起时）
 Toucher la cible¦Hit the target¦Acertar en la diana¦的に当てる¦射中靶子
 Regagner une vie, sans super tir¦Win back a life, not with a super shot¦Recuperar una vida, sin supertiro¦ライフ回復（必殺シュートは対象外）¦恢复一条命（超级射门无效）
 Dans les menus¦In the menus¦En los menús¦メニューでは¦在菜单中
@@ -124,8 +124,8 @@ Prends la pose : les deux bras vers le ciel. Tiens-la, puis frappe.¦Strike the 
 Garde les deux bras levés un instant.¦Keep both arms up for a moment.¦Mantén los dos brazos arriba un momento.¦両手を上げたまま、少し止まります。¦双臂举起，保持片刻。
 À toi : garde les deux bras levés¦Your turn: keep both arms up¦Te toca: mantén los dos brazos arriba¦きみの番：両手を上げたまま¦轮到你：双臂举起不动
 Les deux bras au-dessus de la tête, sans bouger¦Both arms above your head, without moving¦Los dos brazos por encima de la cabeza, sin moverte¦両手を頭より上に、動かずに¦双臂举过头顶，保持不动
-Super tir ! En match, la pose change avec les étoiles¦Super shot! In a match, the pose changes with your stars¦¡Supertiro! En el partido, la pose cambia según las estrellas¦必殺シュート！試合では星の数でポーズが変わります¦超级射门！比赛中姿势会随星星数量变化
-Super tir ! En match, il te faut une étoile¦Super shot! In a match, you need a star¦¡Supertiro! En el partido, necesitas una estrella¦必殺シュート！試合では星が1つ必要です¦超级射门！比赛中需要一颗星
+Super tir ! En match, chaque joueur a sa pose¦Super shot! In a match, each player has their own pose¦¡Supertiro! En el partido, cada jugador tiene su pose¦必殺シュート！試合では選手ごとにポーズが違います¦超级射门！比赛中每位球员都有自己的姿势
+Super tir ! En match, le tireur doit avoir son étoile¦Super shot! In a match, the shooter needs a star¦¡Supertiro! En el partido, quien tira necesita su estrella¦必殺シュート！試合ではシューターの星が必要です¦超级射门！比赛中射手需要星星
 À toi : une passe {}¦Your turn: a pass {}¦Te toca: un pase {}¦きみの番：{}へパス¦轮到你：传向{}
 À toi : frappe {}¦Your turn: kick {}¦Te toca: dispara {}¦きみの番：{}へキック¦轮到你：踢向{}
 À toi : lève le bras droit¦Your turn: raise your right arm¦Te toca: levanta el brazo derecho¦きみの番：右手を上げて¦轮到你：举起右臂

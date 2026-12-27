@@ -42,7 +42,6 @@ Passes : #, dont # sur un petit mouvement et # renvoyée vers le joueur libre.¦
 Passes : #, dont # sur un petit mouvement et # renvoyées vers le joueur libre.¦Passes: #, including # on a small movement and # redirected to the free player.¦Pases: #, de ellos # con un gesto pequeño y # redirigidos al jugador libre.¦パス：#本、うち小さな動き#本、フリーの味方へ変更#本。¦传球：#次，其中#次来自小动作，#次转给了空位队友。
 @ Affichage en match
 Feinte¦Feint¦Regate¦フェイント¦假动作
-Étoiles de super tir¦Super shot stars¦Estrellas de supertiro¦必殺シュートの星¦超级射门星星
 Super¦Super¦Súper¦必殺¦超级
 tir¦shot¦tiro¦シュート¦射门
 Niveau #¦Level #¦Nivel #¦レベル#¦第#关
@@ -84,7 +83,6 @@ les deux bras levés¦both arms up¦los dos brazos arriba¦両手を上げる¦�
 les bras en croix¦arms out wide¦los brazos en cruz¦両腕を横に広げる¦双臂平举
 un bras vers le ciel¦one arm to the sky¦un brazo hacia el cielo¦片手を空へ¦单臂指天
 @ Messages en match
-Étoile !¦Star!¦¡Estrella!¦星ゲット！¦获得星星！
 Super tir au maximum¦Super shot maxed out¦Supertiro al máximo¦必殺シュートMAX¦超级射门已蓄满
 Parfait !¦Perfect!¦¡Perfecto!¦完璧！¦完美！
 Bien¦Good¦Bien¦いいね¦不错

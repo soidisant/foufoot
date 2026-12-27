@@ -48,7 +48,6 @@ const TEXTES={
 
   // Affichage en match
   "Feinte": "假动作",
-  "Étoiles de super tir": "超级射门星星",
   "Super": "超级",
   "tir": "射门",
   "Niveau #": "第#关",
@@ -91,7 +90,6 @@ const TEXTES={
   "un bras vers le ciel": "单臂指天",
 
   // Messages en match
-  "Étoile !": "获得星星！",
   "Super tir au maximum": "超级射门已蓄满",
   "Parfait !": "完美！",
   "Bien": "不错",
@@ -244,7 +242,7 @@ const TEXTES={
   "Se décaler": "调整站位",
   "Tenir la pose, puis frapper": "保持姿势，再踢",
   "Tenir les deux bras levés": "双臂举起不动",
-  "Super tir, dès une étoile": "超级射门（至少一颗星）",
+  "Super tir, quand l'étoile du tireur brille": "超级射门（射手的星星亮起时）",
   "Toucher la cible": "射中靶子",
   "Regagner une vie, sans super tir": "恢复一条命（超级射门无效）",
   "Dans les menus": "在菜单中",
@@ -331,8 +329,8 @@ const TEXTES={
   "Garde les deux bras levés un instant.": "双臂举起，保持片刻。",
   "À toi : garde les deux bras levés": "轮到你：双臂举起不动",
   "Les deux bras au-dessus de la tête, sans bouger": "双臂举过头顶，保持不动",
-  "Super tir ! En match, la pose change avec les étoiles": "超级射门！比赛中姿势会随星星数量变化",
-  "Super tir ! En match, il te faut une étoile": "超级射门！比赛中需要一颗星",
+  "Super tir ! En match, chaque joueur a sa pose": "超级射门！比赛中每位球员都有自己的姿势",
+  "Super tir ! En match, le tireur doit avoir son étoile": "超级射门！比赛中射手需要星星",
   "À toi : une passe {}": "轮到你：传向{}",
   "À toi : frappe {}": "轮到你：踢向{}",
   "À toi : lève le bras droit": "轮到你：举起右臂",
@@ -476,6 +474,8 @@ const TEXTES={
   "Victoire à la mort subite": "突然死亡中取胜",
   "Revanche": "再战一局",
   "Changer les joueurs": "更换玩家",
+  "Belles passes": "好传球",
+  "Elles remplissent la jauge de celui qui les reçoit. Pleine, elle lui donne son super tir": "为接球的球员积攒能量，攒满就能超级射门",
 
   // Menu L'équipe
   "L'équipe": "球队",

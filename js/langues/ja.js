@@ -48,7 +48,6 @@ const TEXTES={
 
   // Affichage en match
   "Feinte": "フェイント",
-  "Étoiles de super tir": "必殺シュートの星",
   "Super": "必殺",
   "tir": "シュート",
   "Niveau #": "レベル#",
@@ -91,7 +90,6 @@ const TEXTES={
   "un bras vers le ciel": "片手を空へ",
 
   // Messages en match
-  "Étoile !": "星ゲット！",
   "Super tir au maximum": "必殺シュートMAX",
   "Parfait !": "完璧！",
   "Bien": "いいね",
@@ -244,7 +242,7 @@ const TEXTES={
   "Se décaler": "位置をずらす",
   "Tenir la pose, puis frapper": "ポーズをキープしてからキック",
   "Tenir les deux bras levés": "両手を上げたままにする",
-  "Super tir, dès une étoile": "必殺シュート（星1つから）",
+  "Super tir, quand l'étoile du tireur brille": "必殺シュート（シューターの星が光っているとき）",
   "Toucher la cible": "的に当てる",
   "Regagner une vie, sans super tir": "ライフ回復（必殺シュートは対象外）",
   "Dans les menus": "メニューでは",
@@ -331,8 +329,8 @@ const TEXTES={
   "Garde les deux bras levés un instant.": "両手を上げたまま、少し止まります。",
   "À toi : garde les deux bras levés": "きみの番：両手を上げたまま",
   "Les deux bras au-dessus de la tête, sans bouger": "両手を頭より上に、動かずに",
-  "Super tir ! En match, la pose change avec les étoiles": "必殺シュート！試合では星の数でポーズが変わります",
-  "Super tir ! En match, il te faut une étoile": "必殺シュート！試合では星が1つ必要です",
+  "Super tir ! En match, chaque joueur a sa pose": "必殺シュート！試合では選手ごとにポーズが違います",
+  "Super tir ! En match, le tireur doit avoir son étoile": "必殺シュート！試合ではシューターの星が必要です",
   "À toi : une passe {}": "きみの番：{}へパス",
   "À toi : frappe {}": "きみの番：{}へキック",
   "À toi : lève le bras droit": "きみの番：右手を上げて",
@@ -476,6 +474,8 @@ const TEXTES={
   "Victoire à la mort subite": "サドンデスで勝利",
   "Revanche": "再戦",
   "Changer les joueurs": "プレイヤーを変更",
+  "Belles passes": "いいパス",
+  "Elles remplissent la jauge de celui qui les reçoit. Pleine, elle lui donne son super tir": "受けた選手のゲージがたまる。満タンになると必殺シュート",
 
   // Menu L'équipe
   "L'équipe": "チーム",

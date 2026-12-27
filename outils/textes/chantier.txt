@@ -44,3 +44,5 @@ Record : # buts¦Best: # goals¦Récord: # goles¦最高記録：#ゴール¦最
 Victoire à la mort subite¦Won in sudden death¦Victoria en la muerte súbita¦サドンデスで勝利¦突然死亡中取胜
 Revanche¦Rematch¦Revancha¦再戦¦再战一局
 Changer les joueurs¦Change players¦Cambiar jugadores¦プレイヤーを変更¦更换玩家
+Belles passes¦Well-timed passes¦Buenos pases¦いいパス¦好传球
+Elles remplissent la jauge de celui qui les reçoit. Pleine, elle lui donne son super tir¦They fill the gauge of whoever gets them. When it's full, that player has a super shot¦Llenan el indicador de quien los recibe. Cuando está lleno, tiene su supertiro¦受けた選手のゲージがたまる。満タンになると必殺シュート¦为接球的球员积攒能量，攒满就能超级射门

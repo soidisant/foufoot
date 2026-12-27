@@ -48,7 +48,6 @@ const TEXTES={
 
   // Affichage en match
   "Feinte": "Feint",
-  "Étoiles de super tir": "Super shot stars",
   "Super": "Super",
   "tir": "shot",
   "Niveau #": "Level #",
@@ -91,7 +90,6 @@ const TEXTES={
   "un bras vers le ciel": "one arm to the sky",
 
   // Messages en match
-  "Étoile !": "Star!",
   "Super tir au maximum": "Super shot maxed out",
   "Parfait !": "Perfect!",
   "Bien": "Good",
@@ -244,7 +242,7 @@ const TEXTES={
   "Se décaler": "Shift sideways",
   "Tenir la pose, puis frapper": "Hold the pose, then kick",
   "Tenir les deux bras levés": "Keep both arms up",
-  "Super tir, dès une étoile": "Super shot, with at least one star",
+  "Super tir, quand l'étoile du tireur brille": "Super shot, when the shooter's star is lit",
   "Toucher la cible": "Hit the target",
   "Regagner une vie, sans super tir": "Win back a life, not with a super shot",
   "Dans les menus": "In the menus",
@@ -331,8 +329,8 @@ const TEXTES={
   "Garde les deux bras levés un instant.": "Keep both arms up for a moment.",
   "À toi : garde les deux bras levés": "Your turn: keep both arms up",
   "Les deux bras au-dessus de la tête, sans bouger": "Both arms above your head, without moving",
-  "Super tir ! En match, la pose change avec les étoiles": "Super shot! In a match, the pose changes with your stars",
-  "Super tir ! En match, il te faut une étoile": "Super shot! In a match, you need a star",
+  "Super tir ! En match, chaque joueur a sa pose": "Super shot! In a match, each player has their own pose",
+  "Super tir ! En match, le tireur doit avoir son étoile": "Super shot! In a match, the shooter needs a star",
   "À toi : une passe {}": "Your turn: a pass {}",
   "À toi : frappe {}": "Your turn: kick {}",
   "À toi : lève le bras droit": "Your turn: raise your right arm",
@@ -476,6 +474,8 @@ const TEXTES={
   "Victoire à la mort subite": "Won in sudden death",
   "Revanche": "Rematch",
   "Changer les joueurs": "Change players",
+  "Belles passes": "Well-timed passes",
+  "Elles remplissent la jauge de celui qui les reçoit. Pleine, elle lui donne son super tir": "They fill the gauge of whoever gets them. When it's full, that player has a super shot",
 
   // Menu L'équipe
   "L'équipe": "The team",

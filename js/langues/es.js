@@ -48,7 +48,6 @@ const TEXTES={
 
   // Affichage en match
   "Feinte": "Regate",
-  "Étoiles de super tir": "Estrellas de supertiro",
   "Super": "Súper",
   "tir": "tiro",
   "Niveau #": "Nivel #",
@@ -91,7 +90,6 @@ const TEXTES={
   "un bras vers le ciel": "un brazo hacia el cielo",
 
   // Messages en match
-  "Étoile !": "¡Estrella!",
   "Super tir au maximum": "Supertiro al máximo",
   "Parfait !": "¡Perfecto!",
   "Bien": "Bien",
@@ -244,7 +242,7 @@ const TEXTES={
   "Se décaler": "Moverse a un lado",
   "Tenir la pose, puis frapper": "Mantener la pose y disparar",
   "Tenir les deux bras levés": "Mantener los dos brazos arriba",
-  "Super tir, dès une étoile": "Supertiro, con al menos una estrella",
+  "Super tir, quand l'étoile du tireur brille": "Supertiro, cuando brilla la estrella de quien tira",
   "Toucher la cible": "Acertar en la diana",
   "Regagner une vie, sans super tir": "Recuperar una vida, sin supertiro",
   "Dans les menus": "En los menús",
@@ -331,8 +329,8 @@ const TEXTES={
   "Garde les deux bras levés un instant.": "Mantén los dos brazos arriba un momento.",
   "À toi : garde les deux bras levés": "Te toca: mantén los dos brazos arriba",
   "Les deux bras au-dessus de la tête, sans bouger": "Los dos brazos por encima de la cabeza, sin moverte",
-  "Super tir ! En match, la pose change avec les étoiles": "¡Supertiro! En el partido, la pose cambia según las estrellas",
-  "Super tir ! En match, il te faut une étoile": "¡Supertiro! En el partido, necesitas una estrella",
+  "Super tir ! En match, chaque joueur a sa pose": "¡Supertiro! En el partido, cada jugador tiene su pose",
+  "Super tir ! En match, le tireur doit avoir son étoile": "¡Supertiro! En el partido, quien tira necesita su estrella",
   "À toi : une passe {}": "Te toca: un pase {}",
   "À toi : frappe {}": "Te toca: dispara {}",
   "À toi : lève le bras droit": "Te toca: levanta el brazo derecho",
@@ -476,6 +474,8 @@ const TEXTES={
   "Victoire à la mort subite": "Victoria en la muerte súbita",
   "Revanche": "Revancha",
   "Changer les joueurs": "Cambiar jugadores",
+  "Belles passes": "Buenos pases",
+  "Elles remplissent la jauge de celui qui les reçoit. Pleine, elle lui donne son super tir": "Llenan el indicador de quien los recibe. Cuando está lleno, tiene su supertiro",
 
   // Menu L'équipe
   "L'équipe": "El equipo",
