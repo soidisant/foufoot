@@ -18,6 +18,7 @@ function hintText(){ const w=head(), t=touch(); if(S.tab) return S.phase!=='box'
     if(S.tut<2||(debute()&&!closed(w))) return close?['b',t?'Glisse vers un coéquipier':`${key('←')} ${key('→')} Passe !`]:['','Laisse venir le défenseur'];
     if(w.parti&&S.learn.saut<4&&(S.learn.sauts||0)<3) return w.ttc<=S.R.good?['b',t?'Glisse vers le bas : saute !':`${key('↓')} Saute !`]:['b','Tacle glissé ! Prépare-toi à sauter'];
     if(twice(w)) return close?['b',t?'Glisse vers le haut : lob !':`${key('↑')} Lobe la défense !`]:['','Voisins marqués : lobe vers un coéquipier plus loin'];
+    if(w.recul&&S.learn.recul<5) return [close?'b':'','La défense attend le lob : passe au sol !'];
     if(!S.learn.loin&&(S.learn.loins||0)<4&&loinPret()&&w.ttc>S.R.good) return ['b',t?'Bouton rouge : super tir de loin !':`${key('X')} Super tir de loin`];
     if(w.marks.size&&!S.learn.mark) return ['','Croix rouge : ce coéquipier est marqué']; }
   if(S.phase==='box'&&!S.duel&&S.ball.mode==='feet') return donneHint();

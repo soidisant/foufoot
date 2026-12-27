@@ -514,6 +514,7 @@ const TEXTES={
   "{} perd son étoile, pas une vie": "{}は星を失ったが、ライフは無事",
   "Perdre le ballon": "ボールを失う",
   "Coûte une vie, ou seulement son étoile si le porteur en a une": "ライフを1つ失う。ボールを持つ選手に星があれば、失うのは星だけ",
+  "La défense attend le lob : passe au sol !": "ロブは読まれてる！足元へパス",
 
   // Menu L'équipe
   "L'équipe": "チーム",

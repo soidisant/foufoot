@@ -84,3 +84,4 @@ Super tir de loin, dès la moitié du terrain, si le porteur a son étoile¦Long
 {} perd son étoile, pas une vie¦{} loses the star, not a life¦{} pierde su estrella, no una vida¦{}は星を失ったが、ライフは無事¦{}失去星星，但保住了生命
 Perdre le ballon¦Lose the ball¦Perder el balón¦ボールを失う¦丢球
 Coûte une vie, ou seulement son étoile si le porteur en a une¦Costs a life, or only the star if the player on the ball has one¦Cuesta una vida, o solo la estrella si quien lleva el balón la tiene¦ライフを1つ失う。ボールを持つ選手に星があれば、失うのは星だけ¦失去一条命；如果持球球员有星星，则只失去星星
+La défense attend le lob : passe au sol !¦They expect the lob: pass along the ground!¦La defensa espera el globo: ¡pasa a ras de suelo!¦ロブは読まれてる！足元へパス¦对方在等挑传：改用地面传球！

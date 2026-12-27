@@ -10,7 +10,7 @@ Un jeu de foot en 3D dans le navigateur, dessiné comme un dessin animé japonai
 
 ## Le jeu
 
-- **Passe au bon moment.** Un défenseur arrive : attends-le, puis donne le ballon à un coéquipier libre. Plus tu passes tard, meilleure est la passe.
+- **Passe au bon moment.** Un défenseur arrive : attends-le, puis donne le ballon à un coéquipier libre. Plus tu passes tard, meilleure est la passe. Varie ton jeu : au clavier et au doigt, après deux lobs de suite, la défense recule pour attendre le troisième.
 - **Saute par-dessus les tacles.** Dès le niveau 3, des défenseurs se jettent de loin. Sous la pluie, ils glissent encore plus vite.
 - **Tire.** Chaque remontée du terrain finit face au gardien. Une frappe en force est plus dure à arrêter, et peut déchirer le filet.
 - **Fais briller tes joueurs.** Chaque belle passe remplit la jauge de celui qui la reçoit, et chaque but celle du buteur. Une flèche dorée montre le joueur le plus près de son super tir. Entre deux niveaux, les jauges baissent un peu, sauf celle du joueur le plus avancé. Quand une jauge est pleine, l'étoile du joueur s'allume et reste jusqu'à son super tir : donne-lui le ballon avant la surface, et il tire sa frappe à lui. Au clavier et au doigt, il peut même tirer de loin, dès la moitié du terrain. Et s'il perd le ballon, il perd son étoile, pas une vie.

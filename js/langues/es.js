@@ -514,6 +514,7 @@ const TEXTES={
   "{} perd son étoile, pas une vie": "{} pierde su estrella, no una vida",
   "Perdre le ballon": "Perder el balón",
   "Coûte une vie, ou seulement son étoile si le porteur en a une": "Cuesta una vida, o solo la estrella si quien lleva el balón la tiene",
+  "La défense attend le lob : passe au sol !": "La defensa espera el globo: ¡pasa a ras de suelo!",
 
   // Menu L'équipe
   "L'équipe": "El equipo",

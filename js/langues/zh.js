@@ -514,6 +514,7 @@ const TEXTES={
   "{} perd son étoile, pas une vie": "{}失去星星，但保住了生命",
   "Perdre le ballon": "丢球",
   "Coûte une vie, ou seulement son étoile si le porteur en a une": "失去一条命；如果持球球员有星星，则只失去星星",
+  "La défense attend le lob : passe au sol !": "对方在等挑传：改用地面传球！",
 
   // Menu L'équipe
   "L'équipe": "球队",

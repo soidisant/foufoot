@@ -514,6 +514,7 @@ const TEXTES={
   "{} perd son étoile, pas une vie": "{} loses the star, not a life",
   "Perdre le ballon": "Lose the ball",
   "Coûte une vie, ou seulement son étoile si le porteur en a une": "Costs a life, or only the star if the player on the ball has one",
+  "La défense attend le lob : passe au sol !": "They expect the lob: pass along the ground!",
 
   // Menu L'équipe
   "L'équipe": "The team",
