@@ -8,8 +8,8 @@ const EFFECTIF=[
   { id:'ben',    nom:'Ben',    num:10, style:'criniere', skin:0xf0be96, hair:0x6b4428, face:11, joie:12, cri:13, chute:14, tir:'freres', frere:'adrien' },
   { id:'adrien', nom:'Adrien', num:7,  style:'boucle',   skin:0xf4c8a4, hair:0x633d24, face:16, joie:17, cri:18, chute:19, tir:'freres', frere:'ben' },
   { id:'max',    nom:'Max',    num:9,  style:'raie',     skin:0xf6cda8, hair:0x15151d, face:0,  joie:4,  cri:15, chute:20, tir:'chokbar' },
-  { id:'senou',  nom:'Sénou',  num:5,  style:'ras',      skin:0x9a5a34, hair:0x1a1210, face:8,  joie:7,  cri:1,  chute:10, tir:'python' }, // provisoire : coiffure et visages à dessiner
-  { id:'gaelle', nom:'Gaëlle', num:6,  style:'long',     skin:0xe9b489, hair:0x2a1c16, face:0,  joie:4,  cri:15, chute:20, tir:'ventre' }, // provisoire
+  { id:'senou',  nom:'Sénou',  num:5,  style:'degarni',  skin:0xb2673b, hair:0x32241c, face:24, joie:25, cri:26, chute:27, tir:'python' },
+  { id:'gaelle', nom:'Gaëlle', num:6,  style:'carre',    skin:0xf0bc90, hair:0x30201a, face:29, joie:30, cri:31, chute:32, tir:'ventre' },
   { id:'zephyr', nom:'Zéphyr', num:11, style:'vent',     skin:0xe8b088, hair:0x8a4b1f, face:3,  joie:5,  cri:6,  chute:10, tir:'feuille', effort:1 },
   { id:'sirius', nom:'Sirius', num:8,  style:'ras',      skin:0x8a5636, hair:0x14121a, face:8,  joie:7,  cri:1,  chute:10, tir:'comete' },
 ];
