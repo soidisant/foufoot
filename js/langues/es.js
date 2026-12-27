@@ -10,7 +10,7 @@ const TEXTES={
   "Espace": "Espacio",
   "feinter, tirer": "regatear, tirar",
   "Glisse sur le côté pour passer, vers le haut pour lober, vers le bas pour sauter": "Desliza a un lado para pasar, hacia arriba para el globo y hacia abajo para saltar",
-  "Touche pour feinter et tirer": "Toca para regatear y tirar",
+  "Touche pour feinter, glisse vers le but pour tirer": "Toca para regatear, desliza hacia la portería para tirar",
   "Montre un bouton, ou garde les deux bras levés pour jouer": "Señala un botón o mantén los dos brazos arriba para jugar",
   "Coup d'envoi": "Saque inicial",
   "Jouer avec la caméra": "Jugar con la cámara",
@@ -67,9 +67,7 @@ const TEXTES={
   "Croix rouge : ce coéquipier est marqué": "Cruz roja: ese compañero está marcado",
   "Glisse vers le haut : super tir": "Desliza arriba: supertiro",
   "Super tir": "Supertiro",
-  "Touche : la hauteur": "Toca: la altura",
   "La hauteur": "La altura",
-  "Touche : le côté": "Toca: el lado",
   "Le côté": "El lado",
   "Glisse sur le côté pour te décaler": "Desliza a un lado para moverte",
   "pour te décaler": "para moverte",
@@ -497,7 +495,6 @@ const TEXTES={
   "Glisse à plat pour te décaler": "Desliza en horizontal para apartarte",
   "Glisser vers le but": "Deslizar hacia la portería",
   "Glisser à plat": "Deslizar en horizontal",
-  "Toucher deux fois": "Tocar dos veces",
   "Tirer : le viseur suit ton doigt, lâcher tire. Si tu traînes, le gardien te lit": "Tirar: la mira sigue tu dedo y al soltar tiras. Si tardas, el portero te lee",
 
   // Atelier au doigt

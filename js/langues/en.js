@@ -10,7 +10,7 @@ const TEXTES={
   "Espace": "Space",
   "feinter, tirer": "feint, shoot",
   "Glisse sur le côté pour passer, vers le haut pour lober, vers le bas pour sauter": "Swipe sideways to pass, up to lob, down to jump",
-  "Touche pour feinter et tirer": "Tap to feint and shoot",
+  "Touche pour feinter, glisse vers le but pour tirer": "Tap to feint, swipe toward the goal to shoot",
   "Montre un bouton, ou garde les deux bras levés pour jouer": "Point at a button, or keep both arms up to play",
   "Coup d'envoi": "Kick-off",
   "Jouer avec la caméra": "Play with the camera",
@@ -67,9 +67,7 @@ const TEXTES={
   "Croix rouge : ce coéquipier est marqué": "Red cross: this teammate is marked",
   "Glisse vers le haut : super tir": "Swipe up: super shot",
   "Super tir": "Super shot",
-  "Touche : la hauteur": "Tap: height",
   "La hauteur": "Height",
-  "Touche : le côté": "Tap: side",
   "Le côté": "Side",
   "Glisse sur le côté pour te décaler": "Swipe sideways to shift",
   "pour te décaler": "to shift sideways",
@@ -497,7 +495,6 @@ const TEXTES={
   "Glisse à plat pour te décaler": "Swipe flat to sidestep",
   "Glisser vers le but": "Swipe at the goal",
   "Glisser à plat": "Swipe flat",
-  "Toucher deux fois": "Tap twice",
   "Tirer : le viseur suit ton doigt, lâcher tire. Si tu traînes, le gardien te lit": "Shoot: the aim follows your finger, letting go shoots. Take too long and the keeper reads you",
 
   // Atelier au doigt

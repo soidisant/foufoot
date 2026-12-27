@@ -10,7 +10,7 @@ const TEXTES={
   "Espace": "空格",
   "feinter, tirer": "假动作、射门",
   "Glisse sur le côté pour passer, vers le haut pour lober, vers le bas pour sauter": "左右滑动传球，上滑挑传，下滑跳跃",
-  "Touche pour feinter et tirer": "点按做假动作和射门",
+  "Touche pour feinter, glisse vers le but pour tirer": "点按做假动作，向球门滑动射门",
   "Montre un bouton, ou garde les deux bras levés pour jouer": "伸手指向按钮，或保持双臂高举，即可开始比赛",
   "Coup d'envoi": "开球",
   "Jouer avec la caméra": "用摄像头玩",
@@ -67,9 +67,7 @@ const TEXTES={
   "Croix rouge : ce coéquipier est marqué": "红叉：这名队友被盯防",
   "Glisse vers le haut : super tir": "上滑：超级射门",
   "Super tir": "超级射门",
-  "Touche : la hauteur": "点按：高度",
   "La hauteur": "高度",
-  "Touche : le côté": "点按：方向",
   "Le côté": "方向",
   "Glisse sur le côté pour te décaler": "左右滑动调整站位",
   "pour te décaler": "调整站位",
@@ -497,7 +495,6 @@ const TEXTES={
   "Glisse à plat pour te décaler": "水平滑动横移",
   "Glisser vers le but": "向球门滑动",
   "Glisser à plat": "水平滑动",
-  "Toucher deux fois": "点按两次",
   "Tirer : le viseur suit ton doigt, lâcher tire. Si tu traînes, le gardien te lit": "射门：准星跟随手指，松手即射。拖得太久会被门将看穿",
 
   // Atelier au doigt

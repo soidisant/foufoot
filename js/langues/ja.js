@@ -10,7 +10,7 @@ const TEXTES={
   "Espace": "スペース",
   "feinter, tirer": "フェイント、シュート",
   "Glisse sur le côté pour passer, vers le haut pour lober, vers le bas pour sauter": "横スワイプでパス、上でロブ、下でジャンプ",
-  "Touche pour feinter et tirer": "タップでフェイントとシュート",
+  "Touche pour feinter, glisse vers le but pour tirer": "タップでフェイント、ゴールへスワイプでシュート",
   "Montre un bouton, ou garde les deux bras levés pour jouer": "ボタンを手で指すか、両手を上げたままでスタート",
   "Coup d'envoi": "キックオフ",
   "Jouer avec la caméra": "カメラでプレー",
@@ -67,9 +67,7 @@ const TEXTES={
   "Croix rouge : ce coéquipier est marqué": "赤い×印の味方はマークされている",
   "Glisse vers le haut : super tir": "上にスワイプで必殺シュート",
   "Super tir": "必殺シュート",
-  "Touche : la hauteur": "タップで高さを決める",
   "La hauteur": "高さ",
-  "Touche : le côté": "タップで左右を決める",
   "Le côté": "左右",
   "Glisse sur le côté pour te décaler": "横スワイプで位置をずらす",
   "pour te décaler": "で位置をずらす",
@@ -497,7 +495,6 @@ const TEXTES={
   "Glisse à plat pour te décaler": "真横にスワイプでかわす",
   "Glisser vers le but": "ゴールへスワイプ",
   "Glisser à plat": "真横にスワイプ",
-  "Toucher deux fois": "2回タップ",
   "Tirer : le viseur suit ton doigt, lâcher tire. Si tu traînes, le gardien te lit": "シュート：照準が指を追い、離すと打つ。迷うとキーパーに読まれる",
 
   // Atelier au doigt

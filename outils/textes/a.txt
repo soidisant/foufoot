@@ -6,7 +6,7 @@ sauter¦jump¦saltar¦ジャンプ¦跳跃
 Espace¦Space¦Espacio¦スペース¦空格
 feinter, tirer¦feint, shoot¦regatear, tirar¦フェイント、シュート¦假动作、射门
 Glisse sur le côté pour passer, vers le haut pour lober, vers le bas pour sauter¦Swipe sideways to pass, up to lob, down to jump¦Desliza a un lado para pasar, hacia arriba para el globo y hacia abajo para saltar¦横スワイプでパス、上でロブ、下でジャンプ¦左右滑动传球，上滑挑传，下滑跳跃
-Touche pour feinter et tirer¦Tap to feint and shoot¦Toca para regatear y tirar¦タップでフェイントとシュート¦点按做假动作和射门
+Touche pour feinter, glisse vers le but pour tirer¦Tap to feint, swipe toward the goal to shoot¦Toca para regatear, desliza hacia la portería para tirar¦タップでフェイント、ゴールへスワイプでシュート¦点按做假动作，向球门滑动射门
 Montre un bouton, ou garde les deux bras levés pour jouer¦Point at a button, or keep both arms up to play¦Señala un botón o mantén los dos brazos arriba para jugar¦ボタンを手で指すか、両手を上げたままでスタート¦伸手指向按钮，或保持双臂高举，即可开始比赛
 Coup d'envoi¦Kick-off¦Saque inicial¦キックオフ¦开球
 Jouer avec la caméra¦Play with the camera¦Jugar con la cámara¦カメラでプレー¦用摄像头玩
@@ -61,9 +61,7 @@ Voisins marqués : lobe vers un coéquipier plus loin¦Nearest players marked: l
 Croix rouge : ce coéquipier est marqué¦Red cross: this teammate is marked¦Cruz roja: ese compañero está marcado¦赤い×印の味方はマークされている¦红叉：这名队友被盯防
 Glisse vers le haut : super tir¦Swipe up: super shot¦Desliza arriba: supertiro¦上にスワイプで必殺シュート¦上滑：超级射门
 Super tir¦Super shot¦Supertiro¦必殺シュート¦超级射门
-Touche : la hauteur¦Tap: height¦Toca: la altura¦タップで高さを決める¦点按：高度
 La hauteur¦Height¦La altura¦高さ¦高度
-Touche : le côté¦Tap: side¦Toca: el lado¦タップで左右を決める¦点按：方向
 Le côté¦Side¦El lado¦左右¦方向
 Glisse sur le côté pour te décaler¦Swipe sideways to shift¦Desliza a un lado para moverte¦横スワイプで位置をずらす¦左右滑动调整站位
 pour te décaler¦to shift sideways¦para moverte¦で位置をずらす¦调整站位

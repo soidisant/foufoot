@@ -6,4 +6,4 @@ const to=t=>{ let n=0; while(n++<900){ const w=d.head(); if(w&&w.set&&w.ttc<=t&&
 to(.3); swipe(-60,8); g.step(2); out.left=[S.carrier,S.combo]; to(.3); swipe(60,-5); g.step(2); out.right=[S.carrier,S.combo]; to(.3); tap(); g.step(2); out.feint=[S.carrier,S.combo,S.feint>0]; to(.3); swipe(5,-60); g.step(2); out.lob=[S.carrier,S.combo,S.ball.lob]; g.step(60);
 d.box(); let n=0; while(!S.duel&&n++<2000) g.sim(1); S.stars=1; swipe(4,-70); g.step(2); out.sup=[S.phase,S.stars];
 n=0; while(S.phase!=='intro'&&S.phase!=='attack'&&n++<900) g.sim(1); out.next=[S.phase,S.level,S.lives];
-g.step(110); d.box(); n=0; while(!S.duel&&n++<2000) g.sim(1); tap(); g.step(8); out.cote=S.duel.step; tap(); g.step(2); out.shot=S.phase; g.step(1); return JSON.stringify(out); })()
+g.step(110); d.box(); n=0; while(!S.duel&&n++<2000) g.sim(1); tap(); g.step(8); out.toucher=[S.phase,S.duel.step]; swipe(60,-110); g.step(2); out.shot=S.phase; g.step(1); return JSON.stringify(out); })()
