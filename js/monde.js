@@ -88,7 +88,7 @@ function pose(f,dt){
   f.air=damp(f.air??0,T[0]<0?0:1,net?1e5:24,dt); const base=T[0]<0?ground+(-T[0]-1):chute?max(T[0],ground-.07):T[0]; f.hy=damp(f.hy??.93,base,net?1e5:T[0]<0?(cote?lerp(40,240,f.net):40):26,dt);
   b[0].position.y=f.hy+f.alt; f.bal=damp(f.bal||0,f.act?0:bal,20,dt); b[0].position.x=f.bal+(f.act?.dx||0); b[0].position.z=f.act?.dz||0; b[0].rotation.set(J[1]+J[4],J[2]+J[5],J[3]+J[6]);
   b[1].rotation.set(J[7],J[8],J[9]); b[2].rotation.set(J[10],J[11],0);
-  for(const [m,i,h] of [[-1,12,4],[1,15,6]]){ const l=ease(clamp((.35-cos(J[i])*cos(J[i+1]))/1.25)), x=m*(.152-.016*l), y=.365+.046*l; b[h].position.x=b[m<0?18:19].position.x=x; b[h].position.y=b[m<0?18:19].position.y=y; } // la clavicule accompagne le bras
+  for(const [m,i,h] of [[-1,12,4],[1,15,6]]){ const l=ease(clamp((.35-cos(J[i])*cos(J[i+1]))/1.25)), x=m*(.152-.016*l), y=.365+.046*l+(f.act?.hausse||0); b[h].position.x=b[m<0?18:19].position.x=x; b[h].position.y=b[m<0?18:19].position.y=y; } // la clavicule accompagne le bras
   f.plie=damp(f.plie||0,f.act?.name==='slide'?1:0,16,dt); b[18].rotation.set(J[12]*.5,J[26]*.5,J[13]*.5); b[19].rotation.set(J[15]*.5,J[27]*.5,J[16]*.5); b[4].rotation.set(J[12],J[26],J[13]); b[5].rotation.x=J[14]; b[6].rotation.set(J[15],J[27],J[16]); b[7].rotation.x=J[17];
   f.axe=damp(f.axe||0,f.base==='run'&&!f.act?-J[5]*.85:0,20,dt); b[8].rotation.set(J[18],f.axe,J[19]); b[9].rotation.x=J[20]; b[10].rotation.x=J[21]; b[11].rotation.set(J[22],f.axe+f.plie*1.30,J[23]); b[12].rotation.x=J[24]; b[13].rotation.x=J[25];
   f.hairV+=((-.12*min(1,f.pace/12)-(f.hy-(f.hy0??f.hy))*9)-f.hairA)*dt*190-f.hairV*dt*13; f.hy0=f.hy; f.hairA=clamp(f.hairA+f.hairV*dt,-.5,.5); b[3].rotation.x=-f.hairA*.9;
