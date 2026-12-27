@@ -44,7 +44,7 @@ const ACTS={
     else { T[0]=.5+.02*b; mix(T,1,{4:.05,7:.34+.05*s,10:.35,12:.35,13:-1.35-.1*s,14:.3,15:.35,16:1.35+.1*s,17:.3,18:-.12,19:-.22,20:-1.5,21:-.6,22:-.12,23:.22,24:-1.5,25:-.6}); } }, // à genoux, bras ouverts
   volee:(T,k,a)=>{ const e=a.e||0, h=ease(clamp(e*2.6)), f=ease(clamp((e-.75)*4)); T.fill(0); T[0]=1.0; // la frappe des super tirs : tout le corps part en arrière, la jambe claque
     mix(T,1,{3:.12,4:-.1,5:.35,7:.28,8:-.7,10:-.2,12:1.0,13:-1.3,14:.3,15:-1.0,16:1.0,17:.5,18:.1,20:-.5,22:-1.15,24:-1.75,25:-.5});
-    mix(T,h,{0:.98,3:-.3,4:.5,5:-.3,7:.1,8:.55,10:-.38,12:.75,13:-1.45,14:.2,15:-.95,16:1.3,17:.3,18:-.5,19:-.1,20:-.42,21:-.2,22:1.12+f*.4,23:.06,24:-.05,25:lerp(.12,-.85,clamp((e-.405)*80))}); },
+    mix(T,h,{0:.98,3:-.3,4:.5,5:-.3,7:.1,8:.55,10:-.38,12:.75,13:-1.45,14:.2,15:-.95,16:1.3,17:.3,18:-.5,19:-.1,20:-.42,21:-.2,22:1.12+f*.4,23:.06,24:-.05,25:lerp(.12,-.85,clamp((e-.405)*80))}); if(a.tete) mix(T,h,{7:-.22,10:a.tete}); }, // a.tete : le visage redressé vers la caméra
   pose:(T,k,a)=>{ T.fill(0); T[0]=-1; mix(T,1,{4:-.04,7:.1,10:.22,18:.22,19:-.3,20:-.3,22:-.05,23:.3,24:-.15}); mix(T,1,a.n===1?{15:0,16:2.85,17:0,12:.15,13:-.75,14:1.5}:a.n===2?{12:0,13:-1.5,14:.04,15:0,16:1.5,17:.04}:a.n===4?{4:.10,7:.12+.035*sin(a.t*7),10:.16,12:-.30,13:-.62,14:1.62,26:-1.05,15:-.30,16:.62,17:1.62,27:1.05,18:.16,22:.02}:{12:0,13:-2.7,14:0,15:0,16:2.7,17:0}); },
   fall:(T,k,a)=>{ const t=a.t, e=ease(clamp(t/.13)), h=ease(clamp((t-.13)/.27)), c=t-.40, q=ease(clamp((t-.62)/.42)); if(T[0]<0) T[0]=.9; T[2]=0;
     mix(T,e,{0:1.0,1:0,3:0,4:.20,5:.30,7:.22,8:-.50,9:.12,10:.10,11:.2,12:1.35,13:-1.15,14:.55,15:-.55,16:1.55,17:.45,18:1.30,19:-.08,20:-.55,21:-.2,22:.62,23:.10,24:-1.45,25:-.4});
@@ -59,13 +59,13 @@ const ACTS={
   serre:(T,k,a)=>{ const s=a.s||0, v=sin(a.t*26)*.03*(1-s), n=sin(a.t*7)*.10*s; T.fill(0); T[0]=-1; mix(T,1,{4:.02,7:.06,10:.10,12:.06,13:.10,14:.12,15:.06,16:-.10,17:.12,18:.05+v,19:.05,20:-.08,22:.05-v,23:-.05,24:-.08,11:v*2}); if(s>0) mix(T,s,{4:.16,7:-.20+n,9:n,10:.05,11:n*1.6,12:.25,13:-.62,14:.3,15:.25,16:.62,17:.3,18:1.40,19:-.30,20:-.16,22:1.36,23:.30,24:-.20}); T[0]=-1; },
   leap:(T,k)=>{ const h=sin(PI*clamp(k)); T.fill(0); T[0]=.93+h*1.2; mix(T,1,{12:2.95,15:2.95,13:-.2,16:.2,10:.5,18:.2,20:-.4,22:.5,24:-1}); },
 };
-/* Visages vivants : clignement, regard, parole. Tout avance par dessins tenus deux images, comme à la télé. f.parle(durée) fait parler ; f.regard = -1 (vers +x), 0 ou 1 (vers -x) quand il court devant lui ; FIGE coupe tout (planches d'essai) */
+/* Visages vivants : clignement, regard, parole. Tout avance par dessins tenus deux images, comme à la télé. f.parle(durée) fait parler ; f.regard = -1 (vers +x), 0 ou 1 (vers -x) quand il court devant lui ; f.vif : les yeux grands ouverts du super tir, sans un clignement ; FIGE coupe tout (planches d'essai) */
 const CRIS={0:15,4:15,15:15,20:15,24:26,25:26,26:26,27:26,29:31,30:31,31:31,32:31,3:6,5:6,6:6,8:1,7:1,1:1,11:13,12:13,13:13,14:13,16:18,17:18,18:18,19:18,2:1,9:1,10:1}, HURLE={1:1,6:1,13:1,15:1,18:1,26:1,31:1}, MAL={10:1,14:1,19:1,20:1,27:1,32:1}, FIGE={ v:false };
 const SYL=[-1,.72,1,-1,.62,1,.76,-1,1,.60]; // -1 : lèvres fermées ; sinon l'ouverture. Trois dessins bien distincts, sinon un grand sourire a l'air figé quand il parle
 const FERME={0:21,4:21,15:21,11:22,12:22,13:22,7:23,8:23,3:3,5:23,6:23,16:16,17:16,18:16,24:28,25:28,26:28,29:33,30:33,31:33,2:2,9:2};
 function visage(f,dt){ const v=f.vie, u=f.u, i=f.visage, al=()=>(v.g=v.g*16807%2147483647)/2147483647; if(FIGE.v){ u.uPau.value.z=0; u.uBou.value.z=0; return; } if(dt<=0) return; v.t+=dt;
   v.b=up(v.b-dt); if((v.cl-=dt)<=0){ v.b=.17; v.cl=al()<.22?.30:1.4+3.2*al(); if(f.regard==null&&al()<.6) v.r=al()<.45?0:al()<.5?-1:1; }
-  v.rire=up(v.rire-dt); const B=BANDES[i]||{}, r=f.regard??v.r, e=v.rire>0&&B.rit?'rit':v.b>.135||v.b>0&&v.b<.035?'mi':v.b>0?'clos':r<0?'g':r>0?'d':'', b=MAL[i]?null:B[e]; if(b) u.uPau.value.copy(b); else u.uPau.value.z=0;
+  v.rire=up(v.rire-dt); const B=BANDES[i]||{}, r=f.regard??v.r, e=f.vif&&B.vif?'vif':v.rire>0&&B.rit?'rit':v.b>.135||v.b>0&&v.b<.035?'mi':v.b>0?'clos':r<0?'g':r>0?'d':'', b=MAL[i]?null:B[e]; if(b) u.uPau.value.copy(b); else u.uPau.value.z=0;
   v.p=up(v.p-dt); let s=0, k=CRIS[i]??1; if(!MAL[i]){ const n=floor(v.t*9.5); if(v.p>0) s=v.p<.05?0:SYL[(n+(v.g%7))%SYL.length]; else if(HURLE[i]) s=.86+.14*(floor(v.t*11)%2); if(s<0){ k=FERME[i]??i; s=k===i?0:1; } } // un cri tremble, une phrase ouvre et ferme
   if(s>0){ const o=faceRect(k); u.uBou.value.set(o.x,o.y,1,s); } else u.uBou.value.z=0; }
 const dire=(f,t=.7)=>{ f.vie.p=max(f.vie.p,t); }, rit=(f,t=.7)=>{ f.vie.rire=t; };
