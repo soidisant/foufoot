@@ -477,4 +477,10 @@ const TEXTES={
   "Victoire à la mort subite": "突然死亡中取胜",
   "Revanche": "再战一局",
   "Changer les joueurs": "更换玩家",
+
+  // Les super frappes des joueurs
+  "La frappe du python vaudou": "伏都巨蟒射门",
+  "La frappe du ventre mou": "软肚皮射门",
+  "La frappe chokbar": "乔克巴尔射门",
+  "La frappe des frérots": "兄弟双响射门",
 };

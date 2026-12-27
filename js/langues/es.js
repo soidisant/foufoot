@@ -477,4 +477,10 @@ const TEXTES={
   "Victoire à la mort subite": "Victoria en la muerte súbita",
   "Revanche": "Revancha",
   "Changer les joueurs": "Cambiar jugadores",
+
+  // Les super frappes des joueurs
+  "La frappe du python vaudou": "El tiro de la pitón vudú",
+  "La frappe du ventre mou": "El tiro de la barriga blanda",
+  "La frappe chokbar": "El tiro chokbar",
+  "La frappe des frérots": "El tiro de los hermanos",
 };

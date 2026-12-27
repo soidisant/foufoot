@@ -477,4 +477,10 @@ const TEXTES={
   "Victoire à la mort subite": "サドンデスで勝利",
   "Revanche": "再戦",
   "Changer les joueurs": "プレイヤーを変更",
+
+  // Les super frappes des joueurs
+  "La frappe du python vaudou": "ヴードゥー大蛇シュート",
+  "La frappe du ventre mou": "ぽよぽよおなかシュート",
+  "La frappe chokbar": "チョクバールシュート",
+  "La frappe des frérots": "兄弟ツインシュート",
 };

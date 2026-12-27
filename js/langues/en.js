@@ -477,4 +477,10 @@ const TEXTES={
   "Victoire à la mort subite": "Won in sudden death",
   "Revanche": "Rematch",
   "Changer les joueurs": "Change players",
+
+  // Les super frappes des joueurs
+  "La frappe du python vaudou": "The Vodun Python Shot",
+  "La frappe du ventre mou": "The Soft Belly Shot",
+  "La frappe chokbar": "The Chokbar Shot",
+  "La frappe des frérots": "The Brothers' Shot",
 };

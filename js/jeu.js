@@ -6,7 +6,7 @@ const rivalPal=(r,i)=>Object.assign([SKINS[i%4],...r.c.slice(0,5),HAIRS[(i*3)%4]
 const rivals=RS.map((s,i)=>({ f:new Fighter({style:s,pal:rivalPal(RIVALS[0],i),num:2+i%10,face:i%4===2?9:2,size:1.03}), i, x:0, z:0, v:0, free:true }));
 const keeperPal=i=>Object.assign([SKINS[i%2],...(i===2||i===5||i===6?[0xc6c84a,0xc6c84a,0x1b2140,0xc6c84a,0x1b2140]:[0xc04c78,0xc04c78,0x1b2140,0xc04c78,0x1b2140]),i%2?0xc8541c:0xa8401a,0x20222c,0xfff3d0,0xffffff],{kit:[0,1,3,0]}); // framboise, ou citron quand l'adversaire porte une couleur proche
 const keeper={ f:new Fighter({style:'gardien',pal:keeperPal(0),num:1,face:2,size:1.06}), x:0, z:0 };
-keeper.f.gants=true; keeper.f.base='keep'; keeper.f.yaw=PI;
+ventreMou.equipe(keeper.f); keeper.f.gants=true; keeper.f.base='keep'; keeper.f.yaw=PI;
 
 const S={ phase:'attack', demo:true, why:{}, passes:{}, t:0, level:1, lives:3, score:0, best:+store.get('best',0)||0, combo:0, carrier:2, waves:[], left:99, done:0, total:99, tail:0, nextGap:2.2, second:false,
   feint:0, lock:0, scroll:0, speed:9, cz:0, gapX:3.8, goalZ:null, mid:-30, q:[], ts:1, slowT:0, slowK:1, shake:0, fade:0, fadeTo:0, lines:0, jump:0, tut:0, learn:{}, marks:[], R:levelRules(1), rival:RIVALS[0], seed:1, theme:0, aim:0, aimT:0,
@@ -53,7 +53,7 @@ function home(){ if(S.phase!=='over') keepBest(); if(!body.on||!mains()) camStop
 function newGame(){ tidy(); S.demo=false; S.bodyGame=body.on; S.best=+store.get(sk('best'),0)||0; S.level=0; S.lives=3; S.score=0; S.combo=0; videJauges(); S.fauteNiv=0; S.why={}; S.passes={}; S.learn=learnt(); S.tut=S.learn.pass?2:0; S.seed=(Math.random()*1e9)|0; rnd=mulberry(S.seed); $('title').style.opacity=0; $('over').hidden=true; clearTimeout(titleT); titleT=setTimeout(()=>$('title').hidden=true,260); $('hud').hidden=false; sfx.whistle(2); startLevel(1); if(body.on&&!mains()) attendre(.8); }
 function startLevel(L){ S.level=L; S.R=rulesFor(L); finFaute(); S.rival=RIVALS[(L-1)%RIVALS.length]; S.done=0; if(L>1) for(const j of joueurs) if(j.jauge<1) j.jauge*=1-JAUGE.oubli; S.total=S.left=S.R.waves; S.ready=false; setPhase('intro'); card(`Niveau ${L}`,S.rival,S.R.pluie); }
 function kickoff(waves){ // remet tout le monde en jeu
-  clearWaves(); S.carrier=2; S.goalZ=null; S.duel=null; S.bonus=null; S.mid=-34; S.left=waves; S.tail=CFG.reveal-S.R.gap+.35; S.nextGap=S.R.gap; S.second=false; S.feint=0; S.last=null; keeper.f.on=false; lineUp(); S.ball.mode='feet'; aura.forEach(a=>a.visible=false); trails.forEach(t=>t.p.length=0); S.cam.cut=true; S.cz=0; }
+  finSuper(); clearWaves(); S.carrier=2; S.goalZ=null; S.duel=null; S.bonus=null; S.mid=-34; S.left=waves; S.tail=CFG.reveal-S.R.gap+.35; S.nextGap=S.R.gap; S.second=false; S.feint=0; S.last=null; keeper.f.on=false; lineUp(); S.ball.mode='feet'; aura.forEach(a=>a.visible=false); trails.forEach(t=>t.p.length=0); S.cam.cut=true; S.cz=0; }
 
 /* ---- vagues ---- */
 function spawnWave(ttc,second){ const m=me(), dir=S.demo?(art()<.78?1:-1):rnd()<.5?-1:1, r=takeRival(m.x+dir*min(ttc,2.4)*1.9, S.cz-(S.speed+4)*ttc); S.waves.push({ ttc, second, dir, r, beaten:false, set:false, marks:new Set(), blockers:[], delay:!second&&rnd()<S.R.pDelay?.35:0 }); const w=S.waves.at(-1); if(!S.demo&&!second&&!w.delay&&S.R.pGl&&(rnd()<S.R.pGl||(!S.learn.saut&&S.left<S.total-1))) w.gl=true; /* le tout premier vient à coup sûr, et le jeu l'attend */ S.stat.waves++; }
@@ -216,6 +216,7 @@ function tick(rt){ if(S.demo!==demoWas){ demoWas=S.demo; resize(); }
   if(S.phase==='faute') fauteTick(dt,rt); arbitreTick(dt);
   if(S.phase==='shot'||S.phase==='super') (S.phase==='shot'?shotTick:superTick)(dt,rt);
   if(S.lab) labTick(dt,rt);
+  if(S.phase==='goal'&&S.shot?.n) SHOTS[S.shot.n].apres?.(S.shot,dt);
   if(S.phase==='goal'&&!S.lab){ S.net+=dt; if(S.t>FETE.gros&&!S.party){ S.party=1; S.cam.cut=true; const m=S.scorer=me(); m.f.face=1; m.f.yaw=0; m.f.play('joy',9,{stay:true,n:0}); m.x=S.shot.n?m.x:clamp(m.x,-4,4); let rang=0; m.f.face=cri(m.d); mates.forEach((o,i)=>{ o.f.on=true; if(o!==m){ const r=++rang; o.f.play('joy',9,{stay:true,n:r}); o.f.face=r%3===1?cri(o.d):o.d.joie; if(r%3!==1) dire(o.f,2.2); else rit(o.f,2.2); o.x=m.x+(r%2?-1.34:1)*(r>2?2.95:1.55)-.1; o.z=m.z+(r>2?1.15:.7)+(r%2)*.3; o.f.yaw=clamp((o.x-m.x)*.16,-.5,.5); } }); rivals.forEach(dropRival); confetti(m.x,2.6,m.z,130); }
     if(S.party===1&&S.t>FETE.visages){ S.party=2; const m=S.scorer; m.f.face=m.d.joie; rit(m.f,1.6); mates.forEach((o,i)=>{ if(o!==m) i%2?rit(o.f,1.6):dire(o.f,1.6); }); } // la caméra passe devant les visages
     if(S.party===2&&S.t>FETE.tous){ S.party=3; const m=S.scorer, etroit=innerWidth<innerHeight; let rang=0; mates.forEach(o=>{ o.f.face=cri(o.d); dire(o.f,1.6); if(o===m) return; const r=++rang; o.x=m.x+(r%2?-1:1)*(r>2?etroit?1.5:2.15:etroit?.88:1.08); o.z=m.z+(r>2?1.15:.4); o.f.yaw=clamp((o.x-m.x)*.12,-.3,.3); o.f.play('joy',9,{stay:true,n:2,t:m.f.act?.t||0}); }); /* serrés comme sur une photo d'équipe */ confetti(m.x,3.6,m.z+.5,150); sfx.encore(); } // tout le monde saute ensemble
