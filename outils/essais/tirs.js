@@ -5,4 +5,4 @@ const seance=(noms,plan)=>{ d.setHumains(noms.map((n,i)=>({nom:n,id:EFFECTIF[i].
 out.push('deux joueurs, A devant : '+seance(['A','B'],['11111','10000']));
 out.push('trois, mort subite : '+seance(['A','B','C'],['1101011','1101010','00000']));
 store.set('tirs',0); out.push('seul : '+seance(['A'],['1101100'])); out.push('seul, encore : '+seance(['A'],['100010']));
-g.press('act'); g.sim(5); out.push('après « Revanche » : '+S.phase); d.home(); out.push('accueil : '+S.demo+' '+S.phase+' équipe '+mates.map(m=>m.d.id).join()+' tab '+!!S.tab+' '+document.body.className); $('load')?.remove(); g.press('act'); g.sim(200); out.push('match ensuite : '+S.phase+' niveau '+S.level+' vies '+S.lives); d.home(); return out.join('\n'); })()
+g.sim(110); g.press('act'); g.sim(5); out.push('après « Revanche » : '+S.phase); d.home(); out.push('accueil : '+S.demo+' '+S.phase+' équipe '+mates.map(m=>m.d.id).join()+' tab '+!!S.tab+' '+document.body.className); $('load')?.remove(); g.press('act'); g.sim(200); out.push('match ensuite : '+S.phase+' niveau '+S.level+' vies '+S.lives); d.home(); return out.join('\n'); })()
