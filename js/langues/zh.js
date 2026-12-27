@@ -428,4 +428,35 @@ const TEXTES={
   "au-dessus du but": "高出球门",
   "sur le poteau": "击中门柱",
   "sur la barre": "击中横梁",
+
+  // Menu L'équipe
+  "L'équipe": "球队",
+  "Sur le terrain": "首发",
+  "Sur le banc": "替补",
+  "place # sur #": "第#位，共#位",
+  "sur le banc": "替补席",
+  "Voir la frappe": "观看射门",
+  "Échanger": "换人",
+  "Annuler": "取消",
+  "Équipe de départ": "初始阵容",
+  "Sa pose devant la caméra": "镜头前的姿势",
+  "Avec qui échanger {} ?": "{}和谁交换？",
+  "{} entre, {} va sur le banc": "{}上场，{}去替补席",
+  "{} et {} changent de place": "{}和{}互换位置",
+  "L'équipe de départ est revenue": "已恢复初始阵容",
+
+  // Super frappes
+  "La frappe des frérots": "兄弟射门",
+  "La frappe du python vaudou": "巫毒巨蟒",
+  "La frappe du ventre mou": "软绵绵射门",
+  "La frappe chokbar": "惊呆射门",
+
+  // Un mot sur chaque joueur
+  "Le ballon lui revient toujours, comme un chien fidèle. Avec son frérot Adrien, une passe se devine avant d'être faite.": "球总会回到他脚下，像忠诚的小狗。和兄弟Adrien一起，传球还没出脚就心领神会。",
+  "Court après tous les ballons, même ceux du terrain d'à côté. Son frérot Ben ne regarde plus : il sait que la passe arrive.": "什么球都追，连隔壁球场的也不放过。兄弟Ben看都不用看，知道传球一定会到。",
+  "Prépare chaque tir comme une surprise d'anniversaire. Le gardien fait toujours la même tête.": "每次射门都像准备生日惊喜。门将每次都是同一副表情。",
+  "Avance en zigzag, même pour aller boire à la mi-temps. Les défenseurs en ont encore le tournis.": "走路都是之字形，中场去喝水也一样。后卫们到现在还头晕。",
+  "Repère toujours l'endroit où la défense s'endort. Le ballon passe par là, sur la pointe des pieds.": "总能发现防线打瞌睡的地方。球就从那里踮着脚溜过去。",
+  "Tire si haut que les oiseaux changent de route. Le ballon, lui, retrouve toujours le chemin du but.": "射得太高，连鸟儿都要改道。球却总能找到回球门的路。",
+  "Laisse derrière chaque tir une belle trace dans l'herbe. Le jardinier du stade demande une petite pause.": "每次射门都在草皮上留下一道漂亮的痕迹。球场园丁请求休息一下。",
 };

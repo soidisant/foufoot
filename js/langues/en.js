@@ -428,4 +428,35 @@ const TEXTES={
   "au-dessus du but": "over the goal",
   "sur le poteau": "off the post",
   "sur la barre": "off the bar",
+
+  // Menu L'équipe
+  "L'équipe": "The team",
+  "Sur le terrain": "On the pitch",
+  "Sur le banc": "Bench",
+  "place # sur #": "position # of #",
+  "sur le banc": "on the bench",
+  "Voir la frappe": "See the shot",
+  "Échanger": "Swap",
+  "Annuler": "Cancel",
+  "Équipe de départ": "Original team",
+  "Sa pose devant la caméra": "The pose on camera",
+  "Avec qui échanger {} ?": "Who swaps with {}?",
+  "{} entre, {} va sur le banc": "{} comes on, {} goes to the bench",
+  "{} et {} changent de place": "{} and {} switch places",
+  "L'équipe de départ est revenue": "The original team is back",
+
+  // Super frappes
+  "La frappe des frérots": "The Bros' Blast",
+  "La frappe du python vaudou": "The Voodoo Python",
+  "La frappe du ventre mou": "The Belly Flop",
+  "La frappe chokbar": "The Shocker",
+
+  // Un mot sur chaque joueur
+  "Le ballon lui revient toujours, comme un chien fidèle. Avec son frérot Adrien, une passe se devine avant d'être faite.": "The ball always comes back, like a loyal dog. With his bro Adrien, a pass is guessed before it is made.",
+  "Court après tous les ballons, même ceux du terrain d'à côté. Son frérot Ben ne regarde plus : il sait que la passe arrive.": "Chases every ball, even the ones on the next pitch. His bro Ben no longer looks: he knows the pass is coming.",
+  "Prépare chaque tir comme une surprise d'anniversaire. Le gardien fait toujours la même tête.": "Plans every shot like a surprise birthday party. The keeper always makes the same face.",
+  "Avance en zigzag, même pour aller boire à la mi-temps. Les défenseurs en ont encore le tournis.": "Moves in zigzags, even to get a drink at half-time. The defenders are still dizzy.",
+  "Repère toujours l'endroit où la défense s'endort. Le ballon passe par là, sur la pointe des pieds.": "Always spots where the defence is dozing off. The ball slips through there, on tiptoe.",
+  "Tire si haut que les oiseaux changent de route. Le ballon, lui, retrouve toujours le chemin du but.": "Shoots so high that birds change course. The ball still always finds its way to the goal.",
+  "Laisse derrière chaque tir une belle trace dans l'herbe. Le jardinier du stade demande une petite pause.": "Leaves a fine trail in the grass after every shot. The groundskeeper is asking for a little break.",
 };
