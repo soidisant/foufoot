@@ -94,7 +94,7 @@ function aimCamera(rt){ const m=me(), b=S.ball, u=S.sup, T=cam.tall; let rate=6,
 const dip=(x,z)=>CFG.curve*((x-camera.position.x)**2+(z-camera.position.z)**2);
 
 /* ============ 13. Rendu d'une image ============ */
-const BV={x:0,y:0,z:0,k:0}, AY=new THREE.Vector3(0,1,0), tous=[...mates,...rivals,keeper].map(o=>o.f);
+const BV={x:0,y:0,z:0,k:0}, AY=new THREE.Vector3(0,1,0), tous=[...joueurs,...rivals,keeper].map(o=>o.f);
 function stretch(rt){ const p=ballG.position, fast=['fly','shot','super'].includes(S.ball.mode); const dx=p.x-BV.x,dy=p.y-BV.y,dz=p.z-BV.z,l=hypot(dx,dy,dz),v=rt>0?l/rt:0; BV.x=p.x;BV.y=p.y;BV.z=p.z; BV.k=damp(BV.k,fast&&l<3?clamp((v-5)/22):0,16,rt); if(BV.k>.02&&l>1e-4) ballG.quaternion.setFromUnitVectors(V3.set(0,0,1),S3.set(dx/l,dy/l,dz/l)); const k=BV.k; ballG.scale.set(1-.16*k,1-.16*k,1+.55*k); }
 let flashWas=0;
 function render(rt){ stretch(rt);

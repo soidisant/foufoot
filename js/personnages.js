@@ -25,12 +25,6 @@ const levelRules = L => ({
   // tacles glissés lancés de loin : fréquence, instant du départ, vitesse ; la pluie les rend plus fréquents, plus longs et plus rapides
   ...glisse(L, 1, 0),
 });
-const SHOTS = [
-  { name:'Tir',               reach:1,   mult:1 },
-  { name:'Feuille morte',     reach:.6,  mult:2, glow:'#8fe3ff', bg:[0xd2e6de,0x1f3f80], fire:[0xfbf6e6,0xa4d2da,0x356fa6] },
-  { name:'La comète',         reach:.25, mult:3, glow:'#ffb21f', bg:[0xf3dca2,0x8a2620], fire:[0xfff0c4,0xe68a30,0xb03a28] },
-  { name:'Tornade jumelle',   reach:0,   mult:5, glow:'#e9b93c', bg:[0xbccb92,0x33245c], fire:[0xfff6dc,0xf2c65a,0xd9622e] },
-];
 const RIVALS = [ // c : maillot, manches, short, bas, liseré ; n9 : numéro ; k : dessin du maillot (voir KIT)
   { n:'Les Roseaux',     c:[0xf7c62b,0xf7c62b,0x1f7a3f,0xf7c62b,0x1f7a3f], n9:0x1f7a3f, k:[1,1,0,0],  a:'#d8aa3e', b:'#33613f' },
   { n:'Granit FC',       c:[0x8f9bb0,0x8f9bb0,0x2b3142,0x2b3142,0x2b3142], n9:0xffffff, k:[0,1,1,0],  a:'#565d68', b:'#2b2f3a' },
