@@ -1,18 +1,18 @@
 'use strict';
 /* ============ 8 bis. L'effectif : une fiche par joueur ============
    Pour ajouter un joueur : une fiche ici, sa coiffure et ses dessins de visage dans personnages.js (VISAGES, REGARD), sa frappe dans frappes.js. Le reste du jeu suit.
-   face : visage de tous les jours ; joie : heureux ; cri : il crie ; chute : il est tombé ; effort : pendant son super tir (le cri si rien n'est dit) ; tir : le nom de sa frappe ;
+   face : visage de tous les jours ; joie : heureux ; cri : il crie ; chute : il est tombé ; effort : pendant son super tir (le cri si rien n'est dit) ; tir : le nom de sa frappe ; fete : sa célébration quand il marque (FETES dans monde.js), le bond et le poing au ciel si rien n'est dit ;
    mot : une ou deux phrases pour le menu L'équipe, pure fiction de football, rien sur la vraie vie de qui que ce soit (à traduire dans outils/textes/equipe.txt) */
 // kit : liseré d'épaule (1 large, 2 double), bord de manche, motif (1 rayures, 2 cerceaux, 3 bande, 4 écharpe, 5 moitiés, -1 flancs), étoile
 const KIT=(skin,hair)=>Object.assign([skin,0x2452b8,0x2452b8,0xfbfaf4,0x2452b8,0xe2b254,hair,0x1b2140,0xffffff,0xffffff],{kit:[0,1,4,0],with(i,v){ const a=[...this]; a[i]=v; return Object.assign(a,{kit:this.kit}); }});
 const EFFECTIF=[
-  { id:'ben',    nom:'Ben',    num:10, style:'criniere', skin:0xf0be96, hair:0x6b4428, face:11, joie:12, cri:13, chute:14, tir:'freres', frere:'adrien', mot:'Le ballon lui revient toujours, comme un chien fidèle. Avec son frérot Adrien, une passe se devine avant d\'être faite.' },
-  { id:'adrien', nom:'Adrien', num:7,  style:'boucle',   skin:0xf4c8a4, hair:0x633d24, face:16, joie:17, cri:18, chute:19, tir:'freres', frere:'ben', mot:'Court après tous les ballons, même ceux du terrain d\'à côté. Son frérot Ben ne regarde plus : il sait que la passe arrive.' },
-  { id:'max',    nom:'Max',    num:9,  style:'raie',     skin:0xf6cda8, hair:0x15151d, face:0,  joie:4,  cri:15, chute:20, tir:'chokbar', mot:'Prépare chaque tir comme une surprise d\'anniversaire. Le gardien fait toujours la même tête.' },
-  { id:'senou',  nom:'Sénou',  num:5,  style:'degarni',  skin:0xb2673b, hair:0x32241c, face:24, joie:25, cri:26, chute:27, tir:'python', mot:'Avance en zigzag, même pour aller boire à la mi-temps. Les défenseurs en ont encore le tournis.' },
-  { id:'gaelle', nom:'Gaëlle', num:6,  style:'carre',    skin:0xf0bc90, hair:0x30201a, face:29, joie:30, cri:31, chute:32, tir:'ventre', mot:'Repère toujours l\'endroit où la défense s\'endort. Le ballon passe par là, sur la pointe des pieds.' },
-  { id:'zephyr', nom:'Zéphyr', num:11, style:'vent',     skin:0xe8b088, hair:0x8a4b1f, face:3,  joie:5,  cri:6,  chute:10, tir:'feuille', effort:1, mot:'Tire si haut que les oiseaux changent de route. Le ballon, lui, retrouve toujours le chemin du but.' },
-  { id:'sirius', nom:'Sirius', num:8,  style:'ras',      skin:0x8a5636, hair:0x14121a, face:8,  joie:7,  cri:1,  chute:10, tir:'comete', mot:'Laisse derrière chaque tir une belle trace dans l\'herbe. Le jardinier du stade demande une petite pause.' },
+  { id:'ben',    nom:'Ben',    num:10, style:'criniere', skin:0xf0be96, hair:0x6b4428, face:11, joie:12, cri:13, chute:14, tir:'freres', frere:'adrien', fete:'freres', mot:'Le ballon lui revient toujours, comme un chien fidèle. Avec son frérot Adrien, une passe se devine avant d\'être faite.' },
+  { id:'adrien', nom:'Adrien', num:7,  style:'boucle',   skin:0xf4c8a4, hair:0x633d24, face:16, joie:17, cri:18, chute:19, tir:'freres', frere:'ben', fete:'freres', mot:'Court après tous les ballons, même ceux du terrain d\'à côté. Son frérot Ben ne regarde plus : il sait que la passe arrive.' },
+  { id:'max',    nom:'Max',    num:9,  style:'raie',     skin:0xf6cda8, hair:0x15151d, face:0,  joie:4,  cri:15, chute:20, tir:'chokbar', fete:'chokbar', mot:'Prépare chaque tir comme une surprise d\'anniversaire. Le gardien fait toujours la même tête.' },
+  { id:'senou',  nom:'Sénou',  num:5,  style:'degarni',  skin:0xb2673b, hair:0x32241c, face:24, joie:25, cri:26, chute:27, tir:'python', fete:'python', mot:'Avance en zigzag, même pour aller boire à la mi-temps. Les défenseurs en ont encore le tournis.' },
+  { id:'gaelle', nom:'Gaëlle', num:6,  style:'carre',    skin:0xf0bc90, hair:0x30201a, face:29, joie:30, cri:31, chute:32, tir:'ventre', fete:'ventre', mot:'Repère toujours l\'endroit où la défense s\'endort. Le ballon passe par là, sur la pointe des pieds.' },
+  { id:'zephyr', nom:'Zéphyr', num:11, style:'vent',     skin:0xe8b088, hair:0x8a4b1f, face:3,  joie:5,  cri:6,  chute:10, tir:'feuille', effort:1, fete:'glissade', mot:'Tire si haut que les oiseaux changent de route. Le ballon, lui, retrouve toujours le chemin du but.' },
+  { id:'sirius', nom:'Sirius', num:8,  style:'ras',      skin:0x8a5636, hair:0x14121a, face:8,  joie:7,  cri:1,  chute:10, tir:'comete', fete:'etoile', mot:'Laisse derrière chaque tir une belle trace dans l\'herbe. Le jardinier du stade demande une petite pause.' },
 ];
 const cri=d=>d.cri, effort=d=>d.effort??d.cri;
 const joueurs=EFFECTIF.map(d=>({ d, f:new Fighter({style:d.style,pal:KIT(d.skin,d.hair),num:d.num,face:d.face}), jauge:0 })), joueur=id=>joueurs.find(j=>j.d.id===id);
