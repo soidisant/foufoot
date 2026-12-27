@@ -363,7 +363,7 @@ function drawEye(c,x,y,m,z,o){ c.save(); c.translate(x,y); c.scale(m*z,z); // x 
     c.fillStyle='#fff'; c.beginPath(); c.arc(ix+8*m,iy-7,9.6*o.iris,0,7); c.fill(); c.beginPath(); c.arc(ix-9*m,iy+10,4.9*o.iris,0,7); c.fill(); c.restore();
     brush(c,[[O[0]-5,O[1]+6],[U1[0]-1,U1[1]+1],[U2[0],U2[1]-2],[I[0]+4,I[1]+2]],12.5,N,.34,.30); // paupière
     brush(c,[[-w*.56,L*.94],[0,L*1.07],[w*.50,L*.95]],4.2,N,.4,.4); if(o.poche) brush(c,[[w*1.20,L*1.02],[w*.92,L*1.34],[w*.52,L*1.52]],3.2,'#6a3622',.3,.1);
-    } if(o.cils||o.rides) if(!ferme) brush(c,[[-w*.86,T-2],[-w*.10,T-15],[w*.80,T-3+a*.3]],3.2,o.pli_||o.rides||'#7a3a22',.05,.05); // pli de la paupière
+    } if(o.cils||o.rides) if(!ferme) brush(c,[[-w*.86,T-2],[-w*.10,T-15],[w*.80,T-3+a*.3]],3.2,o.rides||'#7a3a22',.05,.05); // pli de la paupière
     if(o.cils){ const Z=o.lid===1?[[O[0]-6,O[1]+7],[-w*.62,L*.60],[w*.20,L*.74],[I[0]+3,L*.10]]:[[O[0]-5,O[1]+6],[U1[0]-1,U1[1]+1],[U2[0],U2[1]-2],[I[0]+4,I[1]+2]], bz=k=>[0,1].map(i=>(1-k)**3*Z[0][i]+3*k*(1-k)**2*Z[1][i]+3*k*k*(1-k)*Z[2][i]+k**3*Z[3][i]); // cils : ils partent du trait de la paupière, au coin de l'œil
       for(const [k,x,y,e] of o.lid===2?[]:o.lid===1?[[.05,-17,9,11],[.17,-14,16,9],[.30,-8,18,7.5]]:[[.03,-24,-9,13],[.13,-20,-18,10],[.24,-13,-19,8]]){ const [p,q]=bz(k), l=hypot(x,y), a=-y/l*e*.5, b=x/l*e*.5; c.fillStyle=N; c.beginPath(); c.moveTo(p+a+3,q+b+2); c.quadraticCurveTo(p+x*.5+a*.7,q+y*.28+b*.7,p+x,q+y); c.quadraticCurveTo(p+x*.4-a*.8,q+y*.30-b*.8,p-a+3,q-b+2); c.fill(); }
       for(const k of [0,1,2]) brush(c,[[-w*1.02+k*9,L*1.40+k*2],[-w*1.06+k*9,L*1.52+k*2],[-w*1.13+k*9,L*1.64+k*2]],2.8,'#a8492c',.2,.05); }
