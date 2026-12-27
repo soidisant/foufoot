@@ -57,3 +57,9 @@ gardien à contre-pied¦keeper wrong-footed¦portero a contrapié¦キーパー�
 On tourne !¦All change!¦¡Rotación!¦ポジションチェンジ！¦换位！
 chacun change de place¦everyone switches places¦todos cambian de sitio¦全員の場所が変わる¦每个人都换位置
 Il plonge au dernier moment : vise près des poteaux.¦The keeper dives at the last moment: aim close to the posts.¦El portero se lanza en el último momento: apunta cerca de los postes.¦キーパーは最後の瞬間に飛びます。ポストぎわをねらおう。¦门将在最后一刻才扑救：瞄准靠近门柱的位置。
+Installer l'appli¦Install the app¦Instalar la app¦アプリを入れる¦安装应用
+Installer FouFoot¦Install FouFoot¦Instalar FouFoot¦FouFootをホーム画面に追加¦安装 FouFoot
+Touche le bouton Partager du navigateur¦Tap the browser's Share button¦Toca el botón Compartir del navegador¦ブラウザの共有ボタンをタップ¦点击浏览器的分享按钮
+Choisis « Sur l'écran d'accueil »¦Choose “Add to Home Screen”¦Elige «Añadir a pantalla de inicio»¦「ホーム画面に追加」を選ぶ¦选择“添加到主屏幕”
+Touche « Ajouter »¦Tap “Add”¦Toca «Añadir»¦「追加」をタップ¦点击“添加”
+Le ballon arrive à côté de tes autres applis, et le jeu s'ouvre en plein écran.¦The ball appears next to your other apps, and the game opens full screen.¦El balón aparece junto a tus otras apps y el juego se abre a pantalla completa.¦ほかのアプリの横にボールのアイコンが並び、ゲームが全画面で開きます。¦足球图标会出现在其他应用旁边，游戏将全屏打开。

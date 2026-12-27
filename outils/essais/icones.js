@@ -1,0 +1,3 @@
+(()=>{ // tire les PNG des deux SVG (window.SVG = {ballon, appli}) ; à lancer dans n'importe quelle page
+const f=(s,n)=>new Promise(r=>{ const i=new Image(); i.onload=()=>{ const c=document.createElement('canvas'); c.width=c.height=n; const x=c.getContext('2d'); x.imageSmoothingQuality='high'; x.drawImage(i,0,0,n,n); r(c); }; i.src='data:image/svg+xml;base64,'+btoa(SVG[s]); });
+return (async()=>{ window.PNG={}; for(const [nom,s,n] of [['onglet-32','ballon',32],['onglet-16','ballon',16],['appli-180','appli',180],['appli-192','appli',192],['appli-512','appli',512]]) PNG[nom]=(await f(s,n)).toDataURL('image/png').split(',')[1]; return Object.entries(PNG).map(([k,v])=>k+' '+Math.round(v.length*.75)+' o').join(', '); })(); })()

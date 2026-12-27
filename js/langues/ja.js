@@ -488,6 +488,12 @@ const TEXTES={
   "On tourne !": "ポジションチェンジ！",
   "chacun change de place": "全員の場所が変わる",
   "Il plonge au dernier moment : vise près des poteaux.": "キーパーは最後の瞬間に飛びます。ポストぎわをねらおう。",
+  "Installer l'appli": "アプリを入れる",
+  "Installer FouFoot": "FouFootをホーム画面に追加",
+  "Touche le bouton Partager du navigateur": "ブラウザの共有ボタンをタップ",
+  "Choisis « Sur l'écran d'accueil »": "「ホーム画面に追加」を選ぶ",
+  "Touche « Ajouter »": "「追加」をタップ",
+  "Le ballon arrive à côté de tes autres applis, et le jeu s'ouvre en plein écran.": "ほかのアプリの横にボールのアイコンが並び、ゲームが全画面で開きます。",
 
   // Menu L'équipe
   "L'équipe": "チーム",

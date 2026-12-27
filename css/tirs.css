@@ -31,3 +31,9 @@
 /* les boutons d'action restent à l'écran, même à six joueurs */
 #tirs>div:last-of-type{position:sticky;bottom:calc(clamp(16px,2.6vw,30px)*-1);margin:0 -8px calc(clamp(16px,2.6vw,30px)*-1);padding:10px 8px clamp(16px,2.6vw,30px);background:linear-gradient(#efe2c200,#efe2c2 14px)}#tabb div{position:sticky;bottom:calc(clamp(14px,1.8vw,24px)*-1);background:#efe2c2;padding-top:4px}
 @media(max-width:460px){#tirsl input{padding:0 4px;font-size:17px}#tirsl input::placeholder{font-size:14.5px}}
+/* l'installation sur iPhone et iPad, expliquée pas à pas */
+#appd{margin:auto;padding:clamp(16px,2.6vw,30px);width:min(520px,calc(100vw - 24px));max-height:calc(100% - 24px);overflow:auto;color:var(--navy);background:linear-gradient(#f7eed6,#eee0be);border:5px solid var(--ink);border-radius:var(--cut)}#appd::backdrop{background:#0d1430b8}
+#appd h2{font:400 clamp(24px,4vw,34px)/1.1 var(--big);margin-bottom:12px;text-wrap:balance}#appd ol{margin:0 0 12px;padding-left:1.5em;display:grid;gap:8px;font-size:18px;line-height:1.35}#appd li::marker{font-family:var(--big);font-weight:400}#appd li svg{width:1.35em;height:1.35em;vertical-align:-.3em}#appd p{font-size:16px;margin-bottom:14px}
+#appd button{min-height:48px;padding:.45em 1.2em;border:3px solid var(--ink);border-radius:var(--cut);font:400 clamp(17px,2.1vw,21px)/1.2 var(--big)}#appd button:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
+#appd li{text-wrap:balance}#appd .main{background:var(--red);color:var(--paper)}#appd .main:hover{background:#98382d}
+#title .more #instb[hidden]{display:none}#title .more #fsb:not([style])~#instb{grid-column:1/-1}

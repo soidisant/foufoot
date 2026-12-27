@@ -488,6 +488,12 @@ const TEXTES={
   "On tourne !": "¡Rotación!",
   "chacun change de place": "todos cambian de sitio",
   "Il plonge au dernier moment : vise près des poteaux.": "El portero se lanza en el último momento: apunta cerca de los postes.",
+  "Installer l'appli": "Instalar la app",
+  "Installer FouFoot": "Instalar FouFoot",
+  "Touche le bouton Partager du navigateur": "Toca el botón Compartir del navegador",
+  "Choisis « Sur l'écran d'accueil »": "Elige «Añadir a pantalla de inicio»",
+  "Touche « Ajouter »": "Toca «Añadir»",
+  "Le ballon arrive à côté de tes autres applis, et le jeu s'ouvre en plein écran.": "El balón aparece junto a tus otras apps y el juego se abre a pantalla completa.",
 
   // Menu L'équipe
   "L'équipe": "El equipo",

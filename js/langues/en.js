@@ -488,6 +488,12 @@ const TEXTES={
   "On tourne !": "All change!",
   "chacun change de place": "everyone switches places",
   "Il plonge au dernier moment : vise près des poteaux.": "The keeper dives at the last moment: aim close to the posts.",
+  "Installer l'appli": "Install the app",
+  "Installer FouFoot": "Install FouFoot",
+  "Touche le bouton Partager du navigateur": "Tap the browser's Share button",
+  "Choisis « Sur l'écran d'accueil »": "Choose “Add to Home Screen”",
+  "Touche « Ajouter »": "Tap “Add”",
+  "Le ballon arrive à côté de tes autres applis, et le jeu s'ouvre en plein écran.": "The ball appears next to your other apps, and the game opens full screen.",
 
   // Menu L'équipe
   "L'équipe": "The team",

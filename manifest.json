@@ -1,0 +1,34 @@
+{
+ "id": "./",
+ "name": "FouFoot",
+ "short_name": "FouFoot",
+ "description": "Le foot en une-deux, dessiné comme un dessin animé des années 90.",
+ "lang": "fr",
+ "start_url": "./",
+ "scope": "./",
+ "display": "fullscreen",
+ "background_color": "#1f5f8c",
+ "theme_color": "#1f5f8c",
+ "categories": [
+  "games",
+  "sports"
+ ],
+ "icons": [
+  {
+   "src": "icones/appli-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icones/appli-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icones/appli-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

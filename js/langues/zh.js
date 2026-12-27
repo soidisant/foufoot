@@ -488,6 +488,12 @@ const TEXTES={
   "On tourne !": "换位！",
   "chacun change de place": "每个人都换位置",
   "Il plonge au dernier moment : vise près des poteaux.": "门将在最后一刻才扑救：瞄准靠近门柱的位置。",
+  "Installer l'appli": "安装应用",
+  "Installer FouFoot": "安装 FouFoot",
+  "Touche le bouton Partager du navigateur": "点击浏览器的分享按钮",
+  "Choisis « Sur l'écran d'accueil »": "选择“添加到主屏幕”",
+  "Touche « Ajouter »": "点击“添加”",
+  "Le ballon arrive à côté de tes autres applis, et le jeu s'ouvre en plein écran.": "足球图标会出现在其他应用旁边，游戏将全屏打开。",
 
   // Menu L'équipe
   "L'équipe": "球队",
