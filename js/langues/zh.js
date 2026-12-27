@@ -501,7 +501,7 @@ const TEXTES={
   "Petit geste : le viseur suit ton doigt, lâche pour tirer": "小幅滑动：准星跟随手指，松手射门",
   "Geste trop haut": "滑得太高",
   "Geste un peu trop haut": "滑得稍高",
-  "la jauge de {} monte": "{}的能量槽上升",
+  "{} se rapproche de son super tir": "{}离超级射门更近了",
   "Flèche dorée": "金色箭头",
   "Le joueur le plus près de son super tir": "最接近超级射门的球员",
   "Marquer": "进球",
@@ -511,6 +511,9 @@ const TEXTES={
   "Super tir de loin": "超远距离超级射门",
   "attends la moitié du terrain": "等过了半场再射",
   "Super tir de loin, dès la moitié du terrain, si le porteur a son étoile": "过半场后，持球球员有星星时可远距离超级射门",
+  "{} perd son étoile, pas une vie": "{}失去星星，但保住了生命",
+  "Perdre le ballon": "丢球",
+  "Coûte une vie, ou seulement son étoile si le porteur en a une": "失去一条命；如果持球球员有星星，则只失去星星",
 
   // Menu L'équipe
   "L'équipe": "球队",

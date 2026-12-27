@@ -501,7 +501,7 @@ const TEXTES={
   "Petit geste : le viseur suit ton doigt, lâche pour tirer": "Gesto pequeño: la mira sigue tu dedo, suelta para tirar",
   "Geste trop haut": "Gesto demasiado alto",
   "Geste un peu trop haut": "Gesto un poco alto",
-  "la jauge de {} monte": "sube el indicador de {}",
+  "{} se rapproche de son super tir": "{} se acerca a su supertiro",
   "Flèche dorée": "Flecha dorada",
   "Le joueur le plus près de son super tir": "El jugador más cerca de su supertiro",
   "Marquer": "Marcar",
@@ -511,6 +511,9 @@ const TEXTES={
   "Super tir de loin": "Supertiro de lejos",
   "attends la moitié du terrain": "espera a la mitad del campo",
   "Super tir de loin, dès la moitié du terrain, si le porteur a son étoile": "Supertiro de lejos, desde la mitad del campo, si quien lleva el balón tiene su estrella",
+  "{} perd son étoile, pas une vie": "{} pierde su estrella, no una vida",
+  "Perdre le ballon": "Perder el balón",
+  "Coûte une vie, ou seulement son étoile si le porteur en a une": "Cuesta una vida, o solo la estrella si quien lleva el balón la tiene",
 
   // Menu L'équipe
   "L'équipe": "El equipo",

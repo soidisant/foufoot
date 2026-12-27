@@ -501,7 +501,7 @@ const TEXTES={
   "Petit geste : le viseur suit ton doigt, lâche pour tirer": "Small swipe: the aim follows your finger, let go to shoot",
   "Geste trop haut": "Swipe too high",
   "Geste un peu trop haut": "Swipe slightly too high",
-  "la jauge de {} monte": "{}'s gauge goes up",
+  "{} se rapproche de son super tir": "{} is closer to a super shot",
   "Flèche dorée": "Golden arrow",
   "Le joueur le plus près de son super tir": "The player closest to a super shot",
   "Marquer": "Score",
@@ -511,6 +511,9 @@ const TEXTES={
   "Super tir de loin": "Long-range super shot",
   "attends la moitié du terrain": "wait until halfway",
   "Super tir de loin, dès la moitié du terrain, si le porteur a son étoile": "Long-range super shot, from halfway, if the player on the ball has a star",
+  "{} perd son étoile, pas une vie": "{} loses the star, not a life",
+  "Perdre le ballon": "Lose the ball",
+  "Coûte une vie, ou seulement son étoile si le porteur en a une": "Costs a life, or only the star if the player on the ball has one",
 
   // Menu L'équipe
   "L'équipe": "The team",

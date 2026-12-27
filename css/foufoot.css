@@ -251,3 +251,4 @@ kbd{border-radius:3px 5px 3px 4px;box-shadow:none}h1::after{-webkit-text-stroke-
 /* un tacle se regarde : le mot passe en bas, sur l'herbe */
 @media(min-aspect-ratio:1/1){#pop.mal.bas{top:auto;bottom:11%}}
 #superb.loin{width:82px;height:82px;font-size:14px}
+#pop.lent.go{animation-duration:1.35s}

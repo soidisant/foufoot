@@ -71,7 +71,7 @@ Tirer : le viseur suit ton doigt, lâcher tire. Si tu traînes, le gardien te li
 Petit geste : le viseur suit ton doigt, lâche pour tirer¦Small swipe: the aim follows your finger, let go to shoot¦Gesto pequeño: la mira sigue tu dedo, suelta para tirar¦小さくスワイプ：照準が指を追う。離してシュート¦小幅滑动：准星跟随手指，松手射门
 Geste trop haut¦Swipe too high¦Gesto demasiado alto¦スワイプが高すぎ¦滑得太高
 Geste un peu trop haut¦Swipe slightly too high¦Gesto un poco alto¦スワイプが少し高い¦滑得稍高
-la jauge de {} monte¦{}'s gauge goes up¦sube el indicador de {}¦{}のゲージアップ¦{}的能量槽上升
+{} se rapproche de son super tir¦{} is closer to a super shot¦{} se acerca a su supertiro¦{}の必殺シュートが近づいた¦{}离超级射门更近了
 Flèche dorée¦Golden arrow¦Flecha dorada¦金の矢印¦金色箭头
 Le joueur le plus près de son super tir¦The player closest to a super shot¦El jugador más cerca de su supertiro¦必殺シュートに一番近い選手¦最接近超级射门的球员
 Marquer¦Score¦Marcar¦ゴールを決める¦进球
@@ -81,3 +81,6 @@ Bouton rouge : super tir de loin !¦Red button: long-range super shot!¦¡Botón
 Super tir de loin¦Long-range super shot¦Supertiro de lejos¦超ロング必殺シュート¦超远距离超级射门
 attends la moitié du terrain¦wait until halfway¦espera a la mitad del campo¦ハーフラインまで待とう¦等过了半场再射
 Super tir de loin, dès la moitié du terrain, si le porteur a son étoile¦Long-range super shot, from halfway, if the player on the ball has a star¦Supertiro de lejos, desde la mitad del campo, si quien lleva el balón tiene su estrella¦ハーフラインを越えたら、星を持つ選手がボールを持っていれば遠くから必殺シュート¦过半场后，持球球员有星星时可远距离超级射门
+{} perd son étoile, pas une vie¦{} loses the star, not a life¦{} pierde su estrella, no una vida¦{}は星を失ったが、ライフは無事¦{}失去星星，但保住了生命
+Perdre le ballon¦Lose the ball¦Perder el balón¦ボールを失う¦丢球
+Coûte une vie, ou seulement son étoile si le porteur en a une¦Costs a life, or only the star if the player on the ball has one¦Cuesta una vida, o solo la estrella si quien lleva el balón la tiene¦ライフを1つ失う。ボールを持つ選手に星があれば、失うのは星だけ¦失去一条命；如果持球球员有星星，则只失去星星

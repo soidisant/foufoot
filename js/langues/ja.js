@@ -501,7 +501,7 @@ const TEXTES={
   "Petit geste : le viseur suit ton doigt, lâche pour tirer": "小さくスワイプ：照準が指を追う。離してシュート",
   "Geste trop haut": "スワイプが高すぎ",
   "Geste un peu trop haut": "スワイプが少し高い",
-  "la jauge de {} monte": "{}のゲージアップ",
+  "{} se rapproche de son super tir": "{}の必殺シュートが近づいた",
   "Flèche dorée": "金の矢印",
   "Le joueur le plus près de son super tir": "必殺シュートに一番近い選手",
   "Marquer": "ゴールを決める",
@@ -511,6 +511,9 @@ const TEXTES={
   "Super tir de loin": "超ロング必殺シュート",
   "attends la moitié du terrain": "ハーフラインまで待とう",
   "Super tir de loin, dès la moitié du terrain, si le porteur a son étoile": "ハーフラインを越えたら、星を持つ選手がボールを持っていれば遠くから必殺シュート",
+  "{} perd son étoile, pas une vie": "{}は星を失ったが、ライフは無事",
+  "Perdre le ballon": "ボールを失う",
+  "Coûte une vie, ou seulement son étoile si le porteur en a une": "ライフを1つ失う。ボールを持つ選手に星があれば、失うのは星だけ",
 
   // Menu L'équipe
   "L'équipe": "チーム",
