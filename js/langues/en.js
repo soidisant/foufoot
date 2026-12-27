@@ -484,6 +484,10 @@ const TEXTES={
   "# belles actions": "# great plays",
   "Super tir prêt !": "Super shot ready!",
   "Glisse vers le haut : ballon pour {} !": "Swipe up: ball to {}!",
+  "gardien à contre-pied": "keeper wrong-footed",
+  "On tourne !": "All change!",
+  "chacun change de place": "everyone switches places",
+  "Il plonge au dernier moment : vise près des poteaux.": "The keeper dives at the last moment: aim close to the posts.",
 
   // Menu L'équipe
   "L'équipe": "The team",

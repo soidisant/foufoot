@@ -17,7 +17,7 @@ const LANGS={fr:'Français',en:'English',es:'Español',ja:'日本語',zh:'简体
 /* L'enregistrement des gestes a servi à régler la caméra. Sur le site, il est éteint et caché ; pour s'en resservir : ajouter ?gestes à l'adresse. Le jeu ouvert sur l'ordinateur même (fichier ou aperçu de l'éditeur) l'a toujours */
 const LOCALE=location.protocol==='file:'||['localhost','127.0.0.1'].includes(location.hostname), TRACE=LOCALE||new URLSearchParams(location.search).has('gestes'); document.documentElement.classList.toggle('trace',TRACE);
 document.documentElement.lang=LANG==='zh'?'zh-Hans':LANG;
-if(LANG!=='fr'){ document.documentElement.classList.add('attend'); document.write('<script defer src="'+{en:"js/langues/en.js?v=2cb43227",es:"js/langues/es.js?v=05d45129",ja:"js/langues/ja.js?v=46c3d3e3",zh:"js/langues/zh.js?v=78cd50b6"}[LANG]+'"><\/script>'); }
+if(LANG!=='fr'){ document.documentElement.classList.add('attend'); document.write('<script defer src="'+{en:"js/langues/en.js?v=d1ca8271",es:"js/langues/es.js?v=b2f4c287",ja:"js/langues/ja.js?v=c0b51494",zh:"js/langues/zh.js?v=17c0cc3e"}[LANG]+'"><\/script>'); }
 if(LANG==='zh') document.write('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@900&display=swap">');
 </script>
 <script type="importmap">
@@ -137,7 +137,7 @@ if(LANG==='zh') document.write('<link rel="stylesheet" href="https://fonts.googl
 <section id="tabb" hidden aria-label="Bilan des tirs au but"><h2 id="tabw"></h2><p id="tabp"></p><ol id="tabl" class="tabl"></ol><div><button class="main" data-t="encore">Revanche</button><button data-t="change">Changer les joueurs</button><button data-t="accueil">Accueil</button></div></section>
 <dialog id="tirs" aria-labelledby="tirst">
   <h2 id="tirst">Tirs au but</h2>
-  <p><span>Chacun son tour face au gardien, sur le même écran.</span> <span id="tirsr"></span></p>
+  <p><span>Chacun son tour face au gardien, sur le même écran.</span> <span>Il plonge au dernier moment : vise près des poteaux.</span> <span id="tirsr"></span></p>
   <ul id="tirsl"></ul>
   <button id="tirsp">Ajouter un joueur</button>
   <div><button class="main" id="tirsg">C'est parti</button><button id="tirsc">Jouer avec la caméra</button><button id="tirsx">Retour</button></div>
@@ -200,14 +200,14 @@ if(LANG==='zh') document.write('<link rel="stylesheet" href="https://fonts.googl
 <script defer src="js/personnages.js?v=5c2a10f9"></script>
 <script defer src="js/monde.js?v=d1a7d57d"></script>
 <script defer src="js/son.js?v=06e713a2"></script>
-<script defer src="js/effectif.js?v=5644fd49"></script>
+<script defer src="js/effectif.js?v=6481473b"></script>
 <script defer src="js/effets.js?v=1a46011d"></script>
 <script defer src="js/frappes.js?v=a1611717"></script>
-<script defer src="js/jeu.js?v=9257118c"></script>
-<script defer src="js/penalty.js?v=a27cccd8"></script>
-<script defer src="js/ecran.js?v=de654499"></script>
+<script defer src="js/jeu.js?v=6d7ff6f3"></script>
+<script defer src="js/penalty.js?v=59d2a31c"></script>
+<script defer src="js/ecran.js?v=d5453157"></script>
 <script defer src="js/jauges.js?v=1ca8683b"></script>
-<script defer src="js/tirs.js?v=a7d21525"></script>
+<script defer src="js/tirs.js?v=6f756a4b"></script>
 <script defer src="js/disques.js?v=ce23b037"></script>
 <script defer src="js/equipe.js?v=24489127"></script>
 <script defer src="js/camera.js?v=d1f5a8cb"></script>

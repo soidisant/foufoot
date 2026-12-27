@@ -484,6 +484,10 @@ const TEXTES={
   "# belles actions": "#ナイスプレー",
   "Super tir prêt !": "必殺シュート準備OK！",
   "Glisse vers le haut : ballon pour {} !": "上にスワイプ：{}へパス！",
+  "gardien à contre-pied": "キーパーの逆をついた",
+  "On tourne !": "ポジションチェンジ！",
+  "chacun change de place": "全員の場所が変わる",
+  "Il plonge au dernier moment : vise près des poteaux.": "キーパーは最後の瞬間に飛びます。ポストぎわをねらおう。",
 
   // Menu L'équipe
   "L'équipe": "チーム",

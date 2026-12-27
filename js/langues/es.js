@@ -484,6 +484,10 @@ const TEXTES={
   "# belles actions": "# grandes jugadas",
   "Super tir prêt !": "¡Supertiro listo!",
   "Glisse vers le haut : ballon pour {} !": "Desliza hacia arriba: ¡balón para {}!",
+  "gardien à contre-pied": "portero a contrapié",
+  "On tourne !": "¡Rotación!",
+  "chacun change de place": "todos cambian de sitio",
+  "Il plonge au dernier moment : vise près des poteaux.": "El portero se lanza en el último momento: apunta cerca de los postes.",
 
   // Menu L'équipe
   "L'équipe": "El equipo",

@@ -484,6 +484,10 @@ const TEXTES={
   "# belles actions": "#次精彩表现",
   "Super tir prêt !": "超级射门就绪！",
   "Glisse vers le haut : ballon pour {} !": "向上滑动：传给{}！",
+  "gardien à contre-pied": "门将扑错方向",
+  "On tourne !": "换位！",
+  "chacun change de place": "每个人都换位置",
+  "Il plonge au dernier moment : vise près des poteaux.": "门将在最后一刻才扑救：瞄准靠近门柱的位置。",
 
   // Menu L'équipe
   "L'équipe": "球队",

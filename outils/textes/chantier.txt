@@ -53,3 +53,7 @@ Star du match¦Star of the match¦Estrella del partido¦本日のヒーロー¦�
 # belles actions¦# great plays¦# grandes jugadas¦#ナイスプレー¦#次精彩表现
 Super tir prêt !¦Super shot ready!¦¡Supertiro listo!¦必殺シュート準備OK！¦超级射门就绪！
 Glisse vers le haut : ballon pour {} !¦Swipe up: ball to {}!¦Desliza hacia arriba: ¡balón para {}!¦上にスワイプ：{}へパス！¦向上滑动：传给{}！
+gardien à contre-pied¦keeper wrong-footed¦portero a contrapié¦キーパーの逆をついた¦门将扑错方向
+On tourne !¦All change!¦¡Rotación!¦ポジションチェンジ！¦换位！
+chacun change de place¦everyone switches places¦todos cambian de sitio¦全員の場所が変わる¦每个人都换位置
+Il plonge au dernier moment : vise près des poteaux.¦The keeper dives at the last moment: aim close to the posts.¦El portero se lanza en el último momento: apunta cerca de los postes.¦キーパーは最後の瞬間に飛びます。ポストぎわをねらおう。¦门将在最后一刻才扑救：瞄准靠近门柱的位置。
