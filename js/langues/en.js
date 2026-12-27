@@ -428,4 +428,10 @@ const TEXTES={
   "au-dessus du but": "over the goal",
   "sur le poteau": "off the post",
   "sur la barre": "off the bar",
+
+  // Les super frappes des joueurs
+  "La frappe du python vaudou": "The Vodun Python Shot",
+  "La frappe du ventre mou": "The Soft Belly Shot",
+  "La frappe chokbar": "The Chokbar Shot",
+  "La frappe des frérots": "The Brothers' Shot",
 };

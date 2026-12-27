@@ -428,4 +428,10 @@ const TEXTES={
   "au-dessus du but": "por encima de la portería",
   "sur le poteau": "al palo",
   "sur la barre": "al larguero",
+
+  // Les super frappes des joueurs
+  "La frappe du python vaudou": "El tiro de la pitón vudú",
+  "La frappe du ventre mou": "El tiro de la barriga blanda",
+  "La frappe chokbar": "El tiro chokbar",
+  "La frappe des frérots": "El tiro de los hermanos",
 };

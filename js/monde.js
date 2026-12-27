@@ -254,7 +254,7 @@ const netTex=canvasTex(64,64,(c)=>{ c.clearRect(0,0,64,64); c.strokeStyle='#ffff
 const netMat=(u,v,op=.55)=>{ const t=netTex.clone(); t.repeat.set(u,v); t.needsUpdate=true; return flat(0xd3dade,{map:t,transparent:true,opacity:op,side:THREE.DoubleSide,depthWrite:false}); };
 const netBack=new THREE.Mesh(new THREE.PlaneGeometry(GOAL.w*2,GOAL.h,44,16),netMat(30,10)); netBack.position.set(0,GOAL.h/2,-GOAL.d); goalG.add(netBack);
 /* Le fond du filet est un vrai tissu : des nœuds reliés par des fils qui résistent quand on tire dessus. Le ballon le pousse, l'onde court jusqu'aux poteaux, puis il retombe.
-   Un tir en force, ou la Tornade jumelle, casse les fils autour du ballon, qui passe à travers. */
+   Un tir en force, ou la frappe des frérots, casse les fils autour du ballon, qui passe à travers. */
 const FIL={ nx:44, ny:16, pas:1/120, tours:4, raide:.5, mou:.985, g:7, frein:.988, touche:.3, entre:.1, tient:.3, craque:.075 };
 const filet=(()=>{ const N=netBack.geometry.attributes.position, I=netBack.geometry.index, P=N.array, repos=P.slice(), avant=P.slice(), faces=I.array.slice(), {nx,ny}=FIL, w=nx+1, libre=new Float32Array(w*(ny+1)), A=[],B=[],L=[],vif=[],bord=[]; // vif : le fil tient encore ; bord : les mailles qu'il borde
   for(let y=0;y<=ny;y++) for(let x=0;x<=nx;x++){ const i=y*w+x; libre[i]=y===0||x===0||x===nx?0:y===ny?.25:1; if(x<nx){ A.push(i); B.push(i+1); L.push(GOAL.w*2/nx*FIL.mou); bord.push([y?(y-1)*nx+x:-1,y<ny?y*nx+x:-1]); } if(y<ny){ A.push(i); B.push(i+w); L.push(GOAL.h/ny*FIL.mou); bord.push([x?y*nx+x-1:-1,x<nx?y*nx+x:-1]); } }

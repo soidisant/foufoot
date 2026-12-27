@@ -428,4 +428,10 @@ const TEXTES={
   "au-dessus du but": "枠の上",
   "sur le poteau": "ポストに当たり",
   "sur la barre": "バーに当たり",
+
+  // Les super frappes des joueurs
+  "La frappe du python vaudou": "ヴードゥー大蛇シュート",
+  "La frappe du ventre mou": "ぽよぽよおなかシュート",
+  "La frappe chokbar": "チョクバールシュート",
+  "La frappe des frérots": "兄弟ツインシュート",
 };

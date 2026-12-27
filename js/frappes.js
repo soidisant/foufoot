@@ -1,12 +1,18 @@
 'use strict';
 /* ============ 9 bis. Les super tirs : une frappe par joueur ============
    Une fiche par frappe ; le reste (bandeau, élan, semelle, impact, caméra) est commun et se déroule dans superTick. n = place dans SHOTS, u = S.sup, s = S.shot, b = S.ball.
-   pose     la charge devant la caméra : 'deux', 'croix' ou 'un' (POSES) ; geste : l'attitude du personnage s'il fait autre chose que la pose demandée (numéro de ACTS.pose)
+   pose     la charge devant la caméra : 'deux', 'croix' ou 'un' (POSES) ; geste : l'attitude du personnage s'il fait autre chose que la pose demandée (numéro de ACTS.pose), tenue une demi-seconde avant l'élan
    mult     score du but ; glow, bg, fire : couleurs du bandeau, du fond, de l'aura
-   aura     taille de la flamme autour du ballon ; tw : 1 = aura en double hélice ; duree : secondes de vol
+   aura     taille de la flamme autour du ballon, 0 : pas de flamme ; tw : 1 = aura en double hélice ; duree : secondes de vol ; lignes : force des traits de vitesse (1 d'habitude)
    souffle  true : les défenseurs sont soufflés, false : ils sautent dans le vide ; haut : la caméra suit un ballon qui monte
-   facultatifs — vise(visée,xGardien) => [x,y] où le ballon finit dans le but ; pret(u,s,m) juste avant l'élan ; vole(u,s,b,e,k,rt) place le ballon (e : trajet 0 à 1, k : temps 0 à 1) ;
-                 gardien(u,s,k,rt) à la place du plongeon ; cam(u,s,b,k,T,tp,tl) => {fov,roll,rate} cadre pendant le vol ; but(s) => true s'il s'occupe lui-même du filet ; fin() range tout ce qui a été sorti */
+   Tout le vol se calcule à partir de k (0 à 1) : le joueur peut accélérer. Un bruitage part à l'image de l'événement, avec un repère posé dans u.
+   Facultatif, pendant le tir — vise(visée,xGardien) => [x,y] où le ballon finit dans le but (tire un rnd() et un seul) ; pret(u,s,m) juste avant l'élan ; camElan(u,b,T,tp,tl) => {fov,roll,rate} cadre de l'élan et de l'impact ;
+                 vole(u,s,b,e,k,rt) place le ballon (e : trajet 0 à 1) ; temps(u,k) vitesse du temps (1 normale, .1 ralenti) ; gardien(u,s,k,rt) à la place du plongeon (S.kz : le gardien s'avance) ;
+                 garde(r,u,b) quand le ballon passe un défenseur ; cam(u,s,b,k,T,tp,tl) => {vue,fov,roll,rate} cadre du vol, on coupe quand vue change ; T > 1 : écran en hauteur
+   Facultatif, après — but(s) => true s'il s'occupe lui-même du filet ; apres(s,dt) à chaque pas une fois le but marqué (S.t : secondes, S.party : la fête) ; camBut(s,t,T,tp,tl) => {fov,roll} cadre derrière le filet ;
+                 fin() range tout ce qui a été sorti : appelée au niveau suivant, à l'accueil, à un nouveau match, même en pleine action, et même si la frappe n'a pas servi
+   Dans u : fond = true, fond de manga pendant le vol ; choc = secondes depuis un choc (images en noir et blanc) ; eteint = true, plus de flamme ni de traînée ; lignes = traits de vitesse du moment.
+   Dans effets.js : motChoc (l'onomatopée), yeuxRonds, ventreMou (un corps qui s'enfonce), python, jumeau (le second ballon). Dans monde.js : charpente.plie (le but tordu). */
 const SHOTS=[
   { id:'tir', name:'Tir', mult:1 },
   { id:'feuille', name:'Feuille morte', mult:3, pose:'deux', glow:'#8fe3ff', bg:[0xd2e6de,0x1f3f80], fire:[0xfbf6e6,0xa4d2da,0x356fa6], aura:.7, haut:true, duree:1.45, souffle:false,
@@ -84,7 +90,7 @@ const SHOTS=[
     cam(u,s,b,k,T,tp,tl){ const t=this.T, gz=S.goalZ, c=-sign(s.tx)||1, x=keeper.x, z=gz+.55+(S.kz||0), P=T>1; if(k<.07){ const q=k/.07; tp.set(b.x+1.15-.5*q,max(.25,b.y-.55),b.z-lerp(2.4,3.8,q)*T); tl.set(b.x-.1,b.y+.05,b.z+1.5); return {vue:1,fov:66,roll:.12}; }
       if(k<t.choc-.075){ tp.set(b.x+c*(P?2.6:4.6),1.0,b.z+(P?6.4:4.6)); tl.set(b.x-c*.2,1.35,b.z-(P?3:2.2)); return {vue:2,fov:58,roll:c*.05,rate:14}; }
       if(k<t.choc-.004){ tp.set(x+c*.85,1.62,z-(P?3.1:2.3)); tl.set(lerp(x,b.x,.5),1.12,z+3); return {vue:3,fov:56,roll:c*-.06}; } // dans le dos du gardien : il a l'air tranquille
-      if(k<t.mou-.02){ const q=seg(k,t.choc,t.mou); tp.set(x+c*lerp(1.95,1.62,q)*(P?1.45:1),lerp(1.0,.95,q),z+lerp(1.15,1.42,q)*(P?1.4:1)); tl.set(x-c*.02,.96,z+.12); return {vue:4,fov:50,roll:c*-.07}; }
+      if(k<t.mou-.02){ const q=seg(k,t.choc,t.mou); tp.set(x+c*lerp(1.95,1.62,q)*(P?1.45:1),lerp(1.0,.95,q),z+lerp(1.15,1.42,q)*(P?1.4:1)); tl.set(x-c*.02,.96,z+(P?.34:.12)); return {vue:4,fov:50,roll:c*-.07}; }
       const q=seg(k,t.mou,1); tp.set(x+c*lerp(1.1,1.7,q),lerp(.55,.75,q),lerp(z+3.0,z+3.9,q)+(P?1.6:0)); tl.set(x,.88,z); return {vue:5,fov:50,roll:c*.05,rate:16}; },
     but(s){ S.ball.mode='ventre'; S.kz=-1.55; s.xg=keeper.x; filet.frappe(keeper.x,1.0,1.05); return true; },
     apres(s,dt){ const f=filet.b, a=keeper.f.act; if(!f||S.party) return; filet.tick(dt); S.kz=clamp(f.z-GOAL.d-.55+.16,-3.4,-1.62); if(a?.name==='encaisse'){ a.g=1-seg(S.t,.1,.4); a.s=ease(seg(S.t,.30,.85)); } ventreMou.regle(.15-.06*seg(S.t,.3,.9),2,0); this.colle(S.ball,1); },

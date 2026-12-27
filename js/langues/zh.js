@@ -428,4 +428,10 @@ const TEXTES={
   "au-dessus du but": "高出球门",
   "sur le poteau": "击中门柱",
   "sur la barre": "击中横梁",
+
+  // Les super frappes des joueurs
+  "La frappe du python vaudou": "伏都巨蟒射门",
+  "La frappe du ventre mou": "软肚皮射门",
+  "La frappe chokbar": "乔克巴尔射门",
+  "La frappe des frérots": "兄弟双响射门",
 };
