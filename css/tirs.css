@@ -5,7 +5,7 @@
 #tirsl li{display:grid;grid-template-columns:44px 64px 44px 1fr 44px;grid-template-areas:"a i b n o" "a i b q o";column-gap:6px;align-items:center;padding:6px 8px;background:#e2d3af;border:3px solid var(--ink);border-radius:var(--cut)}
 #tirsl img{grid-area:i;width:64px;height:64px;border-radius:50%;background:#7fb0c8;border:3px solid var(--ink);object-fit:cover}
 #tirsl button{width:44px;height:44px;border-radius:var(--cut);background:#f7eed6;border:3px solid var(--ink);font:400 26px/1 var(--big);display:grid;place-items:center;padding:0}#tirsl button:hover{background:#fff8e4}#tirsl button:nth-of-type(1){grid-area:a}#tirsl button:nth-of-type(2){grid-area:b}#tirsl .ote{grid-area:o;background:none;border-color:#0000;font-size:20px}#tirsl .ote:disabled{visibility:hidden}
-#tirsl input{grid-area:n;min-width:0;width:100%;box-sizing:border-box;height:38px;padding:0 8px;font:400 clamp(18px,2.4vw,22px)/1.2 var(--big);color:var(--navy);background:none;border:0;border-bottom:3px solid #1e182040;border-radius:0}#tirsl input:focus{outline:0;border-color:var(--red)}#tirsl input::placeholder{color:#1a2446a6}
+#tirsl input{grid-area:n;min-width:0;width:100%;box-sizing:border-box;height:38px;padding:0 8px;font:400 clamp(18px,2.4vw,22px)/1.2 var(--big);color:var(--navy);background:none;border:0;border-bottom:3px solid #1e182040;border-radius:0}#tirsl input:focus{outline:0;border-color:var(--red)}#tirsl input::placeholder{color:#1a2446a6;font-size:.86em}
 #tirsl span{grid-area:q;padding-left:8px;font-size:15px}
 #tirs>div{display:flex;flex-wrap:wrap;gap:10px}#tirs>div button,#tirsp{min-height:48px;padding:.45em 1em;border:3px solid var(--ink);border-radius:var(--cut);background:#e2d3af;font:400 clamp(17px,2.1vw,21px)/1.2 var(--big)}#tirs>div .main{flex:1 1 100%;background:var(--red);color:var(--paper)}#tirs>div button:not(.main){flex:1 1 auto}#tirsp{width:100%;margin-bottom:14px;border-style:dashed}#tirsp[hidden],#tirsc[hidden]{display:none}
 #tirs button:focus-visible,#tabb button:focus-visible{outline:3px solid var(--navy);outline-offset:2px}:is(#tirs,#tabb) button.hov{outline:5px solid var(--sun);outline-offset:3px}
@@ -30,3 +30,4 @@
 
 /* les boutons d'action restent à l'écran, même à six joueurs */
 #tirs>div:last-of-type{position:sticky;bottom:calc(clamp(16px,2.6vw,30px)*-1);margin:0 -8px calc(clamp(16px,2.6vw,30px)*-1);padding:10px 8px clamp(16px,2.6vw,30px);background:linear-gradient(#efe2c200,#efe2c2 14px)}#tabb div{position:sticky;bottom:calc(clamp(14px,1.8vw,24px)*-1);background:#efe2c2;padding-top:4px}
+@media(max-width:460px){#tirsl input{padding:0 4px;font-size:17px}#tirsl input::placeholder{font-size:14.5px}}
