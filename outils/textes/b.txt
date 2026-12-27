@@ -103,11 +103,11 @@ Sors un pied sur le côté, puis ramène-le. Ton corps reste en place.¦Put one 
 Tends un bras sur le côté, puis ramène-le.¦Reach one arm out to the side, then bring it back.¦Extiende un brazo hacia un lado y recógelo.¦片腕を横へ伸ばして、戻します。¦把一只手臂伸向侧面，再收回来。
 Plus large : écarte bien le pied¦Wider: move your foot well out¦Más amplio: separa bien el pie¦もっと大きく！足をしっかり横へ¦幅度再大些：把脚伸远一点
 Tends bien le bras¦Stretch your arm right out¦Estira bien el brazo¦腕をしっかり伸ばして¦手臂要伸直
-Lève un bras et passe du pied, ou finis ta passe le pied bien haut.¦Raise an arm and pass with your foot, or finish your pass with your foot up high.¦Levanta un brazo y pasa con el pie, o termina el pase con el pie bien alto.¦片手を上げながら足でパスするか、パスの最後に足を高く上げます。¦举起一只手臂并用脚传球，或者传球时把脚抬高。
+Fais une passe et finis le geste le pied bien haut.¦Make a pass and finish the move with your foot up high.¦Haz un pase y termina el gesto con el pie bien alto.¦パスをして、最後に足を高く上げます。¦做传球动作，最后把脚抬高。
 Lève les deux bras en même temps.¦Raise both arms at the same time.¦Levanta los dos brazos a la vez.¦両手を同時に上げます。¦同时举起双臂。
-À toi : une passe, le pied bien haut ou un bras en l'air¦Your turn: a pass, with your foot high or an arm up¦Te toca: un pase, con el pie bien alto o un brazo arriba¦きみの番：足を高く上げるか、手を上げてパス¦轮到你：传球时把脚抬高，或举起手臂
+À toi : une passe, le pied bien haut¦Your turn: a pass, with your foot up high¦Te toca: un pase, con el pie bien alto¦きみの番：足を高く上げてパス¦轮到你：传球时把脚抬高
 À toi : lève les deux bras¦Your turn: raise both arms¦Te toca: levanta los dos brazos¦きみの番：両手を上げて¦轮到你：举起双臂
-Monte le pied sur le côté, presque au genou, ou lève un bras¦Lift your foot to the side, almost to your knee, or raise an arm¦Sube el pie a un lado, casi hasta la rodilla, o levanta un brazo¦足を横へ、ひざの高さくらいまで上げるか、手を上げて¦脚向侧面抬到接近膝盖的高度，或举起一只手臂
+Monte le pied sur le côté, jusqu'à la hauteur du genou¦Lift your foot to the side, up to knee height¦Sube el pie a un lado, hasta la altura de la rodilla¦足を横へ、ひざの高さまで上げて¦脚向侧面抬到膝盖的高度
 Les deux bras au-dessus de la tête¦Both arms above your head¦Los dos brazos por encima de la cabeza¦両手を頭より上に¦双臂举过头顶
 Fais un tour complet sur toi-même : c'est la roulette. Dans le sens que tu veux.¦Turn all the way round: that's the spin. Either direction.¦Da una vuelta completa: es la ruleta. En el sentido que quieras.¦その場で一回転。これがルーレットです。どちら回りでもOK。¦原地转一整圈，这就是马赛回旋。向哪边转都行。
 À toi : un tour complet¦Your turn: one full spin¦Te toca: una vuelta completa¦きみの番：一回転¦轮到你：转一整圈
@@ -141,7 +141,7 @@ Tout ton corps a bougé. Sors seulement le pied¦Your whole body moved. Only mov
 Vers le côté, pas devant toi¦To the side, not in front of you¦Hacia un lado, no hacia delante¦前ではなく、横へ¦向侧面，不是向前
 Sur le côté, pas vers le haut¦To the side, not upwards¦Hacia un lado, no hacia arriba¦上ではなく、横へ¦向侧面，不是向上
 Lève les deux bras¦Raise both arms¦Levanta los dos brazos¦両手を上げて¦举起双臂
-Presque ! Finis le pied plus haut, ou lève un bras¦Almost! Finish with your foot higher, or raise an arm¦¡Casi! Termina con el pie más alto o levanta un brazo¦おしい！足をもっと高く上げるか、手を上げて¦差一点！把脚抬得更高，或举起手臂
+Presque ! Finis le pied plus haut¦Almost! Finish with your foot higher¦¡Casi! Termina con el pie más alto¦おしい！足をもっと高く上げて¦差一点！把脚抬得更高
 Pas de côté. Ici, il faut tourner sur toi-même¦That's a side step. Here you need to spin around¦Eso es un paso lateral. Aquí hay que girar¦それは横への一歩だよ。ここでは一回転！¦那是横跨步。这里需要原地转圈
 Ça, c'est une passe. Tourne tout ton corps¦That's a pass. Turn your whole body¦Eso es un pase. Gira todo el cuerpo¦それはパスだよ。体ごと回ろう！¦那是传球。请转动整个身体
 Un seul pied a bougé. Saute avec les deux¦Only one foot moved. Jump with both¦Solo has movido un pie. Salta con los dos¦片足しか動いてないよ。両足でジャンプ！¦只有一只脚动了。请双脚起跳
@@ -173,7 +173,7 @@ Je t'attends, prends ton temps¦Take your time, I'll wait¦Te espero, sin prisa�
 Frappe {}¦Shoot {}¦Dispara {}¦{}へシュート¦射向{}
 Frappe {}, {}¦Shoot {}, {}¦Dispara {}, {}¦{}へシュート、{}¦射向{}，{}
 Lève juste un bras, pieds au sol¦Just raise an arm, feet on the ground¦Levanta solo un brazo, pies en el suelo¦片手だけ上げて、足は地面に¦只举起一只手臂，脚不离地
-Lob {} : bras en l'air et pied¦Lob {}: arm up and foot¦Globo {}: brazo arriba y pie¦{}へロブ：手を上げながら足を出す¦向{}挑传：举起手臂并出脚
+Lob {} : finis le pied bien haut¦Lob {}: finish with your foot up high¦Globo {}: termina con el pie bien alto¦{}へロブ：最後に足を高く上げる¦向{}挑传：最后把脚抬高
 Passe du pied {}¦Pass with your foot {}¦Pase con el pie {}¦足で{}へパス¦用脚传向{}
 # sur # comme demandé¦# out of # as asked¦# de # como se pedía¦#2回中#1回、お題どおり¦#2次中有#1次符合要求
 Le fichier contient les points de ton corps, sans image. Il reste sur ton appareil.¦The file contains only body tracking points, no images. It stays on your device.¦El archivo solo contiene los puntos de seguimiento de tu cuerpo, sin imágenes. Se queda en tu dispositivo.¦ファイルに入るのは体の各部の位置データだけで、映像は含まれません。この端末の中に残ります。¦文件只包含你的身体关键点，没有画面。它只保存在你的设备上。
@@ -217,3 +217,6 @@ Frappe plus large¦Kick wider¦Dispara más abierto¦もっと大きく横へ¦�
 au-dessus du but¦over the goal¦por encima de la portería¦枠の上¦高出球门
 sur le poteau¦off the post¦al palo¦ポストに当たり¦击中门柱
 sur la barre¦off the bar¦al larguero¦バーに当たり¦击中横梁
+Pied trop haut : ça, c'est un lob¦Foot too high: that's a lob¦El pie demasiado alto: eso es un globo¦足が高すぎ：それはロブだよ¦脚抬得太高：那是挑传
+Passe simple¦Simple pass¦Pase simple¦ふつうのパス¦普通传球
+personne de libre plus loin¦nobody free further out¦nadie libre más lejos¦遠くの味方は空いてない¦远处没有空位队友

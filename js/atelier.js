@@ -12,12 +12,12 @@ function saveTrace(){ if(!TRACE||!trace.F.length) return ''; const n=new Date, n
 // consignes : c = côté (-1 gauche, 1 droite), h = hauteur demandée, lob, bras = piège : lever un bras ne doit rien déclencher
 const SERIES={
   tir:{ nom:'Atelier de tir', l:[{c:1},{c:-1},{c:0},{c:1,h:'haut'},{c:-1,h:'haut'},{c:0},{c:1,h:'ras'},{c:-1,h:'ras'},{c:0,h:'haut'},{c:1},...(TRACE?[1,-1,1,-1,1,-1].map(c=>({c,force:1})):[])] }, // en force : seulement quand on enregistre, pour étudier l'élan
-  passe:{ nom:'Atelier de passe', l:[{c:1},{c:-1},{bras:1},{c:-1},{c:1},{c:1,lob:1},{bras:1},{c:-1,lob:1},...(TRACE?[1,-1,1,-1].flatMap(c=>[{c,force:1},{c,lob:1,haut:1}]):[])] } };
+  passe:{ nom:'Atelier de passe', l:[{c:1},{c:-1},{bras:1},{c:-1},{c:1},{c:1,lob:1},{bras:1},{c:-1,lob:1},...(TRACE?[1,-1,1,-1].flatMap(c=>[{c,force:1},{c,lob:1}]):[])] } };
 // version locale : la date du fichier s'affiche à l'accueil, pour ne pas la confondre avec le site
 if(LOCALE){ const e=document.createElement('p'), [,m,j,,h,n]=document.lastModified.match(/(\d+)\/(\d+)\/(\d+) (\d+):(\d+)/); e.id='verl'; e.textContent=`Version locale du ${j}/${m} à ${h} h ${n}`; $('title').append(e); }
 const HORS={ wide:'à côté du but', post:'sur le poteau', over:'au-dessus du but', bar:'sur la barre' }; // l'atelier ne ramène pas la frappe dans le cadre : on s'y entraîne à doser
 const COTE=c=>c<0?'à gauche':c>0?'à droite':'au milieu', HAUTEUR={ haut:'en haut', mi:'à mi-hauteur', ras:'à ras de terre' };
-const consigne=(m,q)=>m==='tir'?q.force?`En force ${COTE(q.c)} : prends ton élan`:`Frappe ${COTE(q.c)}${q.h?`, ${HAUTEUR[q.h]}`:''}`:q.force?`Passe en force ${COTE(q.c)} : prends ton élan`:q.bras?'Lève juste un bras, pieds au sol':q.haut?`Lob ${COTE(q.c)}, sans le bras : finis le pied haut`:q.lob?`Lob ${COTE(q.c)} : bras en l'air et pied`:`Passe du pied ${COTE(q.c)}`;
+const consigne=(m,q)=>m==='tir'?q.force?`En force ${COTE(q.c)} : prends ton élan`:`Frappe ${COTE(q.c)}${q.h?`, ${HAUTEUR[q.h]}`:''}`:q.force?`Passe en force ${COTE(q.c)} : prends ton élan`:q.bras?'Lève juste un bras, pieds au sol':q.lob?`Lob ${COTE(q.c)} : finis le pied bien haut`:`Passe du pied ${COTE(q.c)}`;
 const labC=$('labc').getContext('2d'), cible=new THREE.Sprite(new THREE.SpriteMaterial({depthTest:false,transparent:true,map:canvasTex(256,256,c=>{ for(const [r,s] of [[120,'#0b1230'],[110,'#fff'],[80,'#bf3b2d'],[50,'#fff'],[22,'#bf3b2d']]){ c.fillStyle=s; c.beginPath(); c.arc(128,128,r,0,7); c.fill(); } })})); cible.renderOrder=aim.renderOrder-1; cible.visible=false; scene.add(cible);
 const labSay=(s,k='')=>{ $('labr').textContent=s; $('labr').dataset.k=k; };
 

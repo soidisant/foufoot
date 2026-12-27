@@ -2,13 +2,13 @@
 /* ============ 15 bis. La leçon : un joueur montre chaque geste, on l'imite ============ */
 const filme=c=>{ const t=TRAIT.value; TRAIT.value=.0027; c.r.render(c.scene,c.cam); TRAIT.value=t; }; // petite image : contour proportionnellement plus fort
 // Poses décrites côté droit de l'écran ; miroir() donne l'autre côté. Ce sont des gestes que la détection reconnaît, pas les animations du jeu.
-const REPOS={L:.16,R:.16,legR:0,kneeR:-.08,legL:0,kneeL:-.08,outR:0,outL:0,Rf:0,x:0,lean:0,y:0}, HAUT={L:2.75,R:2.75}, SORTI={outR:.62,legR:.3,kneeR:-.15};
+const REPOS={L:.16,R:.16,legR:0,kneeR:-.08,legL:0,kneeL:-.08,outR:0,outL:0,Rf:0,x:0,lean:0,y:0}, HAUT={L:2.75,R:2.75}, SORTI={outR:.62,legR:.3,kneeR:-.15}, LEVE={outR:1.25,legR:.45,kneeR:-.45,L:.8,R:.6,lean:-.12};
 const miroir=p=>{ const o={}; for(const k in p){ const e=k.slice(-1), b=k.slice(0,-1); o[e==='R'?b+'L':e==='L'?b+'R':k]=k==='x'||k==='lean'?-p[k]:p[k]; } return o; };
 // d = durée d'une boucle, k = poses datées, at = place du ballon, hit = départ du ballon, v = sa vitesse
 const DEMO={
   place:[{d:3.2,k:[[.4,{R:2.6}],[.75,{R:2.1}],[1.1,{R:2.6}],[1.45,REPOS]]}],
   pass:[{d:2.3,k:[[.5,SORTI],[1,REPOS]],at:[.5,-.2],hit:.6,v:[5.5,0,0]}, {d:2.3,k:[[.5,{R:1.5}],[1.2,REPOS]],at:[.2,-.42],hit:.62,v:[5.5,0,0]}],
-  lob:[{d:3,k:[[.15,HAUT],[1,{...HAUT,...SORTI}],[1.45,{...REPOS,...HAUT}],[1.95,REPOS]],at:[.5,-.2],hit:1.1,v:[2,5.2,0]}, {d:2.6,k:[[.4,HAUT],[1.3,REPOS]],at:[.2,-.42],hit:.55,v:[2,5.2,0]}],
+  lob:[{d:2.8,k:[[.45,SORTI],[.62,LEVE],[1.45,REPOS]],at:[.5,-.2],hit:.62,v:[2,5.2,0]}, {d:2.6,k:[[.4,HAUT],[1.3,REPOS]],at:[.2,-.42],hit:.55,v:[2,5.2,0]}],
   spin:[{d:2.9,tour:[.6,1.05],k:[[.55,{L:.7,R:.7,legR:.35,kneeR:-.6}],[.85,{L:.7,R:.7,legL:.35,kneeL:-.6}],[1.15,{L:.7,R:.7,legR:.35,kneeR:-.6}],[1.45,{L:.7,R:.7,legL:.2,kneeL:-.35}],[1.7,REPOS]]}],
   saut:[{d:2.6,k:[[.45,{y:-.13,legR:.5,kneeR:-.95,legL:.5,kneeL:-.95,L:.5,R:.5}],[.72,{y:.34,legR:.1,kneeR:-.25,legL:.1,kneeL:-.25,L:.95,R:.95}],[.98,{y:-.08,legR:.35,kneeR:-.7,legL:.35,kneeL:-.7}],[1.2,REPOS]]}],
   kick:[{d:2.4,yaw:.35,k:[[.35,{legR:-.6,kneeR:-.9}],[.62,{legR:1.05,kneeR:-.05,outR:.28}],[1.1,REPOS]],at:[.16,-.5],hit:.7,v:[3.4,2.6,-6]}, {d:2.4,yaw:.35,k:[[.5,{Rf:2.8}],[1.2,REPOS]],at:[.13,-.5],hit:.6,v:[3.4,2.6,-6]}],
@@ -17,7 +17,7 @@ const DEMO={
 const LESSON=[
   { g:'place', t:['Place-toi'], p:['Recule de deux ou trois mètres. La caméra doit voir ta tête et tes pieds.'], go:'Je te cherche' },
   { g:'pass', two:true, t:['Passe du pied','Passe'], p:['Sors un pied sur le côté, puis ramène-le. Ton corps reste en place.','Tends un bras sur le côté, puis ramène-le.'], tip:['Plus large : écarte bien le pied','Tends bien le bras'] },
-  { g:'lob', t:['Lob'], p:['Lève un bras et passe du pied, ou finis ta passe le pied bien haut.','Lève les deux bras en même temps.'], go:'À toi : une passe, le pied bien haut ou un bras en l\'air', ga:'À toi : lève les deux bras', tip:['Monte le pied sur le côté, presque au genou, ou lève un bras','Les deux bras au-dessus de la tête'] },
+  { g:'lob', t:['Lob'], p:['Fais une passe et finis le geste le pied bien haut.','Lève les deux bras en même temps.'], go:'À toi : une passe, le pied bien haut', ga:'À toi : lève les deux bras', tip:['Monte le pied sur le côté, jusqu\'à la hauteur du genou','Les deux bras au-dessus de la tête'] },
   { g:'spin', t:['Feinte'], p:['Fais un tour complet sur toi-même : c\'est la roulette. Dans le sens que tu veux.'], go:'À toi : un tour complet', tip:['Tourne tout le corps, épaules comprises'] },
   { g:'saut', t:['Saut'], p:['Fais un petit saut sur place, les deux pieds ensemble. En match, il passe au-dessus des tacles glissés.'], go:'À toi : saute', tip:['Les deux pieds quittent le sol en même temps','Un peu plus haut, bien sur place'] },
   { g:'kick', two:true, t:['Tir'], p:['Frappe vers l\'avant, comme dans un vrai ballon. Oriente un peu la jambe : le ballon part de ce côté.','Lève un bras par devant, d\'un coup. Le ballon part du côté de ce bras.'], tip:['Un vrai coup de pied vers l\'avant, bien franc','Plus haut et plus vif'] },
@@ -29,19 +29,20 @@ const askFor=()=>{ const L=lesson, s=LESSON[L.i], c=L.side>0?'à droite':'à gau
 function lessonStart(){ if(!coachReady()) return step('live'); step('lesson'); camd.scrollTop=0; camd.querySelectorAll('.ok').forEach(e=>e.classList.remove('ok')); lesson.last=performance.now(); lesson.pl=recule(); lessonGo(0); camd.querySelector('[data-c=next]').focus({preventScroll:true}); }
 function lessonGo(i){ if(i>=LESSON.length) return lessonEnd(true); const L=lesson, s=LESSON[i]; Object.assign(L,{i,side:1,got:0,t:0,quiet:i?.7:0,win:0,sw:0,ok:0,arms:!body.feet}); coach.t=0; if(coach.f){ coach.f.face=joueur('max').d.face; dire(coach.f,1.8); } camd.dataset.g=s.g;
   const v=+L.arms; $('camt').textContent=s.t[v]??s.t[0]; $('lesp').textContent=s.p[v]??s.p[0]; const d=$('lesd'); d.setAttribute('aria-label',i?`Geste ${i} sur ${LESSON.length-1}`:'Avant de commencer'); [...d.children].forEach((e,n)=>e.classList.toggle('now',n===i-1)); askFor(); }
-function lessonHit(){ const L=lesson, s=LESSON[L.i]; if(s.two&&!L.got){ L.got=1; L.side*=-1; L.quiet=.9; L.t=0; coach.t=-.4; sfx.good(); say(`Bien ! Maintenant ${L.side>0?'à droite':'à gauche'}`,'ok'); return; }
+function lessonHit(){ const L=lesson, s=LESSON[L.i]; L.att=0; if(s.two&&!L.got){ L.got=1; L.side*=-1; L.quiet=.9; L.t=0; coach.t=-.4; sfx.good(); say(`Bien ! Maintenant ${L.side>0?'à droite':'à gauche'}`,'ok'); return; }
   tick4(s.g); $('lesd').children[L.i-1].classList.add('ok'); say(s.ok?.[+L.arms]??'Bien joué !','ok'); L.win=s.w??1.5; if(coach.f){ coach.f.play('joy',L.win); coach.f.face=joueur('max').d.joie; dire(coach.f,.8); } }
 // un geste vient d'être reconnu : est-ce le bon ? sinon, dire ce qui a été compris
 function lessonSee(n,v){ const L=lesson, g=LESSON[L.i].g; if(L.win>0||L.quiet>0||g==='place') return; const no=s=>say(s,'no');
   const arm=!!v?.arm, foot=n==='foot'&&!arm, side=n==='left'?-1:n==='right'?1:v?.dir, lob=n==='up'||(foot&&v.up), pass=n==='left'||n==='right'||(foot&&!v.up&&v.clear), front=foot&&!v.up&&!v.clear, tour=n==='spin';
-  if(g==='pass'){ if(pass) side===L.side?lessonHit():no(side<0?'Ça, c\'était à gauche. Essaie à droite':'Ça, c\'était à droite. Essaie à gauche'); else if(lob) no('Bras en l\'air, c\'est un lob. Baisse-les'); else if(n==='step'||tour) no('Tout ton corps a bougé. Sors seulement le pied'); else if(front) no('Vers le côté, pas devant toi'); else if(arm) no('Sur le côté, pas vers le haut'); }
-  else if(g==='lob'){ if(lob) lessonHit(); else if(pass||front) no(L.arms?'Lève les deux bras':'Presque ! Finis le pied plus haut, ou lève un bras'); else if(n==='step'||tour) no('Tout ton corps a bougé. Sors seulement le pied'); }
+  if(g==='pass'){ if(pass) side===L.side?lessonHit():no(side<0?'Ça, c\'était à gauche. Essaie à droite':'Ça, c\'était à droite. Essaie à gauche'); else if(lob) no(L.arms?'Bras en l\'air, c\'est un lob. Baisse-les':'Pied trop haut : ça, c\'est un lob'); else if(n==='step'||tour) no('Tout ton corps a bougé. Sors seulement le pied'); else if(front) no('Vers le côté, pas devant toi'); else if(arm) no('Sur le côté, pas vers le haut'); }
+  else if(g==='lob'){ if(lob) lessonHit(); else if((pass||front)&&!L.arms) L.att=performance.now(); /* le pied monte peut-être encore */ else if(pass||front) no('Lève les deux bras'); else if(n==='step'||tour) no('Tout ton corps a bougé. Sors seulement le pied'); }
   else if(g==='spin'){ if(tour) lessonHit(); else if(n==='step') no('Pas de côté. Ici, il faut tourner sur toi-même'); else if(pass||lob) no('Ça, c\'est une passe. Tourne tout ton corps'); }
   else if(g==='saut'){ if(n==='hop') lessonHit(); else if(pass||lob||front) no('Un seul pied a bougé. Saute avec les deux'); else if(tour||n==='step') no('Reste sur place et saute'); }
   else if(g==='kick'){ const c=L.side>0?'à droite':'à gauche'; if(n==='foot'||n==='kick'){ const k=v.dx*L.side; k>.35?lessonHit():no(L.arms?'L\'autre bras':k<-.35?`Ça, c'était de l'autre côté. Frappe ${c}`:`Trop au milieu. Frappe plus ${c}`); } else if(L.arms&&n!=='step'&&!tour) no('Lève le bras par devant, pas sur le côté'); }
   else if(g==='pose'&&(foot||n==='kick')) L.ok?lessonHit():no('Prends d\'abord la pose : les deux bras levés'); }
 function lessonFrame(gone){ const L=lesson, s=LESSON[L.i], now=performance.now(), dt=min(.1,(now-L.last)/1000); L.last=now; coachFrame(dt);
   if(L.win>0){ if((L.win-=dt)<=0) lessonGo(L.i+1); return; }
+  if(L.att&&now-L.att>450){ L.att=0; if(s.g==='lob') say('Presque ! Finis le pied plus haut','no'); }
   if(gone){ if($('lesm').dataset.k!=='no') say('Place-toi devant la caméra','no'); L.note=.1; L.ok=0; return; }
   if(L.note>0&&(L.note-=dt)<=0) askFor();
   if(s.g==='place'){ L.t+=dt; L.ok=enPlace(L.pl,true)?L.ok+dt:0; if(L.ok>.5){ say('Je te vois en entier','ok'); L.win=1; } else if(L.t>14){ say(body.feet?'On y va':'On continue avec les bras','ok'); L.win=1.6; } else if(L.t>3&&body.feet&&body.g.mal&&L.note<=0) say('Recule encore : ta tête sort de l\'image','no'); else if(L.t>3&&!body.feet&&L.note<=0) say('Recule encore. Sinon, on jouera avec les bras','no'); return; }

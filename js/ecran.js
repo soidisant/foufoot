@@ -25,7 +25,7 @@ function hintText(){ const w=head(), t=touch(); if(S.tab) return S.phase!=='box'
 function bodyHint(w){ if(S.phase==='attack'&&w&&S.ball.mode==='feet'){ const close=w.ttc<S.R.perfect+.1;
     if(S.tut<2) return close?['b',body.feet?'Passe du pied vers un coéquipier !':'Tends le bras vers un coéquipier !']:['','Laisse venir le défenseur'];
     if(w.parti) return ['b',w.ttc>S.R.good?'Tacle glissé ! Prépare-toi':closed(w)?'Saute !':'Saute, ou passe !'];
-    if(closed(w)) return ['b',w.ttc>S.R.good?'Marqués ! Prépare un lob':!body.feet?'Lève les deux bras !':body.g.t-(body.g.upAt??-9)<.4?'Maintenant, le pied !':'Lobe : passe, pied bien haut !']; // à chaque fois : de loin, les croix rouges ne suffisent pas
+    if(closed(w)) return ['b',w.ttc>S.R.good?'Marqués ! Prépare un lob':!body.feet?'Lève les deux bras !':'Lobe : passe, pied bien haut !']; // à chaque fois : de loin, les croix rouges ne suffisent pas
     if(w.marks.size&&!S.learn.mark) return ['','Croix rouge : ce coéquipier est marqué']; }
   if(S.phase==='box'&&!S.duel&&S.ball.mode==='feet') return donneHint();
   if(S.phase==='box'&&S.duel){ if(S.duel.ready) return ['b','Frappe !']; if(!S.stars&&!S.learn.shot) return ['b',body.feet?'Frappe vers un côté du but, loin du gardien':'Lève un bras : le ballon part de ce côté']; if(body.feet&&!S.stars&&dosee()&&!(S.learn.dose>1)) return ['b','Dose ton geste : trop large, le ballon sort']; }

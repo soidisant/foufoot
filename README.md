@@ -31,7 +31,7 @@ Un mode à part, de un à six joueurs sur le même écran. Chacun choisit son pe
 | Action | Clavier | Tactile | Caméra |
 |---|---|---|---|
 | Passe | ← → | glisser sur le côté | passe du pied sur le côté |
-| Lob | ↑ | glisser vers le haut | une passe, le pied bien haut, ou un bras en l'air |
+| Lob | ↑ | glisser vers le haut | une passe, le pied bien haut |
 | Feinte | Espace | toucher | un tour sur toi-même |
 | Saut | ↓ | glisser vers le bas | un petit saut sur place |
 | Tir | Espace, deux fois : le côté, puis la hauteur | toucher, deux fois | frappe du pied ; avec de l'élan, elle part plus fort |
