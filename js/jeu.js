@@ -150,7 +150,7 @@ function judge(tx,ty,k=1){ const g=blocker(tx,ty), ax=abs(tx), h=ty>1.65?.72:ty<
 function crochet(dir){ const D=S.duel; if(D.cd>0||D.step||D.pen) return; D.cd=.7; S.learn.dec=1; D.x=clamp(D.x+dir*1.7,-3.4,3.4); me().f.play('spin',.42); sfx.feint(); }
 /* Au doigt : un seul geste. Le viseur part du milieu du but et suit le doigt, d'où qu'il soit parti ; lâcher tire. Les distances sont en parts du petit côté de l'écran.
    Vif, le geste est moins précis mais surprend le gardien ; lent, il lui laisse le temps de lire le côté visé et d'y aller. Largeur (cote) réglée sur de vrais glissés relevés à l'atelier, qui allaient 24 % trop loin avec .30 ; le reste avec des doigts simulés : voir outils/essais/glisse.js */
-const DOIGT={ cote:.37, haut:.58, vu:.32, suit:.5, garde:2, lent:1.25, vif:1.2, mou:1.1, sec:3.2 };
+const DOIGT={ cote:.37, haut:.58, vu:.32, suit:.5, lent:1.25, vif:1.2, mou:1.1, sec:3.2 };
 const viseDoigt=(dx,dy,s)=>({ x:dx/(s*DOIGT.cote)*POST, y:.2+max(0,-dy)/(s*DOIGT.haut)*(BAR-.2) });
 const ecranDe=(x,y,z)=>{ const p=new THREE.Vector3(x,y,z).project(camera); return [(p.x*.5+.5)*innerWidth,(.5-p.y*.5)*innerHeight]; };
 const duelLibre=()=>{ const D=S.duel; return S.phase==='box'&&!!D&&!D.body&&!D.step&&S.ball.mode==='feet'&&!(S.lab&&labBusy()); };
@@ -289,7 +289,7 @@ function box(dt,rt){ const R=S.R, D=S.duel, m=me(); const garde=S.bonus?sign(S.b
   if(!D){ if(S.faute) assassin(dt); else if(-S.goalZ<=CFG.duel&&S.ball.mode==='feet') startDuel(); }
   else if(D.body){ D.t+=rt; const f=body.foot; S.aim=damp(S.aim,f?f.x:0,f?30:5,rt); S.aimY=damp(S.aimY,f?f.h:.35,f?30:5,rt); // le rond suit le pied
     if((D.kw-=rt)<=0){ D.ks*=-1; const u=rnd(), ici=garde===D.ks; D.kt=D.ks*(!garde?1.1+u*.9:ici?1.8+u*.5:.2+u*.8); D.kw=abs(D.kt-keeper.x)/R.kv+.35+rnd()*.5+(ici?.6:0); } if(!D.gk){ kt=D.kt; mv=R.kv*rt*(!D.ready?1:f?.1:.45); } charge(D,rt); if(S.phase!=='box') return; D.back=damp(D.back,body.g?.K.live?.back??0,18,rt); if(D.back>.08&&(D.ready||!(D.hold>.08))){ if(m.f.act?.name!=='elan') m.f.play('elan',1,{stay:true}); m.f.act.e=D.back; } else if(m.f.act?.name==='elan') m.f.act=null; /* le joueur arme sa frappe avec toi */ } // le gardien va d'un côté à l'autre : on tire du côté qu'il laisse libre
-  else { D.cd-=rt; if(D.vise&&!D.step){ const V=D.vise; D.t+=rt; V.t+=rt; S.aim=V.x; S.aimY=V.y; const ici=garde&&garde===sign(V.x)?DOIGT.garde:1; if(!D.gk&&V.t>DOIGT.vu/ici){ kt=clamp(V.x,-2.6,2.6); mv=min(1+.22*S.level,3.4)*DOIGT.suit*ici*rt; } } /* côté cible, il se méfie */ /* le gardien suit le doigt qui hésite */ else if(!D.step){ D.t+=rt; S.aim=aimX(D.t); } else { D.u+=rt; S.aim=D.tx; S.aimY=aimYat(D.u); if(!D.gk){ kt=clamp(D.tx,-2.4,2.4); mv=(.55+.12*S.level)*rt; } } } // le gardien lit le côté choisi
+  else { D.cd-=rt; if(D.vise&&!D.step){ const V=D.vise; D.t+=rt; V.t+=rt; S.aim=V.x; S.aimY=V.y; if(!D.gk&&V.t>DOIGT.vu){ kt=clamp(V.x,-2.6,2.6); mv=min(1+.22*S.level,3.4)*DOIGT.suit*rt; } } /* le gardien suit le doigt qui hésite */ else if(!D.step){ D.t+=rt; S.aim=aimX(D.t); } else { D.u+=rt; S.aim=D.tx; S.aimY=aimYat(D.u); if(!D.gk){ kt=clamp(D.tx,-2.4,2.4); mv=(.55+.12*S.level)*rt; } } } // le gardien lit le côté choisi
   keeper.x+=clamp(kt-keeper.x,-mv,mv);
   if(-S.goalZ<CFG.shootTo){ S.shot={n:0,tx:m.x*.3,ty:.5,kx:keeper.x,dir:1,res:'save',goal:false,late:1}; S.kz=0; stopped('Trop tard !'); } }
 
