@@ -170,9 +170,9 @@ function bodyOf(style){
     for(let i=v0;i<slot.length;i++){ const v=acc.get(key(P(i)))||[0,1,0], l=hypot(...v)||1; nrm[i*3]=v[0]/l;nrm[i*3+1]=v[1]/l;nrm[i*3+2]=v[2]/l; } };
   // anneaux reliés ; u fait le tour (0 = +x, .25 = dos), v = position le long du membre ; la couture est doublée pour que le dessin se referme
   const doux=(R,k=4)=>{ const o=[],c=(a,b,d,e,t)=>.5*(2*b+(d-a)*t+(2*a-5*b+4*d-e)*t*t+(3*b-a-3*d+e)*t*t*t); for(let i=0;i<R.length-1;i++) for(let j=0;j<k;j++){ const q=[R[max(0,i-1)],R[i],R[i+1],R[min(R.length-1,i+2)]]; o.push(R[i].map((_,n)=>c(q[0][n],q[1][n],q[2][n],q[3][n],j/k))); } o.push(R.at(-1)); return o; }; // courbe lissée entre les sections
-  const loft=rings=>{ const v0=slot.length,i0=idx.length,n=rings[0].p.length,m=n+1,st=rings.map((r,j)=>{ const s=slot.length; for(let i=0;i<m;i++) add(r.p[i%n],r.s,r.w,[(r.u0||0)+i/n*(r.m??1),r.v??j/(rings.length-1)]); return s; });
+  const loft=rings=>{ const v0=slot.length,i0=idx.length,n=rings[0].p.length,m=n+1,st=rings.map((r,j)=>{ const s=slot.length; for(let i=0;i<m;i++) add(r.p[i%n],r.s,r.w.call?r.w(r.p[i%n]):r.w,[(r.u0||0)+i/n*(r.m??1),r.v??j/(rings.length-1)]); return s; });
     for(let j=0;j<rings.length-1;j++) for(let i=0;i<n;i++){ const a=st[j]+i,b=a+1,c=st[j+1]+i,d=c+1; idx.push(a,c,b,b,c,d); }
-    const mid=r=>r.p.reduce((q,o)=>[q[0]+o[0]/n,q[1]+o[1]/n,q[2]+o[2]/n],[0,0,0]); const A=rings[0],Z=rings.at(-1),ca=add(mid(A),A.s,A.w,[.5,0]),cz=add(mid(Z),Z.s,Z.w,[.5,1]),sz=st.at(-1);
+    const mid=r=>r.p.reduce((q,o)=>[q[0]+o[0]/n,q[1]+o[1]/n,q[2]+o[2]/n],[0,0,0]); const A=rings[0],Z=rings.at(-1),bout=(r,v)=>add(mid(r),r.s,r.w.call?r.w(mid(r)):r.w,[.5,v]),ca=bout(A,0),cz=bout(Z,1),sz=st.at(-1);
     for(let i=0;i<n;i++){ idx.push(ca,st[0]+i,st[0]+i+1); idx.push(cz,sz+i+1,sz+i); } close(v0,i0); };
   const O=(x,y,z,rx,rz,n=14)=>Array.from({length:n},(_,i)=>{ const a=i/n*2*PI; return [x+cos(a)*rx,y,z+sin(a)*rz]; });
   const Oz=(x,y,z,rx,ry,n=12,flat=.004)=>Array.from({length:n},(_,i)=>{ const a=i/n*2*PI; return [x+cos(a)*rx,max(flat,y+sin(a)*ry),z]; });
@@ -202,6 +202,8 @@ function bodyOf(style){
   if(style==='bol'||style==='boucle') for(const sd of [-1,1]){ // col à pointes
     const c=[[0,.0905],[.5,.109],[1,.132]], v0=slot.length,i0=idx.length; for(let k=0;k<=6;k++) for(const [q,r] of c){ const a=lerp(-.12,2.9,k/6), h=1.497-q*.056-(k>5?q*.03:0)-.030*pow(max(0,-cos(a)),1.4); add([sd*sin(a)*r*.98,h,cos(a)*r*.9-.002],SL.white,[[B.spine,1]],[k/6,q]); }
     for(let k=0;k<6;k++) for(let q=0;q<2;q++){ const a=v0+k*3+q; idx.push(a,a+3,a+1,a+1,a+3,a+4); } close(v0,i0,[0,1.44,0]); }
+  /* le fond du short, d'une jambe à l'autre : au milieu il suit le bassin, sur les côtés il suit chaque cuisse et disparaît dans la jambe du short. Sans lui, jambes écartées, le short s'ouvrait jusqu'à la ceinture */
+  loft([[.955,.124,.088],[.915,.139,.098],[.875,.150,.105],[.835,.155,.109],[.808,.134,.105],[.789,.088,.084],[.774,.044,.052],[.768,.012,.016]].map(([y,rx,rz])=>({p:O(0,y,0,rx*(elle?.95:1),rz*(elle?.93:1),32),s:SL.shorts,w:p=>{ const t=ease(clamp((abs(p[0])-.012)/.078))*ease(clamp((.965-y)/.06)); return [[B.hips,1-t],[p[0]<0?B.thighL:B.thighR,t]]; }})));
   // jambes, short, chaussures, bras
   for(const sd of [-1,1]){
     const L=sd<0, th=L?B.thighL:B.thighR, sh=L?B.shinL:B.shinR, ft=L?B.footL:B.footR, ar=L?B.armL:B.armR, fo=L?B.foreL:B.foreR, lx=sd*.095;
