@@ -20,32 +20,33 @@ const SHOTS=[
     but(s){ filet.frappe(s.tx,s.ty,1.55,true); return true; } },
   /* Le python naît du ballon (nait), l'attrape et ondule entre les défenseurs, s'enroule autour du gardien (tour), se dresse (leve), le regarde dans les yeux (face), puis plonge dans le but (mord) */
   { id:'python', name:'La frappe du python vaudou', mult:3, pose:'deux', glow:'#e8c14a', bg:[0xe6dc8c,0x14402e], fire:[0xf6f0b4,0xe8c14a,0x2f7a44], aura:0, lignes:.25, duree:4.1, T:{ nait:.055, tour:.44, leve:.645, face:.735, mord:.845 },
-    chemin(u,s){ const c=s.c=sign(s.tx-s.kx)||1, x=s.kx, z=S.goalZ+.55+(S.kz=.9), r=.76, gz=S.goalZ, L=[[u.x0,u.y0,u.z0+.7],[.95,1.15,-5.5],[-1.35,.62,-12.5],[.55,.55,-20],[-.55,.55,-29],[1.25,.55,-35.5],[x+c*1.35,.55,z+3.2]]; for(let j=0;j<7;j++) L.push([x+c*r*cos(j*PI/2),.42+.178*j,z-r*sin(j*PI/2)]);
-      L.push([x-c*.92,1.92,z+.85],[x-c*.20,2.30,z+1.55],[x+c*.62,2.02,z+1.0],[lerp(x+c*.9,s.tx,.55),lerp(1.7,s.ty,.5),gz+.35],[s.tx,s.ty,gz-.9],[s.tx,s.ty+.05,gz-2.2]); u.d_=python.trace(L.map(p=>[...p,0,1,0])); },
-    ou(u,k){ const T=this.T, D=u.d_, q=(a,b)=>seg(k,a,b); return k<T.tour?D(7)*(.25*q(0,T.tour)+.75*q(0,T.tour)**1.15):k<T.leve?lerp(D(7),D(13),q(T.tour,T.leve)):k<T.face?lerp(D(13),D(15),1-(1-q(T.leve,T.face))**2):k<T.mord?D(15)-.10*ease(q(T.face,T.mord)):lerp(D(15)-.10,D(18)-.75,q(T.mord,1)**1.6); }, // le chemin parcouru par la tête
+    chemin(u,s){ const c=s.c=sign(s.tx-s.kx)||1, x=s.kx, z=S.goalZ+.55+(S.kz=.9), r=.76, gz=S.goalZ, L=[[u.x0,u.y0,u.z0+.7],[1.1,1.15,-5.5],[-1.7,.62,-12.5],[.95,.55,-20],[-.95,.55,-28.5],[1.45,.55,-35.5],[x+c*1.45,.55,z+3.2]]; for(let j=0;j<7;j++) L.push([x+c*r*cos(j*PI/2),.42+.178*j,z-r*sin(j*PI/2)]);
+      L.push([x-c*1.05,1.95,z+.95],[x-c*.62,2.62,z+1.95],[x+c*.10,2.52,z+2.10],[x+c*.22,2.12,z+1.45],[x+c*.62,1.95,z+.55],[lerp(x+c*.8,s.tx,.55),lerp(1.7,s.ty,.5),gz+.25],[s.tx,s.ty,gz-.9],[s.tx,s.ty+.05,gz-2.2]); // il se dresse, retombe face au gardien, puis passe par-dessus son épaule
+      u.d_=python.trace(L.map(p=>[...p,0,1,0])); },
+    ou(u,k){ const T=this.T, D=u.d_, q=(a,b)=>seg(k,a,b); return k<T.tour?D(7)*(.25*q(0,T.tour)+.75*q(0,T.tour)**1.15):k<T.leve?lerp(D(7),D(13),q(T.tour,T.leve)):k<T.face?lerp(D(13),D(17),1-(1-q(T.leve,T.face))**2):k<T.mord?D(17)-.16*ease(q(T.face,T.mord)):lerp(D(17)-.16,D(20)-.75,q(T.mord,1)**1.7); }, // le chemin parcouru par la tête
     temps(u,k){ return k>this.T.face&&k<this.T.mord?.6:1; },
     vise(v,kx){ return [clamp(v,-2.75,2.75),.7+rnd()*.9]; },
     garde(r){ r.f.play('leap',.75); dire(r.f,.5); },
     vole(u,s,b,e,k,rt){ const T=this.T, f=keeper.f; if(!u.d_){ this.chemin(u,s); u.eteint=true; trails.forEach(t=>t.p.length=0); python.ballon(true); python.fond(0); sfx.python(1.9); u.an=0; }
       const h=this.ou(u,k), g=k<T.nait?lerp(1.25,.50,seg(k,.03,T.nait)):k>T.mord?.5+.12*sin(k*90)*(1-k):.5; if(k>=T.nait&&!u.happe){ u.happe=true; sfx.happe(); S.shake=calm?0:.4; }
-      const oeil=S3.set(keeper.x,1.62,keeper.z); python.montre(h,{gueule:g,taille:lerp(.3,1.12,ease(clamp(k/.10))),vers:oeil,tourne:ease(seg(k,T.leve+.03,T.face))*(1-ease(seg(k,T.mord,T.mord+.05))),souffle:sin(k*70)*seg(k,T.face,T.face+.02)*(k<T.mord?1:0)});
-      python.voile(.9*seg(k,0,.10)); python.lueur(1.0*seg(k,.02,.1)); python.soleil(ease(seg(k,T.leve+.04,T.face))*(1-seg(k,T.mord,T.mord+.03)),u.t); this.tient(b);
+      const oeil=S3.set(keeper.x,1.62,keeper.z); python.montre(h,{gueule:g,taille:lerp(.45,1.12,ease(clamp(k/.075))),vers:oeil,tourne:ease(seg(k,T.leve+.03,T.face))*(1-ease(seg(k,T.mord,T.mord+.05))),souffle:sin(k*70)*seg(k,T.face,T.face+.02)*(k<T.mord?1:0)});
+      python.voile(.9*seg(k,0,.10)); python.lueur(lerp(1,.5,seg(k,T.tour-.02,T.tour))*seg(k,.02,.1)); python.soleil(ease(seg(k,T.leve+.04,T.face))*(1-seg(k,T.mord-.028,T.mord-.012)),u.t); this.tient(b);
       const y=b.y; for(let i=0;i<2;i++) if(art()<.55){ python.lieu(max(0,h-art()*6),V3); puff(V3.x+(art()-.5)*2.6,.05,V3.z+(art()-.5)*2,1,{s:.34,c:art()<.5?0xf3efc4:0xd7e6b0,v:.7,up:.35,l:1.0,g:-.05}); } // brume
       if(k<T.tour&&y<1&&art()<.7) puff(b.x,.05,b.z+.6,1,{s:.10,k:2,c:0x5d8a3c,v:3,up:1.4,l:.6}); if(art()<.5){ python.lieu(max(0,h-art()*5),V3); puff(V3.x,V3.y+.35,V3.z,1,{s:.055,k:2,c:art()<.6?0xffd54a:0x9fdc5a,v:.9,up:1.2,l:.8,g:-.1}); }
       const n=floor(clamp(seg(k,T.tour,T.leve))*3.99); if(n>u.an){ u.an=n; sfx.anneau(n); } if(k>T.tour+.03&&f.act?.name!=='serre'){ f.play('serre',9,{stay:true,s:0}); f.face=1; } if(k>T.face&&!u.tss){ u.tss=true; sfx.tss(.9); } if(k>T.mord&&!u.mord){ u.mord=true; sfx.swoop(); }
       yeuxRonds.pose(f,1.15*seg(k,T.tour+.05,T.tour+.09),0,.55*seg(k,T.leve,T.face)); },
     tient(b){ const p=V3.set(0,-.03,.70).applyMatrix4(python.tete.matrix); b.x=p.x; b.y=p.y; b.z=p.z; BV.k=0; ballG.quaternion.identity(); ballM.rotation.set(.2,.3,0); ballM.scale.setScalar(1.3); }, // le ballon dans la gueule
     gardien(u,s,k,rt){ keeper.x=damp(keeper.x,s.kx,9,rt); S.kz=.9*ease(seg(k,.1,this.T.tour-.05)); },
-    cam(u,s,b,k,T,tp,tl){ const t=this.T, c=s.c||1, x=s.kx, z=S.goalZ+1.45, gz=S.goalZ, P=T>1; if(k<.085){ const q=k/.085; tp.set(b.x+1.7-.6*q,max(.3,b.y-.35),b.z-lerp(2.2,4.0,q)*T); tl.set(b.x-.1,b.y+.15,b.z+1.6); return {vue:1,fov:62,roll:.10}; }
-      if(k<.235){ tp.set(b.x*.3+(P?1.2:2.6),1.15,b.z-(P?6.0:4.6)); tl.set(b.x*.6,.95,b.z+3); return {vue:2,fov:58,roll:.06,rate:20}; }
-      if(k<.375){ tp.set(b.x*.25-1.0,P?5.2:4.3,b.z+(P?7.5:5.6)); tl.set(b.x*.4,.2,b.z-3.2); return {vue:3,fov:58,roll:-.05,rate:16}; }
-      if(k<t.tour-.004){ tp.set(x-c*(P?.55:1.0),1.95,z-(P?3.0:2.2)); tl.set(lerp(x,b.x,.45),1.0,z+4); return {vue:4,fov:56,roll:c*.05}; }
-      if(k<t.leve){ const q=seg(k,t.tour,t.leve), a=lerp(.9,-.35,q); tp.set(x+c*sin(a)*(P?4.6:3.5),lerp(1.1,1.75,q),z+cos(a)*(P?5.4:3.7)); tl.set(x,1.12,z); return {vue:5,fov:50,roll:c*lerp(-.05,.05,q)}; }
-      if(k<t.mord){ const q=seg(k,t.leve,t.mord); tp.set(x+c*lerp(P?3.5:2.8,P?3.1:2.4,q),lerp(1.45,1.7,q),z+lerp(1.7,1.3,q)); tl.set(x-c*.1,1.80,z+.72); return {vue:6,fov:P?64:50,roll:c*.05}; }
-      tp.set(lerp(x,s.tx,.3)-c*(P?.6:1.5),1.05,gz+(P?7.6:5.6)); tl.set(lerp(x,s.tx,.62),1.35,gz); return {vue:7,fov:52,roll:c*-.05}; },
-    but(s){ python.ballon(false); s.h=python.long-1.3-.75; s.ec=0; filet.frappe(s.tx,s.ty,1.45); sfx.tss(.8); return true; },
-    apres(s,dt){ const t=S.t, f=keeper.f, a=f.act, k=seg(t,.30,1.02); if(t>1.12||S.party){ if(python.tete.parent.visible) python.cache(); yeuxRonds.cache(); return; }
-      python.montre(s.h+.95*(1-exp(-t*7)),{gueule:.5+.75*seg(t,0,.12),taille:1.12}); python.fond(k); python.lueur(1-k); python.voile(.9*(1-seg(t,.45,1.05))); python.soleil(0);
+    cam(u,s,b,k,T,tp,tl){ const t=this.T, c=s.c||1, x=s.kx, z=S.goalZ+1.45, gz=S.goalZ, P=T>1; if(k<.085){ const q=k/.085; tp.set(b.x+1.5-.5*q,max(.3,b.y-.45),b.z-lerp(1.5,2.9,q)*T); tl.set(b.x-.1,b.y+.12,b.z+1.2); return {vue:1,fov:60,roll:.10}; }
+      if(k<.235){ tp.set(b.x*.3+(P?1.2:2.6),1.15,b.z-(P?6.4:4.6)); tl.set(b.x*(P?.95:.6),.95,b.z+(P?1.2:3)); return {vue:2,fov:58,roll:.06,rate:20}; }
+      if(k<.375){ tp.set(-1.4,P?5.4:4.0,b.z+(P?9.6:7.2)); tl.set(.1,.3,b.z-2.0); return {vue:3,fov:58,roll:-.06,rate:60}; }
+      if(k<t.tour-.004){ tp.set(x+c*(P?.75:1.25),1.9,z-(P?3.0:2.1)); tl.set(x+c*(P?.55:.55),1.05,z+3); return {vue:4,fov:P?64:58,roll:c*-.05}; }
+      if(k<t.leve){ const q=seg(k,t.tour,t.leve), a=lerp(-.95,-.30,q); tp.set(x+c*sin(a)*(P?5.6:3.5),lerp(1.0,1.6,q),z+cos(a)*(P?6.6:3.7)); tl.set(x-c*(P?.18:0),1.12,z); return {vue:5,fov:P?58:50,roll:c*lerp(-.05,.05,q)}; }
+      if(k<t.mord){ const q=seg(k,t.leve,t.mord); tp.set(x+c*lerp(P?6.0:3.7,P?5.5:3.1,q),lerp(1.45,1.7,q),z+lerp(2.7,2.3,q)); tl.set(x-c*.05,P?1.8:1.95,z+(P?1.15:.9)); return {vue:6,fov:P?62:50,roll:c*.05}; }
+      tp.set(s.tx+c*.05,max(.35,s.ty-.35),gz-1.62); tl.set(lerp(x,s.tx,.35),1.55,z+.4); return {vue:7,fov:64,roll:c*.07}; },
+    but(s){ python.ballon(false); s.h=python.long-1.3-.75; filet.frappe(s.tx,s.ty,1.45); sfx.tss(.8); return true; },
+    apres(s,dt){ const t=S.t, f=keeper.f, a=f.act, k=seg(t,.30,1.02); S.kz=.9; if(t>1.12||S.party){ if(python.tete.parent.visible) python.cache(); yeuxRonds.cache(); return; }
+      python.montre(s.h+.95*(1-exp(-t*7)),{gueule:.5+.28*seg(t,0,.12),taille:1.12}); python.fond(k); python.lueur(.6*(1-k)); python.voile(.9*(1-seg(t,.45,1.05))); python.soleil(0);
       if(k>0&&k<.95) for(let i=0;i<(calm?1:4);i++){ python.lieu(max(0,s.h-art()*9),V3); puff(V3.x,V3.y+(art()-.5)*.5,V3.z,1,{s:.085,k:2,c:[0xffd54a,0x9fdc5a,0xfff3b8][floor(art()*3)],v:1.6,up:1.6,l:.8,g:-.05}); } // il s'envole en écailles
       if(a?.name==='serre'){ a.s=ease(seg(t,.75,1.05)); f.yaw=PI+s.c*4*PI*ease(seg(t,.15,.95)); } yeuxRonds.pose(f,1.15,sin(t*16)*.5,cos(t*16)*.5); },
     fin(){ python.cache(); yeuxRonds.cache(); S.kz=0; keeper.f.yaw=PI; keeper.f.face=2; if(keeper.f.act?.name==='serre') keeper.f.act=null; } },
