@@ -252,3 +252,5 @@ kbd{border-radius:3px 5px 3px 4px;box-shadow:none}h1::after{-webkit-text-stroke-
 @media(min-aspect-ratio:1/1){#pop.mal.bas{top:auto;bottom:11%}}
 #superb.loin{width:82px;height:82px;font-size:14px}
 #pop.lent.go{animation-duration:1.35s}
+#superb{touch-action:none}
+@media(min-aspect-ratio:1/1) and (max-height:480px){#pop.lent.bas{bottom:25%}}
