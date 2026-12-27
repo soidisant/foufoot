@@ -16,7 +16,7 @@ let rnd=mulberry(1);
    S.stars se lit comme avant : le numéro de la frappe du porteur si sa jauge est pleine, sinon 0. L'écrire remplit ou vide la jauge du porteur (essais). */
 /* taille d'une jauge en passes parfaites reçues par vague du niveau ; part perdue d'un niveau à l'autre, sauf par le mieux chargé, qui garde tout ; part gardée par celui qui se fait tacler.
    Sans cette exception, les places tournant à chaque niveau, les cinq plafonnaient entre 50 et 80 % : un super tir tous les 6 niveaux avec 78 passes parfaites sur 83 (match du 27/12, 15 h 18). */
-const JAUGE={ taille:.9, oubli:.25, meneur:0, tacle:.5, premier:2.2 };
+const JAUGE={ taille:.95, oubli:.25, meneur:0, tacle:.5, premier:2.2 };
 const pretM=m=>m.j.jauge>=1, videJauges=()=>joueurs.forEach(j=>j.jauge=0);
 Object.defineProperty(S,'stars',{ enumerable:true, get:()=>pretM(me())?tirDe(me().d.tir):0, set:v=>{ me().j.jauge=v?1:0; } });
 /* Avec la caméra : un geste est plus lent qu'une touche. La difficulté monte moins vite, une nouveauté à la fois, et les fenêtres comptent le retard mesuré. */
