@@ -9,13 +9,14 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=M+PLUS+Rounded+1c:wght@800&display=swap">
 <link rel="stylesheet" href="css/foufoot.css?v=6117a250">
+<link rel="stylesheet" href="css/tirs.css?v=045c9b51">
 <script>
 // La langue : ?lang=… dans l'adresse, sinon le dernier choix, sinon celle du navigateur, sinon l'anglais. Seul son tableau de textes est chargé.
 const LANGS={fr:'Français',en:'English',es:'Español',ja:'日本語',zh:'简体中文'}, LANG=(()=>{ let c; try{ c=localStorage.getItem('foufoot.langue'); }catch{} for(const l of [new URLSearchParams(location.search).get('lang'),c,...(navigator.languages||[navigator.language])]){ const k=String(l||'').toLowerCase().split('-')[0]; if(LANGS[k]) return k; } return 'en'; })();
 /* L'enregistrement des gestes a servi à régler la caméra. Sur le site, il est éteint et caché ; pour s'en resservir : ajouter ?gestes à l'adresse. Le jeu ouvert sur l'ordinateur même (fichier ou aperçu de l'éditeur) l'a toujours */
 const LOCALE=location.protocol==='file:'||['localhost','127.0.0.1'].includes(location.hostname), TRACE=LOCALE||new URLSearchParams(location.search).has('gestes'); document.documentElement.classList.toggle('trace',TRACE);
 document.documentElement.lang=LANG==='zh'?'zh-Hans':LANG;
-if(LANG!=='fr'){ document.documentElement.classList.add('attend'); document.write('<script defer src="'+{en:"js/langues/en.js?v=47ad3839",es:"js/langues/es.js?v=04f2abcb",ja:"js/langues/ja.js?v=3b610b94",zh:"js/langues/zh.js?v=42aacd97"}[LANG]+'"><\/script>'); }
+if(LANG!=='fr'){ document.documentElement.classList.add('attend'); document.write('<script defer src="'+{en:"js/langues/en.js?v=9d4b3b9f",es:"js/langues/es.js?v=c87f2ff2",ja:"js/langues/ja.js?v=8dcd16d4",zh:"js/langues/zh.js?v=3cd0a5a4"}[LANG]+'"><\/script>'); }
 if(LANG==='zh') document.write('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@900&display=swap">');
 </script>
 <script type="importmap">
@@ -49,7 +50,7 @@ if(LANG==='zh') document.write('<link rel="stylesheet" href="https://fonts.googl
 <div id="title" class="layer">
   <div><h1 aria-label="FouFoot"><b>FouFoot</b></h1><p class="ink">Remonte le terrain de passe en passe, puis fais trembler les filets.</p></div>
   <div class="ink"><div class="keys"><span class="k"><kbd>←</kbd> <kbd>→</kbd> passer</span><span class="k"><kbd>↑</kbd> lober, super tir</span><span class="k"><kbd>↓</kbd> sauter</span><span class="k"><kbd>Espace</kbd> feinter, tirer</span><span class="f">Glisse sur le côté pour passer, vers le haut pour lober, vers le bas pour sauter</span><span class="f">Touche pour feinter et tirer</span></div><div class="arms b">Montre un bouton, ou garde les deux bras levés pour jouer</div>
-    <span class="go-line">Coup d'envoi</span><p class="more"><button class="soft" id="camb">Jouer avec la caméra</button> <button class="soft" id="lecb">Leçon caméra</button> <button class="soft" id="labb">Atelier de tir</button> <button class="soft" id="aideb">Toutes les commandes</button> <button class="soft fs" id="fsb">Plein écran</button> <button class="soft b" id="camx">Arrêter la caméra</button></p><p class="big ink">La caméra se joue mieux sur un ordinateur ou une tablette</p></div>
+    <span class="go-line">Coup d'envoi</span><p class="more"><button class="soft" id="camb">Jouer avec la caméra</button> <button class="soft" id="lecb">Leçon caméra</button> <button class="soft" id="labb">Atelier de tir</button> <button class="soft" id="tirb">Tirs au but</button> <button class="soft" id="aideb">Toutes les commandes</button> <button class="soft fs" id="fsb">Plein écran</button> <button class="soft b" id="camx">Arrêter la caméra</button></p><p class="big ink">La caméra se joue mieux sur un ordinateur ou une tablette</p></div>
   <div id="coin"><button class="soft" id="musb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg><span class="ouvre">Musique</span><span class="lance">Lancer la musique</span></button><label class="soft" id="langb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3.2 3 3.2 15 0 18M12 3c-3.2 3-3.2 15 0 18"/></svg><select id="langue"></select></label></div>
 </div>
 <div id="over" class="layer" hidden><h2 class="ink">Coup de sifflet final</h2><p id="sum"></p><p id="why"></p><div><span class="go-line">Rejouer</span></div><div class="b"><span class="arms" style="display:inline-block">Montre un bouton avec la main, ou garde les deux bras levés pour rejouer</span></div><div><button class="soft b tr" id="garde" style="background:#ffffff26">Enregistrer mes gestes</button> <button class="soft" id="homeb" style="background:#ffffff26">Retour à l'accueil</button></div></div>
@@ -79,7 +80,7 @@ if(LANG==='zh') document.write('<link rel="stylesheet" href="https://fonts.googl
     <h3>En remontant le terrain</h3>
     <dl>
       <dt class="k"><kbd>←</kbd> <kbd>→</kbd></dt><dt class="f">Glisser sur le côté</dt><dt class="b"><span class="std">Passe du pied</span><span class="alt">Tendre un bras</span></dt><dd>Passe au voisin</dd>
-      <dt class="k"><kbd>↑</kbd></dt><dt class="f">Glisser vers le haut</dt><dt class="b"><span class="std">Bras en l'air + pied</span><span class="alt">Lever les deux bras</span></dt><dd>Passe lobée, deux joueurs plus loin</dd>
+      <dt class="k"><kbd>↑</kbd></dt><dt class="f">Glisser vers le haut</dt><dt class="b"><span class="std">Passe, pied bien haut</span><span class="alt">Lever les deux bras</span></dt><dd>Passe lobée, deux joueurs plus loin</dd>
       <dt class="k"><kbd>Espace</kbd></dt><dt class="f">Toucher</dt><dt class="b">Tour sur toi-même</dt><dd>Feinte, la roulette</dd>
       <dt class="k"><kbd>↓</kbd></dt><dt class="f">Glisser vers le bas</dt><dt class="b">Petit saut sur place</dt><dd>Saut, par-dessus un tacle glissé</dd>
     </dl>
@@ -128,6 +129,17 @@ if(LANG==='zh') document.write('<link rel="stylesheet" href="https://fonts.googl
   <button class="main" id="disf">Retour</button>
 </dialog>
 
+<ol id="tabs" hidden aria-label="Tableau de marque"></ol>
+<div id="tabq" hidden role="status"><h2 id="tabn"></h2><p id="tabt"></p><p class="k">Espace quand tu es prêt</p><p class="f">Touche l'écran quand tu es prêt</p><div class="arms">Garde les deux bras levés quand tu es prêt</div></div>
+<section id="tabb" hidden aria-label="Bilan des tirs au but"><h2 id="tabw"></h2><p id="tabp"></p><ol id="tabl" class="tabl"></ol><div><button class="main" data-t="encore">Revanche</button><button data-t="change">Changer les joueurs</button><button data-t="accueil">Accueil</button></div></section>
+<dialog id="tirs" aria-labelledby="tirst">
+  <h2 id="tirst">Tirs au but</h2>
+  <p><span>Chacun son tour face au gardien, sur le même écran.</span> <span id="tirsr"></span></p>
+  <ul id="tirsl"></ul>
+  <button id="tirsp">Ajouter un joueur</button>
+  <div><button class="main" id="tirsg">C'est parti</button><button id="tirsc">Jouer avec la caméra</button><button id="tirsx">Retour</button></div>
+</dialog>
+
 <dialog id="camd" aria-labelledby="camt" data-step="ask">
   <h2 id="camt">Joue avec ton corps</h2>
   <p id="lesp" class="les"></p>
@@ -145,7 +157,7 @@ if(LANG==='zh') document.write('<link rel="stylesheet" href="https://fonts.googl
     <div class="list">
       <ul>
         <li data-g="pass left right"><b>Passe</b><span><span class="std">pied sur le côté</span><span class="alt">bras sur le côté</span></span></li>
-        <li data-g="lob up"><b>Lob</b><span><span class="std">bras en l'air + pied</span><span class="alt">deux bras levés</span></span></li>
+        <li data-g="lob up"><b>Lob</b><span><span class="std">passe, pied bien haut</span><span class="alt">deux bras levés</span></span></li>
         <li data-g="spin"><b>Feinte</b><span>tour sur toi-même</span></li>
         <li data-g="saut hop"><b>Saut</b><span>petit saut sur place</span></li>
         <li data-g="kick"><b>Tir</b><span><span class="std">frappe vers l'avant</span><span class="alt">bras levé devant toi</span></span></li>
@@ -162,21 +174,22 @@ if(LANG==='zh') document.write('<link rel="stylesheet" href="https://fonts.googl
 <!-- Le moteur 3D d'abord, puis le jeu dans l'ordre. Des scripts simples, pas des modules : Chrome refuse les modules quand on ouvre la page d'un double-clic. -->
 <script>addEventListener('error',e=>{ if(e.target.tagName!=='SCRIPT') return; document.documentElement.classList.remove('attend'); document.getElementById('load')?.replaceChildren('Le jeu ne se charge pas. Vérifie ta connexion, et garde ensemble tous les fichiers du jeu.'); },true);</script>
 <!-- la langue passe avant le moteur : la page s'affiche traduite sans attendre son téléchargement -->
-<script defer src="js/langue.js?v=b46a4419"></script>
+<script defer src="js/langue.js?v=1162b6ff"></script>
 <script type="module">import * as THREE from 'three'; window.THREE=THREE;</script>
 <script defer src="js/personnages.js?v=80ad0c4f"></script>
 <script defer src="js/monde.js?v=703c2575"></script>
 <script defer src="js/son.js?v=a6f392d4"></script>
-<script defer src="js/effectif.js?v=4922390f"></script>
+<script defer src="js/effectif.js?v=8a681efd"></script>
 <script defer src="js/frappes.js?v=14c80948"></script>
-<script defer src="js/jeu.js?v=881f3c99"></script>
-<script defer src="js/penalty.js?v=a7bbbcd9"></script>
-<script defer src="js/ecran.js?v=fd18c347"></script>
-<script defer src="js/jauges.js?v=7399bffa"></script>
+<script defer src="js/jeu.js?v=db4b5441"></script>
+<script defer src="js/penalty.js?v=5762d315"></script>
+<script defer src="js/ecran.js?v=d2966007"></script>
+<script defer src="js/jauges.js?v=064b6f76"></script>
+<script defer src="js/tirs.js?v=9487a12d"></script>
 <script defer src="js/disques.js?v=ce23b037"></script>
-<script defer src="js/camera.js?v=9805e103"></script>
-<script defer src="js/lecon.js?v=f8c48b8a"></script>
+<script defer src="js/camera.js?v=0b4ba235"></script>
+<script defer src="js/lecon.js?v=67809a9c"></script>
 <script defer src="js/atelier.js?v=303adcc0"></script>
-<script defer src="js/boucle.js?v=8f60f494"></script>
+<script defer src="js/boucle.js?v=4dc9f906"></script>
 </body>
 </html>

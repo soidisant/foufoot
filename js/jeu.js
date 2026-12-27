@@ -46,8 +46,8 @@ const slotZ=i=>(S.demo?[0,2.4,3.4,5,6]:[0,-3.2,-5.4,-7,-8.2])[abs(i-S.carrier)];
 
 // efface toute mise en scène en cours : appelé quand on quitte ou relance une partie
 let titleT=0;
-function tidy(){ labOff(); finSuper(); finFaute(); Object.assign(S,{bonus:null,party:0,plan:0,fade:0,fadeTo:0,slowT:0,shake:0,punch:0,duel:null}); ballM.scale.set(1,1,1); ballOnTop(false); aura.forEach(a=>a.visible=false); trails.forEach(t=>t.p.length=0); for(const id of ['card','cut','pop']) $(id).classList.remove('go'); }
-const keepBest=()=>{ if(S.lab) return false; const rec=S.score>S.best; if(rec){ S.best=S.score; store.set(sk('best'),S.best); } store.set(sk('learn'),JSON.stringify(S.learn)); return rec; };
+function tidy(){ labOff(); tabOff(); finSuper(); finFaute(); Object.assign(S,{bonus:null,party:0,plan:0,fade:0,fadeTo:0,slowT:0,shake:0,punch:0,duel:null}); ballM.scale.set(1,1,1); ballOnTop(false); aura.forEach(a=>a.visible=false); trails.forEach(t=>t.p.length=0); for(const id of ['card','cut','pop']) $(id).classList.remove('go'); }
+const keepBest=()=>{ if(S.lab||S.tab) return false; const rec=S.score>S.best; if(rec){ S.best=S.score; store.set(sk('best'),S.best); } store.set(sk('learn'),JSON.stringify(S.learn)); return rec; };
 function home(){ if(S.phase!=='over') keepBest(); if(!body.on||!mains()) camStop(); tidy(); /* revenu avec la main : la caméra reste allumée, pour choisir la suite sans toucher l'écran */ robot=null; Object.assign(S,{demo:true,level:1,R:levelRules(1),rival:RIVALS[0],total:99,done:0,lives:3,score:0,combo:0,speed:9}); aligne(titulaires()); videJauges(); setPhase('attack'); applyTheme(0); rivals.forEach(r=>r.f.pal=rivalPal(S.rival,r.i)); keeper.f.pal=keeperPal(RIVALS.indexOf(S.rival)); kickoff(99);
   clearTimeout(titleT); $('hud').hidden=true; $('over').hidden=true; $('superb').hidden=true; delete shown.sup; $('title').hidden=false; $('title').style.opacity=1; }
 function newGame(){ tidy(); S.demo=false; S.bodyGame=body.on; S.best=+store.get(sk('best'),0)||0; S.level=0; S.lives=3; S.score=0; S.combo=0; videJauges(); S.fauteNiv=0; S.why={}; S.passes={}; S.learn=learnt(); S.tut=S.learn.pass?2:0; S.seed=(Math.random()*1e9)|0; rnd=mulberry(S.seed); $('title').style.opacity=0; $('over').hidden=true; clearTimeout(titleT); titleT=setTimeout(()=>$('title').hidden=true,260); $('hud').hidden=false; sfx.whistle(2); startLevel(1); if(body.on&&!mains()) attendre(.8); }
@@ -115,7 +115,7 @@ const tally=k=>{ if(S.bodyGame) S.passes[k]=(S.passes[k]||0)+1; };
 const why=k=>{ if(S.bodyGame) S.why[k]=(S.why[k]||0)+1; }; // pour dire à la fin ce qui a coûté des ballons
 function lose(word,w){ note('perdu',{mot:word,gl:+!!w?.parti,niv:S.level}); const m=me(); why(word!=='Taclé !'?'inter':performance.now()-body.lastG<1300?'tard':'nonvu'); S.combo=0; if(!pretM(m)) m.j.jauge*=JAUGE.tacle; S.lives--; S.last=null; S.lostWave=w; S.shake=.5; S.stat.lost=(S.stat.lost||0)+1; sfx.tackle(); sfx.groan(); setPhase('lost'); pop(word,S.lives>0?`${S.lives} ${S.lives>1?'vies':'vie'}`:'','#ff3b30');
   if(word!=='Taclé !'&&w?.r){ w.r.px=m.x+w.dir*1.05; w.r.leave=true; w.r.v=2.2; } if(word==='Taclé !'){ m.f.play('fall',1.25,{stay:true}); m.f.face=m.d.chute; m.down=1; m.tx=m.x-w.dir*.95; m.tz=0; m.sens=w.dir; if(w.r){ w.r.px=m.x+w.dir*1.22; w.r.leave=true; w.r.v=1.5; if(w.r.f.act?.name!=='slide') w.r.f.play('slide',1.2,{stay:true}); } const b=S.ball; Object.assign(b,{mode:'loose',vx:w.dir*1,vy:4.8,vz:8}); for(const e of [-1,1]) puff(m.x+e*.5,.03,m.z-.1,3,{s:.15,c:0xf6f3e0,v:1.6,l:.55}); puff(m.x,.1,m.z-.3,12,{s:.06,k:2,c:0x5d8a3c,v:3.4,up:1.5}); slow(.3,.35); } }
-function press(a,v){ if(S.demo){ if(a!=='mute') newGame(); return; } if(S.phase==='over'){ if(S.t>.8) newGame(); return; }
+function press(a,v){ if(S.demo){ if(a!=='mute') newGame(); return; } if(S.phase==='over'){ if(S.t>.8) newGame(); return; } if(S.phase==='tour'){ if(S.t>.5) tabTir(); return; } if(S.phase==='bilan'){ if(S.t>1.5) tabStart(); return; }
   if(S.phase==='faute'){ if(S.t>.9&&S.fa) S.fa.passe=1; return; } if(S.phase==='super'){ if(S.t>1.4&&S.t-(S.sup.asked||0)>.3) S.sup.fast=true; return; } if(S.phase==='goal'&&S.t>1.3){ S.t=max(S.t,FETE.fin+.1); return; } if(S.q.length<2) S.q.push({a,v,t:S.clock}); }
 
 /* ---- face au but : duel au ralenti, on choisit le côté puis la hauteur ---- */
@@ -132,7 +132,7 @@ function startDuel(){ const x=me().x; S.duel={ t:body.on?0:rnd()*S.R.aim, u:0, s
 // un défenseur gêne-t-il la trajectoire ? au-dessus de 1,75 m, le ballon passe
 function blocker(tx,ty){ const b=S.ball; return S.guards.find(r=>{ if(!r.block||r.free) return false; const k=(b.z-r.z)/(b.z-S.goalZ); return k>.05&&k<1&&abs(lerp(b.x,tx,k)-r.x)<.5&&lerp(CFG.ball,ty,k)+sin(PI*k)*.55<1.75; }); }
 function judge(tx,ty,k=1){ const g=blocker(tx,ty), ax=abs(tx), h=ty>1.65?.72:ty<.45?.9:1; if(g) return ['block',g]; if(ax>POST+.14||ty>BAR+.14) return [ax>POST+.14?'wide':'over']; if(ax>POST-.14) return ['post']; if(ty>BAR-.1) return ['bar'];
-  return [abs(tx-keeper.x)>S.R.reach*h*k*(S.duel?.pen?FAUTE.reach:1)?'goal':'save']; }
+  return [abs(tx-keeper.x)>S.R.reach*h*k*(S.duel?.pen&&!S.tab?FAUTE.reach:1)?'goal':'save']; }
 function crochet(dir){ const D=S.duel; if(D.cd>0||D.step||D.pen) return; D.cd=.7; S.learn.dec=1; D.x=clamp(D.x+dir*1.7,-3.4,3.4); me().f.play('spin',.42); sfx.feint(); }
 function shoot(n){ const D=S.duel, d=goalDist(); if(S.ball.mode!=='feet') return; if(!D){ pop('Trop loin','','#cfd8ff'); return; } if(n&&!S.stars) return;
   if(!n&&!D.step){ D.step=1; D.tx=S.aim; D.u=0; S.aimY=0; sfx.lock(); return; }
@@ -196,7 +196,7 @@ function tick(rt){ if(S.demo!==demoWas){ demoWas=S.demo; resize(); }
   if(S.phase==='box'&&S.duel) ts=.5; if(S.phase==='attack'&&body.on&&(body.g?.slim>.04||body.g?.bond)&&head()?.ttc<.45) ts=min(ts,.35); if(S.phase==='super') ts=superScale(); S.ts=ts; const dt=rt*ts;
 
   // vitesse du monde
-  let v=R.speed; if(S.demo) v=9.5; if(S.phase==='box') v=S.duel?S.duel.wait||S.duel.pen?0:(CFG.duel-CFG.shootTo)*2/R.duel:R.speed; if(S.phase==='lost') v=S.t<.75?2.5:R.speed*.8; if(S.lab) v=0; if(['shot','saved','goal'].includes(S.phase)) v=S.phase==='shot'?3:0; if(S.phase==='faute') v=S.t<.75?2.5:0; if(S.phase==='over') v=0; if(S.phase==='super') v=S.sup.stage<2?3.5:0;
+  let v=R.speed; if(S.demo) v=9.5; if(S.phase==='box') v=S.duel?S.duel.wait||S.duel.pen?0:(CFG.duel-CFG.shootTo)*2/R.duel:R.speed; if(S.phase==='lost') v=S.t<.75?2.5:R.speed*.8; if(S.lab) v=0; if(['shot','saved','goal'].includes(S.phase)) v=S.phase==='shot'?3:0; if(S.phase==='faute') v=S.t<.75?2.5:0; if(S.phase==='over'||S.phase==='tour'||S.phase==='bilan') v=0; if(S.phase==='super') v=S.sup.stage<2?3.5:0;
   S.speed=S.phase==='super'?v:damp(S.speed,v,S.phase==='goal'||S.phase==='saved'||S.duel?9:3.4,dt);
   S.feint=max(0,S.feint-dt); S.lock=max(0,S.lock-dt);
 
@@ -216,8 +216,8 @@ function tick(rt){ if(S.demo!==demoWas){ demoWas=S.demo; resize(); }
   if(S.phase==='goal'&&!S.lab){ S.net+=dt; if(S.t>FETE.gros&&!S.party){ S.party=1; S.cam.cut=true; const m=S.scorer=me(); m.f.face=1; m.f.yaw=0; m.f.play('joy',9,{stay:true,n:0}); m.x=S.shot.n?m.x:clamp(m.x,-4,4); let rang=0; m.f.face=cri(m.d); mates.forEach((o,i)=>{ o.f.on=true; if(o!==m){ const r=++rang; o.f.play('joy',9,{stay:true,n:r}); o.f.face=r%3===1?cri(o.d):o.d.joie; if(r%3!==1) dire(o.f,2.2); else rit(o.f,2.2); o.x=m.x+(r%2?-1.34:1)*(r>2?2.95:1.55)-.1; o.z=m.z+(r>2?1.15:.7)+(r%2)*.3; o.f.yaw=clamp((o.x-m.x)*.16,-.5,.5); } }); rivals.forEach(dropRival); confetti(m.x,2.6,m.z,130); }
     if(S.party===1&&S.t>FETE.visages){ S.party=2; const m=S.scorer; m.f.face=m.d.joie; rit(m.f,1.6); mates.forEach((o,i)=>{ if(o!==m) i%2?rit(o.f,1.6):dire(o.f,1.6); }); } // la caméra passe devant les visages
     if(S.party===2&&S.t>FETE.tous){ S.party=3; const m=S.scorer, etroit=innerWidth<innerHeight; let rang=0; mates.forEach(o=>{ o.f.face=cri(o.d); dire(o.f,1.6); if(o===m) return; const r=++rang; o.x=m.x+(r%2?-1:1)*(r>2?etroit?1.5:2.15:etroit?.88:1.08); o.z=m.z+(r>2?1.15:.4); o.f.yaw=clamp((o.x-m.x)*.12,-.3,.3); o.f.play('joy',9,{stay:true,n:2,t:m.f.act?.t||0}); }); /* serrés comme sur une photo d'équipe */ confetti(m.x,3.6,m.z+.5,150); sfx.encore(); } // tout le monde saute ensemble
-    if(S.t>FETE.fin){ S.party=0; startLevel(S.level+1); } }
-  if(S.phase==='saved'&&!S.lab){ if(S.t>1.25) S.fadeTo=1; if(S.t>1.7){ if(S.lives<=0) gameOver(); else { S.left=min(3,R.waves); S.done=S.total-S.left; buildTrack(); kickoff(S.left); S.speed=R.speed*.7; setPhase('attack'); } S.fadeTo=0; } }
+    if(S.t>(S.tab?TAB.fete:FETE.fin)){ S.party=0; S.tab?tabSuite(1):startLevel(S.level+1); } }
+  if(S.phase==='saved'&&!S.lab){ if(S.t>1.25) S.fadeTo=1; if(S.t>1.7){ if(S.tab) tabSuite(0); else if(S.lives<=0) gameOver(); else { S.left=min(3,R.waves); S.done=S.total-S.left; buildTrack(); kickoff(S.left); S.speed=R.speed*.7; setPhase('attack'); } S.fadeTo=0; } }
   S.fade=damp(S.fade,S.fadeTo,S.fadeTo?14:6,rt);
 
   // coéquipiers ; le porteur qui recule vers la caméra fait gagner du terrain

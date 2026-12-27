@@ -19,6 +19,7 @@ const joueurs=EFFECTIF.map(d=>({ d, f:new Fighter({style:d.style,pal:KIT(d.skin,
 const DEPART=['adrien','senou','ben','gaelle','max'];
 const mates=DEPART.map((_,i)=>({ f:null, d:null, j:null, i, x:0, z:-3, off:0, hop:-1, down:0 }));
 const renforts=[]; // un joueur du banc venu le temps d'une frappe : même forme que mates, animé comme eux
+for(const d of EFFECTIF) NOMS.add(d.nom);
 function aligne(ids){ ids.forEach((id,i)=>{ const j=joueur(id); Object.assign(mates[i],{ j, d:j.d, f:j.f }); }); joueurs.forEach(j=>j.f.on=mates.some(m=>m.j===j)); }
 const titulaires=()=>{ let l=[]; try{ l=JSON.parse(store.get('equipe','[]')); }catch{} return Array.isArray(l)&&l.length===5&&new Set(l).size===5&&l.every(joueur)?l:DEPART; };
 // choisir les cinq qui jouent ; à appeler depuis l'accueil, jamais en plein match

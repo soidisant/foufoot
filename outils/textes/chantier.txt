@@ -1,0 +1,44 @@
+@ Jauges et super tirs
+Jauges de super tir¦Super shot gauges¦Barras de supertiro¦必殺シュートのゲージ¦超级射门能量槽
+Donne le ballon à {} : super tir prêt !¦Give the ball to {}: super shot ready!¦Pásasela a {}: ¡supertiro listo!¦{}にパス！必殺シュートの準備OK！¦把球传给{}：超级射门就绪！
+Garde le ballon : super tir prêt !¦Keep the ball: super shot ready!¦Quédate el balón: ¡supertiro listo!¦そのままキープ！必殺シュートの準備OK！¦控住球：超级射门就绪！
+Choisis ton tireur¦Choose your shooter¦Elige a tu tirador¦シュートする選手を選べ¦选择射门的球员
+Recommencer les tirs¦Restart the shootout¦Repetir la tanda¦PK戦をやり直す¦重新开始点球
+@ Tacle assassin et penalty
+Tacle assassin !¦Brutal tackle!¦¡Entrada salvaje!¦悪質タックル！¦恶意铲球！
+par derrière¦from behind¦por detrás¦後ろから¦背后犯规
+Carton rouge !¦Red card!¦¡Tarjeta roja!¦レッドカード！¦红牌！
+Penalty !¦Penalty!¦¡Penalti!¦PKだ！¦点球！
+{} va tirer¦{} will take it¦Lo tirará {}¦キッカーは{}¦由{}主罚
+super tir prêt¦super shot ready¦supertiro listo¦必殺シュートOK¦超级射门就绪
+@ Tirs au but
+Tirs au but¦Penalty shootout¦Tanda de penaltis¦PK戦¦点球大战
+Chacun son tour face au gardien, sur le même écran.¦Take turns against the keeper, on the same screen.¦Por turnos contra el portero, en la misma pantalla.¦同じ画面で、順番にキーパーと対決。¦在同一屏幕上轮流挑战门将。
+Cinq tirs chacun, puis mort subite¦Five shots each, then sudden death¦Cinco tiros por jugador y luego muerte súbita¦1人5本、そのあとサドンデス¦每人五次，然后突然死亡
+Tout seul : trois ratés, et c'est fini¦On your own: three misses and it's over¦En solitario: tres fallos y se acabó¦1人なら、3回失敗で終了¦单人：失误三次即结束
+Joueur #¦Player #¦Jugador #¦プレイヤー#¦玩家#
+Nom du joueur #¦Name of player #¦Nombre del jugador #¦プレイヤー#の名前¦玩家#的名字
+Personnage précédent¦Previous character¦Personaje anterior¦前のキャラクター¦上一个角色
+Personnage suivant¦Next character¦Personaje siguiente¦次のキャラクター¦下一个角色
+Retirer ce joueur¦Remove this player¦Quitar a este jugador¦このプレイヤーを外す¦移除该玩家
+Ajouter un joueur¦Add a player¦Añadir un jugador¦プレイヤーを追加¦添加玩家
+C'est parti¦Let's go¦¡Vamos!¦スタート¦开始
+À toi, {} !¦Your turn, {}!¦¡Te toca, {}!¦{}の番！¦轮到你了，{}！
+À toi !¦Your turn!¦¡Te toca!¦きみの番！¦轮到你了！
+Tir # sur #¦Shot # of #¦Tiro # de #¦#本目／#本¦第#球，共#球
+Tir #¦Shot #¦Tiro #¦#本目¦第#球
+Mort subite¦Sudden death¦Muerte súbita¦サドンデス¦突然死亡
+Espace quand tu es prêt¦Press Space when ready¦Pulsa Espacio cuando estés listo¦準備ができたらスペース¦准备好后按空格
+Touche l'écran quand tu es prêt¦Tap when ready¦Toca cuando estés listo¦準備ができたらタップ¦准备好后点按屏幕
+Garde les deux bras levés quand tu es prêt¦Keep both arms up when ready¦Mantén los dos brazos arriba cuando estés listo¦準備ができたら両手を上げたままに¦准备好后保持双臂高举
+Tableau de marque¦Scoreboard¦Marcador¦スコアボード¦记分牌
+Bilan des tirs au but¦Shootout results¦Resultado de la tanda¦PK戦の結果¦点球大战结果
+{} gagne !¦{} wins!¦¡Gana {}!¦{}の勝ち！¦{}获胜！
+# but !¦# goal!¦¡# gol!¦#ゴール！¦#个进球！
+# buts !¦# goals!¦¡# goles!¦#ゴール！¦#个进球！
+# buts¦# goals¦# goles¦#ゴール¦#个进球
+Record : # but¦Best: # goal¦Récord: # gol¦最高記録：#ゴール¦最高纪录：#个进球
+Record : # buts¦Best: # goals¦Récord: # goles¦最高記録：#ゴール¦最高纪录：#个进球
+Victoire à la mort subite¦Won in sudden death¦Victoria en la muerte súbita¦サドンデスで勝利¦突然死亡中取胜
+Revanche¦Rematch¦Revancha¦再戦¦再战一局
+Changer les joueurs¦Change players¦Cambiar jugadores¦プレイヤーを変更¦更换玩家

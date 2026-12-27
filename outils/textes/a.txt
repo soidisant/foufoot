@@ -75,7 +75,7 @@ Saute, ou passe !¦Jump, or pass!¦¡Salta o pasa!¦ジャンプかパス！¦�
 Marqués ! Prépare un lob¦Marked! Get a lob ready¦¡Marcados! Prepara un globo¦マークされてる！ロブの準備¦都被盯住了！准备挑传
 Lève les deux bras !¦Raise both arms!¦¡Levanta los dos brazos!¦両手を上げて！¦举起双臂！
 Maintenant, le pied !¦Now, the foot!¦¡Ahora, el pie!¦今だ、足で！¦现在，出脚！
-Lève un bras + pied !¦Arm up + foot!¦¡Brazo arriba + pie!¦片手を上げて、足も！¦举起手臂＋出脚！
+Lobe : passe, pied bien haut !¦Lob: pass, foot high!¦Globo: ¡pasa con el pie bien alto!¦ロブ：足を高く上げてパス！¦挑传：传球时脚抬高！
 Frappe !¦Shoot!¦¡Dispara!¦シュート！¦射门！
 Frappe vers un côté du but, loin du gardien¦Shoot to one side, away from the keeper¦Dispara a un lado, lejos del portero¦キーパーから遠いサイドをねらえ¦射向球门一侧，避开门将
 Lève un bras : le ballon part de ce côté¦Raise an arm: the ball goes that way¦Levanta un brazo: el balón va hacia ese lado¦片手を上げると、そちらへボールが飛ぶ¦举起一只手臂：球就飞向那一侧
@@ -141,7 +141,7 @@ Plus fort !¦Harder!¦¡Más fuerte!¦もっと強く！¦再用力点！
 lève bien le pied¦lift your foot high¦levanta bien el pie¦足をしっかり上げて¦把脚抬高
 Et le pied ?¦And the foot?¦¿Y el pie?¦足は？¦脚呢？
 sors-le bien pour lober¦stick it well out to lob¦sácalo bien para el globo¦大きく出せばロブになる¦脚伸远点才能挑传
-Lève un bras !¦Raise an arm!¦¡Levanta un brazo!¦片手を上げて！¦举起手臂！
+Pied plus haut !¦Foot higher!¦¡El pie más alto!¦足をもっと高く！¦脚再抬高！
 voisins marqués¦nearest players marked¦los de al lado, marcados¦となりはマークされてる¦身边队友被盯防
 Tête hors cadre¦Head out of frame¦Cabeza fuera de plano¦頭が画面の外¦头部出画了
 recule un peu¦step back a little¦retrocede un poco¦少し下がって¦往后退一点

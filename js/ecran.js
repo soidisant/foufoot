@@ -25,7 +25,7 @@ function hintText(){ const w=head(), t=touch(); if(body.on) return bodyHint(w); 
 function bodyHint(w){ if(S.phase==='attack'&&w&&S.ball.mode==='feet'){ const close=w.ttc<S.R.perfect+.1;
     if(S.tut<2) return close?['b',body.feet?'Passe du pied vers un coéquipier !':'Tends le bras vers un coéquipier !']:['','Laisse venir le défenseur'];
     if(w.parti) return ['b',w.ttc>S.R.good?'Tacle glissé ! Prépare-toi':closed(w)?'Saute !':'Saute, ou passe !'];
-    if(closed(w)) return ['b',w.ttc>S.R.good?'Marqués ! Prépare un lob':!body.feet?'Lève les deux bras !':body.g.t-(body.g.upAt??-9)<.4?'Maintenant, le pied !':'Lève un bras + pied !']; // à chaque fois : de loin, les croix rouges ne suffisent pas
+    if(closed(w)) return ['b',w.ttc>S.R.good?'Marqués ! Prépare un lob':!body.feet?'Lève les deux bras !':body.g.t-(body.g.upAt??-9)<.4?'Maintenant, le pied !':'Lobe : passe, pied bien haut !']; // à chaque fois : de loin, les croix rouges ne suffisent pas
     if(w.marks.size&&!S.learn.mark) return ['','Croix rouge : ce coéquipier est marqué']; }
   if(S.phase==='box'&&!S.duel&&S.ball.mode==='feet') return donneHint();
   if(S.phase==='box'&&S.duel){ if(S.duel.ready) return ['b','Frappe !']; if(!S.stars&&!S.learn.shot) return ['b',body.feet?'Frappe vers un côté du but, loin du gardien':'Lève un bras : le ballon part de ce côté']; if(body.feet&&!S.stars&&dosee()&&!(S.learn.dose>1)) return ['b','Dose ton geste : trop large, le ballon sort']; }
@@ -70,6 +70,7 @@ function aimCamera(rt){ const m=me(), b=S.ball, u=S.sup, T=cam.tall; let rate=6,
   tp.set(m.x*.93,2,cam.D); tl.set(m.x*.93,1.32,-9);
   if(S.demo){ const n=camera.aspect<1; tp.set(m.x+(n?.25:.35),n?.62:.5,m.z-(n?7.4:5.1)); tl.set(m.x+(n?0:1.05),n?.42:1.2,m.z); fov=n?46.5:36; roll=n?0:-.05; rate=2.2; } // l'accueil les montre de face
   else if(S.phase==='intro'&&!S.ready){ return cam.last?.(); }
+  else if(S.phase==='tour'||S.phase==='bilan'){ const g=S.phase==='bilan', d=(g?4.6:3.1)*T; const large=innerWidth>innerHeight, bas=innerHeight<481; tp.set((g?large?1.5:.3:.55)+.18*sin(S.t*.5),g?1.0:1.25,m.z-d); tl.set(g?large?bas?1.75:1.3:0:-.42,g?large?1.25:.62:T>1.2?1.05:1.18,m.z); fov=g?42:38; roll=.02; rate=60; }
   else if(S.phase==='faute'&&S.fa.plan){ const v=cadreFaute(T); fov=v.fov; roll=v.roll; rate=v.rate; }
   else if((S.phase==='lost'||S.phase==='faute')&&m.down){ const o=m.sens||1, q=S.lostWave?.r, e=q&&!q.free?clamp((q.x-m.x)*.5,-1.3,1.3):o*.6; tp.set(m.x+e*1.05-o*.35,.78,m.z-3.05*T); tl.set(m.x+e,.42,m.z+.1); fov=52; roll=-o*.08; rate=9; if(!S.chute){ S.chute=1; S.cam.cut=true; } }
   else if(S.phase==='box'&&S.duel){ // trois cadrages selon le niveau : épaule, ras du sol, grue
@@ -128,7 +129,7 @@ function render(rt){ stretch(rt);
   BG.uBt.value=T%60; { const B=BG.uBg.value, on=st===1||st===2; B.x=damp(B.x,on?1:0,on?9:26,rt); if(!on&&B.x<.22) B.x=0; if(on){ B.y=FX.uC.value.x; B.z=FX.uC.value.y; const q=SHOTS[u.n].bg; if(!flashWas){ BG.uBa.value.set(q[0]); BG.uBb.value.set(q[1]); } } if(B.x<.01) B.x=0; }
 FX.uI.value=0; { const q=st===2&&!calm&&u.t>=SUP.sole?u.t-SUP.sole:9, f=q<.075?1:q<.135?2:q<.2?1:0; if(f!==flashWas){ if(f===1){ BG.uBa.value.set(0xffffff); BG.uBb.value.set(0xffffff); LIT.uKey.value.set(0); LIT.uFill.value.set(0); LIT.uRim.value.w=0; } else if(f===2){ BG.uBa.value.set(0x05060f); BG.uBb.value.set(0x05060f); LIT.uKey.value.setScalar(9); LIT.uFill.value.setScalar(3); } else { const T=THEMES[S.theme||0]; LIT.uKey.value.set(T.key); LIT.uFill.value.set(T.fill); LIT.uRim.value.w=T.rimK; } BG.uInk.value.set(f===2?0xffffff:0x050310); flashWas=f; } }
   const F=FX.uF.value; if(S.fade>.01) F.set(.03,.07,.2,S.fade); else F.w=max(0,F.w-rt*4); fx.visible=FX.uL.value>.01||FX.uI.value>0||F.w>0;
-  put('play',!S.demo&&S.phase!=='over',v=>document.body.classList.toggle('playing',v)); put('demo',S.demo,v=>document.body.classList.toggle('demo',v)); hud(); drums(); renderer.render(scene,camera); }
+  put('play',playing(),v=>document.body.classList.toggle('playing',v)); put('demo',S.demo,v=>document.body.classList.toggle('demo',v)); hud(); drums(); renderer.render(scene,camera); }
 
 /* ============ 14. Entrées ============ */
 const KEYS={ ArrowLeft:'left', KeyA:'left', ArrowRight:'right', KeyD:'right', Space:'act', Enter:'act', ArrowUp:'super', KeyW:'super', KeyX:'super', ArrowDown:'jump', KeyS:'jump' };
@@ -138,11 +139,11 @@ function mute(){ snd.on=!snd.on; store.set('mute',snd.on?'0':'1'); $('wave').sty
 const sonLabel=()=>{ menu.querySelector('[data-act=son]').textContent=snd.on?'Son : activé':'Son : coupé'; };
 
 /* Pause et commandes : le jeu, le son et les animations s'arrêtent ; court « Prêt ? » avant de repartir */
-const menu=$('menu'), playing=()=>!S.demo&&S.phase!=='over'; let paused=false, hold=0, place=null; // place : lancé d'un clic en mode caméra, on attend que le joueur se soit replacé
+const menu=$('menu'), playing=()=>!S.demo&&S.phase!=='over'&&S.phase!=='bilan'; let paused=false, hold=0, place=null; // place : lancé d'un clic en mode caméra, on attend que le joueur se soit replacé
 const freeze=v=>{ paused=v; document.body.classList.toggle('paused',v); if(snd.ctx) v?snd.ctx.suspend():snd.ctx.resume(); };
-function openMenu(kind,note=''){ if(menu.open) return; $('note').textContent=note; $('note').hidden=!note; grab=null; hold=0; place=null; $('ready').hidden=true; menu.dataset.kind=kind; $('menut').textContent=kind==='pause'?'Pause':'Commandes'; menu.dataset.next=''; sonLabel(); if(kind==='pause') freeze(true); menu.showModal(); menu.scrollTop=0; menu.querySelector(kind==='pause'?'.main.jeu':'.main.aide').focus(); }
+function openMenu(kind,note=''){ if(menu.open) return; $('note').textContent=note; $('note').hidden=!note; grab=null; hold=0; place=null; $('ready').hidden=true; menu.dataset.kind=kind; menu.querySelector('[data-act=restart]').textContent=S.tab?'Recommencer les tirs':'Recommencer au niveau 1'; $('menut').textContent=kind==='pause'?'Pause':'Commandes'; menu.dataset.next=''; sonLabel(); if(kind==='pause') freeze(true); menu.showModal(); menu.scrollTop=0; menu.querySelector(kind==='pause'?'.main.jeu':'.main.aide').focus(); }
 menu.addEventListener('click',e=>{ const a=e.target.closest?.('button')?.dataset.act; if(!a) return; if(a==='son'){ audioInit(); mute(); return; } if(a==='plein') return pleinEcran(); if(a==='garder'){ $('note').textContent=saveTrace(); $('note').hidden=false; return; } menu.dataset.next=a; menu.close(); });
-menu.addEventListener('close',()=>{ const a=menu.dataset.next; view.focus({preventScroll:true}); if(menu.dataset.kind!=='pause') return; if(a==='restart'||a==='home'){ freeze(false); if(a==='home') home(); else { keepBest(); newGame(); } } else { if(a==='camoff'){ if(S.lab){ freeze(false); return home(); } camStop(); } body.seen=performance.now(); attendre(body.on&&mains()?1.6:.8); } });
+menu.addEventListener('close',()=>{ const a=menu.dataset.next; view.focus({preventScroll:true}); if(menu.dataset.kind!=='pause') return; if(a==='restart'||a==='home'){ freeze(false); if(a==='home') home(); else if(S.tab) tabStart(); else { keepBest(); newGame(); } } else { if(a==='camoff'){ if(S.lab){ freeze(false); return home(); } camStop(); } body.seen=performance.now(); attendre(body.on&&mains()?1.6:.8); } });
 function attendre(s){ hold=s; place=body.on&&!mains()?recule():null; freeze(true); pret(0); $('ready').hidden=false; }
 function pret(d){ if(place&&(!body.on||enPlace(place))) place=null; put('pret',place?(body.feet&&!body.g?.mal)||performance.now()-body.seen>450?'Replace-toi':'Recule encore':'Prêt ?',v=>$('ready').textContent=v); if(!place&&(hold-=d)<=0){ $('ready').hidden=true; freeze(false); } }
 const autoPause=()=>{ if(playing()&&!manual&&!menu.open) openMenu('pause'); };
@@ -152,7 +153,7 @@ const plein=()=>!!document.fullscreenElement; let sortie=false;
 function pleinEcran(){ if(!document.fullscreenEnabled) return; if(plein()){ sortie=true; document.exitFullscreen().catch(()=>{}); } else document.documentElement.requestFullscreen({navigationUI:'hide'}).catch(()=>{ if(menu.open){ $('note').textContent='Le plein écran demande un vrai clic, ou la touche F'; $('note').hidden=false; } }); } // la main devant la caméra ne compte pas comme un clic pour le navigateur
 document.addEventListener('fullscreenchange',()=>{ const t=plein()?'Quitter le plein écran':'Plein écran'; $('fsb').textContent=t; menu.querySelector('[data-act=plein]').textContent=t; if(plein()) return; const voulu=sortie; sortie=false; if(!voulu) autoPause(); });
 if(!document.fullscreenEnabled) document.querySelectorAll('.fs').forEach(x=>x.style.display='none'); // iPhone, page intégrée ailleurs
-addEventListener('keydown',e=>{ if(e.metaKey||e.ctrlKey||e.altKey||e.target===$('langue')) return; const l=e.key.toLowerCase(); if(l==='f'){ if(!e.repeat) pleinEcran(); return; } if(camd.open||$('disques').open) return; // P et M : la lettre du clavier, pas sa place (AZERTY)
+addEventListener('keydown',e=>{ if(e.metaKey||e.ctrlKey||e.altKey||e.target===$('langue')||e.target.type==='text') return; const l=e.key.toLowerCase(); if(l==='f'){ if(!e.repeat) pleinEcran(); return; } if(camd.open||$('disques').open||tirs.open) return; // P et M : la lettre du clavier, pas sa place (AZERTY)
   if(menu.open){ if(l==='p'&&!e.repeat){ e.preventDefault(); menu.close(); } else if(l==='m'&&!e.repeat) mute(); else if(e.code==='ArrowDown'||e.code==='ArrowUp'){ e.preventDefault(); const b=[...menu.querySelectorAll('button')].filter(x=>x.offsetParent), i=b.indexOf(document.activeElement); b[(i+(e.code==='ArrowDown'?1:-1)+b.length)%b.length].focus(); } return; }
   if((e.key==='Escape'||l==='p')&&playing()){ e.preventDefault(); if(!e.repeat) openMenu('pause'); return; }
   if(l==='m'){ if(!e.repeat){ audioInit(); mute(); } return; }

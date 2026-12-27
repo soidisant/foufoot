@@ -21,7 +21,7 @@ Passe du pied¦Pass with your foot¦Pase con el pie¦足でパス¦用脚传球
 Tendre un bras¦Reach out an arm¦Extender un brazo¦片腕を伸ばす¦伸出一只手臂
 Passe au voisin¦Pass to the next player¦Pase al compañero de al lado¦となりの味方へパス¦传给身边队友
 Glisser vers le haut¦Swipe up¦Deslizar hacia arriba¦上にスワイプ¦上滑
-Bras en l'air + pied¦Arm up + foot¦Brazo arriba + pie¦手を上げながら足を出す¦举起手臂＋出脚
+Passe, pied bien haut¦Pass, foot high¦Pase con el pie bien alto¦足を高く上げてパス¦传球时脚抬高
 Lever les deux bras¦Raise both arms¦Levantar los dos brazos¦両手を上げる¦举起双臂
 Passe lobée, deux joueurs plus loin¦Lob, two players further away¦Globo, dos jugadores más allá¦ロブパス、2人先の味方へ¦挑传给隔一人的队友
 Toucher¦Tap¦Tocar¦タップ¦点按
@@ -69,7 +69,7 @@ Passe¦Pass¦Pase¦パス¦传球
 pied sur le côté¦foot to the side¦pie a un lado¦足を横へ出す¦脚向侧面伸出
 bras sur le côté¦arm to the side¦brazo a un lado¦腕を横へ伸ばす¦手臂向侧面伸出
 Lob¦Lob¦Globo¦ロブ¦挑传
-bras en l'air + pied¦arm up + foot¦brazo arriba + pie¦手を上げながら足を出す¦举起手臂＋出脚
+passe, pied bien haut¦pass, foot high¦pase con el pie bien alto¦足を高く上げてパス¦传球时脚抬高
 deux bras levés¦both arms up¦dos brazos arriba¦両手を上げる¦双臂高举
 tour sur toi-même¦spin around¦giro completo¦その場で一回転¦原地转一圈
 Saut¦Jump¦Salto¦ジャンプ¦跳跃
@@ -103,11 +103,11 @@ Sors un pied sur le côté, puis ramène-le. Ton corps reste en place.¦Put one 
 Tends un bras sur le côté, puis ramène-le.¦Reach one arm out to the side, then bring it back.¦Extiende un brazo hacia un lado y recógelo.¦片腕を横へ伸ばして、戻します。¦把一只手臂伸向侧面，再收回来。
 Plus large : écarte bien le pied¦Wider: move your foot well out¦Más amplio: separa bien el pie¦もっと大きく！足をしっかり横へ¦幅度再大些：把脚伸远一点
 Tends bien le bras¦Stretch your arm right out¦Estira bien el brazo¦腕をしっかり伸ばして¦手臂要伸直
-Lève un bras, ou les deux, et fais une passe du pied en même temps.¦Raise one arm, or both, and pass with your foot at the same time.¦Levanta un brazo, o los dos, y haz un pase con el pie a la vez.¦片手か両手を上げながら、同時に足でパスします。¦举起一只或两只手臂，同时用脚传球。
+Lève un bras et passe du pied, ou finis ta passe le pied bien haut.¦Raise an arm and pass with your foot, or finish your pass with your foot up high.¦Levanta un brazo y pasa con el pie, o termina el pase con el pie bien alto.¦片手を上げながら足でパスするか、パスの最後に足を高く上げます。¦举起一只手臂并用脚传球，或者传球时把脚抬高。
 Lève les deux bras en même temps.¦Raise both arms at the same time.¦Levanta los dos brazos a la vez.¦両手を同時に上げます。¦同时举起双臂。
-À toi : bras en l'air et pied sur le côté¦Your turn: arm up and foot to the side¦Te toca: brazo arriba y pie hacia un lado¦きみの番：手を上げて、足を横へ¦轮到你：举起手臂，脚向侧面伸
+À toi : une passe, le pied bien haut ou un bras en l'air¦Your turn: a pass, with your foot high or an arm up¦Te toca: un pase, con el pie bien alto o un brazo arriba¦きみの番：足を高く上げるか、手を上げてパス¦轮到你：传球时把脚抬高，或举起手臂
 À toi : lève les deux bras¦Your turn: raise both arms¦Te toca: levanta los dos brazos¦きみの番：両手を上げて¦轮到你：举起双臂
-Bras au-dessus de la tête, pied bien écarté¦Arm above your head, foot well out¦Brazo por encima de la cabeza, pie bien separado¦手は頭より上、足は大きく横へ¦手臂举过头顶，脚伸远一点
+Monte le pied sur le côté, presque au genou, ou lève un bras¦Lift your foot to the side, almost to your knee, or raise an arm¦Sube el pie a un lado, casi hasta la rodilla, o levanta un brazo¦足を横へ、ひざの高さくらいまで上げるか、手を上げて¦脚向侧面抬到接近膝盖的高度，或举起一只手臂
 Les deux bras au-dessus de la tête¦Both arms above your head¦Los dos brazos por encima de la cabeza¦両手を頭より上に¦双臂举过头顶
 Fais un tour complet sur toi-même : c'est la roulette. Dans le sens que tu veux.¦Turn all the way round: that's the spin. Either direction.¦Da una vuelta completa: es la ruleta. En el sentido que quieras.¦その場で一回転。これがルーレットです。どちら回りでもOK。¦原地转一整圈，这就是马赛回旋。向哪边转都行。
 À toi : un tour complet¦Your turn: one full spin¦Te toca: una vuelta completa¦きみの番：一回転¦轮到你：转一整圈
@@ -141,7 +141,7 @@ Tout ton corps a bougé. Sors seulement le pied¦Your whole body moved. Only mov
 Vers le côté, pas devant toi¦To the side, not in front of you¦Hacia un lado, no hacia delante¦前ではなく、横へ¦向侧面，不是向前
 Sur le côté, pas vers le haut¦To the side, not upwards¦Hacia un lado, no hacia arriba¦上ではなく、横へ¦向侧面，不是向上
 Lève les deux bras¦Raise both arms¦Levanta los dos brazos¦両手を上げて¦举起双臂
-Presque ! Lève aussi un bras¦Almost! Raise an arm too¦¡Casi! Levanta también un brazo¦おしい！手も上げて¦差一点！还要举起手臂
+Presque ! Finis le pied plus haut, ou lève un bras¦Almost! Finish with your foot higher, or raise an arm¦¡Casi! Termina con el pie más alto o levanta un brazo¦おしい！足をもっと高く上げるか、手を上げて¦差一点！把脚抬得更高，或举起手臂
 Pas de côté. Ici, il faut tourner sur toi-même¦That's a side step. Here you need to spin around¦Eso es un paso lateral. Aquí hay que girar¦それは横への一歩だよ。ここでは一回転！¦那是横跨步。这里需要原地转圈
 Ça, c'est une passe. Tourne tout ton corps¦That's a pass. Turn your whole body¦Eso es un pase. Gira todo el cuerpo¦それはパスだよ。体ごと回ろう！¦那是传球。请转动整个身体
 Un seul pied a bougé. Saute avec les deux¦Only one foot moved. Jump with both¦Solo has movido un pie. Salta con los dos¦片足しか動いてないよ。両足でジャンプ！¦只有一只脚动了。请双脚起跳

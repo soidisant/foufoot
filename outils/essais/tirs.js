@@ -1,0 +1,8 @@
+(()=>{ // la séance de tirs au but : l'ordre, la mort subite, l'arrêt anticipé, le record tout seul. Les tirs sont joués pour de vrai, dans le coin (but) ou sur le gardien (arrêt)
+const g=__game,d=g.debug,out=[]; d.manual(true); d.setHumains([]);
+const tire=ok=>{ let n=0; g.sim(50); g.press('act'); while(!(S.phase==='box'&&S.duel?.pen)&&n++<200) g.sim(1); g.sim(10); S.duel.step=1; S.duel.tx=ok?-Math.sign(keeper.x||1)*2.95:keeper.x; S.aimY=ok?1.7:1; shoot(0); n=0; while(S.phase!=='tour'&&S.phase!=='bilan'&&n++<900) g.sim(1); return S.phase; };
+const seance=(noms,plan)=>{ d.setHumains(noms.map((n,i)=>({nom:n,id:EFFECTIF[i].id}))); d.tabStart(); const ordre=[]; let k=0; while(S.phase==='tour'&&k<60){ ordre.push(S.tab.J[S.tab.i].nom+(S.tab.mort?'*':'')); const w=S.tab.J[S.tab.i], v=plan[noms.indexOf(w.nom)], ok=+(v[w.t.length]??v.at(-1)); tire(ok); if(w.t.at(-1)!==ok) ordre.push('!! demandé '+ok+' eu '+w.t.at(-1)); k++; } return ordre.join(' ')+'\n   → '+$('tabw').textContent+' '+$('tabp').textContent+' | '+S.tab.J.map(j=>j.nom+' '+butsDe(j)+'/'+j.t.length).join(', '); };
+out.push('deux joueurs, A devant : '+seance(['A','B'],['11111','10000']));
+out.push('trois, mort subite : '+seance(['A','B','C'],['1101011','1101010','00000']));
+store.set('tirs',0); out.push('seul : '+seance(['A'],['1101100'])); out.push('seul, encore : '+seance(['A'],['100010']));
+g.press('act'); g.sim(5); out.push('après « Revanche » : '+S.phase); d.home(); out.push('accueil : '+S.demo+' '+S.phase+' équipe '+mates.map(m=>m.d.id).join()+' tab '+!!S.tab+' '+document.body.className); $('load')?.remove(); g.press('act'); g.sim(200); out.push('match ensuite : '+S.phase+' niveau '+S.level+' vies '+S.lives); d.home(); return out.join('\n'); })()
