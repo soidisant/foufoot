@@ -39,6 +39,13 @@ Un mode à part, de un à six joueurs sur le même écran. Chacun choisit son pe
 | Pause | Échap ou P | bouton en bas à droite | les bras en croix |
 | Plein écran | F | bouton à l'accueil | – |
 
+## Sur le téléphone, comme une appli
+
+- **Android :** le bouton « Installer l'appli » de l'accueil pose le ballon à côté de tes autres applis.
+- **iPhone et iPad :** bouton Partager du navigateur, puis « Sur l'écran d'accueil ».
+
+Le jeu s'ouvre alors en plein écran et marche aussi sans connexion, sauf la musique et la caméra. Il se met à jour tout seul à l'ouverture, dès qu'il y a du réseau.
+
 ## Jouer avec la caméra
 
 Le jeu peut suivre tes mouvements : tu fais les passes et les tirs avec tes vrais pieds. Pose l'écran à hauteur de poitrine et recule de deux ou trois mètres : la caméra doit voir ta tête et tes pieds. Une leçon montre chaque geste la première fois. Ce mode est fait pour un ordinateur ou une tablette.
@@ -57,6 +64,7 @@ Des fichiers simples, sans installation ni compilation :
 
 - `index.html` : la page et les menus ;
 - `css/` : le style ;
+- `manifest.json`, `sw.js` et `icones/` : l'appli du téléphone (fiche d'installation, copie hors connexion, icônes dessinées par `python3 outils/icone.py`) ;
 - `js/` : le jeu, un fichier par sujet (langues, effectif, personnages, frappes et leurs effets, monde, son, règles, jauges, penalty, tirs au but, équipe, écran, musique, caméra, leçon, atelier) ;
 - `outils/` : les textes en cinq langues, et de quoi rassembler et essayer le jeu ;
 - `musique/` : les deux versions du générique ; seule celle qui va servir est téléchargée.

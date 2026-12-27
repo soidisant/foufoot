@@ -8,3 +8,6 @@ addEventListener('beforeinstallprompt',e=>{ if(!appli.doigt) return; e.preventDe
 addEventListener('appinstalled',()=>{ appli.demande=null; $('instb').hidden=true; });
 $('instb').addEventListener('click',async()=>{ const d=appli.demande; if(!d) return $('appd').showModal(); appli.demande=null; $('instb').hidden=true; await d.prompt(); });
 $('appx').addEventListener('click',()=>$('appd').close());
+/* Sans connexion : sw.js garde une copie du jeu. Une fois la page entière chargée, on lui dit quels fichiers elle a utilisés ; il n'adopte la nouvelle version qu'à ce moment-là.
+   Jamais sur l'ordinateur de travail (fichier ouvert ou aperçu de l'éditeur), où une copie gardée cacherait les changements ; pour l'essayer là : ?appli à l'adresse */
+if('serviceWorker' in navigator&&location.protocol!=='file:'&&(!LOCALE||new URLSearchParams(location.search).has('appli'))) addEventListener('load',async()=>{ try{ await navigator.serviceWorker.register('sw.js'); const r=await navigator.serviceWorker.ready; await document.fonts.ready; setTimeout(()=>{ if(!window.__game) return; r.active.postMessage({complet:[...performance.getEntriesByType('resource').map(x=>x.name),...[...document.querySelectorAll('link[rel~=icon],link[rel=apple-touch-icon]')].map(x=>x.href)]}); },2500); }catch{} }); // sans lui, le jeu marche comme avant
