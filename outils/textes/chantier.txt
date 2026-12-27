@@ -46,3 +46,8 @@ Revanche¦Rematch¦Revancha¦再戦¦再战一局
 Changer les joueurs¦Change players¦Cambiar jugadores¦プレイヤーを変更¦更换玩家
 Belles passes¦Well-timed passes¦Buenos pases¦いいパス¦好传球
 Elles remplissent la jauge de celui qui les reçoit. Pleine, elle lui donne son super tir¦They fill the gauge of whoever gets them. When it's full, that player has a super shot¦Llenan el indicador de quien los recibe. Cuando está lleno, tiene su supertiro¦受けた選手のゲージがたまる。満タンになると必殺シュート¦为接球的球员积攒能量，攒满就能超级射门
+@ fin de partie
+Star du match¦Star of the match¦Estrella del partido¦本日のヒーロー¦本场之星
+# but¦# goal¦# gol¦#ゴール¦#个进球
+# belle action¦# great play¦# gran jugada¦#ナイスプレー¦#次精彩表现
+# belles actions¦# great plays¦# grandes jugadas¦#ナイスプレー¦#次精彩表现

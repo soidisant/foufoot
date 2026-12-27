@@ -477,6 +477,12 @@ const TEXTES={
   "Belles passes": "Buenos pases",
   "Elles remplissent la jauge de celui qui les reçoit. Pleine, elle lui donne son super tir": "Llenan el indicador de quien los recibe. Cuando está lleno, tiene su supertiro",
 
+  // fin de partie
+  "Star du match": "Estrella del partido",
+  "# but": "# gol",
+  "# belle action": "# gran jugada",
+  "# belles actions": "# grandes jugadas",
+
   // Menu L'équipe
   "L'équipe": "El equipo",
   "Sur le terrain": "En el campo",

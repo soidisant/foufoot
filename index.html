@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#1f5f8c">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=M+PLUS+Rounded+1c:wght@800&display=swap">
-<link rel="stylesheet" href="css/foufoot.css?v=0559fb53">
+<link rel="stylesheet" href="css/foufoot.css?v=7728a781">
 <link rel="stylesheet" href="css/tirs.css?v=02c38848">
 <link rel="stylesheet" href="css/equipe.css?v=55c1c289">
 <script>
@@ -17,7 +17,7 @@ const LANGS={fr:'Français',en:'English',es:'Español',ja:'日本語',zh:'简体
 /* L'enregistrement des gestes a servi à régler la caméra. Sur le site, il est éteint et caché ; pour s'en resservir : ajouter ?gestes à l'adresse. Le jeu ouvert sur l'ordinateur même (fichier ou aperçu de l'éditeur) l'a toujours */
 const LOCALE=location.protocol==='file:'||['localhost','127.0.0.1'].includes(location.hostname), TRACE=LOCALE||new URLSearchParams(location.search).has('gestes'); document.documentElement.classList.toggle('trace',TRACE);
 document.documentElement.lang=LANG==='zh'?'zh-Hans':LANG;
-if(LANG!=='fr'){ document.documentElement.classList.add('attend'); document.write('<script defer src="'+{en:"js/langues/en.js?v=966883a4",es:"js/langues/es.js?v=d6d937dd",ja:"js/langues/ja.js?v=3ed0c513",zh:"js/langues/zh.js?v=1f675e01"}[LANG]+'"><\/script>'); }
+if(LANG!=='fr'){ document.documentElement.classList.add('attend'); document.write('<script defer src="'+{en:"js/langues/en.js?v=bf908ac6",es:"js/langues/es.js?v=56cc3e28",ja:"js/langues/ja.js?v=827fedab",zh:"js/langues/zh.js?v=fe2bfdd0"}[LANG]+'"><\/script>'); }
 if(LANG==='zh') document.write('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@900&display=swap">');
 </script>
 <script type="importmap">
@@ -55,7 +55,7 @@ if(LANG==='zh') document.write('<link rel="stylesheet" href="https://fonts.googl
     <span class="go-line">Coup d'envoi</span><p class="more"><button class="soft" id="camb">Jouer avec la caméra</button> <button class="soft" id="lecb">Leçon caméra</button> <button class="soft" id="labb">Atelier de tir</button> <button class="soft" id="aideb">Toutes les commandes</button> <button class="soft fs" id="fsb">Plein écran</button> <button class="soft b" id="camx">Arrêter la caméra</button></p><p class="big ink">La caméra se joue mieux sur un ordinateur ou une tablette</p></div>
   <div id="coin"><button class="soft" id="musb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg><span class="ouvre">Musique</span><span class="lance">Lancer la musique</span></button><label class="soft" id="langb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3.2 3 3.2 15 0 18M12 3c-3.2 3-3.2 15 0 18"/></svg><select id="langue"></select></label></div>
 </div>
-<div id="over" class="layer" hidden><h2 class="ink">Coup de sifflet final</h2><p id="sum"></p><p id="why"></p><div><span class="go-line">Rejouer</span></div><div class="b"><span class="arms" style="display:inline-block">Montre un bouton avec la main, ou garde les deux bras levés pour rejouer</span></div><div><button class="soft b tr" id="garde" style="background:#ffffff26">Enregistrer mes gestes</button> <button class="soft" id="homeb" style="background:#ffffff26">Retour à l'accueil</button></div></div>
+<div id="over" class="layer" hidden><h2 class="ink">Coup de sifflet final</h2><p id="sum"></p><div id="mvp" hidden><img alt=""><p><small>Star du match</small><b id="mvpn"></b><span id="mvpb"></span> <span id="mvpa"></span></p></div><p id="why"></p><div><span class="go-line">Rejouer</span></div><div class="b"><span class="arms" style="display:inline-block">Montre un bouton avec la main, ou garde les deux bras levés pour rejouer</span></div><div><button class="soft b tr" id="garde" style="background:#ffffff26">Enregistrer mes gestes</button> <button class="soft" id="homeb" style="background:#ffffff26">Retour à l'accueil</button></div></div>
 <button id="superb" hidden>Super<br>tir</button>
 <button id="mute" aria-label="Couper le son"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path id="wave" d="M16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/></svg></button>
 <button id="pauseb" aria-label="Mettre en pause"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="4" width="5" height="16" rx="1.6"/><rect x="14" y="4" width="5" height="16" rx="1.6"/></svg></button>
@@ -203,10 +203,10 @@ if(LANG==='zh') document.write('<link rel="stylesheet" href="https://fonts.googl
 <script defer src="js/effectif.js?v=a8ce69a3"></script>
 <script defer src="js/effets.js?v=7de4941e"></script>
 <script defer src="js/frappes.js?v=9383784a"></script>
-<script defer src="js/jeu.js?v=7afca1af"></script>
+<script defer src="js/jeu.js?v=dfad3428"></script>
 <script defer src="js/penalty.js?v=eef606df"></script>
 <script defer src="js/ecran.js?v=f727a452"></script>
-<script defer src="js/jauges.js?v=308b7f3c"></script>
+<script defer src="js/jauges.js?v=77ceaeac"></script>
 <script defer src="js/tirs.js?v=9487a12d"></script>
 <script defer src="js/disques.js?v=ce23b037"></script>
 <script defer src="js/equipe.js?v=091df384"></script>

@@ -477,6 +477,12 @@ const TEXTES={
   "Belles passes": "いいパス",
   "Elles remplissent la jauge de celui qui les reçoit. Pleine, elle lui donne son super tir": "受けた選手のゲージがたまる。満タンになると必殺シュート",
 
+  // fin de partie
+  "Star du match": "本日のヒーロー",
+  "# but": "#ゴール",
+  "# belle action": "#ナイスプレー",
+  "# belles actions": "#ナイスプレー",
+
   // Menu L'équipe
   "L'équipe": "チーム",
   "Sur le terrain": "スタメン",

@@ -477,6 +477,12 @@ const TEXTES={
   "Belles passes": "好传球",
   "Elles remplissent la jauge de celui qui les reçoit. Pleine, elle lui donne son super tir": "为接球的球员积攒能量，攒满就能超级射门",
 
+  // fin de partie
+  "Star du match": "本场之星",
+  "# but": "#个进球",
+  "# belle action": "#次精彩表现",
+  "# belles actions": "#次精彩表现",
+
   // Menu L'équipe
   "L'équipe": "球队",
   "Sur le terrain": "首发",

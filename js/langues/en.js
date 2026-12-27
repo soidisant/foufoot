@@ -477,6 +477,12 @@ const TEXTES={
   "Belles passes": "Well-timed passes",
   "Elles remplissent la jauge de celui qui les reçoit. Pleine, elle lui donne son super tir": "They fill the gauge of whoever gets them. When it's full, that player has a super shot",
 
+  // fin de partie
+  "Star du match": "Star of the match",
+  "# but": "# goal",
+  "# belle action": "# great play",
+  "# belles actions": "# great plays",
+
   // Menu L'équipe
   "L'équipe": "The team",
   "Sur le terrain": "On the pitch",
