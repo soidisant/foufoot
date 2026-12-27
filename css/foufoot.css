@@ -28,7 +28,7 @@ canvas#view{position:fixed;inset:0;width:100%;height:100%;display:block;outline:
 .jg.on svg{transform:none}.jg.on img{background:#f0bf3a}
 .jg.moi{transform:translateY(-14%) scale(1.22);margin:0 5px}
 #feint{position:absolute;left:var(--side);bottom:var(--bot);display:flex;align-items:center;gap:8px}
-#feint i{--c:var(--sun);width:34px;height:34px;border-radius:50%;border:4px solid var(--navy);background:conic-gradient(var(--c) var(--p,100%),#1a2446cc 0)}#feint.wait i{--c:#fff}#feint.wait{opacity:.75}#feint.range,#hud.chute>:is(#track,#hint){opacity:0}
+#feint i{--c:var(--sun);width:34px;height:34px;border-radius:50%;border:4px solid var(--navy);background:conic-gradient(var(--c) var(--p,100%),#1a2446cc 0)}#feint.wait i{--c:#fff}#feint.wait{opacity:.75}#feint.range,#hud.chute>:is(#track,#hint){opacity:0;transition:none}
 @media(max-width:480px){#feint{gap:5px;font-size:14px}#feint i{width:28px;height:28px}#power{--jg:34px}}
 #chain{position:absolute;left:var(--side);bottom:calc(var(--bot) + 56px);font:400 clamp(20px,3.2vw,34px)/1 var(--big);transform-origin:0 100%}
 #chain small{display:block;font:800 14px/1.3 var(--txt)}
@@ -69,7 +69,7 @@ kbd{display:inline-grid;place-items:center;min-width:1.7em;height:1.7em;padding:
 #cut.go .eyes{animation:slam 1.15s cubic-bezier(.1,.9,.2,1) both}
 #cut .eyes canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 72%}
 #cut .rays{position:absolute;left:50%;top:43%;width:220vmax;height:220vmax;margin:-110vmax;background:repeating-conic-gradient(transparent 0 1.7deg,#fff 1.7deg 2deg,transparent 2deg 4.4deg,var(--glow) 4.4deg 5.3deg,transparent 5.3deg 6.1deg,#fff 6.1deg 6.8deg,transparent 6.8deg 9deg);-webkit-mask:radial-gradient(circle,transparent 9%,#000 30%);mask:radial-gradient(circle,transparent 9%,#000 30%);opacity:.6;animation:rush .24s steps(3) infinite}
-#cut h2{position:absolute;left:0;right:0;bottom:9%;text-align:center;font:400 clamp(34px,9vw,118px)/1 var(--big);color:var(--glow);transform:scale(2.4);opacity:0;padding:0 16px}
+#cut h2{position:absolute;left:0;right:0;bottom:7%;text-align:center;text-wrap:balance;font:400 clamp(34px,min(9vw,13vh),118px)/1 var(--big);color:var(--glow);color:color-mix(in srgb,var(--glow) 32%,#fff8e4);z-index:1;paint-order:stroke;-webkit-text-stroke:.17em #15112b;transform:scale(2.4);opacity:0;padding:0 16px}
 #cut.go h2{animation:name 1.15s cubic-bezier(.1,1.3,.3,1) both}
 @keyframes cutbg{0%{opacity:0}8%,86%{opacity:1}100%{opacity:0}}
 @keyframes slam{0%{transform:translateX(110%) skewY(-5deg)}20%{transform:translateX(0) skewY(-5deg)}85%{transform:translateX(-2.5%) skewY(-5deg)}100%{transform:translateX(-120%) skewY(-5deg)}}
@@ -248,3 +248,5 @@ kbd{border-radius:3px 5px 3px 4px;box-shadow:none}h1::after{-webkit-text-stroke-
 @media(prefers-reduced-motion:reduce){.muette #title #musb{animation:none}}
 @media(max-width:420px){.muette #title #coin .soft{padding:0 .5em;gap:.3em;font-size:14px}.muette #langb svg{display:none}}
 #title #verl{position:absolute;left:auto;right:calc(var(--side) + 62px);bottom:6px;margin:0;padding:.2em .6em;font-size:13px;line-height:1.3;width:auto;background:var(--paper);color:var(--navy);text-shadow:none;pointer-events:none}@media(max-width:700px){#title #verl{font-size:10px;bottom:1px}}
+/* un tacle se regarde : le mot passe en bas, sur l'herbe */
+@media(min-aspect-ratio:1/1){#pop.mal.bas{top:auto;bottom:11%}}
