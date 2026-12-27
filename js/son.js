@@ -70,6 +70,8 @@ function cuir(g=1,k=1,at=0){ clac(flou(290*k),.15,g*2.9,.8,at); clac(flou(760*k)
 function rafales(d,g,type,f,q,at=0,monte=0){ const c=snd.ctx; if(!c) return; const t=c.currentTime+at, s=c.createBufferSource(), F=c.createBiquadFilter(), v=c.createGain(), n=max(6,Math.ceil(d*17)), w=new Float32Array(n); for(let i=0;i<n;i++){ const k=i/(n-1); w[i]=g*(.3+.7*Math.random())*(monte?min(1,.45+k*monte):1)*pow(1-k,.9); } w[0]=g; s.buffer=snd.noise; s.loop=true; F.type=type; F.frequency.value=f; F.Q.value=q; v.gain.setValueCurveAtTime(w,t,d); s.connect(F); F.connect(v); v.connect(snd.out); s.start(t,Math.random()*2); s.stop(t+d+.02); }
 // le ballon qui fend l'air : un souffle étroit qui monte puis redescend
 function siffle(d,g,f0,f1,f2,q=9,at=0){ const c=snd.ctx; if(!c) return; const t=c.currentTime+at, s=c.createBufferSource(), v=c.createGain(), F=[0,1].map(()=>{ const f=c.createBiquadFilter(); f.type='bandpass'; f.Q.value=q; f.frequency.setValueAtTime(f0,t); f.frequency.exponentialRampToValueAtTime(f1,t+d*.5); f.frequency.exponentialRampToValueAtTime(f2,t+d); return f; }); s.buffer=snd.noise; s.loop=true; v.gain.setValueAtTime(.0001,t); v.gain.exponentialRampToValueAtTime(g,t+d*.4); v.gain.exponentialRampToValueAtTime(.0001,t+d); s.connect(F[0]); F[0].connect(F[1]); F[1].connect(v); v.connect(snd.out); s.start(t,Math.random()*2); s.stop(t+d+.02); }
+// une note qui se tord puis se calme : poteau qui vibre, ventre qui rebondit. prof : de combien elle se tord, vit : tours par seconde
+function vibre(type,f,d,g,prof,vit,at=0,chute=1){ const c=snd.ctx; if(!c) return; const t=c.currentTime+at, o=c.createOscillator(), v=c.createGain(), n=max(24,Math.ceil(d*120)), w=new Float32Array(n); for(let i=0;i<n;i++){ const k=i/(n-1); w[i]=max(20,f*lerp(1,chute,k)*(1+prof*exp(-k*2.6)*sin(2*PI*vit*k*d))); } o.type=type; o.frequency.setValueCurveAtTime(w,t,d); v.gain.setValueAtTime(.0001,t); v.gain.exponentialRampToValueAtTime(g,t+.012); v.gain.exponentialRampToValueAtTime(.0001,t+d); o.connect(v); v.connect(snd.out); o.start(t); o.stop(t+d+.02); }
 const sfx={
   kick(){ cuir(.8); },
   tir(){ cuir(1.05,.85); rafales(.5,.55,'lowpass',260,.6); rafales(.45,.16,'bandpass',3600,.6,.02); },
@@ -90,6 +92,11 @@ const sfx={
   boom(){ cuir(1.5,.75); tone('sine',130,28,.7,.9); rafales(1.15,1.5,'lowpass',230,.7); rafales(1.05,.42,'bandpass',3700,.55,.02,1.4); }, // frappe spéciale : l'impact, puis le grondement
   fly(d){ siffle(d,1.3,900,4600,1300,4.5); rafales(d,.4,'lowpass',300,.6); },
   net(){ hiss(.3,.35,'highpass',2500,1500); clac(420,.2,.4,.8); },
+  // chokbar : le poteau sonne comme une cloche fêlée ; puis le tube cède par à-coups ; puis il vibre
+  chokbar(){ cuir(1.5,.8); clac(1500,.07,.6,.9); for(const [f,g,d] of [[196,.30,1.5],[541,.26,1.2],[1060,.22,.9],[1752,.13,.6],[2617,.07,.4]]) tone('sine',flou(f,.01),f*.985,d,g); tone('sine',120,30,.6,.7); rafales(.9,.9,'lowpass',240,.7); },
+  metal(){ for(let i=0,t=0;i<13;i++){ const k=i/12; clac(flou(1500-700*k,.25),.05,.34*(1-.5*k),2.6,t); tone('square',flou(230-90*k,.12),flou(150-60*k,.1),.055,.045,t); t+=.016+.030*k; } tone('sawtooth',340,74,.42,.10); hiss(.42,.30,'bandpass',2600,520,5); tone('sine',150,52,.35,.42); },
+  ressort(g=1){ vibre('triangle',146,1.0,.17*g,.30,13); vibre('sine',438,.7,.10*g,.22,13); },
+  rebond(){ cuir(.5,.7); tone('sine',150,82,.12,.28); },
   encore(){ foule('ouais',.36,{d:2.4,ton:1.04}); },                                                   // la tribune reprend de plus belle
   roar(d=2.4){ foule('ouais',.68,{d:max(1.4,d*1.25)}); },
   ole(){ foule('ole',.42); },
