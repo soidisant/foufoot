@@ -77,7 +77,7 @@ function setMarks(w){ // décide qui est marqué, en laissant toujours une issue
   if(nb.length===2&&a<S.R.pWall+S.R.pBlock) { const [g,d]=nb.map(i=>mates[i].j.jauge), cible=S.level>=5&&abs(g-d)>.3&&b>.15&&b<.85; /* dès le niveau 5, ils surveillent surtout celui dont la jauge est la plus pleine */ mark(w,nb[cible?g>d?0:1:b<.5?0:1]); }
   if(c<S.R.pFar){ const f=lobTo(); if(f!==undefined) mark(w,f); } }
 function beat(w,q){ w.beaten=true; w.q=q; S.done++; if(w.r){ w.r.leave=true; w.r.v=4.5; w.r.px=me().x+w.dir*.98; if(w.r.f.act?.name!=='slide') w.r.f.play('slide',1.1,{stay:true}); } w.blockers.forEach(b=>{ b.leave=true; b.v=0; b.lane=null; }); if(!S.demo) pip(S.done-1,q); }
-function addPts(n,m=me()){ const j=m.j, a=j.jauge; S.don=null; if(n<=0||a>=1) return; j.jauge=min(1,a+n*(S.learn.sup||S.tut>8?1:JAUGE.premier)/(2*JAUGE.taille*S.R.waves)+.004); S.don={j,a,n}; if(pretM(m)){ sfx.star(); S.stat.pretes=(S.stat.pretes||0)+1; pop('Super tir prêt !',`${m.d.nom}, ${SHOTS[tirDe(m.d.tir)].name}`,'#e9b93c'); } }
+function addPts(n,m=me()){ const j=m.j, a=j.jauge; S.don=null; if(n<=0||a>=1) return; j.jauge=min(1,a+n*(S.learn.sup||S.tut>8||joueurs.some(j=>j.jauge>=1)?1:JAUGE.premier)/(2*JAUGE.taille*S.R.waves)+.004); S.don={j,a,n}; if(pretM(m)){ sfx.star(); S.stat.pretes=(S.stat.pretes||0)+1; pop('Super tir prêt !',`${m.d.nom}, ${SHOTS[tirDe(m.d.tir)].name}`,'#e9b93c'); } }
 // le ballon a changé de destinataire en vol : ce que la passe rapportait le suit
 function suitDon(m){ const d=S.don; if(!d||d.j===m.j) return; d.j.jauge=d.a; addPts(d.n,m); }
 function gain(q,pts,word,sub){ S.combo++; { const j=me().j; j.belles=(j.belles||0)+1; } const mult=1+floor(S.combo/5); S.score+=(q===2?100:50)*mult; if(q===2) sfx.perfect(S.combo%10); else sfx.good();
