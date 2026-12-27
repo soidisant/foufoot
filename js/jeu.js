@@ -94,8 +94,10 @@ function doPass(dir,voulu){ // voulu : côté demandé, quand la passe est renvo
   kickTo(to); S.ball.q=q; S.carrier=to; labFire(dir); const cote=voulu&&(voulu<0?'à gauche':'à droite'), renvoi=voulu?[from+voulu<0||from+voulu>4?`Personne ${cote}`:`Marqué ${cote} !`,`le ballon part ${dir<0?'à gauche':'à droite'}`]:null;
   if(q){ const back=S.last===to; S.last=back?null:from; gain(q,(q===2?2:1)+(back?1:0),renvoi?.[0]??(back?(q===2?'Une-deux !':'Une-deux'):undefined),renvoi?.[1]); if(back) S.score+=50; if(S.tut<2&&++S.tut===2) S.learn.pass=1; }
   else if(S.phase==='attack'&&w){ S.last=null; S.combo=0; sfx.early(); if(!S.demo) pop('Trop tôt','attends le défenseur','#cfd8ff'); }
+  else if(S.phase==='box'&&body.on) pop(`Pour ${mates[to].d.nom} !`,'','#ffffff');
 }
-// à la caméra, avant la surface : toute passe nette va droit au coéquipier dont le super tir est prêt, même s'il est loin
+// à la caméra, avant la surface : une dernière passe est possible jusqu'à 4 m du duel. Elle va droit au coéquipier dont le super tir est prêt, même s'il est loin ; sinon, au voisin du côté du pied
+const passeFinale=()=>S.phase==='box'&&!S.duel&&!S.tab&&!S.stars&&S.ball.mode==='feet'&&!(S.faute?.k>.25)&&-S.goalZ>CFG.duel+4;
 const pretProche=()=>mates.filter(m=>m!==me()&&pretM(m)).sort((a,b)=>abs(a.i-S.carrier)-abs(b.i-S.carrier))[0];
 function donneA(m){ const loin=abs(m.i-S.carrier)>1; kickTo(m.i); if(loin){ Object.assign(S.ball,{d:CFG.lob,arc:2.9,lob:true}); sfx.lob(); } S.ball.q=0; S.carrier=m.i; S.last=null; pop(`Pour ${m.d.nom} !`,'super tir prêt','#e9b93c'); }
 function doLob(dir){ // par-dessus la défense : sûr, mais remplit moins les étoiles
@@ -206,6 +208,7 @@ function tick(rt){ if(S.eq&&equipeTick(rt)) return; if(S.demo!==demoWas){ demoWa
   let ts=1; if(S.slowT>0){ S.slowT-=rt; ts=S.slowK; }
   const w0=head(); if(!S.demo&&S.phase==='attack'&&w0&&b.mode==='feet'&&w0.ttc<R.perfect+.1&&(S.tut<2||(!S.learn.out&&closed(w0))||(w0.parti&&S.learn.saut<3))) ts=min(ts,w0.ttc<.1?0:.16); else if(debute()&&w0&&!S.demo&&S.phase==='attack'&&b.mode==='feet'&&w0.ttc<R.good) ts=min(ts,.45); // la première fois, le jeu attend la touche ; puis il ralentit encore, jusqu'au premier but
   if(body.on&&S.phase==='attack'&&w0&&b.mode==='feet'&&w0.ttc<.7) ts=min(ts,lerp(.5,1,clamp((S.level-1)/7)),body.g?.foot&&!body.g.foot.used?.35:1); // caméra : le temps ralentit quand le tacle arrive, et pendant le geste
+  if(body.on&&body.vu&&S.phase==='attack'&&!S.demo&&w0&&b.mode==='feet'&&performance.now()-body.vu>220) ts=min(ts,.12); // la caméra a un trou : le tacle attend qu'elle revoie le joueur
   if(S.phase==='box'&&S.duel) ts=.5; if(S.phase==='attack'&&body.on&&(body.g?.slim>.04||body.g?.bond)&&head()?.ttc<.45) ts=min(ts,.35); if(S.phase==='super') ts=superScale(); S.ts=ts; const dt=rt*ts;
 
   // vitesse du monde
