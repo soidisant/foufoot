@@ -20,7 +20,7 @@ function hintText(){ const w=head(), t=touch(); if(S.tab) return S.phase!=='box'
     if(twice(w)) return close?['b',t?'Glisse vers le haut : lob !':`${key('↑')} Lobe la défense !`]:['','Voisins marqués : lobe vers un coéquipier plus loin'];
     if(w.marks.size&&!S.learn.mark) return ['','Croix rouge : ce coéquipier est marqué']; }
   if(S.phase==='box'&&!S.duel&&S.ball.mode==='feet') return donneHint();
-  if(S.phase==='box'&&S.duel){ if(S.stars&&!S.learn.sup) return ['b',t?'Glisse vers le haut : super tir':`${key('↑')} Super tir`]; if(!S.learn.shot) return ['b',S.duel.step?(t?'Touche : la hauteur':`${key('Espace')} La hauteur`):(t?'Glisse vers le but, lâche pour tirer':`${key('Espace')} Le côté`)]; if(S.R.wall&&!S.learn.dec&&!S.duel.pen) return ['',t?'Glisse à plat pour te décaler':`${key('←')} ${key('→')} pour te décaler`]; }
+  if(S.phase==='box'&&S.duel){ if(S.stars&&!S.learn.sup) return ['b',t?'Glisse vers le haut : super tir':`${key('↑')} Super tir`]; if(!S.learn.shot||(t&&!S.learn.gli)) return ['b',S.duel.step?(t?'Touche : la hauteur':`${key('Espace')} La hauteur`):(t?'Glisse vers le but, lâche pour tirer':`${key('Espace')} Le côté`)]; if(S.R.wall&&!S.learn.dec&&!S.duel.pen) return ['',t?'Glisse à plat pour te décaler':`${key('←')} ${key('→')} pour te décaler`]; }
   return null; }
 function bodyHint(w){ if(S.phase==='attack'&&w&&S.ball.mode==='feet'){ const close=w.ttc<S.R.perfect+.1;
     if(S.tut<2) return close?['b',body.feet?'Passe du pied vers un coéquipier !':'Tends le bras vers un coéquipier !']:['','Laisse venir le défenseur'];

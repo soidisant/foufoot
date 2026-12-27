@@ -152,7 +152,7 @@ function crochet(dir){ const D=S.duel; if(D.cd>0||D.step||D.pen) return; D.cd=.7
 const DOIGT={ cote:.3, haut:.58, vu:.32, suit:.5, garde:2, lent:1.25, vif:1.2, mou:1.1, sec:3.2 };
 const viseDoigt=(dx,dy,s)=>({ x:dx/(s*DOIGT.cote)*POST, y:.2+max(0,-dy)/(s*DOIGT.haut)*(BAR-.2) });
 const duelLibre=()=>{ const D=S.duel; return S.phase==='box'&&!!D&&!D.body&&!D.step&&S.ball.mode==='feet'; };
-function tirDoigt({x,y,v}){ if(!duelLibre()) return; const D=S.duel; Object.assign(D,{ vise:null, step:1, doigt:true, tx:x, p:clamp((v-DOIGT.mou)/(DOIGT.sec-DOIGT.mou)) }); S.aim=x; S.aimY=y; shoot(0); }
+function tirDoigt({x,y,v}){ if(!duelLibre()) return; const D=S.duel; Object.assign(D,{ vise:null, step:1, doigt:true, tx:x, p:clamp((v-DOIGT.mou)/(DOIGT.sec-DOIGT.mou)) }); S.aim=x; S.aimY=y; S.learn.gli=1; shoot(0); }
 function shoot(n){ const D=S.duel, d=goalDist(); if(S.ball.mode!=='feet') return; if(!D){ pop('Trop loin','','#cfd8ff'); return; } if(n&&!S.stars) return;
   if(!n&&!D.step){ D.step=1; D.tx=S.aim; D.u=0; S.aimY=0; sfx.lock(); return; }
   const kx=keeper.x, sh=SHOTS[n], [tx,ty]=n?sh.vise?.(S.aim,kx)??[clamp(D.step?D.tx:S.aim,-3.2,3.2),.55+rnd()*1.35]:[D.tx,max(.2,S.aimY)], dir=sign(tx-kx)||1, /* un super tir se mérite : il marque toujours */ [res,g]=n?['goal']:judge(tx,ty,(D.body?lerp(1.12,.85,D.p):D.doigt&&!D.gk?lerp(DOIGT.lent,DOIGT.vif,D.p):1)*(D.force?FORCE.reach:1));
