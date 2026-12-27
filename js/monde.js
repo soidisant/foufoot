@@ -45,12 +45,16 @@ const ACTS={
   volee:(T,k,a)=>{ const e=a.e||0, h=ease(clamp(e*2.6)), f=ease(clamp((e-.75)*4)); T.fill(0); T[0]=1.0; // la frappe des super tirs : tout le corps part en arrière, la jambe claque
     mix(T,1,{3:.12,4:-.1,5:.35,7:.28,8:-.7,10:-.2,12:1.0,13:-1.3,14:.3,15:-1.0,16:1.0,17:.5,18:.1,20:-.5,22:-1.15,24:-1.75,25:-.5});
     mix(T,h,{0:.98,3:-.3,4:.5,5:-.3,7:.1,8:.55,10:-.38,12:.75,13:-1.45,14:.2,15:-.95,16:1.3,17:.3,18:-.5,19:-.1,20:-.42,21:-.2,22:1.12+f*.4,23:.06,24:-.05,25:lerp(.12,-.85,clamp((e-.405)*80))}); },
-  pose:(T,k,a)=>{ T.fill(0); T[0]=-1; mix(T,1,{4:-.04,7:.1,10:.22,18:.22,19:-.3,20:-.3,22:-.05,23:.3,24:-.15}); mix(T,1,a.n===1?{15:0,16:2.85,17:0,12:.15,13:-.75,14:1.5}:a.n===2?{12:0,13:-1.5,14:.04,15:0,16:1.5,17:.04}:{12:0,13:-2.7,14:0,15:0,16:2.7,17:0}); },
+  pose:(T,k,a)=>{ T.fill(0); T[0]=-1; mix(T,1,{4:-.04,7:.1,10:.22,18:.22,19:-.3,20:-.3,22:-.05,23:.3,24:-.15}); mix(T,1,a.n===1?{15:0,16:2.85,17:0,12:.15,13:-.75,14:1.5}:a.n===2?{12:0,13:-1.5,14:.04,15:0,16:1.5,17:.04}:a.n===4?{4:.10,7:.12+.035*sin(a.t*7),10:.16,12:-.30,13:-.62,14:1.62,26:-1.05,15:-.30,16:.62,17:1.62,27:1.05,18:.16,22:.02}:{12:0,13:-2.7,14:0,15:0,16:2.7,17:0}); },
   fall:(T,k,a)=>{ const t=a.t, e=ease(clamp(t/.13)), h=ease(clamp((t-.13)/.27)), c=t-.40, q=ease(clamp((t-.62)/.42)); if(T[0]<0) T[0]=.9; T[2]=0;
     mix(T,e,{0:1.0,1:0,3:0,4:.20,5:.30,7:.22,8:-.50,9:.12,10:.10,11:.2,12:1.35,13:-1.15,14:.55,15:-.55,16:1.55,17:.45,18:1.30,19:-.08,20:-.55,21:-.2,22:.62,23:.10,24:-1.45,25:-.4});
     mix(T,h,{0:.17,1:0,3:0,4:.5,5:.1,7:.5,8:-.1,9:0,10:-.22,11:0,12:-.98,13:-.55,14:.12,15:-.98,16:.55,17:.12,18:1.62,19:-.1,20:-1.35,21:-.1,22:1.05,23:.16,24:-.12,25:-.3}); if(c>0) T[0]+=.05*sin(PI*clamp(c/.2));
     if(q>0){ mix(T,q,{4:.40,7:.24,8:.12,10:-.46,11:-.16,12:-.80,13:-.46,14:.10,15:-.35,16:.30,17:.9,18:1.72,20:-1.62}); T[7]+=.03*sin(t*4.5)*q; } },
   blown:(T,k,a)=>{ const c=up(a.t-a.d), v=clamp(k); T.fill(0); T[0]=max(.17,1+sin(PI*v)*2.3-.83*v*v); T[1]=v*2*PI*a.dir; T[3]=lerp(v*3,a.dir*(v>.5?1.5:3),ease(clamp(v*2-1))); mix(T,1,{12:2.2,15:2.2,13:-.8,16:.8,18:.7,20:-.9,22:-.4,24:-.6}); mix(T,ease(clamp(v*4-3)),{13:-.12,16:.12}); if(c>0) mix(T,ease(clamp(c/.35)),{12:2.45,13:-.12,15:2.2,16:.12,14:.5,17:.7,18:.20,20:-.45,22:1.1,23:.12,24:-1.6}); },
+  /* le ballon planté dans le ventre : a.e plié autour (0 à 1), a.g il glisse sur les talons, a.s il finit assis */
+  encaisse:(T,k,a)=>{ const e=a.e||0, g=a.g||0, s=a.s||0, v=sin(a.t*31)*.05*g; T.fill(0); T[0]=-1; mix(T,1,{4:-.2,7:-.12,10:.2,12:.7,13:-.8,14:.7,15:.7,16:.8,17:.7,18:.45,19:-.12,20:-.6,21:.35,22:.45,23:.12,24:-.6,25:.35});
+    mix(T,e,{4:.46,7:-1.42,10:1.02,12:2.30,13:-.34,14:.30,15:2.42,16:.34,17:.24,18:.50,19:-.14,20:-.22,21:-.10,22:.34,23:.14,24:-.16,25:.05}); mix(T,g,{4:.36,7:-1.30,18:.80+v,20:-.14,21:-.42,22:.58-v,24:-.10,25:-.30,12:2.45+v*3,15:2.55-v*3});
+    if(s>0){ mix(T,s,{4:.16,7:-.36,10:.12,12:.62,13:-.62,14:.9,15:.62,16:.62,17:.9,18:1.36,19:-.26,20:-.20,21:-.1,22:1.40,23:.26,24:-.26,25:-.1}); T[0]=lerp(T[0],-1,s); } },
   leap:(T,k)=>{ const h=sin(PI*clamp(k)); T.fill(0); T[0]=.93+h*1.2; mix(T,1,{12:2.95,15:2.95,13:-.2,16:.2,10:.5,18:.2,20:-.4,22:.5,24:-1}); },
 };
 /* Visages vivants : clignement, regard, parole. Tout avance par dessins tenus deux images, comme à la télé. f.parle(durée) fait parler ; f.regard = -1 (vers +x), 0 ou 1 (vers -x) quand il court devant lui ; FIGE coupe tout (planches d'essai) */
@@ -63,7 +67,7 @@ function visage(f,dt){ const v=f.vie, u=f.u, i=f.visage, al=()=>(v.g=v.g*16807%2
   v.p=up(v.p-dt); let s=0, k=CRIS[i]??1; if(!MAL[i]){ const n=floor(v.t*9.5); if(v.p>0) s=v.p<.05?0:SYL[(n+(v.g%7))%SYL.length]; else if(HURLE[i]) s=.86+.14*(floor(v.t*11)%2); if(s<0){ k=FERME[i]??i; s=k===i?0:1; } } // un cri tremble, une phrase ouvre et ferme
   if(s>0){ const o=faceRect(k); u.uBou.value.set(o.x,o.y,1,s); } else u.uBou.value.z=0; }
 const dire=(f,t=.7)=>{ f.vie.p=max(f.vie.p,t); }, rit=(f,t=.7)=>{ f.vie.rire=t; };
-const OUVERTE={pass:1,hop:1,saut:1,spin:1,slide:1,dive:1,hold:1,fall:1,blown:1,leap:1,windup:1,volee:1};
+const OUVERTE={encaisse:1,pass:1,hop:1,saut:1,spin:1,slide:1,dive:1,hold:1,fall:1,blown:1,leap:1,windup:1,volee:1};
 function pose(f,dt){
   const T=f.T,J=f.J; f.ph+=dt*(11.6+f.pace*.16)*min(1,f.pace/7);
   let vol=0, bal=0; if(f.base==='run'){ [vol,bal]=runPose(T,f.ph,clamp(f.pace/9,.25,1)); if(f.rage) mix(T,f.rage,{7:-.5,10:.46}); }
@@ -71,9 +75,9 @@ function pose(f,dt){
   else if(f.base==='garde'){ T.fill(0); const b=sin(f.ph*.45), o=appuis(f,T,dt,.85); mix(T,1,{4:-.16,7:-.26,10:.26,12:.42+b*.1,13:-.62-.3*o,14:.95,15:.42-b*.1,16:.62+.3*o,17:.95}); const s=sin((f.gp||0)*.5); T[12]+=.42*s; T[15]-=.42*s; T[13]-=.34*s; T[16]-=.34*s; T[14]+=.35*s; T[17]-=.35*s; T[8]+=.10*s; }
   else { T.fill(0); const b=sin(f.ph*.5); T[0]=-1; mix(T,1,{7:-.04+b*.02,12:.05,13:-.07,14:.3,15:.05,16:.07,17:.3,26:-.3,27:.3,18:.08,20:-.12,22:-.04,24:-.08}); }
   const cote=!f.act&&(f.base==='garde'||f.base==='keep'); f.net=cote?min(1,(f.net||0)+dt*5):0; let hard=f.rate; // une fois en place, les jambes suivent le pas sans retard
-  if(f.act){ const a=f.act; a.t+=dt; const k=a.t/a.d; if(k>=1&&!a.stay) f.act=null; else { ACTS[a.name](T,min(k,1),a); hard=a.name==='strike'?60:a.name==='volee'?900:30; } }
+  if(f.act){ const a=f.act; a.t+=dt; const k=a.t/a.d; if(k>=1&&!a.stay) f.act=null; else { ACTS[a.name](T,min(k,1),a); hard=a.name==='strike'?60:a.name==='volee'?900:a.name==='encaisse'?110:30; } }
   T[3]+=f.lean;
-  if(f.act){ T[26]*=.25; T[27]*=.25; }
+  if(f.act&&f.act.n!==4){ T[26]*=.25; T[27]*=.25; }
   for(let i=0;i<28;i++) J[i]=i===2?T[2]:damp(J[i],T[i],cote&&(i===3||i===6||i>17&&i<26)?lerp(hard,600,f.net*f.net):hard,dt);
   const b=f.bones, foot=(t,k,c)=>.41*cos(J[4]+t)+.41*cos(J[4]+t+k)+max(.11,.07-.2*sin(J[4]+t+k+c)); // la pointe compte quand le talon se lève
   let ground=max(foot(J[18],J[20],J[21]),foot(J[22],J[24],J[25])); const chute=f.act&&(f.act.name==='fall'||f.act.name==='slide'); if(vol&&!f.act) ground=max(ground,vol); if(f.act?.name==='slide') ground=foot(J[18],J[20],J[21]);
@@ -86,7 +90,7 @@ function pose(f,dt){
   f.plie=damp(f.plie||0,f.act?.name==='slide'?1:0,16,dt); b[18].rotation.set(J[12]*.5,J[26]*.5,J[13]*.5); b[19].rotation.set(J[15]*.5,J[27]*.5,J[16]*.5); b[4].rotation.set(J[12],J[26],J[13]); b[5].rotation.x=J[14]; b[6].rotation.set(J[15],J[27],J[16]); b[7].rotation.x=J[17];
   f.axe=damp(f.axe||0,f.base==='run'&&!f.act?-J[5]*.85:0,20,dt); b[8].rotation.set(J[18],f.axe,J[19]); b[9].rotation.x=J[20]; b[10].rotation.x=J[21]; b[11].rotation.set(J[22],f.axe+f.plie*1.30,J[23]); b[12].rotation.x=J[24]; b[13].rotation.x=J[25];
   f.hairV+=((-.12*min(1,f.pace/12)-(f.hy-(f.hy0??f.hy))*9)-f.hairA)*dt*190-f.hairV*dt*13; f.hy0=f.hy; f.hairA=clamp(f.hairA+f.hairV*dt,-.5,.5); b[3].rotation.x=-f.hairA*.9;
-  { const n=f.act?.name, o=OUVERTE[n]?1:0; f.main=damp(f.main,o,18,dt); const H=f.big[1], p=max(.001,(1-f.main)*H), q=max(.001,f.main*H); b[14].scale.setScalar(p); b[16].scale.setScalar(p); b[15].scale.setScalar(f.gants?H:q); b[17].scale.setScalar(f.gants?H:q); b[13].scale.setScalar(f.big[0]); } // poing ou main ouverte
+  { const n=f.act?.name, o=OUVERTE[n]||f.act?.n===4&&n==='pose'?1:0; f.main=damp(f.main,o,18,dt); const H=f.big[1], p=max(.001,(1-f.main)*H), q=max(.001,f.main*H); b[14].scale.setScalar(p); b[16].scale.setScalar(p); b[15].scale.setScalar(f.gants?H:q); b[17].scale.setScalar(f.gants?H:q); b[13].scale.setScalar(f.big[0]); } // poing ou main ouverte
   visage(f,dt); f.group.rotation.y=f.yaw; if(f.tresses&&dt>0) cheveux(f,min(dt,1/30));
 }
 // Cheveux longs : chaque articulation est un pendule qui traîne derrière le corps, retombe avec la pesanteur et se soulève à la course

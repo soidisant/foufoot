@@ -44,3 +44,13 @@ const motChoc=(()=>{
 /* ---- les yeux ronds : deux billes blanches cernées d'encre qui jaillissent du visage ---- */
 const yeuxRonds=(()=>{ const g=new THREE.Group(), geo=new THREE.SphereGeometry(1,20,14), pu=new THREE.CircleGeometry(1,16), blanc=flat(0xfffdf4), noir=flat(INK,{side:THREE.DoubleSide}), Y=[-1,1].map(c=>{ const o=inked(new THREE.Mesh(geo,blanc)), p=new THREE.Mesh(pu,noir); p.position.z=-1.04; p.scale.set(.24,.24,1); o.add(p); o.frustumCulled=p.frustumCulled=false; g.add(o); o.userData.c=c; return o; }); g.visible=false;
   return { pose(f,k,dx=0,dy=0){ const h=f.bones[2]; if(g.parent!==h) h.add(g); g.visible=k>.02; for(const o of Y){ const c=o.userData.c, r=.054*k*(c<0?1.06:.96); o.position.set(c*.056,.172,-.128-.02*k); o.rotation.y=c*-.16; o.scale.set(r,r*1.14,r*.62); const p=o.children[1]; p.position.x=dx*.5; p.position.y=dy*.5; } }, cache(){ g.visible=false; g.removeFromParent(); } }; })();
+
+/* ---- le corps mou : un choc creuse le ventre comme un oreiller, et l'onde parcourt tout le corps ----
+   ventreMou.equipe(f) une fois, à la création du joueur ; puis ventreMou.regle(creux en mètres, temps de l'onde, force de l'onde), et regle(0,0,0) pour le remettre comme avant */
+const ventreMou=(()=>{ const u={ value:new THREE.Vector4() }, MOU=`#include <begin_vertex>
+  if(uMou.x+uMou.z>0.){ vec3 q=position-vec3(0.,1.09,0.); float r=length(q.xy*vec2(1.,.86)), av=smoothstep(.05,-.05,position.z), tronc=(1.-smoothstep(.165,.20,abs(position.x)))*smoothstep(.80,.90,position.y)*(1.-smoothstep(1.36,1.46,position.y))*step(aUv.x*step(.5,aSlot)*step(aSlot,1.5),0.);
+    float c=exp(-r*r*48.); transformed.z+=uMou.x*tronc*(c*mix(.75,1.,av)-av*.62*exp(-pow((r-.21)*12.,2.))); transformed.x+=position.x/.15*uMou.x*tronc*.26*exp(-q.y*q.y*26.); // le creux devant, la bosse derrière, le bourrelet autour
+    float d=length(q*vec3(.7,1.,.7))-uMou.y, main_=1.-step(.176,abs(position.x))*step(position.y,1.03); transformed+=normalize(objectNormal)*uMou.z*main_*step(position.y,1.50)*(exp(-d*d*70.)-.55*exp(-(d+.17)*(d+.17)*90.)+.45*exp(-(d+.34)*(d+.34)*90.)); } // l'onde : un bourrelet qui part du ventre et descend jusqu'aux pieds, suivi d'un plus petit
+`;
+  const mouille_=(m,cle)=>{ const av=m.onBeforeCompile; m.onBeforeCompile=s=>{ av(s); s.uniforms.uMou=u; s.vertexShader='uniform vec4 uMou;\n'+s.vertexShader.replace('#include <begin_vertex>',MOU); }; m.customProgramCacheKey=()=>cle; m.needsUpdate=true; return m; };
+  return { equipe(f){ mouille_(f.mesh.material,'fighterMou'); const e=inkBody.clone(); e.onBeforeCompile=inkBody.onBeforeCompile; f.ink.material=mouille_(e,'inkMou'); }, regle(creux,t,o){ u.value.set(creux,t,o,0); } }; })();

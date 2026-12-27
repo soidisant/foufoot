@@ -6,7 +6,7 @@ const rivalPal=(r,i)=>Object.assign([SKINS[i%4],...r.c.slice(0,5),HAIRS[(i*3)%4]
 const rivals=RS.map((s,i)=>({ f:new Fighter({style:s,pal:rivalPal(RIVALS[0],i),num:2+i%10,face:i%4===2?9:2,size:1.03}), i, x:0, z:0, v:0, free:true }));
 const keeperPal=i=>Object.assign([SKINS[i%2],...(i===2||i===5||i===6?[0xc6c84a,0xc6c84a,0x1b2140,0xc6c84a,0x1b2140]:[0xc04c78,0xc04c78,0x1b2140,0xc04c78,0x1b2140]),i%2?0xc8541c:0xa8401a,0x20222c,0xfff3d0,0xffffff],{kit:[0,1,3,0]}); // framboise, ou citron quand l'adversaire porte une couleur proche
 const keeper={ f:new Fighter({style:'gardien',pal:keeperPal(0),num:1,face:2,size:1.06}), x:0, z:0 };
-keeper.f.gants=true; keeper.f.base='keep'; keeper.f.yaw=PI;
+ventreMou.equipe(keeper.f); keeper.f.gants=true; keeper.f.base='keep'; keeper.f.yaw=PI;
 
 const S={ phase:'attack', demo:true, why:{}, passes:{}, t:0, level:1, lives:3, score:0, best:+store.get('best',0)||0, combo:0, carrier:2, waves:[], left:99, done:0, total:99, tail:0, nextGap:2.2, second:false,
   feint:0, lock:0, scroll:0, speed:9, cz:0, gapX:3.8, goalZ:null, mid:-30, q:[], ts:1, slowT:0, slowK:1, shake:0, fade:0, fadeTo:0, lines:0, jump:0, tut:0, learn:{}, marks:[], R:levelRules(1), rival:RIVALS[0], seed:1, theme:0, aim:0, aimT:0,
