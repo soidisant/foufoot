@@ -13,19 +13,28 @@ Un jeu de foot en 3D dans le navigateur, dessiné comme un dessin animé japonai
 - **Passe au bon moment.** Un défenseur arrive : attends-le, puis donne le ballon à un coéquipier libre. Plus tu passes tard, meilleure est la passe.
 - **Saute par-dessus les tacles.** Dès le niveau 3, des défenseurs se jettent de loin. Sous la pluie, ils glissent encore plus vite.
 - **Tire.** Chaque remontée du terrain finit face au gardien.
-- **Gagne des étoiles.** Les belles passes remplissent jusqu'à trois étoiles, et chacune débloque un super tir plus puissant.
+- **Fais briller tes joueurs.** Chaque belle passe remplit la jauge de celui qui la donne. Quand elle est pleine, son étoile s'allume : donne-lui le ballon avant la surface, et il tire sa frappe à lui.
+- **Gare au tacle assassin.** De temps en temps, un défenseur te fauche par derrière. Un arbitre était caché par là : carton rouge, et penalty !
 - **Regagne tes vies.** Quand il t'en manque une, une cible apparaît dans un coin du but. La toucher rend une vie, mais le gardien la protège et un super tir ne compte pas.
 - **Monte de niveau.** Les équipes adverses sont de plus en plus rapides et nombreuses.
+
+## L'équipe
+
+Cinq titulaires sur le terrain, des remplaçants sur le banc, et un super tir différent pour chacun. Le menu « Équipe » de l'accueil sert à les découvrir, à revoir leur frappe et à composer ton équipe.
+
+## Les tirs au but
+
+Un mode à part, de un à six joueurs sur le même écran. Chacun choisit son personnage et s'avance à son tour face au gardien : cinq tirs, puis mort subite. Tout seul, tiens le plus longtemps possible avant trois ratés. Avec la caméra, chaque joueur vient frapper avec son vrai pied.
 
 ## Les commandes
 
 | Action | Clavier | Tactile | Caméra |
 |---|---|---|---|
 | Passe | ← → | glisser sur le côté | passe du pied sur le côté |
-| Lob | ↑ | glisser vers le haut | un bras en l'air + le pied |
+| Lob | ↑ | glisser vers le haut | une passe, le pied bien haut, ou un bras en l'air |
 | Feinte | Espace | toucher | un tour sur toi-même |
 | Saut | ↓ | glisser vers le bas | un petit saut sur place |
-| Tir | Espace, deux fois : le côté, puis la hauteur | toucher, deux fois | frappe du pied |
+| Tir | Espace, deux fois : le côté, puis la hauteur | toucher, deux fois | frappe du pied ; avec de l'élan, elle part plus fort |
 | Super tir | ↑ | glisser vers le haut | tenir la pose affichée, puis frapper |
 | Pause | Échap ou P | bouton en bas à droite | les bras en croix |
 | Plein écran | F | bouton à l'accueil | – |
@@ -40,7 +49,7 @@ L'image est analysée sur ton appareil : elle n'est ni enregistrée, ni envoyée
 
 Le jeu suit la langue du navigateur, et on peut en changer en haut à droite de l'accueil. Le générique existe en japonais et en français : la page « Musique » de l'accueil permet de les écouter en entier et de choisir celui du jeu.
 
-Une tournure sonne faux ? Les textes sont dans `js/langues/`, un fichier par langue, une phrase par ligne.
+Une tournure sonne faux ? Les textes sont dans `outils/textes/`, une phrase par ligne dans les cinq langues ; `python3 outils/textes.py` refait ensuite `js/langues/`.
 
 ## Sous le capot
 
@@ -48,7 +57,8 @@ Des fichiers simples, sans installation ni compilation :
 
 - `index.html` : la page et les menus ;
 - `css/` : le style ;
-- `js/` : le jeu, un fichier par sujet (langues, personnages, monde, son, règles, écran, musique, caméra, leçon, atelier) ;
+- `js/` : le jeu, un fichier par sujet (langues, effectif, personnages, frappes, monde, son, règles, penalty, tirs au but, écran, musique, caméra, leçon, atelier) ;
+- `outils/` : les textes en cinq langues, et de quoi rassembler et essayer le jeu ;
 - `musique/` : les deux versions du générique ; seule celle qui va servir est téléchargée.
 
 Télécharge le dossier entier et ouvre `index.html` d'un double-clic pour y jouer chez toi.

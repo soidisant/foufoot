@@ -15,7 +15,7 @@ let rnd=mulberry(1);
 /* Une jauge par joueur (j.jauge, de 0 à 1) : elle monte quand il REÇOIT une passe réussie, et reste d'un niveau à l'autre. Pleine, elle ouvre SA frappe, une fois.
    S.stars se lit comme avant : le numéro de la frappe du porteur si sa jauge est pleine, sinon 0. L'écrire remplit ou vide la jauge du porteur (essais). */
 // taille d'une jauge en passes parfaites reçues par vague du niveau, part perdue d'un niveau à l'autre quand elle n'est pas pleine, part gardée par celui qui se fait tacler
-const JAUGE={ taille:.8, oubli:.25, tacle:.5 };
+const JAUGE={ taille:.95, oubli:.25, tacle:.5 };
 const pretM=m=>m.j.jauge>=1, videJauges=()=>joueurs.forEach(j=>j.jauge=0);
 Object.defineProperty(S,'stars',{ enumerable:true, get:()=>pretM(me())?tirDe(me().d.tir):0, set:v=>{ me().j.jauge=v?1:0; } });
 /* Avec la caméra : un geste est plus lent qu'une touche. La difficulté monte moins vite, une nouveauté à la fois, et les fenêtres comptent le retard mesuré. */
@@ -73,7 +73,7 @@ function setMarks(w){ // décide qui est marqué, en laissant toujours une issue
   w.set=true; w.notice=w.ttc; if(w.second||S.demo) return; const nb=sides(), a=rnd(), b=rnd(), c=rnd();
   // les deux voisins marqués : le lob reste toujours libre, la feinte est un second recours
   if(a<S.R.pWall+(w.gl&&S.level>4?.15:0)) return nb.forEach(i=>mark(w,i));
-  if(nb.length===2&&a<S.R.pWall+S.R.pBlock) mark(w,nb[b<.5?0:1]);
+  if(nb.length===2&&a<S.R.pWall+S.R.pBlock) { const [g,d]=nb.map(i=>mates[i].j.jauge), cible=S.level>=5&&abs(g-d)>.3&&b>.15&&b<.85; /* dès le niveau 5, ils surveillent surtout celui dont la jauge est la plus pleine */ mark(w,nb[cible?g>d?0:1:b<.5?0:1]); }
   if(c<S.R.pFar){ const f=lobTo(); if(f!==undefined) mark(w,f); } }
 function beat(w,q){ w.beaten=true; w.q=q; S.done++; if(w.r){ w.r.leave=true; w.r.v=4.5; w.r.px=me().x+w.dir*.98; if(w.r.f.act?.name!=='slide') w.r.f.play('slide',1.1,{stay:true}); } w.blockers.forEach(b=>{ b.leave=true; b.v=0; b.lane=null; }); if(!S.demo) pip(S.done-1,q); }
 function addPts(n,m=me()){ const j=m.j, a=j.jauge; S.don=null; if(n<=0||a>=1) return; j.jauge=min(1,a+n/(2*JAUGE.taille*S.R.waves)+.004); S.don={j,a,n}; if(pretM(m)){ sfx.star(); S.stat.pretes=(S.stat.pretes||0)+1; pop('Super tir prêt !',`${m.d.nom}, ${SHOTS[tirDe(m.d.tir)].name}`,'#e9b93c'); } }
