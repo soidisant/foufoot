@@ -103,7 +103,7 @@ function cheveux(f,dt){ const {A,D,C,S:Z,Q,I,W}=CH, g=f.group, souffle=f.act||f.
     if(!t.on||t.p.distanceToSquared(C)>1){ t.on=true; t.p.copy(C); t.v.set(0,0,0); }
     const k=t.bout?95:150, c=t.bout?6:8; t.v.addScaledVector(D.copy(C).sub(t.p),k*dt).multiplyScalar(exp(-c*dt)); t.p.addScaledVector(t.v,dt);
     D.copy(t.p).sub(A).normalize().applyQuaternion(I); if(t.av) D.z=min(D.z,t.d.z+.03); else D.z=max(D.z,t.d.z-.02); D.normalize(); // ni dans le torse, ni dans le dos
-    const w=D.angleTo(t.d), m=t.av?.6:1.0; if(w>m) D.lerp(t.d,1-m/w).normalize(); t.b.quaternion.setFromUnitVectors(t.d,D); t.b.updateMatrixWorld(true); t.p.copy(D.applyQuaternion(Q)).multiplyScalar(l).add(A); } }
+    const w=D.angleTo(t.d), v=f.act?.name==='volee', m=t.av?v?.10:.6:v?.55:1.0; /* couché en arrière pour frapper, il garde le visage dégagé */ if(w>m) D.lerp(t.d,1-m/w).normalize(); t.b.quaternion.setFromUnitVectors(t.d,D); t.b.updateMatrixWorld(true); t.p.copy(D.applyQuaternion(Q)).multiplyScalar(l).add(A); } }
 
 /* ============ 6. Le stade : décor peint ============ */
 const far=new THREE.Group(); scene.add(far);         // ciel, nuages, tribunes : suivent la caméra
