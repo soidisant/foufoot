@@ -69,7 +69,7 @@ kbd{display:inline-grid;place-items:center;min-width:1.7em;height:1.7em;padding:
 #cut.go .eyes{animation:slam 1.15s cubic-bezier(.1,.9,.2,1) both}
 #cut .eyes canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 72%}
 #cut .rays{position:absolute;left:50%;top:43%;width:220vmax;height:220vmax;margin:-110vmax;background:repeating-conic-gradient(transparent 0 1.7deg,#fff 1.7deg 2deg,transparent 2deg 4.4deg,var(--glow) 4.4deg 5.3deg,transparent 5.3deg 6.1deg,#fff 6.1deg 6.8deg,transparent 6.8deg 9deg);-webkit-mask:radial-gradient(circle,transparent 9%,#000 30%);mask:radial-gradient(circle,transparent 9%,#000 30%);opacity:.6;animation:rush .24s steps(3) infinite}
-#cut h2{position:absolute;left:0;right:0;bottom:7%;text-align:center;text-wrap:balance;font:400 clamp(34px,min(9vw,13vh),118px)/1 var(--big);color:var(--glow);color:color-mix(in srgb,var(--glow) 32%,#fff8e4);z-index:1;paint-order:stroke;-webkit-text-stroke:.17em #15112b;transform:scale(2.4);opacity:0;padding:0 16px}
+#cut h2{position:absolute;left:0;right:0;bottom:7.5%;text-align:center;text-wrap:balance;font:400 clamp(34px,min(5.8vw,11vh),96px)/1 var(--big);color:var(--glow);color:color-mix(in srgb,var(--glow) 32%,#fff8e4);z-index:1;paint-order:stroke;-webkit-text-stroke:.17em #15112b;transform:scale(2.4);opacity:0;padding:0 16px}
 #cut.go h2{animation:name 1.15s cubic-bezier(.1,1.3,.3,1) both}
 @keyframes cutbg{0%{opacity:0}8%,86%{opacity:1}100%{opacity:0}}
 @keyframes slam{0%{transform:translateX(110%) skewY(-5deg)}20%{transform:translateX(0) skewY(-5deg)}85%{transform:translateX(-2.5%) skewY(-5deg)}100%{transform:translateX(-120%) skewY(-5deg)}}
