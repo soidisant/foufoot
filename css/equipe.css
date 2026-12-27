@@ -70,6 +70,9 @@
   #equipe[open]{--v:clamp(40px,min((100vw - var(--side)*2 - 34px)/max(5,var(--banc,2))*.9,7.7vh),108px);gap:8px}#eqter{--v:clamp(40px,min((100vw - var(--side)*2 - 34px)/5*.9,7.7vh),108px)}#eqliste{gap:16px;padding-top:7px}#eqliste>div{padding-top:calc(var(--v)*.12 + 8px)}
   #eqfiche{gap:7px;padding-inline:12px;padding-bottom:9px}#eqm{font-size:13.5px;line-height:1.28}#eqfiche .nom{font-size:30px}#eqfiche .tir{height:50px;margin-left:-22px}#eqs{font-size:15.5px}#equipe .acts button{min-height:46px}#equipe .soft{min-height:44px;font-size:15px;padding:.4em .8em}#equipe h2{font-size:27px}
 }
+/* devant la caméra : gros boutons en colonne, « Coup d'envoi » et « L'équipe » se partagent la première ligne, à la même largeur que les autres */
+@media(min-height:481px){.cam #title>div.ink{grid-template-columns:minmax(0,1fr) auto;justify-content:start;width:var(--w)}.cam #title>div.ink>:is(.go-line,#equipeb){justify-self:stretch;align-self:stretch;width:auto;max-width:none;margin:0;font-size:clamp(17px,min(3vh,5.2vw),31px);padding:.7em .6em .75em}.cam #title>div.ink>.go-line{display:grid;place-content:center}}
+@media(min-height:481px) and (max-aspect-ratio:1/1){.cam #title>div.ink{margin-inline:auto}}
 /* couché sur téléphone */
 @media(max-height:480px) and (min-aspect-ratio:1/1){
   #equipe[open]{--v:clamp(40px,min((100vw - var(--side)*2 - 60px)/(var(--tous,7) + 1.6),14vh),108px);grid-template-columns:minmax(0,1fr) clamp(290px,42vw,370px);gap:15px 12px}#equipe h2{font-size:30px}#equipe .soft{min-height:44px;font-size:15px;padding:.4em .8em}
