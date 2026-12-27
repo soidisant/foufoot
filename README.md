@@ -13,7 +13,7 @@ Un jeu de foot en 3D dans le navigateur, dessiné comme un dessin animé japonai
 - **Passe au bon moment.** Un défenseur arrive : attends-le, puis donne le ballon à un coéquipier libre. Plus tu passes tard, meilleure est la passe.
 - **Saute par-dessus les tacles.** Dès le niveau 3, des défenseurs se jettent de loin. Sous la pluie, ils glissent encore plus vite.
 - **Tire.** Chaque remontée du terrain finit face au gardien. Une frappe en force est plus dure à arrêter, et peut déchirer le filet.
-- **Fais briller tes joueurs.** Chaque belle passe remplit la jauge de celui qui la reçoit. Quand elle est pleine, son étoile s'allume : donne-lui le ballon avant la surface, et il tire sa frappe à lui.
+- **Fais briller tes joueurs.** Chaque belle passe remplit la jauge de celui qui la reçoit. Entre deux niveaux, les jauges baissent un peu, sauf celle du joueur le plus avancé. Quand elle est pleine, son étoile s'allume : donne-lui le ballon avant la surface, et il tire sa frappe à lui.
 - **Gare au tacle assassin.** De temps en temps, un défenseur te fauche par derrière. Un arbitre était caché par là : carton rouge, et penalty !
 - **Regagne tes vies.** Quand il t'en manque une, une cible apparaît dans un coin du but. La toucher rend une vie, mais le gardien la protège et un super tir ne compte pas.
 - **Monte de niveau.** Les équipes adverses sont de plus en plus rapides et nombreuses.

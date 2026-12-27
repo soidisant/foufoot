@@ -14,8 +14,9 @@ const S={ phase:'attack', demo:true, why:{}, passes:{}, t:0, level:1, lives:3, s
 let rnd=mulberry(1);
 /* Une jauge par joueur (j.jauge, de 0 à 1) : elle monte quand il REÇOIT une passe réussie, et reste d'un niveau à l'autre. Pleine, elle ouvre SA frappe, une fois.
    S.stars se lit comme avant : le numéro de la frappe du porteur si sa jauge est pleine, sinon 0. L'écrire remplit ou vide la jauge du porteur (essais). */
-// taille d'une jauge en passes parfaites reçues par vague du niveau, part perdue d'un niveau à l'autre quand elle n'est pas pleine, part gardée par celui qui se fait tacler
-const JAUGE={ taille:.95, oubli:.25, tacle:.5, premier:2.2 };
+/* taille d'une jauge en passes parfaites reçues par vague du niveau ; part perdue d'un niveau à l'autre, sauf par le mieux chargé, qui garde tout ; part gardée par celui qui se fait tacler.
+   Sans cette exception, les places tournant à chaque niveau, les cinq plafonnaient entre 50 et 80 % : un super tir tous les 6 niveaux avec 78 passes parfaites sur 83 (match du 27/12, 15 h 18). */
+const JAUGE={ taille:.9, oubli:.25, meneur:0, tacle:.5, premier:2.2 };
 const pretM=m=>m.j.jauge>=1, videJauges=()=>joueurs.forEach(j=>j.jauge=0);
 Object.defineProperty(S,'stars',{ enumerable:true, get:()=>pretM(me())?tirDe(me().d.tir):0, set:v=>{ me().j.jauge=v?1:0; } });
 /* Avec la caméra : un geste est plus lent qu'une touche. La difficulté monte moins vite, une nouveauté à la fois, et les fenêtres comptent le retard mesuré. */
@@ -52,7 +53,7 @@ const keepBest=()=>{ if(S.lab||S.tab) return false; const rec=S.score>S.best; if
 function home(){ if(S.phase!=='over') keepBest(); if(!body.on||!mains()) camStop(); tidy(); /* revenu avec la main : la caméra reste allumée, pour choisir la suite sans toucher l'écran */ robot=null; Object.assign(S,{demo:true,level:1,R:levelRules(1),rival:RIVALS[0],total:99,done:0,lives:3,score:0,combo:0,speed:9}); aligne(titulaires()); videJauges(); setPhase('attack'); applyTheme(0); rivals.forEach(r=>r.f.pal=rivalPal(S.rival,r.i)); keeper.f.pal=keeperPal(RIVALS.indexOf(S.rival)); kickoff(99);
   clearTimeout(titleT); $('hud').hidden=true; $('over').hidden=true; $('superb').hidden=true; delete shown.sup; $('title').hidden=$('title').inert=false; $('title').style.opacity=1; }
 function newGame(){ tidy(); S.demo=false; S.bodyGame=body.on; S.best=+store.get(sk('best'),0)||0; S.level=0; S.lives=3; S.score=0; S.combo=0; videJauges(); joueurs.forEach(j=>j.buts=j.belles=0); S.fauteNiv=0; S.why={}; S.passes={}; S.learn=learnt(); S.tut=S.learn.pass?2:0; S.seed=(Math.random()*1e9)|0; rnd=mulberry(S.seed); $('title').style.opacity=0; $('title').inert=true; $('over').hidden=true; clearTimeout(titleT); titleT=setTimeout(()=>$('title').hidden=true,260); $('hud').hidden=false; sfx.whistle(2); startLevel(1); if(body.on&&!mains()) attendre(.8); }
-function startLevel(L){ S.level=L; S.R=rulesFor(L); finFaute(); S.rival=RIVALS[(L-1)%RIVALS.length]; S.done=0; if(L>1) for(const j of joueurs) if(j.jauge<1) j.jauge*=1-JAUGE.oubli; S.total=S.left=S.R.waves; S.ready=false; setPhase('intro'); card(`Niveau ${L}`,S.rival,S.R.pluie); }
+function startLevel(L){ S.level=L; S.R=rulesFor(L); finFaute(); S.rival=RIVALS[(L-1)%RIVALS.length]; S.done=0; if(L>1){ const tete=max(...joueurs.map(j=>j.jauge)); for(const j of joueurs) if(j.jauge<1) j.jauge*=1-(j.jauge===tete?JAUGE.meneur:JAUGE.oubli); } S.total=S.left=S.R.waves; S.ready=false; setPhase('intro'); card(`Niveau ${L}`,S.rival,S.R.pluie); }
 function kickoff(waves){ // remet tout le monde en jeu
   finSuper(); clearWaves(); S.party=0; S.fe=null; astre.visible=false; S.carrier=2; S.goalZ=null; S.duel=null; S.bonus=null; S.mid=-34; S.left=waves; S.tail=CFG.reveal-S.R.gap+.35; S.nextGap=S.R.gap; S.second=false; S.feint=0; S.last=null; keeper.f.on=false; lineUp(); S.ball.mode='feet'; aura.forEach(a=>a.visible=false); trails.forEach(t=>t.p.length=0); S.cam.cut=true; S.cz=0; }
 
