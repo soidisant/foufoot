@@ -93,16 +93,16 @@ const sfx={
   fly(d){ siffle(d,1.3,900,4600,1300,4.5); rafales(d,.4,'lowpass',300,.6); },
   net(){ hiss(.3,.35,'highpass',2500,1500); clac(420,.2,.4,.8); },
   // chokbar : le poteau sonne comme une cloche fêlée ; puis le tube cède par à-coups ; puis il vibre
-  chokbar(){ cuir(1.5,.8); clac(1500,.07,.6,.9); for(const [f,g,d] of [[196,.30,1.5],[541,.26,1.2],[1060,.22,.9],[1752,.13,.6],[2617,.07,.4]]) tone('sine',flou(f,.01),f*.985,d,g); tone('sine',120,30,.6,.7); rafales(.9,.9,'lowpass',240,.7); },
+  chokbar(){ cuir(1.0,.8); clac(1500,.07,.45,.9); for(const [f,g,d] of [[196,.19,1.5],[541,.17,1.2],[1060,.14,.9],[1752,.08,.6],[2617,.05,.4]]) tone('sine',flou(f,.01),f*.985,d,g); tone('sine',120,30,.6,.48); rafales(.9,.9,'lowpass',240,.7); },
   metal(){ for(let i=0,t=0;i<13;i++){ const k=i/12; clac(flou(1500-700*k,.25),.05,.34*(1-.5*k),2.6,t); tone('square',flou(230-90*k,.12),flou(150-60*k,.1),.055,.045,t); t+=.016+.030*k; } tone('sawtooth',340,74,.42,.10); hiss(.42,.30,'bandpass',2600,520,5); tone('sine',150,52,.35,.42); },
   ressort(g=1){ vibre('triangle',146,1.0,.17*g,.30,13); vibre('sine',438,.7,.10*g,.22,13); },
   rebond(){ cuir(.5,.7); tone('sine',150,82,.12,.28); },
   // ventre mou : le ballon rebondit comme sur un matelas ; l'oreiller ; les talons qui labourent
   boing(k=1){ vibre('sine',150*k,.42,.30,.42,9,0,1.25); clac(240,.10,.32,.8); },
   mou(){ hiss(.30,.75,'lowpass',620,120,.7,0,.012); tone('sine',118,44,.34,.6); vibre('sine',98,1.25,.42,.50,5.6,.03,1.35); vibre('triangle',196,1.0,.10,.50,5.6,.03,1.35); hiss(.45,.20,'bandpass',900,380,1.4,.16,.10); },
-  talons(d=.8){ hiss(d,.34,'bandpass',1500,520,1.1); vibre('sawtooth',540,d*.8,.028,.16,21,.02,.62); rafales(d,.28,'lowpass',420,.7); },
+  talons(d=.8){ hiss(d,.55,'bandpass',1500,520,1.1); vibre('sawtooth',540,d*.8,.040,.16,21,.02,.62); rafales(d,.45,'lowpass',420,.7); },
   // frérots : deux ballons qui tournent l'un autour de l'autre, une note haute et une basse qui se croisent
-  jumeaux(d=2){ clac(520,.12,.9,.9); clac(700,.12,.9,.9,.045); siffle(d,.8,700,2600,1500,5,.02); siffle(d,.8,2600,900,2200,5,.02); rafales(d,.30,'bandpass',1300,.9,.05); vibre('sine',330,d*.8,.05,.28,4.2,.05,1.2); vibre('sine',247,d*.8,.05,-.28,4.2,.05,1.2); },
+  jumeaux(d=2){ clac(520,.12,.9,.9); clac(700,.12,.9,.9,.045); siffle(d,1.15,700,2600,1500,5,.02); siffle(d,1.15,2600,900,2200,5,.02); rafales(d,.30,'bandpass',1300,.9,.05); vibre('sine',330,d*.8,.05,.28,4.2,.05,1.2); vibre('sine',247,d*.8,.05,-.28,4.2,.05,1.2); },
   // python : il se lève dans un grondement, siffle en ondulant, frotte ses anneaux, happe le ballon
   python(d=2){ tone('sine',58,96,d*.5,.42); vibre('sawtooth',74,d*.7,.045,.10,6,.02,1.35); const n=Math.ceil(d/.34); for(let i=0;i<n;i++) hiss(.36,.30,'bandpass',2600+(i%2)*900,5200-(i%2)*1500,1.6,i*.34,.14); },
   anneau(i=0){ hiss(.30,.42,'bandpass',520+90*i,260,1.6,0,.06); hiss(.22,.16,'bandpass',2100,1300,2,.02,.05); tone('sine',92+8*i,58,.28,.34); },
