@@ -12,7 +12,7 @@ Un jeu de foot en 3D dans le navigateur, dessiné comme un dessin animé japonai
 
 - **Passe au bon moment.** Un défenseur arrive : attends-le, puis donne le ballon à un coéquipier libre. Plus tu passes tard, meilleure est la passe.
 - **Saute par-dessus les tacles.** Dès le niveau 3, des défenseurs se jettent de loin. Sous la pluie, ils glissent encore plus vite.
-- **Tire.** Chaque remontée du terrain finit face au gardien.
+- **Tire.** Chaque remontée du terrain finit face au gardien. Une frappe en force est plus dure à arrêter, et peut déchirer le filet.
 - **Fais briller tes joueurs.** Chaque belle passe remplit la jauge de celui qui la reçoit. Quand elle est pleine, son étoile s'allume : donne-lui le ballon avant la surface, et il tire sa frappe à lui.
 - **Gare au tacle assassin.** De temps en temps, un défenseur te fauche par derrière. Un arbitre était caché par là : carton rouge, et penalty !
 - **Regagne tes vies.** Quand il t'en manque une, une cible apparaît dans un coin du but. La toucher rend une vie, mais le gardien la protège et un super tir ne compte pas.
@@ -20,7 +20,7 @@ Un jeu de foot en 3D dans le navigateur, dessiné comme un dessin animé japonai
 
 ## L'équipe
 
-Cinq titulaires sur le terrain, des remplaçants sur le banc, et un super tir différent pour chacun. Le menu « Équipe » de l'accueil sert à les découvrir, à revoir leur frappe et à composer ton équipe.
+Cinq titulaires sur le terrain, des remplaçants sur le banc, et un super tir différent pour chacun. Le menu « L'équipe » de l'accueil sert à les découvrir, à revoir leur frappe et à composer ton équipe.
 
 ## Les tirs au but
 
@@ -57,7 +57,7 @@ Des fichiers simples, sans installation ni compilation :
 
 - `index.html` : la page et les menus ;
 - `css/` : le style ;
-- `js/` : le jeu, un fichier par sujet (langues, effectif, personnages, frappes, monde, son, règles, penalty, tirs au but, écran, musique, caméra, leçon, atelier) ;
+- `js/` : le jeu, un fichier par sujet (langues, effectif, personnages, frappes et leurs effets, monde, son, règles, jauges, penalty, tirs au but, équipe, écran, musique, caméra, leçon, atelier) ;
 - `outils/` : les textes en cinq langues, et de quoi rassembler et essayer le jeu ;
 - `musique/` : les deux versions du générique ; seule celle qui va servir est téléchargée.
 
