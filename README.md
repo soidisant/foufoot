@@ -13,7 +13,7 @@ Un jeu de foot en 3D dans le navigateur, dessiné comme un dessin animé japonai
 - **Passe au bon moment.** Un défenseur arrive : attends-le, puis donne le ballon à un coéquipier libre. Plus tu passes tard, meilleure est la passe.
 - **Saute par-dessus les tacles.** Dès le niveau 3, des défenseurs se jettent de loin. Sous la pluie, ils glissent encore plus vite.
 - **Tire.** Chaque remontée du terrain finit face au gardien. Une frappe en force est plus dure à arrêter, et peut déchirer le filet.
-- **Fais briller tes joueurs.** Chaque belle passe remplit la jauge de celui qui la reçoit, et chaque but celle du buteur. Une flèche dorée montre le joueur le plus près de son super tir. Entre deux niveaux, les jauges baissent un peu, sauf celle du joueur le plus avancé. Quand une jauge est pleine, l'étoile du joueur s'allume et reste jusqu'à son super tir : donne-lui le ballon avant la surface, et il tire sa frappe à lui.
+- **Fais briller tes joueurs.** Chaque belle passe remplit la jauge de celui qui la reçoit, et chaque but celle du buteur. Une flèche dorée montre le joueur le plus près de son super tir. Entre deux niveaux, les jauges baissent un peu, sauf celle du joueur le plus avancé. Quand une jauge est pleine, l'étoile du joueur s'allume et reste jusqu'à son super tir : donne-lui le ballon avant la surface, et il tire sa frappe à lui. Au clavier et au doigt, il peut même tirer de loin, dès la moitié du terrain.
 - **Gare au tacle assassin.** De temps en temps, un défenseur te fauche par derrière. Un arbitre était caché par là : carton rouge, et penalty !
 - **Regagne tes vies.** Quand il t'en manque une, une cible apparaît dans un coin du but. La toucher rend une vie, mais le gardien la protège et un super tir ne compte pas.
 - **Monte de niveau.** Les équipes adverses sont de plus en plus rapides et nombreuses.
@@ -34,6 +34,7 @@ Un mode à part, de un à six joueurs sur le même écran. Chacun choisit son pe
 | Lob | ↑ | glisser vers le haut | une passe, le pied bien haut |
 | Feinte | Espace | toucher | un tour sur toi-même |
 | Saut | ↓ | glisser vers le bas | un petit saut sur place |
+| Super tir de loin | X | toucher le bouton rouge | |
 | Tir | Espace, deux fois : le côté, puis la hauteur | glisser vers le but, lâcher pour tirer | frappe du pied ; avec de l'élan, elle part plus fort |
 | Super tir | ↑ | glisser vers le haut | tenir la pose affichée, puis frapper |
 | Pause | Échap ou P | bouton en bas à droite | les bras en croix |

@@ -250,3 +250,4 @@ kbd{border-radius:3px 5px 3px 4px;box-shadow:none}h1::after{-webkit-text-stroke-
 #title #verl{position:absolute;left:auto;right:calc(var(--side) + 62px);bottom:6px;margin:0;padding:.2em .6em;font-size:13px;line-height:1.3;width:auto;background:var(--paper);color:var(--navy);text-shadow:none;pointer-events:none}@media(max-width:700px){#title #verl{font-size:10px;bottom:1px}}
 /* un tacle se regarde : le mot passe en bas, sur l'herbe */
 @media(min-aspect-ratio:1/1){#pop.mal.bas{top:auto;bottom:11%}}
+#superb.loin{width:82px;height:82px;font-size:14px}

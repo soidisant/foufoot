@@ -506,6 +506,11 @@ const TEXTES={
   "Le joueur le plus près de son super tir": "最接近超级射门的球员",
   "Marquer": "进球",
   "Remplir un peu la jauge du buteur, sans super tir": "为进球者的能量槽加一点，超级射门除外",
+  "Bouton rouge": "红色按钮",
+  "Bouton rouge : super tir de loin !": "红色按钮：超远距离超级射门！",
+  "Super tir de loin": "超远距离超级射门",
+  "attends la moitié du terrain": "等过了半场再射",
+  "Super tir de loin, dès la moitié du terrain, si le porteur a son étoile": "过半场后，持球球员有星星时可远距离超级射门",
 
   // Menu L'équipe
   "L'équipe": "球队",

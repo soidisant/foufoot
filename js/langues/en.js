@@ -506,6 +506,11 @@ const TEXTES={
   "Le joueur le plus près de son super tir": "The player closest to a super shot",
   "Marquer": "Score",
   "Remplir un peu la jauge du buteur, sans super tir": "Fills the scorer's gauge a little, super shots don't count",
+  "Bouton rouge": "Red button",
+  "Bouton rouge : super tir de loin !": "Red button: long-range super shot!",
+  "Super tir de loin": "Long-range super shot",
+  "attends la moitié du terrain": "wait until halfway",
+  "Super tir de loin, dès la moitié du terrain, si le porteur a son étoile": "Long-range super shot, from halfway, if the player on the ball has a star",
 
   // Menu L'équipe
   "L'équipe": "The team",

@@ -506,6 +506,11 @@ const TEXTES={
   "Le joueur le plus près de son super tir": "必殺シュートに一番近い選手",
   "Marquer": "ゴールを決める",
   "Remplir un peu la jauge du buteur, sans super tir": "決めた選手のゲージが少したまる（必殺シュート以外）",
+  "Bouton rouge": "赤いボタン",
+  "Bouton rouge : super tir de loin !": "赤いボタンで超ロング必殺シュート！",
+  "Super tir de loin": "超ロング必殺シュート",
+  "attends la moitié du terrain": "ハーフラインまで待とう",
+  "Super tir de loin, dès la moitié du terrain, si le porteur a son étoile": "ハーフラインを越えたら、星を持つ選手がボールを持っていれば遠くから必殺シュート",
 
   // Menu L'équipe
   "L'équipe": "チーム",

@@ -76,3 +76,8 @@ Flèche dorée¦Golden arrow¦Flecha dorada¦金の矢印¦金色箭头
 Le joueur le plus près de son super tir¦The player closest to a super shot¦El jugador más cerca de su supertiro¦必殺シュートに一番近い選手¦最接近超级射门的球员
 Marquer¦Score¦Marcar¦ゴールを決める¦进球
 Remplir un peu la jauge du buteur, sans super tir¦Fills the scorer's gauge a little, super shots don't count¦Llena un poco el indicador del goleador, sin supertiro¦決めた選手のゲージが少したまる（必殺シュート以外）¦为进球者的能量槽加一点，超级射门除外
+Bouton rouge¦Red button¦Botón rojo¦赤いボタン¦红色按钮
+Bouton rouge : super tir de loin !¦Red button: long-range super shot!¦¡Botón rojo: supertiro de lejos!¦赤いボタンで超ロング必殺シュート！¦红色按钮：超远距离超级射门！
+Super tir de loin¦Long-range super shot¦Supertiro de lejos¦超ロング必殺シュート¦超远距离超级射门
+attends la moitié du terrain¦wait until halfway¦espera a la mitad del campo¦ハーフラインまで待とう¦等过了半场再射
+Super tir de loin, dès la moitié du terrain, si le porteur a son étoile¦Long-range super shot, from halfway, if the player on the ball has a star¦Supertiro de lejos, desde la mitad del campo, si quien lleva el balón tiene su estrella¦ハーフラインを越えたら、星を持つ選手がボールを持っていれば遠くから必殺シュート¦过半场后，持球球员有星星时可远距离超级射门

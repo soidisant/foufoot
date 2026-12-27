@@ -506,6 +506,11 @@ const TEXTES={
   "Le joueur le plus près de son super tir": "El jugador más cerca de su supertiro",
   "Marquer": "Marcar",
   "Remplir un peu la jauge du buteur, sans super tir": "Llena un poco el indicador del goleador, sin supertiro",
+  "Bouton rouge": "Botón rojo",
+  "Bouton rouge : super tir de loin !": "¡Botón rojo: supertiro de lejos!",
+  "Super tir de loin": "Supertiro de lejos",
+  "attends la moitié du terrain": "espera a la mitad del campo",
+  "Super tir de loin, dès la moitié du terrain, si le porteur a son étoile": "Supertiro de lejos, desde la mitad del campo, si quien lleva el balón tiene su estrella",
 
   // Menu L'équipe
   "L'équipe": "El equipo",
