@@ -68,7 +68,8 @@ film.size=()=>{ const v=BG.uRes.value, k=v.y/(v.x<v.y?1180:720); film.rt.setSize
 function resize(){ const w=innerWidth,h=innerHeight,a=w/h; renderer.setPixelRatio(min(devicePixelRatio||1,S.dpr||(film.on?1.6:2))); renderer.setSize(w,h,false); TRAIT.value=max(.0016,1.2/(h*renderer.getPixelRatio())); camera.aspect=a; S.gapX=S.demo?2.1:a<.8?2.8:a<1.15?3.2:3.8; cam.tall=a<1?clamp(1/a*.72,1,1.5):1; cam.D=a>=1.3?5.6:lerp(8.4,5.6,clamp((a-.46)/.84)); cam.base=clamp(2*Math.atan((S.gapX+.85)/((cam.D+3.2)*a))*180/PI,50,68); FX.uA.value=a; BG.uBg.value.w=a; renderer.getDrawingBufferSize(BG.uRes.value); film.size(); S.cam.cut=true; }
 function aimCamera(rt){ const m=me(), b=S.ball, u=S.sup, T=cam.tall; let rate=6, fov=cam.base, roll=0;
   tp.set(m.x*.93,2,cam.D); tl.set(m.x*.93,1.32,-9);
-  if(S.demo){ const n=camera.aspect<1; tp.set(m.x+(n?.25:.35),n?.62:.5,m.z-(n?7.4:5.1)); tl.set(m.x+(n?0:1.05),n?.42:1.2,m.z); fov=n?46.5:36; roll=n?0:-.05; rate=2.2; } // l'accueil les montre de face
+  if(S.eq&&S.demo) [fov,roll,rate]=cadreEquipe();
+  else if(S.demo){ const n=camera.aspect<1; tp.set(m.x+(n?.25:.35),n?.62:.5,m.z-(n?7.4:5.1)); tl.set(m.x+(n?0:1.05),n?.42:1.2,m.z); fov=n?46.5:36; roll=n?0:-.05; rate=2.2; } // l'accueil les montre de face
   else if(S.phase==='intro'&&!S.ready){ return cam.last?.(); }
   else if(S.phase==='lost'&&m.down){ const o=m.sens||1, q=S.lostWave?.r, e=q&&!q.free?clamp((q.x-m.x)*.5,-1.3,1.3):o*.6; tp.set(m.x+e*1.05-o*.35,.78,m.z-3.05*T); tl.set(m.x+e,.42,m.z+.1); fov=52; roll=-o*.08; rate=9; if(!S.chute){ S.chute=1; S.cam.cut=true; } }
   else if(S.phase==='box'&&S.duel){ // trois cadrages selon le niveau : épaule, ras du sol, grue
@@ -127,7 +128,7 @@ function render(rt){ stretch(rt);
   BG.uBt.value=T%60; { const B=BG.uBg.value, on=st===1||st===2; B.x=damp(B.x,on?1:0,on?9:26,rt); if(!on&&B.x<.22) B.x=0; if(on){ B.y=FX.uC.value.x; B.z=FX.uC.value.y; const q=SHOTS[u.n].bg; if(!flashWas){ BG.uBa.value.set(q[0]); BG.uBb.value.set(q[1]); } } if(B.x<.01) B.x=0; }
 FX.uI.value=0; { const q=st===2&&!calm&&u.t>=SUP.sole?u.t-SUP.sole:9, f=q<.075?1:q<.135?2:q<.2?1:0; if(f!==flashWas){ if(f===1){ BG.uBa.value.set(0xffffff); BG.uBb.value.set(0xffffff); LIT.uKey.value.set(0); LIT.uFill.value.set(0); LIT.uRim.value.w=0; } else if(f===2){ BG.uBa.value.set(0x05060f); BG.uBb.value.set(0x05060f); LIT.uKey.value.setScalar(9); LIT.uFill.value.setScalar(3); } else { const T=THEMES[S.theme||0]; LIT.uKey.value.set(T.key); LIT.uFill.value.set(T.fill); LIT.uRim.value.w=T.rimK; } BG.uInk.value.set(f===2?0xffffff:0x050310); flashWas=f; } }
   const F=FX.uF.value; if(S.fade>.01) F.set(.03,.07,.2,S.fade); else F.w=max(0,F.w-rt*4); fx.visible=FX.uL.value>.01||FX.uI.value>0||F.w>0;
-  put('play',!S.demo&&S.phase!=='over',v=>document.body.classList.toggle('playing',v)); put('demo',S.demo,v=>document.body.classList.toggle('demo',v)); hud(); drums(); renderer.render(scene,camera); }
+  put('play',playing(),v=>document.body.classList.toggle('playing',v)); put('demo',S.demo,v=>document.body.classList.toggle('demo',v)); hud(); drums(); renderer.render(scene,camera); }
 
 /* ============ 14. Entrées ============ */
 const KEYS={ ArrowLeft:'left', KeyA:'left', ArrowRight:'right', KeyD:'right', Space:'act', Enter:'act', ArrowUp:'super', KeyW:'super', KeyX:'super', ArrowDown:'jump', KeyS:'jump' };
@@ -137,7 +138,7 @@ function mute(){ snd.on=!snd.on; store.set('mute',snd.on?'0':'1'); $('wave').sty
 const sonLabel=()=>{ menu.querySelector('[data-act=son]').textContent=snd.on?'Son : activé':'Son : coupé'; };
 
 /* Pause et commandes : le jeu, le son et les animations s'arrêtent ; court « Prêt ? » avant de repartir */
-const menu=$('menu'), playing=()=>!S.demo&&S.phase!=='over'; let paused=false, hold=0, place=null; // place : lancé d'un clic en mode caméra, on attend que le joueur se soit replacé
+const menu=$('menu'), playing=()=>!S.demo&&!S.eq&&S.phase!=='over'; let paused=false, hold=0, place=null; // place : lancé d'un clic en mode caméra, on attend que le joueur se soit replacé
 const freeze=v=>{ paused=v; document.body.classList.toggle('paused',v); if(snd.ctx) v?snd.ctx.suspend():snd.ctx.resume(); };
 function openMenu(kind,note=''){ if(menu.open) return; $('note').textContent=note; $('note').hidden=!note; grab=null; hold=0; place=null; $('ready').hidden=true; menu.dataset.kind=kind; $('menut').textContent=kind==='pause'?'Pause':'Commandes'; menu.dataset.next=''; sonLabel(); if(kind==='pause') freeze(true); menu.showModal(); menu.scrollTop=0; menu.querySelector(kind==='pause'?'.main.jeu':'.main.aide').focus(); }
 menu.addEventListener('click',e=>{ const a=e.target.closest?.('button')?.dataset.act; if(!a) return; if(a==='son'){ audioInit(); mute(); return; } if(a==='plein') return pleinEcran(); if(a==='garder'){ $('note').textContent=saveTrace(); $('note').hidden=false; return; } menu.dataset.next=a; menu.close(); });
@@ -151,7 +152,7 @@ const plein=()=>!!document.fullscreenElement; let sortie=false;
 function pleinEcran(){ if(!document.fullscreenEnabled) return; if(plein()){ sortie=true; document.exitFullscreen().catch(()=>{}); } else document.documentElement.requestFullscreen({navigationUI:'hide'}).catch(()=>{ if(menu.open){ $('note').textContent='Le plein écran demande un vrai clic, ou la touche F'; $('note').hidden=false; } }); } // la main devant la caméra ne compte pas comme un clic pour le navigateur
 document.addEventListener('fullscreenchange',()=>{ const t=plein()?'Quitter le plein écran':'Plein écran'; $('fsb').textContent=t; menu.querySelector('[data-act=plein]').textContent=t; if(plein()) return; const voulu=sortie; sortie=false; if(!voulu) autoPause(); });
 if(!document.fullscreenEnabled) document.querySelectorAll('.fs').forEach(x=>x.style.display='none'); // iPhone, page intégrée ailleurs
-addEventListener('keydown',e=>{ if(e.metaKey||e.ctrlKey||e.altKey||e.target===$('langue')) return; const l=e.key.toLowerCase(); if(l==='f'){ if(!e.repeat) pleinEcran(); return; } if(camd.open||$('disques').open) return; // P et M : la lettre du clavier, pas sa place (AZERTY)
+addEventListener('keydown',e=>{ if(e.metaKey||e.ctrlKey||e.altKey||e.target===$('langue')) return; const l=e.key.toLowerCase(); if(l==='f'){ if(!e.repeat) pleinEcran(); return; } if(camd.open||$('disques').open||S.eq) return; // P et M : la lettre du clavier, pas sa place (AZERTY)
   if(menu.open){ if(l==='p'&&!e.repeat){ e.preventDefault(); menu.close(); } else if(l==='m'&&!e.repeat) mute(); else if(e.code==='ArrowDown'||e.code==='ArrowUp'){ e.preventDefault(); const b=[...menu.querySelectorAll('button')].filter(x=>x.offsetParent), i=b.indexOf(document.activeElement); b[(i+(e.code==='ArrowDown'?1:-1)+b.length)%b.length].focus(); } return; }
   if((e.key==='Escape'||l==='p')&&playing()){ e.preventDefault(); if(!e.repeat) openMenu('pause'); return; }
   if(l==='m'){ if(!e.repeat){ audioInit(); mute(); } return; }

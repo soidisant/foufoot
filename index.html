@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=M+PLUS+Rounded+1c:wght@800&display=swap">
 <link rel="stylesheet" href="css/foufoot.css?v=6117a250">
+<link rel="stylesheet" href="css/equipe.css">
 <script>
 // La langue : ?lang=… dans l'adresse, sinon le dernier choix, sinon celle du navigateur, sinon l'anglais. Seul son tableau de textes est chargé.
 const LANGS={fr:'Français',en:'English',es:'Español',ja:'日本語',zh:'简体中文'}, LANG=(()=>{ let c; try{ c=localStorage.getItem('foufoot.langue'); }catch{} for(const l of [new URLSearchParams(location.search).get('lang'),c,...(navigator.languages||[navigator.language])]){ const k=String(l||'').toLowerCase().split('-')[0]; if(LANGS[k]) return k; } return 'en'; })();
@@ -49,6 +50,7 @@ if(LANG==='zh') document.write('<link rel="stylesheet" href="https://fonts.googl
 <div id="title" class="layer">
   <div><h1 aria-label="FouFoot"><b>FouFoot</b></h1><p class="ink">Remonte le terrain de passe en passe, puis fais trembler les filets.</p></div>
   <div class="ink"><div class="keys"><span class="k"><kbd>←</kbd> <kbd>→</kbd> passer</span><span class="k"><kbd>↑</kbd> lober, super tir</span><span class="k"><kbd>↓</kbd> sauter</span><span class="k"><kbd>Espace</kbd> feinter, tirer</span><span class="f">Glisse sur le côté pour passer, vers le haut pour lober, vers le bas pour sauter</span><span class="f">Touche pour feinter et tirer</span></div><div class="arms b">Montre un bouton, ou garde les deux bras levés pour jouer</div>
+    <button class="soft" id="equipeb">L'équipe</button>
     <span class="go-line">Coup d'envoi</span><p class="more"><button class="soft" id="camb">Jouer avec la caméra</button> <button class="soft" id="lecb">Leçon caméra</button> <button class="soft" id="labb">Atelier de tir</button> <button class="soft" id="aideb">Toutes les commandes</button> <button class="soft fs" id="fsb">Plein écran</button> <button class="soft b" id="camx">Arrêter la caméra</button></p><p class="big ink">La caméra se joue mieux sur un ordinateur ou une tablette</p></div>
   <div id="coin"><button class="soft" id="musb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg><span class="ouvre">Musique</span><span class="lance">Lancer la musique</span></button><label class="soft" id="langb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3.2 3 3.2 15 0 18M12 3c-3.2 3-3.2 15 0 18"/></svg><select id="langue"></select></label></div>
 </div>
@@ -128,6 +130,24 @@ if(LANG==='zh') document.write('<link rel="stylesheet" href="https://fonts.googl
   <button class="main" id="disf">Retour</button>
 </dialog>
 
+<dialog id="equipe" aria-labelledby="eqt">
+  <div class="tete"><button class="soft" id="eqf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7"/></svg>Retour</button><h2 id="eqt">L'équipe</h2></div>
+  <div id="eqvide" aria-hidden="true"></div>
+  <section id="eqfiche" aria-labelledby="eqp">
+    <div class="nom"><h3 id="eqp"></h3><b id="eqn"></b></div>
+    <p id="eqm"></p>
+    <div class="tir"><canvas id="eqc" width="1600" height="470" aria-hidden="true"></canvas><b id="eqs"></b></div>
+    <p id="eqg"></p>
+    <div class="acts"><button class="main" id="eqv"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>Voir la frappe</button><button id="eqx" aria-pressed="false"></button></div>
+  </section>
+  <section id="eqliste">
+    <div id="eqter"><h3>Sur le terrain</h3><div></div></div>
+    <div id="eqban"><h3>Sur le banc</h3><div></div><button id="eqd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12a7.5 7.5 0 1 0 2.6-5.7M4 3.5l3.2 3.2L4.6 10"/></svg><span>Équipe de départ</span></button></div>
+  </section>
+  <p id="eqi" role="status"></p>
+  <button class="soft" id="eqr">Retour</button>
+</dialog>
+
 <dialog id="camd" aria-labelledby="camt" data-step="ask">
   <h2 id="camt">Joue avec ton corps</h2>
   <p id="lesp" class="les"></p>
@@ -173,6 +193,7 @@ if(LANG==='zh') document.write('<link rel="stylesheet" href="https://fonts.googl
 <script defer src="js/ecran.js?v=7823d876"></script>
 <script defer src="js/jauges.js?v=7399bffa"></script>
 <script defer src="js/disques.js?v=ce23b037"></script>
+<script defer src="js/equipe.js"></script>
 <script defer src="js/camera.js?v=9805e103"></script>
 <script defer src="js/lecon.js?v=f8c48b8a"></script>
 <script defer src="js/atelier.js?v=303adcc0"></script>
