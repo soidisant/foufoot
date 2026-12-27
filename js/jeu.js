@@ -147,11 +147,17 @@ function judge(tx,ty,k=1){ const g=blocker(tx,ty), ax=abs(tx), h=ty>1.65?.72:ty<
   if(S.duel?.gk) return [arrete(S.duel.gk,tx,ty,k)?'save':'goal'];
   return [abs(tx-keeper.x)>S.R.reach*h*k*(S.duel?.pen&&!S.tab?FAUTE.reach:1)?'goal':'save']; }
 function crochet(dir){ const D=S.duel; if(D.cd>0||D.step||D.pen) return; D.cd=.7; S.learn.dec=1; D.x=clamp(D.x+dir*1.7,-3.4,3.4); me().f.play('spin',.42); sfx.feint(); }
+/* Au doigt : un seul geste. Le viseur part du milieu du but et suit le doigt, d'où qu'il soit parti ; lâcher tire. Les distances sont en parts du petit côté de l'écran.
+   Vif, le geste est moins précis mais surprend le gardien ; lent, il lui laisse le temps de lire le côté visé et d'y aller. Mesuré avec des doigts simulés : voir outils/essais/glisse.js */
+const DOIGT={ cote:.3, haut:.58, vu:.32, suit:.5, garde:2, lent:1.25, vif:1.2, mou:1.1, sec:3.2 };
+const viseDoigt=(dx,dy,s)=>({ x:dx/(s*DOIGT.cote)*POST, y:.2+max(0,-dy)/(s*DOIGT.haut)*(BAR-.2) });
+const duelLibre=()=>{ const D=S.duel; return S.phase==='box'&&!!D&&!D.body&&!D.step&&!S.stars&&S.ball.mode==='feet'; };
+function tirDoigt({x,y,v}){ if(!duelLibre()) return; const D=S.duel; Object.assign(D,{ vise:null, step:1, doigt:true, tx:x, p:clamp((v-DOIGT.mou)/(DOIGT.sec-DOIGT.mou)) }); S.aim=x; S.aimY=y; shoot(0); }
 function shoot(n){ const D=S.duel, d=goalDist(); if(S.ball.mode!=='feet') return; if(!D){ pop('Trop loin','','#cfd8ff'); return; } if(n&&!S.stars) return;
   if(!n&&!D.step){ D.step=1; D.tx=S.aim; D.u=0; S.aimY=0; sfx.lock(); return; }
-  const kx=keeper.x, sh=SHOTS[n], [tx,ty]=n?sh.vise?.(S.aim,kx)??[clamp(D.step?D.tx:S.aim,-3.2,3.2),.55+rnd()*1.35]:[D.tx,max(.2,S.aimY)], dir=sign(tx-kx)||1, /* un super tir se mérite : il marque toujours */ [res,g]=n?['goal']:judge(tx,ty,(D.body?lerp(1.12,.85,D.p):1)*(D.force?FORCE.reach:1));
+  const kx=keeper.x, sh=SHOTS[n], [tx,ty]=n?sh.vise?.(S.aim,kx)??[clamp(D.step?D.tx:S.aim,-3.2,3.2),.55+rnd()*1.35]:[D.tx,max(.2,S.aimY)], dir=sign(tx-kx)||1, /* un super tir se mérite : il marque toujours */ [res,g]=n?['goal']:judge(tx,ty,(D.body?lerp(1.12,.85,D.p):D.doigt&&!D.gk?lerp(DOIGT.lent,DOIGT.vif,D.p):1)*(D.force?FORCE.reach:1));
   if(D.body){ note('tir',{x:tx,y:ty,res,n,cx:S.bonus?.x,cy:S.bonus?.y}); labFire(sign(tx)); } S.shot={ n, force:!n&&!!D.force, tx:res==='post'?sign(tx)*POST:tx, ty:res==='bar'?BAR:ty, kx, dir, res, goal:res==='goal', g, top:!n&&res==='goal'&&ty>1.65&&abs(tx)>2, dived:false }; S.stat[res]=(S.stat[res]||0)+1;
-  if(!n){ setPhase('shot'); me().f.play('strike',.55); if(D.body&&body.feet) me().f.act.t=.05; S.shot.d=(.3+max(0,d)/48)*(D.body?lerp(1.25,.8,D.p):1)*(D.force?FORCE.d:1); S.shot.foot=!!D.body&&body.feet&&performance.now()-(body.kickT??-9e3)<400; S.shot.end=g?clamp((S.ball.z-g.z-.3)/(S.ball.z-S.goalZ),.1,.95):1; Object.assign(S.ball,{mode:'shot',t:D.body&&body.feet?0:-.07,fx:S.ball.x,fz:S.ball.z}); S.shake=D.force?.45:.18; slow(.35,.16); return; }
+  if(!n){ setPhase('shot'); me().f.play('strike',.55); if(D.body&&body.feet) me().f.act.t=.05; S.shot.d=(.3+max(0,d)/48)*(D.body||D.doigt?lerp(1.25,.8,D.p):1)*(D.force?FORCE.d:1); S.shot.foot=!!D.body&&body.feet&&performance.now()-(body.kickT??-9e3)<400; S.shot.end=g?clamp((S.ball.z-g.z-.3)/(S.ball.z-S.goalZ),.1,.95):1; Object.assign(S.ball,{mode:'shot',t:D.body&&body.feet?0:-.07,fx:S.ball.x,fz:S.ball.z}); S.shake=D.force?.45:.18; slow(.35,.16); return; }
   S.stars=0; S.learn.sup=1; S.stat.supers=(S.stat.supers||0)+1; S.sup={ n, t:0, stage:0 }; setPhase('super'); cutin(n); sfx.cutin(); }
 /* Tir dosé : à la caméra, dès le niveau 3 et à l'atelier, le ballon suit l'ampleur du geste, et un geste exagéré sort du cadre. Avant, le jeu ramène toujours la frappe dans le but.
    Le ballon part dès que le pied frappe, mais le geste n'est alors pas fini : son ampleur, encore trompeuse, se lit pendant les 0,15 s suivantes, quand le ballon a à peine quitté le pied.
@@ -220,7 +226,7 @@ function tick(rt){ if(S.eq&&equipeTick(rt)) return; if(S.demo!==demoWas){ demoWa
   while(S.q.length){ const {a,t,v}=S.q[0]; if(b.mode==='fly'&&(S.phase==='attack'||S.phase==='box')){ if(S.clock-t<(body.on?.8:.22)) break; S.q.shift(); continue; }
     if(body.on&&S.phase==='attack'&&w0&&w0.ttc>R.good&&w0.ttc<R.good+EARLY&&S.clock-t<1) break; S.q.shift();
     if(S.phase==='attack'){ if(a==='left') doPass(-1,v); else if(a==='right') doPass(1,v); else if(a==='act') doFeint(); else if(a==='super') doLob(v); else if(a==='jump') doSaut(); }
-    else if(S.phase==='box'){ if(S.faute?.k>.25) continue; if(a==='left') S.duel?crochet(-1):doPass(-1); else if(a==='right') S.duel?crochet(1):doPass(1); else if(a==='act') shoot(0); else if(a==='kick') kickShot(v); else if(a==='super'&&!S.duel) doLob(v); else if(a==='super'&&S.stars){ if(v!==undefined&&S.duel) S.aim=v; shoot(S.stars); } } }
+    else if(S.phase==='box'){ if(S.faute?.k>.25) continue; if(a==='left') S.duel?crochet(-1):doPass(-1); else if(a==='right') S.duel?crochet(1):doPass(1); else if(a==='act') shoot(0); else if(a==='kick') kickShot(v); else if(a==='doigt') tirDoigt(v); else if(a==='super'&&!S.duel) doLob(v); else if(a==='super'&&S.stars){ if(v!==undefined&&S.duel) S.aim=v; shoot(S.stars); } } }
 
   if(S.phase==='intro'){ if(!S.ready&&S.t>.45){ S.ready=true; applyTheme(floor((S.level-1)/2)%THEMES.length); rivals.forEach(r=>r.f.pal=rivalPal(S.rival,r.i)); keeper.f.pal=keeperPal(RIVALS.indexOf(S.rival)); tourne(S.level); kickoff(R.waves); buildTrack(); } if(S.t>1.55){ setPhase('attack'); if(S.level===2) pop('On tourne !','chacun change de place','#e9b93c'); } }
   if(S.phase==='attack') attack(dt);
@@ -281,7 +287,7 @@ function box(dt,rt){ const R=S.R, D=S.duel, m=me(); const garde=S.bonus?sign(S.b
   if(!D){ if(S.faute) assassin(dt); else if(-S.goalZ<=CFG.duel&&S.ball.mode==='feet') startDuel(); }
   else if(D.body){ D.t+=rt; const f=body.foot; S.aim=damp(S.aim,f?f.x:0,f?30:5,rt); S.aimY=damp(S.aimY,f?f.h:.35,f?30:5,rt); // le rond suit le pied
     if((D.kw-=rt)<=0){ D.ks*=-1; const u=rnd(), ici=garde===D.ks; D.kt=D.ks*(!garde?1.1+u*.9:ici?1.8+u*.5:.2+u*.8); D.kw=abs(D.kt-keeper.x)/R.kv+.35+rnd()*.5+(ici?.6:0); } if(!D.gk){ kt=D.kt; mv=R.kv*rt*(!D.ready?1:f?.1:.45); } charge(D,rt); if(S.phase!=='box') return; D.back=damp(D.back,body.g?.K.live?.back??0,18,rt); if(D.back>.08&&(D.ready||!(D.hold>.08))){ if(m.f.act?.name!=='elan') m.f.play('elan',1,{stay:true}); m.f.act.e=D.back; } else if(m.f.act?.name==='elan') m.f.act=null; /* le joueur arme sa frappe avec toi */ } // le gardien va d'un côté à l'autre : on tire du côté qu'il laisse libre
-  else { D.cd-=rt; if(!D.step){ D.t+=rt; S.aim=aimX(D.t); } else { D.u+=rt; S.aim=D.tx; S.aimY=aimYat(D.u); if(!D.gk){ kt=clamp(D.tx,-2.4,2.4); mv=(.55+.12*S.level)*rt; } } } // le gardien lit le côté choisi
+  else { D.cd-=rt; if(D.vise&&!D.step){ const V=D.vise; D.t+=rt; V.t+=rt; S.aim=V.x; S.aimY=V.y; const ici=garde&&garde===sign(V.x)?DOIGT.garde:1; if(!D.gk&&V.t>DOIGT.vu/ici){ kt=clamp(V.x,-2.6,2.6); mv=min(1+.22*S.level,3.4)*DOIGT.suit*ici*rt; } } /* côté cible, il se méfie */ /* le gardien suit le doigt qui hésite */ else if(!D.step){ D.t+=rt; S.aim=aimX(D.t); } else { D.u+=rt; S.aim=D.tx; S.aimY=aimYat(D.u); if(!D.gk){ kt=clamp(D.tx,-2.4,2.4); mv=(.55+.12*S.level)*rt; } } } // le gardien lit le côté choisi
   keeper.x+=clamp(kt-keeper.x,-mv,mv);
   if(-S.goalZ<CFG.shootTo){ S.shot={n:0,tx:m.x*.3,ty:.5,kx:keeper.x,dir:1,res:'save',goal:false,late:1}; S.kz=0; stopped('Trop tard !'); } }
 

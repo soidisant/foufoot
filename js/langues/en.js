@@ -494,6 +494,12 @@ const TEXTES={
   "Choisis « Sur l'écran d'accueil »": "Choose “Add to Home Screen”",
   "Touche « Ajouter »": "Tap “Add”",
   "Le ballon arrive à côté de tes autres applis, et le jeu s'ouvre en plein écran.": "The ball appears next to your other apps, and the game opens full screen.",
+  "Glisse vers le but, lâche pour tirer": "Swipe at the goal, let go to shoot",
+  "Glisse à plat pour te décaler": "Swipe flat to sidestep",
+  "Glisser vers le but": "Swipe at the goal",
+  "Glisser à plat": "Swipe flat",
+  "Toucher deux fois": "Tap twice",
+  "Tirer : le viseur suit ton doigt, lâcher tire. Si tu traînes, le gardien te lit": "Shoot: the aim follows your finger, letting go shoots. Take too long and the keeper reads you",
 
   // Menu L'équipe
   "L'équipe": "The team",

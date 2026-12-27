@@ -63,3 +63,9 @@ Touche le bouton Partager du navigateur¦Tap the browser's Share button¦Toca el
 Choisis « Sur l'écran d'accueil »¦Choose “Add to Home Screen”¦Elige «Añadir a pantalla de inicio»¦「ホーム画面に追加」を選ぶ¦选择“添加到主屏幕”
 Touche « Ajouter »¦Tap “Add”¦Toca «Añadir»¦「追加」をタップ¦点击“添加”
 Le ballon arrive à côté de tes autres applis, et le jeu s'ouvre en plein écran.¦The ball appears next to your other apps, and the game opens full screen.¦El balón aparece junto a tus otras apps y el juego se abre a pantalla completa.¦ほかのアプリの横にボールのアイコンが並び、ゲームが全画面で開きます。¦足球图标会出现在其他应用旁边，游戏将全屏打开。
+Glisse vers le but, lâche pour tirer¦Swipe at the goal, let go to shoot¦Desliza hacia la portería y suelta para tirar¦ゴールへスワイプ、離してシュート¦向球门滑动，松手射门
+Glisse à plat pour te décaler¦Swipe flat to sidestep¦Desliza en horizontal para apartarte¦真横にスワイプでかわす¦水平滑动横移
+Glisser vers le but¦Swipe at the goal¦Deslizar hacia la portería¦ゴールへスワイプ¦向球门滑动
+Glisser à plat¦Swipe flat¦Deslizar en horizontal¦真横にスワイプ¦水平滑动
+Toucher deux fois¦Tap twice¦Tocar dos veces¦2回タップ¦点按两次
+Tirer : le viseur suit ton doigt, lâcher tire. Si tu traînes, le gardien te lit¦Shoot: the aim follows your finger, letting go shoots. Take too long and the keeper reads you¦Tirar: la mira sigue tu dedo y al soltar tiras. Si tardas, el portero te lee¦シュート：照準が指を追い、離すと打つ。迷うとキーパーに読まれる¦射门：准星跟随手指，松手即射。拖得太久会被门将看穿
