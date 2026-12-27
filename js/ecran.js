@@ -31,7 +31,7 @@ function bodyHint(w){ if(S.phase==='attack'&&w&&S.ball.mode==='feet'){ const clo
   if(S.phase==='box'&&S.duel){ if(S.duel.ready) return ['b','Frappe !']; if(!S.stars&&!S.learn.shot) return ['b',body.feet?'Frappe vers un côté du but, loin du gardien':'Lève un bras : le ballon part de ce côté']; if(body.feet&&!S.stars&&dosee()&&!(S.learn.dose>1)) return ['b','Dose ton geste : trop large, le ballon sort']; }
   return null; }
 const ceilPct=v=>Math.ceil(v*20)*5;
-function hud(){ if(S.demo) return; put('cine',S.phase==='super'||(S.phase==='goal'&&S.party),v=>$('hud').classList.toggle('cine',v));
+function hud(){ if(S.demo) return; put('cine',S.phase==='super'||S.phase==='faute'||(S.phase==='goal'&&S.party),v=>$('hud').classList.toggle('cine',v));
   put('lvl',S.level,v=>$('lvl').textContent=`Niveau ${v}`); put('riv',S.rival.n,v=>$('riv').textContent=v); put('score',S.score,v=>$('score').textContent=fmt(v));
   put('lives',S.lives,v=>[...$('lives').children].forEach((e,i)=>e.classList.toggle('off',i>=v)));
   jaugesHud();
