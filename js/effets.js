@@ -60,7 +60,7 @@ const ventreMou=(()=>{ const u={ value:new THREE.Vector4() }, MOU=`#include <beg
    python.montre(h,{gueule,balance,taille}) la tête est à h mètres du départ, le corps suit derrière ; python.lieu(h,o) = un endroit du chemin ; vers+tourne : la tête se tourne vers un point (0 à 1)
    python.voile(k) lumière de légende, python.soleil(k) disque derrière la tête, python.fond(k) il se défait en écailles d'or, python.rang(r) ordre de dessin, python.cache() */
 const python=(()=>{
-  const N=104, M=12, DS=.1, MAX=900, LONG=17.5, R=.35, C=new Float32Array(MAX*6), E=new Float32Array((N+4)*6); let n=0;
+  const N=104, M=12, DS=.1, MAX=900, LONG=17.5, R=.35, C=new Float32Array(MAX*6), E=new Float32Array((N+4)*6); let n=0, enGueule=false;
   const OR='#edbb3c', NUIT='#143324', VERT='#5da03f', SAPIN='#22623b', CREME='#f6eabc', ENCRE='#15101a';
   const los=(c,x,y,w,h,col)=>{ c.fillStyle=col; c.beginPath(); c.moveTo(x,y-h); c.lineTo(x+w,y); c.lineTo(x,y+h); c.lineTo(x-w,y); c.fill(); };
   /* La peau : à gauche le corps (le ventre aux deux bords, le dos au milieu, se répète en longueur), à droite la tête vue de dessus */
@@ -122,8 +122,8 @@ const python=(()=>{
     tete.matrix.makeBasis(X,Y,Z).setPosition(E[6],E[7],E[8]).scale(V3.setScalar(taille)); tete.matrixWorldNeedsUpdate=true; haut.rotation.x=-.42*gueule; bas.rotation.x=.62*gueule; return tete.matrix; }
   return { trace, lieu, montre, rang, tete, axe:{ X, Y, Z }, get long(){ return (n-1)*DS; }, lueur(k){ uG.value=k; }, voile(k){ uV.value=k; voile.visible=k>.005; }, fond(k){ uD.value=k; for(const m of tous_) if(!m.userData.r) m.visible=k<.02; if(k>=1) G.visible=false; },
     soleil(k,t=0){ soleil.visible=k>.01; if(!soleil.visible) return; const e=tete.matrix.elements; soleil.position.set(e[12]-Z.x*.75,e[13]-Z.y*.75+.1,e[14]-Z.z*.75); soleil.quaternion.copy(camera.quaternion).multiply(QR.setFromAxisAngle(ZA,t*.35)); soleil.scale.setScalar(1.75*k); soleil.material.opacity=min(1,k); },
-    ballon(v){ ballOnTop(false); ballM.renderOrder=v?tous_[0].renderOrder+.5:0; ballInk.renderOrder=v?ballM.renderOrder-.05:0; for(const m of [ballM.material,ballInk.material]){ m.transparent=v; m.needsUpdate=true; } }, // dans la gueule, le ballon garde ses couleurs sous le voile
-    cache(){ if(ballInk.renderOrder) this.ballon(false); G.visible=soleil.visible=voile.visible=false; uD.value=0; uV.value=0; } }; })();
+    ballon(v){ ballOnTop(false); ballM.renderOrder=v?tous_[0].renderOrder+.5:0; ballInk.renderOrder=v?ballM.renderOrder-.05:5; enGueule=v; for(const m of [ballM.material,ballInk.material]){ m.transparent=v; m.needsUpdate=true; } }, // dans la gueule, le ballon garde ses couleurs sous le voile
+    cache(){ if(enGueule) this.ballon(false); G.visible=soleil.visible=voile.visible=false; uD.value=0; uV.value=0; } }; })();
 
 /* ---- le ballon jumeau : un second ballon dans sa propre flamme (la frappe des frérots). jumeau.montre(x,y,z,couleurs,taille) le pose et le tourne dans le sens de sa course ; jumeau.cache() */
 const jumeau=(()=>{ const U={ uT:auraT, uA:{value:new THREE.Color()}, uB:{value:new THREE.Color()}, uC:{value:new THREE.Color()}, uK:{value:1}, uTw:{value:0} }, G=new THREE.Group(), D=new THREE.Vector3(), O=new THREE.Vector3(), AV=new THREE.Vector3(0,0,1), q=new THREE.Quaternion(); G.visible=false; scene.add(G);

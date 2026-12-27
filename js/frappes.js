@@ -3,7 +3,7 @@
    Une fiche par frappe ; le reste (bandeau, élan, semelle, impact, caméra) est commun et se déroule dans superTick. n = place dans SHOTS, u = S.sup, s = S.shot, b = S.ball.
    pose     la charge devant la caméra : 'deux', 'croix' ou 'un' (POSES) ; geste : l'attitude du personnage s'il fait autre chose que la pose demandée (numéro de ACTS.pose), tenue une demi-seconde avant l'élan
    mult     score du but ; glow, bg, fire : couleurs du bandeau, du fond, de l'aura
-   aura     taille de la flamme autour du ballon, 0 : pas de flamme ; tw : 1 = aura en double hélice ; duree : secondes de vol ; lignes : force des traits de vitesse (1 d'habitude)
+   aura     taille de la flamme autour du ballon, 0 : pas de flamme ; tw : 1 = aura en double hélice ; duree : secondes de vol ; vent : secondes de sifflement du ballon, s'il s'arrête avant la fin du vol ; lignes : force des traits de vitesse (1 d'habitude)
    souffle  true : les défenseurs sont soufflés, false : ils sautent dans le vide ; haut : la caméra suit un ballon qui monte
    Tout le vol se calcule à partir de k (0 à 1) : le joueur peut accélérer. Un bruitage part à l'image de l'événement, avec un repère posé dans u.
    Facultatif, pendant le tir — vise(visée,xGardien) => [x,y] où le ballon finit dans le but (tire un rnd() et un seul) ; pret(u,s,m) juste avant l'élan ; camElan(u,b,T,tp,tl) => {fov,roll,rate} cadre de l'élan et de l'impact ;
@@ -27,7 +27,7 @@ const SHOTS=[
     temps(u,k){ return k<.055?.26:k>.80&&k<.90?.62:1; },
     vole(u,s,b,e,k,rt){ const gz=S.goalZ, zk=gz+3.4, x=s.kx, f=ease(seg(k,.87,1)), cx=lerp(lerp(u.x0,x,ease(seg(k,.05,.7))),s.tx,f), cy=lerp(lerp(u.y0,1.28,seg(k,0,.15)),s.ty,f), q=1.12*ease(seg(k,0,.075))*(1-ease(seg(k,.895,.99))), a=PI+7*PI*ease(seg(k,.12,.82)), dx=cos(a)*q, dy=sin(a)*q*.74;
       b.z=k<.8?lerp(u.z0,zk,seg(k,0,.8)**1.08):lerp(zk,gz-.9,seg(k,.8,1)); b.x=cx+dx; b.y=cy+dy; if(k<.985) jumeau.montre(cx-dx,cy-dy,b.z,this.bleu,this.aura); else jumeau.cache(); trails[1].col.set(this.bleu[1]); trails[1].w=.24; trails[1].add(cx-dx,cy-dy,b.z);
-      if(!u.duo){ u.duo=true; sfx.jumeaux(2.2); S.shake=calm?0:.9; } if(k>.985&&!u.uni){ u.uni=true; sfx.boom(); }
+      if(!u.duo){ u.duo=true; sfx.jumeaux(2.2); S.shake=calm?0:.9; } 
       for(const [v,w,c] of [[b.x,b.y,this.fire],[cx-dx,cy-dy,this.bleu]]) if(art()<.5) puff(v,w,b.z+.6,1,{s:.06,k:2,c:c[1+floor(art()*2)],v:2.6,up:.6,l:.5}); if(cy-abs(dy)<.62&&art()<.6) puff(dy<0?b.x:cx-dx,.05,b.z+.5,1,{s:.10,k:2,c:0x5d8a3c,v:3.4,up:1.5,l:.6}); },
     gardien(u,s,k,rt){ const f=keeper.f; S.kz=1.45*ease(seg(k,.1,.6)); keeper.x=damp(keeper.x,s.kx+.22*sin(k*46)*seg(k,.4,.5)*(1-seg(k,.74,.8)),12,rt); f.yaw=PI+.5*sin(k*46)*seg(k,.35,.5)*(1-seg(k,.76,.80))+s.dir*6*PI*seg(k,.80,.95)**.8; if(k>.80) f.face=1; if(k>.93&&f.act?.name!=='blown') f.play('blown',1.4,{dir:-s.dir,stay:true}); }, // laquelle est la bonne ?
     cam(u,s,b,k,T,tp,tl){ const gz=S.goalZ, x=s.kx, P=T>1, z=b.z; if(k<.19){ const q=seg(k,0,.19); tp.set(.12,lerp(.55,.8,q),z-lerp(2.75,4.6,q)*(P?1.62:1)); tl.set(.12,1.08,z+2); return {vue:1,fov:58,roll:0}; }
@@ -40,7 +40,7 @@ const SHOTS=[
       p.x=r.x; p.z=r.z; p.f.yaw=r.f.yaw; if(r.f.on){ r.f.on=false; p.f.on=true; p.f.play('joy',9,{stay:true,n:r.f.act?.n??1}); p.f.face=cri(p.d); dire(p.f,2.2); } },
     fin(){ jumeau.cache(); joueurs.forEach(j=>{ const g=j.f.group.scale; g.x=abs(g.x); }); S.kz=0; if(keeper.f.act?.name==='blown'){ keeper.f.act=null; } keeper.f.yaw=PI; } },
   /* Le python naît du ballon (nait), l'attrape et ondule entre les défenseurs, s'enroule autour du gardien (tour), se dresse (leve), le regarde dans les yeux (face), puis plonge dans le but (mord) */
-  { id:'python', name:'La frappe du python vaudou', mult:3, pose:'deux', glow:'#e8c14a', bg:[0xe6dc8c,0x14402e], fire:[0xf6f0b4,0xe8c14a,0x2f7a44], aura:0, lignes:.25, duree:4.1, T:{ nait:.055, tour:.44, leve:.645, face:.735, mord:.845 },
+  { id:'python', name:'La frappe du python vaudou', mult:3, pose:'deux', glow:'#e8c14a', bg:[0xe6dc8c,0x14402e], fire:[0xf6f0b4,0xe8c14a,0x2f7a44], aura:0, lignes:.25, duree:4.1, vent:1.8, T:{ nait:.055, tour:.44, leve:.645, face:.735, mord:.845 },
     chemin(u,s){ const c=s.c=sign(s.tx-s.kx)||1, x=s.kx, z=S.goalZ+.55+(S.kz=.9), r=.76, gz=S.goalZ, L=[[u.x0,u.y0,u.z0+.7],[1.1,1.15,-5.5],[-1.7,.62,-12.5],[.95,.55,-20],[-.95,.55,-28.5],[1.45,.55,-35.5],[x+c*1.45,.55,z+3.2]]; for(let j=0;j<7;j++) L.push([x+c*r*cos(j*PI/2),.42+.178*j,z-r*sin(j*PI/2)]);
       L.push([x-c*1.05,1.95,z+.95],[x-c*.62,2.62,z+1.95],[x+c*.10,2.52,z+2.10],[x+c*.22,2.12,z+1.45],[x+c*.62,1.95,z+.55],[lerp(x+c*.8,s.tx,.55),lerp(1.7,s.ty,.5),gz+.25],[s.tx,s.ty,gz-.9],[s.tx,s.ty+.05,gz-2.2]); // il se dresse, retombe face au gardien, puis passe par-dessus son épaule
       u.d_=python.trace(L.map(p=>[...p,0,1,0])); },
@@ -72,7 +72,7 @@ const SHOTS=[
       if(a?.name==='serre'){ a.s=ease(seg(t,.75,1.05)); f.yaw=PI+s.c*4*PI*ease(seg(t,.15,.95)); } yeuxRonds.pose(f,1.15,sin(t*16)*.5,cos(t*16)*.5); },
     fin(){ python.cache(); yeuxRonds.cache(); S.kz=0; keeper.f.yaw=PI; keeper.f.face=2; if(keeper.f.act?.name==='serre') keeper.f.act=null; } },
   /* Le ballon arrive en rebondissant comme sur un matelas ; le gardien, sûr de lui, s'avance (choc) ; le ventre s'enfonce au ralenti (mou) ; il glisse sur les talons jusqu'au filet, qui se tend et le laisse assis */
-  { id:'ventre', name:'La frappe du ventre mou', mult:3, pose:'deux', geste:4, glow:'#ff9a6a', bg:[0xffe9c6,0xd97a58], fire:[0xfff2dc,0xf6b083,0xe0705a], aura:.85, duree:3.7, T:{ choc:.34, mou:.60, sort:3.4 }, S:[.10,.18,.26],
+  { id:'ventre', name:'La frappe du ventre mou', mult:3, pose:'deux', geste:4, glow:'#ff9a6a', bg:[0xffe9c6,0xd97a58], fire:[0xfff2dc,0xf6b083,0xe0705a], aura:.85, duree:3.7, vent:1.25, T:{ choc:.34, mou:.60, sort:3.4 }, S:[.10,.18,.26],
     vise(v,kx){ return [clamp(v,-2.3,2.3),.8+rnd()*.2]; },
     garde(r){ r.f.play('leap',.75); dire(r.f,.5); },
     temps(u,k){ const T=this.T; return k<T.choc||k>=T.mou?1:lerp(.16,.40,seg(k,T.choc+.03,T.mou)); },
@@ -97,7 +97,7 @@ const SHOTS=[
     camBut(s,t,T,tp,tl){ const c=-sign(s.tx)||1, k=clamp(t/1.1), P=T>1; tp.set(s.xg+c*(P?1.2:1.75),lerp(.95,.8,k),S.goalZ+lerp(1.3,1.0,k)+(P?1.5:0)); tl.set(s.xg-c*.05,lerp(.85,.68,k),S.goalZ-GOAL.d-.3); return {fov:50,roll:c*.04}; },
     fin(){ yeuxRonds.cache(); ventreMou.regle(0,0,0); S.kz=0; keeper.f.face=2; if(keeper.f.act?.name==='encaisse') keeper.f.act=null; } },
   /* Le ballon s'écrase sur un poteau (choc), tout se fige sous l'onomatopée, le poteau se plie en V (plie), le ballon ressort, rebondit par terre et entre (sort) */
-  { id:'chokbar', name:'La frappe chokbar', mult:3, pose:'un', glow:'#ff5a3c', bg:[0xf6e3a6,0x8e1f1a], fire:[0xffffff,0xf0c040,0xd03028], aura:1.05, duree:3.4, souffle:true, T:{ choc:.31, gel:.565, sort:.70, sol:.86, h:1.32, fond:.80 },
+  { id:'chokbar', name:'La frappe chokbar', mult:3, pose:'un', glow:'#ff5a3c', bg:[0xf6e3a6,0x8e1f1a], fire:[0xffffff,0xf0c040,0xd03028], aura:1.05, duree:3.4, vent:1.05, souffle:true, T:{ choc:.31, gel:.565, sort:.70, sol:.86, h:1.32, fond:.80 },
     vise(v,kx){ const c=sign(v)||-sign(kx)||1; return [c*2.05,.75+rnd()*.5]; },
     pli(u,k){ const T=this.T; return k<T.choc?0:k<T.gel?.10+.03*seg(k,T.choc,T.gel):k<T.sort?lerp(.13,T.fond*1.12,1-pow(1-seg(k,T.gel+.012,T.gel+.085),2.4)):T.fond*(1+.12*exp(-(k-T.sort)*30)*cos((k-T.sort)*190)); }, // enfoncement du poteau, en mètres
     temps(u,k){ return k>=this.T.choc&&k<this.T.gel?.015:1; },
@@ -141,7 +141,7 @@ function superTick(dt,rt){ const u=S.sup, s=S.shot, b=S.ball, m=me(), sh=SHOTS[u
     if(u.t>=SUP.sole){ ballG.quaternion.identity(); if(!u.touch){ u.touch=true; ballM.rotation.set(0,.4,0); S.cam.cut=true; sfx.boom(); S.shake=1; shockT=0; } const p=piedDe(m.f,0,.03,-.19); b.x=p.x; b.y=p.y+.09; b.z=p.z-.15; const q=1-.35*clamp((u.t-SUP.sole)/(SUP.hit-SUP.sole)), l=1.3*lerp(1,1.16,q), h=1.3*lerp(1,.56,q); ballM.scale.set(l,l,h);
       if(u.pal){ piedDe(u.pal.f,0,.03,-.19); b.x=(b.x+p.x)/2; b.y=(b.y+p.y)/2-.06; b.z=(b.z+p.z)/2-.02; ballM.rotation.set(0,PI/2,0); } }
     ballG.visible=u.t>=SUP.sole;
-    if(u.t>=SUP.hit){ u.stage=3; u.t=0; ballG.visible=true; m.f.big[0]=1; if(u.pal) u.pal.f.big[0]=1; ballM.scale.set(1.3,1.3,1.3); S.bg=1; aura.forEach(a=>a.quaternion.identity()); ballOnTop(!!sh.aura); u.d=sh.duree; sfx.fly(u.d); sfx.roar(u.d); puff(b.x,.05,b.z,16,{s:.34,c:0xfff3dc,v:4,up:1.1,l:.7}); puff(b.x,.1,b.z,14,{s:.1,k:2,c:0x5d8a3c,v:5,up:1.6}); u.x0=b.x; u.y0=b.y; u.z0=b.z; S.jump=1.2; S.cam.cut=true; } }
+    if(u.t>=SUP.hit){ u.stage=3; u.t=0; ballG.visible=true; m.f.big[0]=1; if(u.pal) u.pal.f.big[0]=1; ballM.scale.set(1.3,1.3,1.3); S.bg=1; aura.forEach(a=>a.quaternion.identity()); ballOnTop(!!sh.aura); u.d=sh.duree; sfx.fly(sh.vent||u.d); sfx.roar(u.d); puff(b.x,.05,b.z,16,{s:.34,c:0xfff3dc,v:4,up:1.1,l:.7}); puff(b.x,.1,b.z,14,{s:.1,k:2,c:0x5d8a3c,v:5,up:1.6}); u.x0=b.x; u.y0=b.y; u.z0=b.z; S.jump=1.2; S.cam.cut=true; } }
   if(u.stage===3){ const k=clamp(u.t/u.d), e=k<.75?k*1.06:lerp(.795,1,(k-.75)/.25), ox=b.x, oy=b.y, oz=b.z; u.k=k; b.mode='super';
     b.z=lerp(u.z0,S.goalZ-.9,e); sh.vole(u,s,b,e,k,rt);
     if(!u.eteint){ trails[0].col.set(sh.fire[1]); trails[0].w=.24; trails[0].add(b.x,b.y,b.z); } V3.set(ox-b.x,oy-b.y,oz-b.z); if(V3.lengthSq()>1e-6){ Q.setFromUnitVectors(S3.set(0,0,1),V3.normalize()); aura.forEach(a=>a.quaternion.slerp(Q,.5)); }
