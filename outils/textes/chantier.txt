@@ -69,10 +69,6 @@ Glisser à plat¦Swipe flat¦Deslizar en horizontal¦真横にスワイプ¦水�
 Toucher deux fois¦Tap twice¦Tocar dos veces¦2回タップ¦点按两次
 Tirer : le viseur suit ton doigt, lâcher tire. Si tu traînes, le gardien te lit¦Shoot: the aim follows your finger, letting go shoots. Take too long and the keeper reads you¦Tirar: la mira sigue tu dedo y al soltar tiras. Si tardas, el portero te lee¦シュート：照準が指を追い、離すと打つ。迷うとキーパーに読まれる¦射门：准星跟随手指，松手即射。拖得太久会被门将看穿
 @ Atelier au doigt
-Geste court¦Short swipe¦Gesto corto¦短いスワイプ¦短滑
-Geste direct¦Direct swipe¦Gesto directo¦まっすぐスワイプ¦直滑
 Petit geste : le viseur suit ton doigt, lâche pour tirer¦Small swipe: the aim follows your finger, let go to shoot¦Gesto pequeño: la mira sigue tu dedo, suelta para tirar¦小さくスワイプ：照準が指を追う。離してシュート¦小幅滑动：准星跟随手指，松手射门
-Glisse du ballon jusqu'à la cible, puis lâche¦Swipe from the ball to the target, then let go¦Desliza del balón a la diana y suelta¦ボールから的までスワイプして離す¦从球滑到靶子，然后松手
 Geste trop haut¦Swipe too high¦Gesto demasiado alto¦スワイプが高すぎ¦滑得太高
 Geste un peu trop haut¦Swipe slightly too high¦Gesto un poco alto¦スワイプが少し高い¦滑得稍高
-Essayer l'autre geste¦Try the other swipe¦Probar el otro gesto¦もう一つのスワイプを試す¦试试另一种滑法

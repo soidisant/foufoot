@@ -501,13 +501,9 @@ const TEXTES={
   "Tirer : le viseur suit ton doigt, lâcher tire. Si tu traînes, le gardien te lit": "Shoot: the aim follows your finger, letting go shoots. Take too long and the keeper reads you",
 
   // Atelier au doigt
-  "Geste court": "Short swipe",
-  "Geste direct": "Direct swipe",
   "Petit geste : le viseur suit ton doigt, lâche pour tirer": "Small swipe: the aim follows your finger, let go to shoot",
-  "Glisse du ballon jusqu'à la cible, puis lâche": "Swipe from the ball to the target, then let go",
   "Geste trop haut": "Swipe too high",
   "Geste un peu trop haut": "Swipe slightly too high",
-  "Essayer l'autre geste": "Try the other swipe",
 
   // Menu L'équipe
   "L'équipe": "The team",

@@ -149,14 +149,10 @@ function judge(tx,ty,k=1){ const g=blocker(tx,ty), ax=abs(tx), h=ty>1.65?.72:ty<
   return [abs(tx-keeper.x)>S.R.reach*h*k*(S.duel?.pen&&!S.tab?FAUTE.reach:1)?'goal':'save']; }
 function crochet(dir){ const D=S.duel; if(D.cd>0||D.step||D.pen) return; D.cd=.7; S.learn.dec=1; D.x=clamp(D.x+dir*1.7,-3.4,3.4); me().f.play('spin',.42); sfx.feint(); }
 /* Au doigt : un seul geste. Le viseur part du milieu du but et suit le doigt, d'où qu'il soit parti ; lâcher tire. Les distances sont en parts du petit côté de l'écran.
-   Vif, le geste est moins précis mais surprend le gardien ; lent, il lui laisse le temps de lire le côté visé et d'y aller. Mesuré avec des doigts simulés : voir outils/essais/glisse.js */
-const DOIGT={ cote:.3, haut:.58, vu:.32, suit:.5, garde:2, lent:1.25, vif:1.2, mou:1.1, sec:3.2 };
+   Vif, le geste est moins précis mais surprend le gardien ; lent, il lui laisse le temps de lire le côté visé et d'y aller. Largeur (cote) réglée sur de vrais glissés relevés à l'atelier, qui allaient 24 % trop loin avec .30 ; le reste avec des doigts simulés : voir outils/essais/glisse.js */
+const DOIGT={ cote:.37, haut:.58, vu:.32, suit:.5, garde:2, lent:1.25, vif:1.2, mou:1.1, sec:3.2 };
 const viseDoigt=(dx,dy,s)=>({ x:dx/(s*DOIGT.cote)*POST, y:.2+max(0,-dy)/(s*DOIGT.haut)*(BAR-.2) });
-/* L'autre geste, à l'essai dans l'atelier : le ballon va où le doigt va. Le trait du doigt est prolongé jusqu'au but affiché ; parti loin du ballon, il est ramené sur lui. */
 const ecranDe=(x,y,z)=>{ const p=new THREE.Vector3(x,y,z).project(camera); return [(p.x*.5+.5)*innerWidth,(.5-p.y*.5)*innerHeight]; };
-function viseDroit(sx,sy,ex,ey){ const z=S.goalZ, bas=x=>ecranDe(x,-dip(x,z),z), g=bas(-POST), d=bas(POST), B=ecranDe(S.ball.x,S.ball.y,S.ball.z), k=clamp((hypot(sx-B[0],sy-B[1])-60)/120), ox=(B[0]-sx)*k, oy=(B[1]-sy)*k, pente=(d[1]-g[1])/(d[0]-g[0]), sous=(x,y)=>y-g[1]-(x-g[0])*pente;
-  const h0=sous(sx+ox,sy+oy), h1=sous(ex+ox,ey+oy); const court=h1>0; if(court&&(h0<4||h0-h1<8)) return null; /* vu de biais, le ballon peut être à hauteur du but : arrivé dans le but, le doigt suffit */ const x1=court?sx+ox+(ex-sx)*h0/(h0-h1):ex+ox, x=clamp(((x1-g[0])/(d[0]-g[0])*2-1)*POST,-9,9); if(court) return { x, y:.3 };
-  const X=clamp(x,-POST,POST), r=-h1/max(1,bas(X)[1]-ecranDe(X,BAR-dip(X,z),z)[1]); return { x, y:max(.2,r<.9?r*BAR:.9*BAR+max(0,r-1.6)*1.5) }; } // un doigt qui dépasse un peu la barre reste cadré
 const duelLibre=()=>{ const D=S.duel; return S.phase==='box'&&!!D&&!D.body&&!D.step&&S.ball.mode==='feet'&&!(S.lab&&labBusy()); };
 function tirDoigt({x,y,v}){ if(!duelLibre()) return; const D=S.duel; Object.assign(D,{ vise:null, step:1, doigt:true, tx:x, p:clamp((v-DOIGT.mou)/(DOIGT.sec-DOIGT.mou)) }); S.aim=x; S.aimY=y; S.learn.gli=1; shoot(0); if(S.lab) labFire(sign(x)); }
 function shoot(n){ const D=S.duel, d=goalDist(); if(S.ball.mode!=='feet') return; if(!D){ pop('Trop loin','','#cfd8ff'); return; } if(n&&!S.stars) return;

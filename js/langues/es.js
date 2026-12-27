@@ -501,13 +501,9 @@ const TEXTES={
   "Tirer : le viseur suit ton doigt, lâcher tire. Si tu traînes, le gardien te lit": "Tirar: la mira sigue tu dedo y al soltar tiras. Si tardas, el portero te lee",
 
   // Atelier au doigt
-  "Geste court": "Gesto corto",
-  "Geste direct": "Gesto directo",
   "Petit geste : le viseur suit ton doigt, lâche pour tirer": "Gesto pequeño: la mira sigue tu dedo, suelta para tirar",
-  "Glisse du ballon jusqu'à la cible, puis lâche": "Desliza del balón a la diana y suelta",
   "Geste trop haut": "Gesto demasiado alto",
   "Geste un peu trop haut": "Gesto un poco alto",
-  "Essayer l'autre geste": "Probar el otro gesto",
 
   // Menu L'équipe
   "L'équipe": "El equipo",
