@@ -431,8 +431,10 @@ const TEXTES={
 
   // Jauges et super tirs
   "Jauges de super tir": "必殺シュートのゲージ",
+  "Super tir prêt : {}": "必殺シュートOK：{}",
   "Donne le ballon à {} : super tir prêt !": "{}にパス！必殺シュートの準備OK！",
   "Garde le ballon : super tir prêt !": "そのままキープ！必殺シュートの準備OK！",
+  "Pour {} !": "{}へ！",
   "Choisis ton tireur": "シュートする選手を選べ",
   "Recommencer les tirs": "PK戦をやり直す",
 

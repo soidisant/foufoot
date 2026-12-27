@@ -431,8 +431,10 @@ const TEXTES={
 
   // Jauges et super tirs
   "Jauges de super tir": "超级射门能量槽",
+  "Super tir prêt : {}": "超级射门就绪：{}",
   "Donne le ballon à {} : super tir prêt !": "把球传给{}：超级射门就绪！",
   "Garde le ballon : super tir prêt !": "控住球：超级射门就绪！",
+  "Pour {} !": "传给{}！",
   "Choisis ton tireur": "选择射门的球员",
   "Recommencer les tirs": "重新开始点球",
 

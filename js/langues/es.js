@@ -431,8 +431,10 @@ const TEXTES={
 
   // Jauges et super tirs
   "Jauges de super tir": "Barras de supertiro",
+  "Super tir prêt : {}": "Supertiro listo: {}",
   "Donne le ballon à {} : super tir prêt !": "Pásasela a {}: ¡supertiro listo!",
   "Garde le ballon : super tir prêt !": "Quédate el balón: ¡supertiro listo!",
+  "Pour {} !": "¡Para {}!",
   "Choisis ton tireur": "Elige a tu tirador",
   "Recommencer les tirs": "Repetir la tanda",
 

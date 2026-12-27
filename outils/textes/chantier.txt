@@ -1,7 +1,9 @@
 @ Jauges et super tirs
 Jauges de super tir¦Super shot gauges¦Barras de supertiro¦必殺シュートのゲージ¦超级射门能量槽
+Super tir prêt : {}¦Super shot ready: {}¦Supertiro listo: {}¦必殺シュートOK：{}¦超级射门就绪：{}
 Donne le ballon à {} : super tir prêt !¦Give the ball to {}: super shot ready!¦Pásasela a {}: ¡supertiro listo!¦{}にパス！必殺シュートの準備OK！¦把球传给{}：超级射门就绪！
 Garde le ballon : super tir prêt !¦Keep the ball: super shot ready!¦Quédate el balón: ¡supertiro listo!¦そのままキープ！必殺シュートの準備OK！¦控住球：超级射门就绪！
+Pour {} !¦For {}!¦¡Para {}!¦{}へ！¦传给{}！
 Choisis ton tireur¦Choose your shooter¦Elige a tu tirador¦シュートする選手を選べ¦选择射门的球员
 Recommencer les tirs¦Restart the shootout¦Repetir la tanda¦PK戦をやり直す¦重新开始点球
 @ Tacle assassin et penalty

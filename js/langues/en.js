@@ -431,8 +431,10 @@ const TEXTES={
 
   // Jauges et super tirs
   "Jauges de super tir": "Super shot gauges",
+  "Super tir prêt : {}": "Super shot ready: {}",
   "Donne le ballon à {} : super tir prêt !": "Give the ball to {}: super shot ready!",
   "Garde le ballon : super tir prêt !": "Keep the ball: super shot ready!",
+  "Pour {} !": "For {}!",
   "Choisis ton tireur": "Choose your shooter",
   "Recommencer les tirs": "Restart the shootout",
 

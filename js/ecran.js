@@ -13,7 +13,7 @@ const shown={}; const put=(k,v,f)=>{ if(shown[k]!==v){ shown[k]=v; f(v); } };
 const key=k=>`<kbd>${k}</kbd>`;
 const twice=w=>w&&closed(w)&&!S.learn.out;
 // avant la surface : à qui donner le ballon
-function donneHint(){ if(S.stars) return ['b','Garde le ballon : super tir prêt !']; const m=mates.filter(pretM).sort((a,b)=>abs(a.i-S.carrier)-abs(b.i-S.carrier))[0]; return m?['b',`Donne le ballon à ${m.d.nom} : super tir prêt !`]:['','Choisis ton tireur']; }
+function donneHint(){ if(body.on&&!S.stars&&!pretProche()) return null; if(S.stars) return ['b','Garde le ballon : super tir prêt !']; const m=mates.filter(pretM).sort((a,b)=>abs(a.i-S.carrier)-abs(b.i-S.carrier))[0]; return m?['b',`Donne le ballon à ${m.d.nom} : super tir prêt !`]:['','Choisis ton tireur']; }
 function hintText(){ const w=head(), t=touch(); if(body.on) return bodyHint(w); if(S.phase==='attack'&&w&&S.ball.mode==='feet'){ const close=w.ttc<S.R.perfect+.1;
     if(S.tut<2) return close?['b',t?'Glisse vers un coéquipier':`${key('←')} ${key('→')} Passe !`]:['','Laisse venir le défenseur'];
     if(w.parti&&S.learn.saut<4&&(S.learn.sauts||0)<3) return w.ttc<=S.R.good?['b',t?'Glisse vers le bas : saute !':`${key('↓')} Saute !`]:['b','Tacle glissé ! Prépare-toi à sauter'];

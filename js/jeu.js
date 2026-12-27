@@ -94,6 +94,9 @@ function doPass(dir,voulu){ // voulu : côté demandé, quand la passe est renvo
   if(q){ const back=S.last===to; S.last=back?null:from; gain(q,(q===2?2:1)+(back?1:0),renvoi?.[0]??(back?(q===2?'Une-deux !':'Une-deux'):undefined),renvoi?.[1]); if(back) S.score+=50; if(S.tut<2&&++S.tut===2) S.learn.pass=1; }
   else if(S.phase==='attack'&&w){ S.last=null; S.combo=0; sfx.early(); if(!S.demo) pop('Trop tôt','attends le défenseur','#cfd8ff'); }
 }
+// à la caméra, avant la surface : toute passe nette va droit au coéquipier dont le super tir est prêt, même s'il est loin
+const pretProche=()=>mates.filter(m=>m!==me()&&pretM(m)).sort((a,b)=>abs(a.i-S.carrier)-abs(b.i-S.carrier))[0];
+function donneA(m){ const loin=abs(m.i-S.carrier)>1; kickTo(m.i); if(loin){ Object.assign(S.ball,{d:CFG.lob,arc:2.9,lob:true}); sfx.lob(); } S.ball.q=0; S.carrier=m.i; S.last=null; pop(`Pour ${m.d.nom} !`,'super tir prêt','#e9b93c'); }
 function doLob(dir){ // par-dessus la défense : sûr, mais remplit moins les étoiles
   const from0=S.carrier, to=lobTo(dir), w=head(), R=S.R, m=me(); if(to===undefined){ sfx.early(); pop('Marqué !','personne au loin','#cfd8ff'); return; }
   const q=!w?0:w.ttc<=R.perfect?2:w.ttc<=R.good?1:0; if(q){ if(closed(w)) S.learn.out=1; m.hop=max(0,w.ttc-.24); beat(w,q); }
