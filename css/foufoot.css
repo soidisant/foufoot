@@ -28,7 +28,7 @@ canvas#view{position:fixed;inset:0;width:100%;height:100%;display:block;outline:
 .jg.on svg{transform:none}.jg.on img{background:#f0bf3a}
 .jg.moi{transform:translateY(-14%) scale(1.22);margin:0 5px}
 #feint{position:absolute;left:var(--side);bottom:var(--bot);display:flex;align-items:center;gap:8px}
-#feint i{--c:var(--sun);width:34px;height:34px;border-radius:50%;border:4px solid var(--navy);background:conic-gradient(var(--c) var(--p,100%),#1a2446cc 0)}#feint.wait i{--c:#fff}#feint.wait{opacity:.75}
+#feint i{--c:var(--sun);width:34px;height:34px;border-radius:50%;border:4px solid var(--navy);background:conic-gradient(var(--c) var(--p,100%),#1a2446cc 0)}#feint.wait i{--c:#fff}#feint.wait{opacity:.75}#feint.range,#hud.chute>:is(#track,#hint){opacity:0}
 @media(max-width:480px){#feint{gap:5px;font-size:14px}#feint i{width:28px;height:28px}#power{--jg:34px}}
 #chain{position:absolute;left:var(--side);bottom:calc(var(--bot) + 56px);font:400 clamp(20px,3.2vw,34px)/1 var(--big);transform-origin:0 100%}
 #chain small{display:block;font:800 14px/1.3 var(--txt)}
@@ -41,7 +41,7 @@ kbd{display:inline-grid;place-items:center;min-width:1.7em;height:1.7em;padding:
 
 /* Mots qui claquent */
 #hud>*{transition:opacity .2s}#hud.cine>:not(#pop){opacity:0!important}
-#pop{position:absolute;left:50%;top:25%;font:400 clamp(30px,6.4vw,74px)/1 var(--big);width:max-content;max-width:96vw;text-align:center;text-wrap:balance;opacity:0;transform:translateX(-50%)}
+#pop{position:absolute;left:50%;top:17%;font:400 clamp(30px,6.4vw,74px)/1 var(--big);width:max-content;max-width:96vw;text-align:center;text-wrap:balance;opacity:0;transform:translateX(-50%)}
 #pop small{display:block;text-align:center;font-size:max(15px,.42em);margin-top:.25em}
 #pop.go{animation:pop .75s cubic-bezier(.2,1.5,.4,1) both}
 @keyframes pop{0%{opacity:0;transform:translateX(-50%) rotate(-5deg) scale(.4)}18%{opacity:1;transform:translateX(-50%) rotate(-5deg) scale(1.08)}30%,72%{opacity:1;transform:translateX(-50%) rotate(-5deg) scale(1)}100%{opacity:0;transform:translateX(-50%) rotate(-5deg) translateY(-24px)}}
@@ -209,7 +209,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 @media(max-height:480px) and (min-aspect-ratio:1/1){#title .more{gap:7px;padding-right:64px}#title .more button{padding-inline:11px;font-size:14.5px}}
 @media(min-height:481px){.cam #title{--w:min(100%,clamp(310px,50vh,520px))}.cam #title>div>p{display:none}.cam #title .more{display:grid;grid-template-columns:1fr 1fr;gap:clamp(6px,1.3vh,14px);width:var(--w);margin-top:clamp(8px,1.5vh,16px)}.cam #title .more button{grid-column:span 2;font-size:clamp(17px,2.7vh,28px);padding:.42em .8em}.cam #title #fsb,.cam #title #camx{grid-column:auto;font-size:14.5px;padding:.55em .4em}.cam #title .go-line{display:block;width:var(--w);box-sizing:border-box;text-align:center}.cam #title .arms{box-sizing:border-box;width:var(--w);max-width:none;font-size:clamp(17px,2.7vh,28px);line-height:1.2;margin-bottom:clamp(8px,1.5vh,14px)}}@media(max-height:480px){.cam.demo #pipbox{top:var(--top);bottom:auto}}.cam #over>div:last-child{display:grid;gap:clamp(8px,1.6vh,16px)}.cam #over>div:last-child button{font-size:clamp(17px,2.7vh,28px);padding:.42em .9em}@media(max-width:620px){.cam.demo #pipbox{top:calc(var(--top) + 19vh);bottom:auto}.cam #title{padding-bottom:calc(var(--bot) + 58px)}}@media(min-height:481px) and (max-aspect-ratio:1/1){.cam #title .go-line,.cam #title .more{margin-inline:auto}}
 #pop.mal{top:13%;text-shadow:3px 0px 0 #fff,-3px 0px 0 #fff,0px 3px 0 #fff,0px -3px 0 #fff,2.1px 2.1px 0 #fff,-2.1px 2.1px 0 #fff,2.1px -2.1px 0 #fff,-2.1px -2.1px 0 #fff,6px 0px 0 var(--navy),-6px 0px 0 var(--navy),0px 6px 0 var(--navy),0px -6px 0 var(--navy),4.2px 4.2px 0 var(--navy),-4.2px 4.2px 0 var(--navy),4.2px -4.2px 0 var(--navy),-4.2px -4.2px 0 var(--navy)}#pop.mal small{color:#fff;text-shadow:2px 0px 0 var(--navy),-2px 0px 0 var(--navy),0px 2px 0 var(--navy),0px -2px 0 var(--navy),1.4px 1.4px 0 var(--navy),-1.4px 1.4px 0 var(--navy),1.4px -1.4px 0 var(--navy),-1.4px -1.4px 0 var(--navy)}
-@media(max-width:620px){#pop.mal{top:19%}}
+@media(max-width:620px){#pop.mal{top:12%}}
 
 /* Cartons peints : opaques, coins à peine cassés, trait d'encre un peu irrégulier ; plus rien d'une interface d'appli */
 :root{--ink:#1e1820;--cut:5px 9px 4px 8px/8px 4px 9px 5px}

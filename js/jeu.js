@@ -166,7 +166,7 @@ function keeperDive(){ const s=S.shot, dx=s.tx-s.kx, sv=s.res==='save'; s.dived=
 function scored(){ { const j=me().j; j.buts=(j.buts||0)+1; } const s=S.shot, sh=SHOTS[s.n], mult=s.top?2:sh.mult; s.hit=1; trails.forEach(t=>t.p.length=0); setPhase('goal'); S.ball.mode='net'; S.net=0; S.score+=500*S.level*mult; S.learn.shot=1; S.jump=1.6; sfx.net(); sfx.roar(3); sfx.whistle(); S.shake=s.n?.7:.3; if(s.n) sfx.boom(); if(!sh.but?.(s)) filet.frappe(s.tx,s.ty,s.n?1.55:s.force?1.3:1.1,!!s.force); pop(s.top?'Lucarne !':s.force?'Boulet de canon !':'But !',s.n?`${sh.name} ×${sh.mult}`:s.top?'score ×2':s.force?'le filet a craqué':'','#e9b93c');
   const g=S.bonus; if(g&&!s.n&&hypot(s.tx-g.x,s.ty-g.y)<g.r){ g.hit=true; S.lives=min(3,S.lives+1); note('cible',{ok:1}); sfx.star(); pop('Dans la cible !',s.top?'une vie regagnée, score ×2':'une vie regagnée','#e9b93c'); puff(g.x,g.y,S.goalZ+.1,16,{s:.1,k:2,c:0xe9b93c,v:4.5,up:1.5,l:.8}); puff(g.x,g.y,S.goalZ+.1,8,{s:.2,c:0xfff6dc,v:3,up:.8,l:.5}); $('lives').children[S.lives-1]?.animate?.([{transform:'scale(2.4) rotate(-40deg)'},{transform:'none'}],{duration:700,easing:'cubic-bezier(.2,1.6,.4,1)'}); }
   hud(); }
-function stopped(word='Arrêt !',v,conseil=''){ why('tir'); const paye=!S.lab&&!S.duel?.pen; /* un penalty raté ne coûte pas de vie : la faute était imparable */ if(paye) S.lives--; S.combo=0; setPhase('saved'); if(v) Object.assign(S.ball,{mode:'loose',vx:v[0],vy:v[1],vz:v[2]}); else S.ball.mode='hands'; sfx.tackle(); sfx.groan(); const vies=S.lives>0&&paye?`${S.lives} ${S.lives>1?'vies':'vie'}`:''; pop(word,conseil&&vies?`${conseil}, ${vies}`:conseil||vies,'#ff3b30'); }
+function stopped(word='Arrêt !',v,conseil=''){ why('tir'); const paye=!S.lab&&!S.duel?.pen; /* un penalty raté ne coûte pas de vie : la faute était imparable */ if(paye) S.lives--; S.combo=0; setPhase('saved'); if(v) Object.assign(S.ball,{mode:'loose',vx:v[0],vy:v[1],vz:v[2]}); else { S.ball.mode='hands'; trails[0].p.length=0; } sfx.tackle(); sfx.groan(); const vies=S.lives>0&&paye?`${S.lives} ${S.lives>1?'vies':'vie'}`:''; pop(word,conseil&&vies?`${conseil}, ${vies}`:conseil||vies,'#ff3b30'); }
 function missed(){ const s=S.shot, e=sign(s.tx)||1; if(s.res==='post'||s.res==='bar') sfx.post();
   if(s.res==='block'){ s.g.f.play('hold',1.2,{stay:true}); puff(S.ball.x,S.ball.y,S.ball.z,8,{s:.12,v:2}); }
   stopped(...{ block:['Contré !',[s.dir*3.5,3.5,6]], post:['Poteau !',[-e*3.5,2.2,8]], bar:['Barre !',[e*1.5,4.2,6]], wide:['À côté !',[e*3,1,-15]], over:['Au-dessus !',[e*.8,3.2,-15]] }[s.res],s.dose?TROP[s.res]:''); }
@@ -245,7 +245,7 @@ function tick(rt){ if(S.eq&&equipeTick(rt)) return; if(S.demo!==demoWas){ demoWa
   ballTick(dt,dz);
   for(const m of renforts.length?[...mates,...renforts]:mates) if(m.f.on){ m.f.group.position.set(m.x,0,m.z); m.f.tick(dt); if(S.speed>5&&m.f.base==='run'&&!m.f.act&&art()<.05) puff(m.x,.05,m.z+.25,2,{s:.055,k:2,c:0x6b9646,v:1.6,up:1.4,l:.4}); }
   for(const r of rivals) if(!r.free){ r.f.group.position.set(r.x,0,r.z); r.f.tick(dt); if(r.f.act?.name==='slide'&&r.f.act.t<.5&&(r.v>1||r.v<-2)) { puff(r.x,.03,r.z+.7,1,{s:.2,c:0xf6f3e0,v:1.4,up:.6}); puff(r.x,.05,r.z+.7,2,{s:.08,k:2,c:0x5d8a3c,v:3,up:1.3}); } }
-  if(keeper.f.on){ keeper.f.group.position.set(keeper.x,0,keeper.z); keeper.f.pace=6; keeper.f.tick(dt); const a=keeper.f.act; if(a?.name==='dive'&&a.sol&&a.t>a.sol&&!a.pose){ a.pose=1; puff(keeper.x+a.dir*.5,.05,keeper.z,5,{s:.16,c:0xf6f3e0,v:1.6,l:.5}); puff(keeper.x+a.dir*.4,.08,keeper.z,7,{s:.06,k:2,c:0x5d8a3c,v:2.6,up:1.4}); } }
+  if(keeper.f.on){ keeper.f.group.position.set(keeper.x,0,keeper.z); keeper.f.pace=6; keeper.f.tick(dt); const a=keeper.f.act; if(a?.name==='dive'&&a.sol&&a.t>a.sol&&!a.pose){ a.pose=1; puff(keeper.x+a.dir*.5,.05,keeper.z,5,{s:.16,c:0xf6f3e0,v:1.6,l:.5}); puff(keeper.x+a.dir*.4,.08,keeper.z,7,{s:.06,k:2,c:0x5d8a3c,v:2.6,up:1.4}); } if(S.ball.mode==='hands') enMain(dt); }
   bitsTick(dt,dz); eauTick(dt,dz,mouille()); trails.forEach(t=>t.age(dt,dz)); S.shake=max(0,S.shake-rt*1.6); S.jump=damp(S.jump,S.phase==='goal'?1:0,1.6,rt); S.punch=damp(S.punch||0,0,7,rt); shockT+=dt; shock.position.z+=dz;
 }
 
@@ -267,12 +267,17 @@ function box(dt,rt){ const R=S.R, D=S.duel, m=me(); const garde=S.bonus?sign(S.b
     if((D.kw-=rt)<=0){ D.ks*=-1; const u=rnd(), ici=garde===D.ks; D.kt=D.ks*(!garde?1.1+u*.9:ici?1.8+u*.5:.2+u*.8); D.kw=abs(D.kt-keeper.x)/R.kv+.35+rnd()*.5+(ici?.6:0); } kt=D.kt; mv=R.kv*rt*(!D.ready?1:f?.1:.45); charge(D,rt); if(S.phase!=='box') return; D.back=damp(D.back,body.g?.K.live?.back??0,18,rt); if(D.back>.08&&(D.ready||!(D.hold>.08))){ if(m.f.act?.name!=='elan') m.f.play('elan',1,{stay:true}); m.f.act.e=D.back; } else if(m.f.act?.name==='elan') m.f.act=null; /* le joueur arme sa frappe avec toi */ } // le gardien va d'un côté à l'autre : on tire du côté qu'il laisse libre
   else { D.cd-=rt; if(!D.step){ D.t+=rt; S.aim=aimX(D.t); } else { D.u+=rt; S.aim=D.tx; S.aimY=aimYat(D.u); kt=clamp(D.tx,-2.4,2.4); mv=(.55+.12*S.level)*rt; } } // le gardien lit le côté choisi
   keeper.x+=clamp(kt-keeper.x,-mv,mv);
-  if(-S.goalZ<CFG.shootTo){ S.shot={n:0,tx:m.x*.3,ty:.5,kx:keeper.x,dir:1,res:'save',goal:false}; S.kz=0; stopped('Trop tard !'); } }
+  if(-S.goalZ<CFG.shootTo){ S.shot={n:0,tx:m.x*.3,ty:.5,kx:keeper.x,dir:1,res:'save',goal:false,late:1}; S.kz=0; stopped('Trop tard !'); } }
 
 function shotTick(dt,rt){ const s=S.shot, b=S.ball; if(s.geste) finGeste(s,rt); b.t+=dt; const k=min(s.end,clamp(b.t/s.d)); if(s.foot&&!s.dose&&k<.6&&s.res==='goal'&&body.g){ s.ty=max(s.ty,min(2.2,kickH(body.g.K.lift??0))); s.top=s.ty>1.65&&abs(s.tx)>2; } // le pied monte encore après le contact : le ballon aussi
   if(k>.3&&!s.dived) keeperDive(); if(s.dived) keeper.x=damp(keeper.x,s.kt,9,dt);
   const ez=S.goalZ+({goal:-.9,save:.7,wide:-2.5,over:-2.5}[s.res]??.12); if(b.t>=0){ b.x=lerp(b.fx,s.tx,k)+(s.res==='block'?0:sin(PI*k)*.5*s.dir); b.y=lerp(CFG.ball,s.ty,k)+sin(PI*k)*.55; b.z=lerp(b.fz,ez,k); trails[0].col.set(s.force?0xffb84d:0xffffff); trails[0].w=s.force?.27:.17; trails[0].add(b.x,b.y,b.z); if(!s.off){ s.off=1; sfx.tir(); if(s.force) sfx.boom(); sfx.fly(s.d); puff(b.fx,.03,b.fz,6,{s:.22,c:0xf6f3e0,v:2.2,up:.7,l:.6}); puff(b.fx,.1,b.fz,12,{s:.09,k:2,c:0x5d8a3c,v:3.6,up:1.4}); } }
   if(k>=s.end) s.goal?scored():s.res==='save'?stopped('Arrêt !',null,s.dose&&abs(s.tx)<2.3?'Frappe plus large':''):missed(); }
+
+// entre les deux gants, un peu devant : le ballon arrêté ne quitte plus les mains
+const MAIN=[14,16,5,7].map(()=>new THREE.Vector3());
+function enMain(dt){ const f=keeper.f, b=S.ball, s=S.shot; f.group.updateMatrixWorld(true); const [g,d,h,l]=MAIN.map((v,i)=>v.setFromMatrixPosition(f.bones[[14,16,5,7][i]].matrixWorld)); g.add(d).multiplyScalar(.5); h.add(l).multiplyScalar(.5); g.sub(h); g.multiplyScalar(1+.11/max(.05,g.length())).add(h); g.z+=.07;
+  const k=s.pris?1:.55; s.pris=S.t>.05; b.x=lerp(b.x,g.x,k); b.y=max(CFG.ball,lerp(b.y,g.y,k)); b.z=lerp(b.z,g.z,k); ballG.position.set(b.x,b.y,b.z); }
 
 function ballTick(dt,dz){ const b=S.ball, m=me();
   if(b.mode==='feet'){ const c=sin(m.f.ph); b.x=damp(b.x,m.x+.13,26,dt); b.z=damp(b.z,m.z-.66-.16*c,26,dt); b.y=CFG.ball+(m.f.act?.name==='spin'?.05:0); ballM.rotation.x-=S.speed*dt/CFG.ball*.6; }
@@ -282,5 +287,5 @@ function ballTick(dt,dz){ const b=S.ball, m=me();
   else if(b.mode==='loose'){ b.vy-=14*dt; b.x+=b.vx*dt; b.y+=b.vy*dt; b.z+=b.vz*dt+dz*.4; if(b.y<CFG.ball){ b.y=CFG.ball; b.vy*=-.5; } b.vx*=1-dt; ballM.rotation.x-=dt*12; }
   else if(b.mode==='shot'||b.mode==='super') ballM.rotation.x-=dt*40;
   else if(b.mode==='net'&&filet.b){ filet.tick(dt); const f=filet.b; b.x=f.x; b.y=f.y+GOAL.h/2; b.z=S.goalZ-GOAL.d+f.z; ballM.rotation.x-=dt*(filet.trou?22:3); }
-  else if(b.mode==='hands'){ const s=S.shot; if(S.t>.45&&!s.held){ s.held=1; keeper.f.play('hold',1.4,{stay:true}); } if(s.held){ b.x=damp(b.x,keeper.x,14,dt); b.y=damp(b.y,1.12,14,dt); b.z=damp(b.z,keeper.z+.42,14,dt); } }
+  else if(b.mode==='hands'){ const s=S.shot, a=keeper.f.act; if(a?.name==='dive') a.prise=1; else if(!s.held&&(s.late||S.t>.30)){ s.held=1; keeper.f.play('hold',1.4,{stay:true}); } } // les gants se sont refermés : le ballon les suit (enMain)
   const g=ballG.position; S.bo=damp(S.bo||0,b.mode==='feet'&&S.phase==='attack'?.15:0,9,dt); g.set(b.x+S.bo,b.y,b.z); if(S.phase!=='super'&&S.bg){ S.bg=0; ballM.scale.set(1,1,1); } }

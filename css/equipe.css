@@ -86,4 +86,6 @@
 @media(max-height:480px) and (min-aspect-ratio:1/1) and (max-width:740px){#equipe h2{font-size:22px}#eqm{font-size:12.8px;line-height:1.24}#eqfiche{gap:5px;padding-bottom:9px}#eqfiche .nom{font-size:29px}}
 @media(prefers-reduced-motion:reduce){.prend .eqj:not(.pris):not(:disabled) img{animation:none}#eqi.neuf{animation-duration:6s}}
 
-@media(max-aspect-ratio:1/1) and (max-height:700px){#title .big{display:none}body:not(.cam) #title .more #fsb{margin-right:58px}#title>div.ink>.keys{margin:0;padding:.4em .7em;font-size:14px}}
+@media(max-aspect-ratio:1/1) and (max-height:700px){#title .big{display:none}#title p.ink{display:none}body:not(.cam) #title .more #fsb{margin-right:58px}#title>div.ink>.keys{margin:0;padding:.4em .7em;font-size:14px}}
+/* sur grand écran, le nom de la frappe passe sous le bandeau des yeux, sur le papier */
+@media(min-aspect-ratio:1/1) and (min-height:481px){#eqfiche .tir{margin-bottom:.95em}#eqs{bottom:-.62em}}
