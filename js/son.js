@@ -97,6 +97,9 @@ const sfx={
   metal(){ for(let i=0,t=0;i<13;i++){ const k=i/12; clac(flou(1500-700*k,.25),.05,.34*(1-.5*k),2.6,t); tone('square',flou(230-90*k,.12),flou(150-60*k,.1),.055,.045,t); t+=.016+.030*k; } tone('sawtooth',340,74,.42,.10); hiss(.42,.30,'bandpass',2600,520,5); tone('sine',150,52,.35,.42); },
   ressort(g=1){ vibre('triangle',146,1.0,.17*g,.30,13); vibre('sine',438,.7,.10*g,.22,13); },
   rebond(){ cuir(.5,.7); tone('sine',150,82,.12,.28); },
+  galop(i=0){ cuir(.26+.05*i,.6); clac(170,.07,.22+.04*i,.8); }, // Max arrive de loin, un pas après l'autre
+  vrille(){ hiss(.62,1.1,'bandpass',340,2500,1.8); hiss(.5,.45,'bandpass',900,4200,2.2,.12); }, // il s'envole en tournant
+  chute(){ tone('sine',1250,210,.24,.14); hiss(.24,.5,'bandpass',2600,500,1.4); }, // le talon tombe du ciel
   // ventre mou : le ballon rebondit comme sur un matelas ; l'oreiller ; les talons qui labourent
   boing(k=1){ vibre('sine',150*k,.42,.30,.42,9,0,1.25); clac(240,.10,.32,.8); },
   mou(){ hiss(.30,.75,'lowpass',620,120,.7,0,.012); tone('sine',118,44,.34,.6); vibre('sine',98,1.25,.42,.50,5.6,.03,1.35); vibre('triangle',196,1.0,.10,.50,5.6,.03,1.35); hiss(.45,.20,'bandpass',900,380,1.4,.16,.10); },

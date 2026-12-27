@@ -27,7 +27,7 @@ const ACTS={
   spin:(T,k)=>{ T[2]+=2*PI*ease(k); mix(T,sin(PI*k),{7:-.35,13:-1.2,16:1.2,14:.5,17:.5}); },
   slide:(T,k,a)=>{ const h=ease(clamp(a.t*5.2)), q=ease(clamp((a.t-.5)/.45)); if(T[0]<0) T[0]=.9; mix(T,h,{0:.145,1:0,3:-.16,4:.62,5:.18,7:.30,8:.22,9:.12,10:-.52,11:.12,12:-1.12,13:-.42,14:1.15,15:.75,16:.85,17:.75,18:.90,19:.06,20:-.04,21:.30,22:.88,23:.52,24:-1.80,25:-.5});
     if(q>0) mix(T,q,{3:-.06,4:.50,7:.02,8:.30,10:-.34,12:-.86,14:.55,15:.70,16:.52,17:.95,18:1.02,20:-.16}); T[7]+=.03*sin(a.t*5)*q; },
-  windup:(T,k)=>{ const h=ease(clamp(k*1.6)); T.fill(0); T[0]=.95+.5*ease(clamp(k*1.2)); mix(T,1,{3:.1,4:-.05,5:.4,7:.15,8:-.4,10:-.2,11:.3,12:.7,13:-1.25,14:.35,15:-1.1,16:.75,17:.7,18:.85,20:-.95,21:-.2,22:-.6,24:-1.2,25:-.6}); mix(T,h,{3:.22,4:-.42,5:.5,7:.55,8:-.85,10:-.5,12:1.9,13:-.7,14:.15,15:-1.35,16:1.05,17:.25,18:.72,20:-1.25,21:-.3,22:-.62,23:.26,24:-.78,25:-.8}); },
+  windup:(T,k,a)=>{ if(a.coup){ T.fill(0); T[0]=1; return ELANS[a.coup](T,clamp(a.e||0),a); } const h=ease(clamp(k*1.6)); T.fill(0); T[0]=.95+.5*ease(clamp(k*1.2)); mix(T,1,{3:.1,4:-.05,5:.4,7:.15,8:-.4,10:-.2,11:.3,12:.7,13:-1.25,14:.35,15:-1.1,16:.75,17:.7,18:.85,20:-.95,21:-.2,22:-.6,24:-1.2,25:-.6}); mix(T,h,{3:.22,4:-.42,5:.5,7:.55,8:-.85,10:-.5,12:1.9,13:-.7,14:.15,15:-1.35,16:1.05,17:.25,18:.72,20:-1.25,21:-.3,22:-.62,23:.26,24:-.78,25:-.8}); },
   elan:(T,k,a)=>{ mix(T,clamp(a.e*1.3),{4:.1,7:.2,8:-.5,12:.55,13:-1.1,15:-.9,16:.7,18:.2,20:-.3,22:-1.05,24:-1.6}); },
   strike:(T,k)=>{ const h=ease(clamp(k*5)); T.fill(0); T[0]=.95+.22*(1-k); mix(T,1,{4:.1,7:.3,8:-.6,12:.5,13:-1.2,14:.3,15:-1,16:.8,17:.6,18:.15,20:-.35,21:0,22:-1.1,24:-1.6}); mix(T,h,{4:.2,7:-.55,8:.55,10:.25,12:-1.1,13:-.7,15:.9,16:.7,18:-.3,20:-.25,22:1.75,23:-.15,24:-.03,25:-.6}); },
   dive:(T,k,a)=>{ // détente, vol, chute libre, réception sur le flanc, puis il se redresse à genoux, battu
@@ -43,9 +43,9 @@ const ACTS={
     else if(n===2){ T[0]=.93+b*.42; mix(T,1,{7:.16,10:.28,13:-2.75,14:-.05,16:2.75,17:-.05,18:.15+b*.5,20:-.15-b*1.1,22:.05,24:-.15-b*.3}); } // saut, deux bras en V
     else if(n===3){ T[0]=-1-.05*b; mix(T,1,{4:-.1,5:.3,7:-.42-b*.1,8:-.35,10:.5,12:1.0+b*.35,13:-.35,14:2.1,15:1.25-b*.3,16:.3,17:1.9,18:.75,19:-.28,20:-1.25,21:.4,22:.2,23:.3,24:-.8,25:.3}); } // poings serrés, genoux fléchis
     else { T[0]=.5+.02*b; mix(T,1,{4:.05,7:.34+.05*s,10:.35,12:.35,13:-1.35-.1*s,14:.3,15:.35,16:1.35+.1*s,17:.3,18:-.12,19:-.22,20:-1.5,21:-.6,22:-.12,23:.22,24:-1.5,25:-.6}); } }, // à genoux, bras ouverts
-  volee:(T,k,a)=>{ const e=a.e||0, h=ease(clamp(e*2.6)), f=ease(clamp((e-.75)*4)); T.fill(0); T[0]=1.0; // la frappe des super tirs : tout le corps part en arrière, la jambe claque
+  volee:(T,k,a)=>{ const e=a.e||0, h=ease(clamp(e*2.6)), f=ease(clamp((e-.75)*4)); T.fill(0); T[0]=1.0; if(a.coup&&COUPS[a.coup](T,e,h,f,a)) return; // la frappe des super tirs : tout le corps part en arrière, la jambe claque
     mix(T,1,{3:.12,4:-.1,5:.35,7:.28,8:-.7,10:-.2,12:1.0,13:-1.3,14:.3,15:-1.0,16:1.0,17:.5,18:.1,20:-.5,22:-1.15,24:-1.75,25:-.5});
-    mix(T,h,{0:.98,3:-.3,4:.5,5:-.3,7:.1,8:.55,10:-.38,12:.75,13:-1.45,14:.2,15:-.95,16:1.3,17:.3,18:-.5,19:-.1,20:-.42,21:-.2,22:1.12+f*.4,23:.06,24:-.05,25:lerp(.12,-.85,clamp((e-.405)*80))}); },
+    mix(T,h,{0:.98,3:-.3,4:.5,5:-.3,7:.1,8:.55,10:-.38,12:.75,13:-1.45,14:.2,15:-.95,16:1.3,17:.3,18:-.5,19:-.1,20:-.42,21:-.2,22:1.12+f*.4,23:.06,24:-.05,25:lerp(.12,-.85,clamp((e-.405)*80))}); if(a.tete) mix(T,h,{7:-.22,10:a.tete}); }, // a.tete : le visage redressé vers la caméra
   pose:(T,k,a)=>{ T.fill(0); T[0]=-1; mix(T,1,{4:-.04,7:.1,10:.22,18:.22,19:-.3,20:-.3,22:-.05,23:.3,24:-.15}); mix(T,1,a.n===1?{15:0,16:2.85,17:0,12:.15,13:-.75,14:1.5}:a.n===2?{12:0,13:-1.5,14:.04,15:0,16:1.5,17:.04}:a.n===4?{4:.10,7:.12+.035*sin(a.t*7),10:.16,12:-.30,13:-.62,14:1.62,26:-1.05,15:-.30,16:.62,17:1.62,27:1.05,18:.16,22:.02}:{12:0,13:-2.7,14:0,15:0,16:2.7,17:0}); },
   fall:(T,k,a)=>{ const t=a.t, e=ease(clamp(t/.13)), h=ease(clamp((t-.13)/.27)), c=t-.40, q=ease(clamp((t-.62)/.42)); if(T[0]<0) T[0]=.9; T[2]=0;
     mix(T,e,{0:1.0,1:0,3:0,4:.20,5:.30,7:.22,8:-.50,9:.12,10:.10,11:.2,12:1.35,13:-1.15,14:.55,15:-.55,16:1.55,17:.45,18:1.30,19:-.08,20:-.55,21:-.2,22:.62,23:.10,24:-1.45,25:-.4});
@@ -54,19 +54,35 @@ const ACTS={
   blown:(T,k,a)=>{ const c=up(a.t-a.d), v=clamp(k); T.fill(0); T[0]=max(.17,1+sin(PI*v)*2.3-.83*v*v); T[1]=v*2*PI*a.dir; T[3]=lerp(v*3,a.dir*(v>.5?1.5:3),ease(clamp(v*2-1))); mix(T,1,{12:2.2,15:2.2,13:-.8,16:.8,18:.7,20:-.9,22:-.4,24:-.6}); mix(T,ease(clamp(v*4-3)),{13:-.12,16:.12}); if(c>0) mix(T,ease(clamp(c/.35)),{12:2.45,13:-.12,15:2.2,16:.12,14:.5,17:.7,18:.20,20:-.45,22:1.1,23:.12,24:-1.6}); },
   /* le ballon planté dans le ventre : a.e plié autour (0 à 1), a.g il glisse sur les talons, a.s il finit assis */
   encaisse:(T,k,a)=>{ const e=a.e||0, g=a.g||0, s=a.s||0, v=sin(a.t*31)*.05*g; T.fill(0); T[0]=-1; mix(T,1,{4:-.2,7:-.12,10:.2,12:.7,13:-.8,14:.7,15:.7,16:.8,17:.7,18:.45,19:-.12,20:-.6,21:.35,22:.45,23:.12,24:-.6,25:.35});
-    mix(T,e,{4:.46,7:-1.42,10:1.02,12:2.30,13:-.34,14:.30,15:2.42,16:.34,17:.24,18:.50,19:-.14,20:-.22,21:-.10,22:.34,23:.14,24:-.16,25:.05}); mix(T,g,{4:.36,7:-1.30,18:.80+v,20:-.14,21:-.42,22:.58-v,24:-.10,25:-.30,12:2.45+v*3,15:2.55-v*3});
+    mix(T,e,{4:-.24,7:-.74,10:.72,12:1.94,13:-.72,14:.26,15:2.06,16:.74,17:.20,18:.98,19:-.14,20:-.42,21:-.16,22:.66,23:.14,24:-.34,25:-.05}); mix(T,g,{4:-.06,7:-.70,18:1.06+v,20:-.24,21:-.46,22:.84-v,24:-.20,25:-.34,12:2.14+v*3,15:2.26-v*3});
     if(s>0){ mix(T,s,{4:.16,7:-.36,10:.12,12:.62,13:-.62,14:.9,15:.62,16:.62,17:.9,18:1.36,19:-.26,20:-.20,21:-.1,22:1.40,23:.26,24:-.26,25:-.1}); T[0]=lerp(T[0],-1,s); } },
   /* serré dans les anneaux du python : bras collés, épaules hautes ; a.s il finit assis, étourdi */
   serre:(T,k,a)=>{ const s=a.s||0, v=sin(a.t*26)*.03*(1-s), n=sin(a.t*7)*.10*s; T.fill(0); T[0]=-1; mix(T,1,{4:.02,7:.06,10:.10,12:.06,13:.10,14:.12,15:.06,16:-.10,17:.12,18:.05+v,19:.05,20:-.08,22:.05-v,23:-.05,24:-.08,11:v*2}); if(s>0) mix(T,s,{4:.16,7:-.20+n,9:n,10:.05,11:n*1.6,12:.25,13:-.62,14:.3,15:.25,16:.62,17:.3,18:1.40,19:-.30,20:-.16,22:1.36,23:.30,24:-.20}); T[0]=-1; },
   leap:(T,k)=>{ const h=sin(PI*clamp(k)); T.fill(0); T[0]=.93+h*1.2; mix(T,1,{12:2.95,15:2.95,13:-.2,16:.2,10:.5,18:.2,20:-.4,22:.5,24:-1}); },
 };
-/* Visages vivants : clignement, regard, parole. Tout avance par dessins tenus deux images, comme à la télé. f.parle(durée) fait parler ; f.regard = -1 (vers +x), 0 ou 1 (vers -x) quand il court devant lui ; FIGE coupe tout (planches d'essai) */
+/* Super tirs : à chacun son élan (a.e de 0 à 1) et son coup de pied (a.e : 0 à .42 la jambe part, .42 à .92 le contact). Le champ coup de la fiche choisit : 1 obus, 2 serpent, 3 coussin, 4 retourné, 5 marteau.
+   Un coup qui rend false laisse la frappe d'habitude. Le contact est toujours au pied droit */
+const ELANS=[null,
+  (T,e,a)=>{ const c=clamp(e/.66), q=ease(seg(e,.66,.92)); T[0]=.93+runPose(T,e*21,1)[0]*0; mix(T,.7,{7:-.5,10:.42}); if(q>0){ mix(T,q,{0:1.22,3:0,4:-.10,5:0,6:0,7:.52,8:-.35,10:-.42,11:0,12:.6,13:-1.55,14:.3,15:-.5,16:1.6,17:.35,18:.55,19:0,20:-.65,21:-.3,22:-1.05,23:.05,24:-2.15,25:-.7}); } }, // il arrive de loin, au galop, puis arme jusqu'aux épaules
+  (T,e,a)=>{ const q=ease(clamp(e*1.7)), s=sin(e*9); T[0]=-1; mix(T,q,{4:-.30,5:-.55,6:.10*s,7:-.34,8:-.95,9:-.22*s,10:.30,11:.85,12:1.25,13:-.30,14:1.05,15:-.75,16:.95,17:.30,18:1.10,19:-.22,20:-1.65,21:.1,22:.35,23:.30,24:-1.55,25:.15}); }, // il s'enroule sur lui-même, ras du sol
+  (T,e,a)=>{ const q=ease(clamp(e*1.2)); T[0]=-1.03; mix(T,1,{4:.06,7:.22,10:-.05,12:.35,13:-1.05-.35*q,14:.75,15:.35,16:1.05+.35*q,17:.75,18:.05,20:-.12,22:-.65*q,24:-.95*q,25:-.3}); }, // gonflé comme un coussin
+  (T,e,a)=>{ const c=ease(clamp(e/.36)), q=ease(seg(e,.36,1)); T[0]=lerp(.93,.60,c); mix(T,c,{4:-.35,7:-.42,10:.30,12:-.75,13:-.35,14:.3,15:-.75,16:.35,17:.3,18:1.15,20:-1.9,21:.4,22:1.05,24:-1.85,25:.4}); if(q>0){ mix(T,q,{0:1.45,1:.55,4:.05,7:.10,10:.15,12:2.3,13:-.7,14:.3,15:2.1,16:.8,17:.3,18:1.35,20:-1.6,21:-.4,22:.10,24:-.9,25:-.5}); } }, // accroupi, puis il s'envole en vrille
+  (T,e,a)=>{ const c=ease(clamp(e/.30)), q=ease(seg(e,.30,.95)); T[0]=lerp(.93,.62,c); mix(T,c,{4:-.30,7:-.40,10:.45,12:-.8,13:-.3,14:.2,15:-.8,16:.3,17:.2,18:1.1,20:-1.85,21:.4,22:1.0,24:-1.8,25:.4}); if(q>0) mix(T,q,{0:2.15,4:.32,7:-.12,8:.12,10:-.10,12:.55,13:-1.35,14:.35,15:-.35,16:1.25,17:.35,18:.25,19:-.12,20:-1.55,21:-.5,22:2.45,23:.05,24:-.05,25:-.15}); }, // un bond immense, la jambe au-dessus de la tête
+];
+const COUPS=[null,
+  (T,e,h,f)=>{ if(e<.41) return false; mix(T,1,{0:1.14,3:-.10,4:.66,5:-.12,7:-.22,8:.34,10:-.62,12:-.25,13:-1.45,14:.2,15:-.55,16:1.5,17:.2,18:-.70,19:-.14,20:-1.35,21:-.6,22:1.02,23:.02,24:-.02,25:-.80+f*.1}); return true; }, // l'obus : tout le corps vole derrière un pied tendu
+  (T,e,h,f)=>{ const g=ease(clamp(e*2.3)); mix(T,1,{0:.84,2:-3.6*(1-g)*(e<.41?1:0),4:-.2,5:-.5,7:-.2,8:-.9,12:1.2,13:-.6,14:.8,15:-.8,16:1.0,17:.3,18:.7,20:-1.3,22:.3,24:-1.5}); if(e>=.41) mix(T,1,{0:.86,2:.35,3:-.62,4:.30,5:-.35,7:.0,8:.75,9:.18,10:-.18,11:-.35,12:.55,13:-1.75,14:.25,15:-1.15,16:1.35,17:.55,18:-.05,19:-.10,20:-.42,21:-.1,22:1.38+f*.1,23:.62,24:-.10,25:-.55}); return true; }, // le fouet : un tour sur lui-même, la jambe balaie à l'horizontale
+  (T,e,h,f)=>{ const w=e<.41?0:sin((e-.41)*26)*exp(-(e-.41)*5); mix(T,1,{0:1.0,4:.20,7:.12,10:.10,12:.4,13:-1.55-.15*w,14:.75,15:.4,16:1.55+.15*w,17:.75,18:-.12,19:-.06,20:-.22,21:.05,22:lerp(-.6,1.08+.12*w,h),23:.10,24:lerp(-1.2,-.42,h),25:lerp(-.3,.35,h)}); T[0]=-1; return true; }, // le coussin : pied à plat, tout en douceur
+  (T,e,h,f)=>{ const q=ease(clamp(e*2.35)); mix(T,1,{0:lerp(1.45,1.62,q),1:lerp(.55,1.62,q),4:.05,7:lerp(.1,-.25,q),10:lerp(.15,.35,q),11:.75*q,12:lerp(2.3,.9,q),13:lerp(-.7,-1.5,q),14:.25,15:lerp(2.1,.7,q),16:lerp(.8,1.5,q),17:.25,18:lerp(1.35,.30,q),20:lerp(-1.6,-1.15,q),21:-.5,22:lerp(.1,1.72+f*.14,q),23:.03,24:lerp(-.9,-.04,q),25:-.62}); return true; }, // le retourné : couché dans le ciel, dos au but
+  (T,e,h,f)=>{ const q=ease(seg(e,.10,.40)), o=e<.41?0:1; mix(T,1,{0:lerp(2.15,1.02,q),4:.30,7:-.12,8:.12,10:.1,12:.55,13:-1.35,14:.35,15:-.35,16:1.25,17:.35,18:.25,19:-.12,20:-1.55,21:-.5,22:lerp(2.45,.62,q),23:.05,24:-.05,25:.30}); if(o) mix(T,1,{0:1.13-.186*seg(e,.42,.92),4:.16,5:-.18,7:-.42,8:.42,10:.02,12:-.5,13:-2.05,14:.35,15:-.7,16:1.75,17:.35,18:-.42,19:-.16,20:-1.75,21:-.7,22:.60,23:.04,24:-.04,25:.18}); return true; }, // le marteau : le talon s'abat du ciel
+];
+/* Visages vivants : clignement, regard, parole. Tout avance par dessins tenus deux images, comme à la télé. f.parle(durée) fait parler ; f.regard = -1 (vers +x), 0 ou 1 (vers -x) quand il court devant lui ; f.vif : les yeux grands ouverts du super tir, sans un clignement ; FIGE coupe tout (planches d'essai) */
 const CRIS={0:15,4:15,15:15,20:15,24:26,25:26,26:26,27:26,29:31,30:31,31:31,32:31,3:6,5:6,6:6,8:1,7:1,1:1,11:13,12:13,13:13,14:13,16:18,17:18,18:18,19:18,2:1,9:1,10:1}, HURLE={1:1,6:1,13:1,15:1,18:1,26:1,31:1}, MAL={10:1,14:1,19:1,20:1,27:1,32:1}, FIGE={ v:false };
 const SYL=[-1,.72,1,-1,.62,1,.76,-1,1,.60]; // -1 : lèvres fermées ; sinon l'ouverture. Trois dessins bien distincts, sinon un grand sourire a l'air figé quand il parle
 const FERME={0:21,4:21,15:21,11:22,12:22,13:22,7:23,8:23,3:3,5:23,6:23,16:16,17:16,18:16,24:28,25:28,26:28,29:33,30:33,31:33,2:2,9:2};
 function visage(f,dt){ const v=f.vie, u=f.u, i=f.visage, al=()=>(v.g=v.g*16807%2147483647)/2147483647; if(FIGE.v){ u.uPau.value.z=0; u.uBou.value.z=0; return; } if(dt<=0) return; v.t+=dt;
   v.b=up(v.b-dt); if((v.cl-=dt)<=0){ v.b=.17; v.cl=al()<.22?.30:1.4+3.2*al(); if(f.regard==null&&al()<.6) v.r=al()<.45?0:al()<.5?-1:1; }
-  v.rire=up(v.rire-dt); const B=BANDES[i]||{}, r=f.regard??v.r, e=v.rire>0&&B.rit?'rit':v.b>.135||v.b>0&&v.b<.035?'mi':v.b>0?'clos':r<0?'g':r>0?'d':'', b=MAL[i]?null:B[e]; if(b) u.uPau.value.copy(b); else u.uPau.value.z=0;
+  v.rire=up(v.rire-dt); const B=BANDES[i]||{}, r=f.regard??v.r, e=f.vif&&B.vif?'vif':v.rire>0&&B.rit?'rit':v.b>.135||v.b>0&&v.b<.035?'mi':v.b>0?'clos':r<0?'g':r>0?'d':'', b=MAL[i]?null:B[e]; if(b) u.uPau.value.copy(b); else u.uPau.value.z=0;
   v.p=up(v.p-dt); let s=0, k=CRIS[i]??1; if(!MAL[i]){ const n=floor(v.t*9.5); if(v.p>0) s=v.p<.05?0:SYL[(n+(v.g%7))%SYL.length]; else if(HURLE[i]) s=.86+.14*(floor(v.t*11)%2); if(s<0){ k=FERME[i]??i; s=k===i?0:1; } } // un cri tremble, une phrase ouvre et ferme
   if(s>0){ const o=faceRect(k); u.uBou.value.set(o.x,o.y,1,s); } else u.uBou.value.z=0; }
 const dire=(f,t=.7)=>{ f.vie.p=max(f.vie.p,t); }, rit=(f,t=.7)=>{ f.vie.rire=t; };
@@ -86,7 +102,7 @@ function pose(f,dt){
   let ground=max(foot(J[18],J[20],J[21]),foot(J[22],J[24],J[25])); const chute=f.act&&(f.act.name==='fall'||f.act.name==='slide'); if(vol&&!f.act) ground=max(ground,vol); if(f.act?.name==='slide') ground=foot(J[18],J[20],J[21]); if(f.act?.libre){ const r=J[3]+J[6], h=(t,k,c,z)=>(foot(t,k,c)-.11)*cos(r+z)+.11; ground=max(h(J[18],J[20],J[21],J[19]),h(J[22],J[24],J[25],J[23])); } // jambes écartées : on descend d'autant
   if(cote){ const r=J[3]+J[6], h=(t,k,z,m)=>(.41*cos(J[4]+t)+.41*cos(J[4]+t+k))*cos(r+z)-m*.092*sin(r)+.09; ground=max(h(J[18],J[20],J[19],-1),h(J[22],J[24],J[23],1)); } // jambes écartées et bassin penché : le pied d'appui touche vraiment
   // y négatif = « pose-toi au sol » ; on fond les deux régimes pour éviter les sauts
-  f.air=damp(f.air??0,T[0]<0?0:1,net?1e5:24,dt); const base=T[0]<0?ground+(-T[0]-1):chute?max(T[0],ground-.07):T[0]; f.hy=damp(f.hy??.93,base,net?1e5:T[0]<0?(cote?lerp(40,240,f.net):40):26,dt);
+  f.air=damp(f.air??0,T[0]<0?0:1,net?1e5:24,dt); const base=T[0]<0?ground+(-T[0]-1):chute?max(T[0],ground-.07):T[0]; f.hy=damp(f.hy??.93,base,net?1e5:f.act?.name==='volee'?900:T[0]<0?(cote?lerp(40,240,f.net):40):26,dt);
   b[0].position.y=f.hy+f.alt; f.bal=damp(f.bal||0,f.act?0:bal,20,dt); b[0].position.x=f.bal; if(f.act?.libre&&S.party===1){ f.group.position.x+=f.act.dx||0; f.group.position.z+=f.act.dz||0; } /* c'est tout le groupe qui bouge (la boucle le remet à sa place à chaque pas) : l'objectif est corrigé d'après sa position */ b[0].rotation.set(J[1]+J[4],J[2]+J[5],J[3]+J[6]);
   b[1].rotation.set(J[7],J[8],J[9]); b[2].rotation.set(J[10],J[11],0);
   for(const [m,i,h] of [[-1,12,4],[1,15,6]]){ const l=ease(clamp((.35-cos(J[i])*cos(J[i+1]))/1.25)), x=m*(.152-.016*l), y=.365+.046*l+(f.act?.hausse||0); b[h].position.x=b[m<0?18:19].position.x=x; b[h].position.y=b[m<0?18:19].position.y=y; } // la clavicule accompagne le bras
@@ -323,13 +339,16 @@ class Trail { constructor(n=20){ this.n=n; this.p=[]; const g=new THREE.BufferGe
 const trails=[new Trail(22),new Trail(22)];
 
 const auraU={ uT:auraT, uA:{value:new THREE.Color()}, uB:{value:new THREE.Color()}, uC:{value:new THREE.Color()}, uK:{value:0}, uTw:{value:0} };
-const auraGeo=new THREE.LatheGeometry(Array.from({length:30},(_,i)=>{ const k=i/29; return new THREE.Vector2(.004+.44*pow(max(0,sin(PI*pow(k,.34))),.85),-.4+3.7*k); }),56).rotateX(PI/2); // pointe vers +z
+// La flamme : une tête ronde qui enveloppe le ballon (centre en z=0), puis des langues pointues vers l'arrière (+z)
+const auraGeo=new THREE.LatheGeometry(Array.from({length:34},(_,i)=>{ if(i<11){ const a=i/10*PI/2; return new THREE.Vector2(.002+.41*sin(a),-.41*cos(a)); } const k=(i-10)/23; return new THREE.Vector2(.002+.41*pow(1-k,.8)*(1+1.1*k*(1-k)),3.3*k); }),56).rotateX(PI/2);
 const aura=[0,1,2].map(i=>{ const m=new THREE.Mesh(auraGeo,new THREE.ShaderMaterial({ uniforms:{...auraU,uL:{value:i},uCurve:K}, transparent:true, depthWrite:false, side:THREE.DoubleSide,
-  vertexShader:`uniform float uCurve,uL,uT,uTw;varying vec3 vP;void main(){vP=position;vec3 transformed=position;float z=(position.z+.4)/3.7,a=atan(position.y,position.x)+uTw*z*7.,t=uT+uL*.37;
-  float tongue=sin(a*6.+1.6*sin(z*5.-t*17.))*.6+sin(a*11.+2.*sin(z*8.-t*23.+2.))*.4; float s=(uL<.5?1.3:uL<1.5?.98:.68)*(1.+(.1+.75*smoothstep(.05,.7,z))*tongue+.08*sin(t*40.));
-  transformed.xy*=s; transformed.z=-.4+(position.z+.4)*(uL<.5?1.08:uL<1.5?.86:.62)*(1.+.12*sin(a*5.-t*13.)*z); ${CURVED}}`,
+  vertexShader:`uniform float uCurve,uL,uT,uTw;varying vec3 vP;void main(){vP=position;vec3 transformed=position;float z=max(0.,position.z/3.3),a=atan(position.y,position.x)+uTw*z*7.,t=uT+uL*.37;
+  float tongue=sin(a*6.+1.6*sin(z*5.-t*17.))*.6+sin(a*11.+2.*sin(z*8.-t*23.+2.))*.4, tete=uL<.5?1.32:uL<1.5?.99:.69, bat=.035*sin(t*40.); float s=tete*(1.+(.04+.62*smoothstep(.02,.6,z))*tongue+bat);
+  transformed.xy*=s; transformed.z*=position.z<0.?tete*(1.+bat+.03*tongue):(uL<.5?1.08:uL<1.5?.86:.62)*(1.+.12*sin(a*5.-t*13.)*z); ${CURVED}}`,
   fragmentShader:`uniform float uT,uK,uL,uTw;uniform vec3 uA,uB,uC;varying vec3 vP;`+NOISE+`
-  void main(){ float z=(vP.z+.4)/3.7,a=abs(atan(vP.y,vP.x)/6.2832+uTw*z*.8); float n=ns(vec2(fract(a)*16.+uL*30.,z*3.2-uT*9.+40.))*.7+ns(vec2(fract(a)*34.+uL*60.,z*7.-uT*15.+90.))*.3; if((n+.95-z*1.25)*uK<.42) discard; gl_FragColor=vec4(uL<.5?uC:uL<1.5?uB:uA,1.);
+  void main(){ float z=max(0.,vP.z/3.3),a=abs(atan(vP.y,vP.x)/6.2832+uTw*z*.8),t=uT+uL*.37; float n=ns(vec2(fract(a)*16.+uL*30.,z*3.2-uT*9.+40.))*.7+ns(vec2(fract(a)*34.+uL*60.,z*7.-uT*15.+90.))*.3;
+  float q=abs(fract(a*10.+.16*sin(z*9.-t*19.)+uL*.3)-.5)*2., h=.5+.5*sin(floor(a*10.+uL*.3)*2.4+uL), bout=.30+(.34+.36*h)*pow(1.-q,.8); // chaque langue finit en pointe, plus ou moins loin
+  if(z>bout+.05*n||(n+1.02-z*1.05)*uK<.42) discard; gl_FragColor=vec4(uL<.5?uC:uL<1.5?uB:uA,1.);
   #include <colorspace_fragment>
   }` })); m.frustumCulled=false; m.visible=false; m.renderOrder=3+i*.5; scene.add(m); return m; });
 const shock=new THREE.Mesh(new THREE.PlaneGeometry(2,2).rotateX(-PI/2),new THREE.ShaderMaterial({ uniforms:{uCurve:K,uO:{value:0}}, transparent:true, depthWrite:false, vertexShader:`uniform float uCurve;varying vec2 vP;void main(){vP=position.xz;vec3 transformed=position;${CURVED}}`,
