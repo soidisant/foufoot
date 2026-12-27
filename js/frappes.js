@@ -30,11 +30,11 @@ const SHOTS=[
       if(!u.duo){ u.duo=true; sfx.jumeaux(2.2); S.shake=calm?0:.9; } 
       for(const [v,w,c] of [[b.x,b.y,this.fire],[cx-dx,cy-dy,this.bleu]]) if(art()<.5) puff(v,w,b.z+.6,1,{s:.06,k:2,c:c[1+floor(art()*2)],v:2.6,up:.6,l:.5}); if(cy-abs(dy)<.62&&art()<.6) puff(dy<0?b.x:cx-dx,.05,b.z+.5,1,{s:.10,k:2,c:0x5d8a3c,v:3.4,up:1.5,l:.6}); },
     gardien(u,s,k,rt){ const f=keeper.f; S.kz=1.45*ease(seg(k,.1,.6)); keeper.x=damp(keeper.x,s.kx+.22*sin(k*46)*seg(k,.4,.5)*(1-seg(k,.74,.8)),12,rt); f.yaw=PI+.5*sin(k*46)*seg(k,.35,.5)*(1-seg(k,.76,.80))+s.dir*6*PI*seg(k,.80,.95)**.8; if(k>.80) f.face=1; if(k>.93&&f.act?.name!=='blown') f.play('blown',1.4,{dir:-s.dir,stay:true}); }, // laquelle est la bonne ?
-    cam(u,s,b,k,T,tp,tl){ const gz=S.goalZ, x=s.kx, P=T>1, z=b.z; if(k<.19){ const q=seg(k,0,.19); tp.set(.12,lerp(.55,.8,q),z-lerp(2.75,4.6,q)*(P?1.62:1)); tl.set(.12,1.08,z+2); return {vue:1,fov:58,roll:0}; }
+    cam(u,s,b,k,T,tp,tl){ const gz=S.goalZ, x=s.kx, P=T>1, z=b.z; if(k<.19){ const q=seg(k,0,.19); tp.set(.12,lerp(.55,.8,q),z-lerp(2.75,4.6,q)*(P?2.12:1)); tl.set(.12,1.08,z+2); return {vue:1,fov:58,roll:0}; }
       if(k<.42){ tp.set(1.1,P?2.8:2.3,z+(P?7.8:5.6)); tl.set(.1,1.05,z-3); return {vue:2,fov:P?62:58,roll:.05,rate:26}; }
       if(k<.66){ tp.set(P?6.2:4.8,1.3,z-(P?1.4:1.1)); tl.set(0,1.22,z+(P?.7:1.7)); return {vue:3,fov:P?60:56,roll:-.05,rate:40}; }
-      if(k<.80){ tp.set(x+.5,1.95,gz+1.45-(P?3.0:2.3)); tl.set(x,1.12,gz+6); return {vue:4,fov:P?66:58,roll:.04}; }
-      tp.set(lerp(x,s.tx,.25),1.25,gz+(P?12.4:7.8)); tl.set(lerp(x,s.tx,P?.32:.3),1.25,gz); return {vue:5,fov:P?54:50,roll:s.dir*.03}; },
+      if(k<.80){ tp.set(x+(P?.2:.5),1.95,gz+1.45-(P?3.2:2.3)); tl.set(x,1.12,gz+6); return {vue:4,fov:P?77:58,roll:.04}; }
+      tp.set(lerp(x,s.tx,.25),1.25,gz+(P?14.6:7.8)); tl.set(lerp(x,s.tx,P?.32:.3),1.25,gz); return {vue:5,fov:P?54:50,roll:s.dir*.03}; },
     but(s){ const p=S.sup.pal; jumeau.cache(); filet.frappe(s.tx,s.ty,1.55,true); me().x=0; if(p) p.f.group.scale.x=abs(p.f.group.scale.x); keeper.f.yaw=PI; return true; },
     apres(s){ S.kz=1.45; const p=S.sup.pal, m=me(); if(p?.i!==-1||!S.party) return; const o=u=>mates.filter(o=>o!==m).sort((a,b)=>abs(a.x-m.x)-abs(b.x-m.x))[0], r=o(); // venu du banc : à la fête, il prend la place du voisin de son frère
       p.x=r.x; p.z=r.z; p.f.yaw=r.f.yaw; if(r.f.on){ r.f.on=false; p.f.on=true; p.f.play('joy',9,{stay:true,n:r.f.act?.n??1}); p.f.face=cri(p.d); dire(p.f,2.2); } },

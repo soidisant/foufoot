@@ -318,13 +318,16 @@ class Trail { constructor(n=20){ this.n=n; this.p=[]; const g=new THREE.BufferGe
 const trails=[new Trail(22),new Trail(22)];
 
 const auraU={ uT:auraT, uA:{value:new THREE.Color()}, uB:{value:new THREE.Color()}, uC:{value:new THREE.Color()}, uK:{value:0}, uTw:{value:0} };
-const auraGeo=new THREE.LatheGeometry(Array.from({length:30},(_,i)=>{ const k=i/29; return new THREE.Vector2(.004+.44*pow(max(0,sin(PI*pow(k,.34))),.85),-.4+3.7*k); }),56).rotateX(PI/2); // pointe vers +z
+// La flamme : une tête ronde qui enveloppe le ballon (centre en z=0), puis des langues pointues vers l'arrière (+z)
+const auraGeo=new THREE.LatheGeometry(Array.from({length:34},(_,i)=>{ if(i<11){ const a=i/10*PI/2; return new THREE.Vector2(.002+.41*sin(a),-.41*cos(a)); } const k=(i-10)/23; return new THREE.Vector2(.002+.41*pow(1-k,.8)*(1+1.1*k*(1-k)),3.3*k); }),56).rotateX(PI/2);
 const aura=[0,1,2].map(i=>{ const m=new THREE.Mesh(auraGeo,new THREE.ShaderMaterial({ uniforms:{...auraU,uL:{value:i},uCurve:K}, transparent:true, depthWrite:false, side:THREE.DoubleSide,
-  vertexShader:`uniform float uCurve,uL,uT,uTw;varying vec3 vP;void main(){vP=position;vec3 transformed=position;float z=(position.z+.4)/3.7,a=atan(position.y,position.x)+uTw*z*7.,t=uT+uL*.37;
-  float tongue=sin(a*6.+1.6*sin(z*5.-t*17.))*.6+sin(a*11.+2.*sin(z*8.-t*23.+2.))*.4; float s=(uL<.5?1.3:uL<1.5?.98:.68)*(1.+(.1+.75*smoothstep(.05,.7,z))*tongue+.08*sin(t*40.));
-  transformed.xy*=s; transformed.z=-.4+(position.z+.4)*(uL<.5?1.08:uL<1.5?.86:.62)*(1.+.12*sin(a*5.-t*13.)*z); ${CURVED}}`,
+  vertexShader:`uniform float uCurve,uL,uT,uTw;varying vec3 vP;void main(){vP=position;vec3 transformed=position;float z=max(0.,position.z/3.3),a=atan(position.y,position.x)+uTw*z*7.,t=uT+uL*.37;
+  float tongue=sin(a*6.+1.6*sin(z*5.-t*17.))*.6+sin(a*11.+2.*sin(z*8.-t*23.+2.))*.4, tete=uL<.5?1.32:uL<1.5?.99:.69, bat=.035*sin(t*40.); float s=tete*(1.+(.04+.62*smoothstep(.02,.6,z))*tongue+bat);
+  transformed.xy*=s; transformed.z*=position.z<0.?tete*(1.+bat+.03*tongue):(uL<.5?1.08:uL<1.5?.86:.62)*(1.+.12*sin(a*5.-t*13.)*z); ${CURVED}}`,
   fragmentShader:`uniform float uT,uK,uL,uTw;uniform vec3 uA,uB,uC;varying vec3 vP;`+NOISE+`
-  void main(){ float z=(vP.z+.4)/3.7,a=abs(atan(vP.y,vP.x)/6.2832+uTw*z*.8); float n=ns(vec2(fract(a)*16.+uL*30.,z*3.2-uT*9.+40.))*.7+ns(vec2(fract(a)*34.+uL*60.,z*7.-uT*15.+90.))*.3; if((n+.95-z*1.25)*uK<.42) discard; gl_FragColor=vec4(uL<.5?uC:uL<1.5?uB:uA,1.);
+  void main(){ float z=max(0.,vP.z/3.3),a=abs(atan(vP.y,vP.x)/6.2832+uTw*z*.8),t=uT+uL*.37; float n=ns(vec2(fract(a)*16.+uL*30.,z*3.2-uT*9.+40.))*.7+ns(vec2(fract(a)*34.+uL*60.,z*7.-uT*15.+90.))*.3;
+  float q=abs(fract(a*10.+.16*sin(z*9.-t*19.)+uL*.3)-.5)*2., h=.5+.5*sin(floor(a*10.+uL*.3)*2.4+uL), bout=.30+(.34+.36*h)*pow(1.-q,.8); // chaque langue finit en pointe, plus ou moins loin
+  if(z>bout+.05*n||(n+1.02-z*1.05)*uK<.42) discard; gl_FragColor=vec4(uL<.5?uC:uL<1.5?uB:uA,1.);
   #include <colorspace_fragment>
   }` })); m.frustumCulled=false; m.visible=false; m.renderOrder=3+i*.5; scene.add(m); return m; });
 const shock=new THREE.Mesh(new THREE.PlaneGeometry(2,2).rotateX(-PI/2),new THREE.ShaderMaterial({ uniforms:{uCurve:K,uO:{value:0}}, transparent:true, depthWrite:false, vertexShader:`uniform float uCurve;varying vec2 vP;void main(){vP=position.xz;vec3 transformed=position;${CURVED}}`,
