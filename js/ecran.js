@@ -83,10 +83,11 @@ function aimCamera(rt){ const m=me(), b=S.ball, u=S.sup, T=cam.tall; let rate=6,
   else if(S.phase==='goal'&&S.plan===4){ const k=ease(clamp((S.t-FETE.tous)/(FETE.fin-FETE.tous))); tp.set(m.x-.5+k,lerp(.45,1.8,k),m.z-lerp(4.5,5.4,k)*(1+(T-1)*1.1)); tl.set(m.x,lerp(1.7,1.6,k),m.z); fov=48; rate=60; } // toute l'équipe devant la tribune
   else if(S.phase==='goal'){ const a=.42+S.t*.16, r=4.5*T*(T>1?1.3:1); tp.set(m.x+sin(a)*r*.6,.85,m.z-r); tl.set(m.x,1.42,m.z); fov=46; rate=8; }
   else if(S.phase==='super'){ rate=9;
-    const du=u.pal?1:0;
-    if(u.stage===1){ const k=u.t/SUP.run; tp.set((-2.05+k*.25)*T+du*.1,.25,-.75-.2*k-du*1.3); tl.set(.02+du*.5,1.12+.16*k,.1); fov=62+du*4; roll=-.2-.08*k; }
+    const v=u.stage<3&&SHOTS[u.n].camElan?.(u,b,T,tp,tl);
+    if(v){ fov=v.fov; roll=v.roll; rate=v.rate??9; }
+    else if(u.stage===1){ const k=u.t/SUP.run; tp.set((-2.05+k*.25)*T,.25,-.75-.2*k); tl.set(.02,1.12+.16*k,.1); fov=62; roll=-.2-.08*k; }
     else if(u.stage===2&&u.t<SUP.sole){ const p=piedDe(m.f,0,-.05,-.05), k=u.t/SUP.sole; tp.set(p.x-.3,max(.12,p.y-.22),min(p.z,-.7)-1.02*T+.1*k); tl.set(p.x*.5+.02,p.y*.35+.62,.1); fov=74; roll=.16; rate=60; }
-    else if(u.stage===2){ const k=(u.t-SUP.sole)/(SUP.hit-SUP.sole), q=du?-1:1; const P=T>1?1.75:1; tp.set(b.x+q*(1.5+.1*k)*T*P,max(.22,b.y-.42),b.z-.5*P-.12*k); tl.set(b.x-q*.1,b.y+.12,b.z+(T>1?.72:.5)); fov=64; roll=q*-.14; rate=60; }
+    else if(u.stage===2){ const k=(u.t-SUP.sole)/(SUP.hit-SUP.sole), P=T>1?1.75:1; tp.set(b.x+(1.5+.1*k)*T*P,max(.22,b.y-.42),b.z-.5*P-.12*k); tl.set(b.x-.1,b.y+.12,b.z+(T>1?.72:.5)); fov=64; roll=-.14; rate=60; }
     else if(u.stage===3){ const k=u.k||0, z=max(b.z,S.goalZ+3.2), vue=k<.24?1:2; if(vue!==u.vue){ u.vue=vue; S.cam.cut=true; }
       if(vue===1){ const q=k/.24; tp.set(b.x+1.15-.5*q,max(.25,b.y-.55),b.z-lerp(2.5,4.4,q)*T); tl.set(b.x-.1,b.y+.05,b.z+1.5); fov=66; roll=.12; rate=60; } // il fonce sur nous
       else { const e=ease(clamp((k-.3)/.6)), h=!!SHOTS[u.n].haut; tp.set(lerp(b.x+(h?1.2:3),b.x*.5,e),lerp(h?.7:.95,1.5,e)+(h?b.y*.38:0),z+lerp(h?3.6:2.4,5.6,e)*T); tl.set(lerp(b.x,0,.25*e),h?lerp(b.y,1.2,k*k):lerp(b.y,1.15,e),b.z-lerp(h?6:1.2,6,e)); fov=lerp(66,54,e); rate=10; roll=sin(k*9)*.05; }
