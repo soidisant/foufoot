@@ -101,6 +101,11 @@ const sfx={
   boing(k=1){ vibre('sine',150*k,.42,.30,.42,9,0,1.25); clac(240,.10,.32,.8); },
   mou(){ hiss(.30,.75,'lowpass',620,120,.7,0,.012); tone('sine',118,44,.34,.6); vibre('sine',98,1.25,.42,.50,5.6,.03,1.35); vibre('triangle',196,1.0,.10,.50,5.6,.03,1.35); hiss(.45,.20,'bandpass',900,380,1.4,.16,.10); },
   talons(d=.8){ hiss(d,.34,'bandpass',1500,520,1.1); vibre('sawtooth',540,d*.8,.028,.16,21,.02,.62); rafales(d,.28,'lowpass',420,.7); },
+  // python : il se lève dans un grondement, siffle en ondulant, frotte ses anneaux, happe le ballon
+  python(d=2){ tone('sine',58,96,d*.5,.42); vibre('sawtooth',74,d*.7,.045,.10,6,.02,1.35); const n=Math.ceil(d/.34); for(let i=0;i<n;i++) hiss(.36,.30,'bandpass',2600+(i%2)*900,5200-(i%2)*1500,1.6,i*.34,.14); },
+  anneau(i=0){ hiss(.30,.42,'bandpass',520+90*i,260,1.6,0,.06); hiss(.22,.16,'bandpass',2100,1300,2,.02,.05); tone('sine',92+8*i,58,.28,.34); },
+  tss(d=.7){ hiss(d,.36,'highpass',5200,3800,.8,0,.10); hiss(d*.9,.22,'bandpass',7200,5600,3,.03,.12); },
+  happe(){ clac(900,.06,.8,.9); clac(260,.13,.9,.8,.004); tone('sine',150,60,.12,.35); },
   encore(){ foule('ouais',.36,{d:2.4,ton:1.04}); },                                                   // la tribune reprend de plus belle
   roar(d=2.4){ foule('ouais',.68,{d:max(1.4,d*1.25)}); },
   ole(){ foule('ole',.42); },
