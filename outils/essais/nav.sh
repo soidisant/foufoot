@@ -16,3 +16,4 @@ lance(){ f="$TMPNAV/lance$1.js"; sed '1s/^/window.__r=null;Promise.resolve().the
 photo(){ nav take_screenshot $1 --filePath "$2" >/dev/null; }
 erreurs(){ nav list_console_messages $1 --types error | grep msgid | grep -v XNN | cut -c1-300; }
 ferme(){ nav stop >/dev/null 2>&1; }
+planche(){ lance $1 "$RACINE/outils/essais/planche.js" 45 | cut -c1-600; js $1 "() => PLURL" | sed 's/^"data:image\/jpeg;base64,//; s/"$//' | base64 -d > "$2"; } # planche 2 image.jpg, après avoir rempli window.PL

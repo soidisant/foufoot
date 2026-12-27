@@ -119,8 +119,8 @@ ground.material.onBeforeCompile=s=>{ Object.assign(s.uniforms,G,LIT,BG,{uCurve:K
   if(uWet>0.){ c*=mix(vec3(1.),vec3(.78,.86,.88),uWet); vec2 gw=g+vec2(ns(g*.45+11.)-.5,ns(g*.45+27.)-.5)*vec2(2.6,1.5); float pf=ns(vec2(gw.x*.16+3.,gw.y*.42))*.75+ns(vec2(gw.x*.7,gw.y*1.7))*.25, fl=smoothstep(.63,.655,pf); c=mix(c,mix(c,uEau,.46),fl*uWet); c=mix(c,mix(c,uEau,.75),fl*smoothstep(.60,.64,ns(vec2(g.x*.35+40.,g.y*2.6)))*uWet); c=mix(c,mix(c,uEau,.35),uWet*smoothstep(12.,50.,dist)*.8); }
   float e=vG.y-uGoal, x=abs(vG.x), w=.075, L=0.;
   L=max(L,ln(x-27.,w));
-  if(e>-.2){ L=max(L,ln(e,w)*step(x,27.)); L=max(L,ln(x-9.16,w)*step(e,5.5)); L=max(L,ln(e-5.5,w)*step(x,9.16)); L=max(L,ln(x-20.15,w)*step(e,16.5)); L=max(L,ln(e-16.5,w)*step(x,20.15));
-    float r=length(vec2(vG.x,e-11.)); L=max(L,1.-smoothstep(.13,.16,r)); L=max(L,ln(r-9.15,w)*step(16.5,e)); }
+  if(e>-.2){ L=max(L,ln(e,w)*step(x,27.)); L=max(L,ln(x-9.16,w)*step(e,5.5)); L=max(L,ln(e-5.5,w)*step(x,9.16)); float wa=w*(1.5+dist*.022); L=max(L,ln(x-20.15,wa)*step(e,16.5+wa)); L=max(L,ln(e-16.5,wa)*step(x,20.15+wa)); { float dans=step(x,20.15)*step(e,16.5)*step(0.,e); c=mix(c,c*mix(vec3(.80,.90,.84),vec3(1.06,1.05,.98),smoothstep(-.03,.03,sin(vG.x*PI/3.36))),dans*.85); }
+    float r=length(vec2(vG.x,e-11.)); L=max(L,1.-smoothstep(.17,.20,r)); L=max(L,ln(r-9.15,wa)*step(16.5,e)); }
   L=max(L,ln(vG.y-uMid,w)*step(x,27.)); L=max(L,ln(length(vec2(vG.x,vG.y-uMid))-9.15,w));
   c=mix(c,vec3(.86,.89,.80),L*(1.-.35*step(.80,ns(g*vec2(5.,7.)))*near));
   float out_=max(smoothstep(30.,30.1,x),1.-smoothstep(-6.1,-6.,e)); vec3 tr=mix(vec3(.66,.19,.09),vec3(.52,.13,.08),step(.55,ns(g*vec2(.5,1.6)))); tr=mix(tr,vec3(.93),ln(fract((x-30.)/1.3)-.5,.03)*step(30.1,x)); c=mix(c,tr,out_);
