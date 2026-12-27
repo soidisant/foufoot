@@ -39,6 +39,8 @@ Un mode à part, de un à six joueurs sur le même écran. Chacun choisit son pe
 | Pause | Échap ou P | bouton en bas à droite | les bras en croix |
 | Plein écran | F | bouton à l'accueil | – |
 
+Pour s'exercer à tirer, l'« Atelier de tir » de l'accueil donne douze frappes à placer, sans gardien. Au doigt, il propose deux façons de glisser et montre à la fin où chaque ballon est arrivé. Avec la caméra, il suit ton pied.
+
 ## Sur le téléphone, comme une appli
 
 - **Android :** le bouton « Installer l'appli » de l'accueil pose le ballon à côté de tes autres applis.

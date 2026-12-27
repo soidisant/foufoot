@@ -494,12 +494,20 @@ const TEXTES={
   "Choisis « Sur l'écran d'accueil »": "Elige «Añadir a pantalla de inicio»",
   "Touche « Ajouter »": "Toca «Añadir»",
   "Le ballon arrive à côté de tes autres applis, et le jeu s'ouvre en plein écran.": "El balón aparece junto a tus otras apps y el juego se abre a pantalla completa.",
-  "Glisse vers le but, lâche pour tirer": "Desliza hacia la portería y suelta para tirar",
   "Glisse à plat pour te décaler": "Desliza en horizontal para apartarte",
   "Glisser vers le but": "Deslizar hacia la portería",
   "Glisser à plat": "Deslizar en horizontal",
   "Toucher deux fois": "Tocar dos veces",
   "Tirer : le viseur suit ton doigt, lâcher tire. Si tu traînes, le gardien te lit": "Tirar: la mira sigue tu dedo y al soltar tiras. Si tardas, el portero te lee",
+
+  // Atelier au doigt
+  "Geste court": "Gesto corto",
+  "Geste direct": "Gesto directo",
+  "Petit geste : le viseur suit ton doigt, lâche pour tirer": "Gesto pequeño: la mira sigue tu dedo, suelta para tirar",
+  "Glisse du ballon jusqu'à la cible, puis lâche": "Desliza del balón a la diana y suelta",
+  "Geste trop haut": "Gesto demasiado alto",
+  "Geste un peu trop haut": "Gesto un poco alto",
+  "Essayer l'autre geste": "Probar el otro gesto",
 
   // Menu L'équipe
   "L'équipe": "El equipo",

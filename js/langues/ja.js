@@ -494,12 +494,20 @@ const TEXTES={
   "Choisis « Sur l'écran d'accueil »": "「ホーム画面に追加」を選ぶ",
   "Touche « Ajouter »": "「追加」をタップ",
   "Le ballon arrive à côté de tes autres applis, et le jeu s'ouvre en plein écran.": "ほかのアプリの横にボールのアイコンが並び、ゲームが全画面で開きます。",
-  "Glisse vers le but, lâche pour tirer": "ゴールへスワイプ、離してシュート",
   "Glisse à plat pour te décaler": "真横にスワイプでかわす",
   "Glisser vers le but": "ゴールへスワイプ",
   "Glisser à plat": "真横にスワイプ",
   "Toucher deux fois": "2回タップ",
   "Tirer : le viseur suit ton doigt, lâcher tire. Si tu traînes, le gardien te lit": "シュート：照準が指を追い、離すと打つ。迷うとキーパーに読まれる",
+
+  // Atelier au doigt
+  "Geste court": "短いスワイプ",
+  "Geste direct": "まっすぐスワイプ",
+  "Petit geste : le viseur suit ton doigt, lâche pour tirer": "小さくスワイプ：照準が指を追う。離してシュート",
+  "Glisse du ballon jusqu'à la cible, puis lâche": "ボールから的までスワイプして離す",
+  "Geste trop haut": "スワイプが高すぎ",
+  "Geste un peu trop haut": "スワイプが少し高い",
+  "Essayer l'autre geste": "もう一つのスワイプを試す",
 
   // Menu L'équipe
   "L'équipe": "チーム",

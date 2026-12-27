@@ -152,8 +152,13 @@ function crochet(dir){ const D=S.duel; if(D.cd>0||D.step||D.pen) return; D.cd=.7
    Vif, le geste est moins précis mais surprend le gardien ; lent, il lui laisse le temps de lire le côté visé et d'y aller. Mesuré avec des doigts simulés : voir outils/essais/glisse.js */
 const DOIGT={ cote:.3, haut:.58, vu:.32, suit:.5, garde:2, lent:1.25, vif:1.2, mou:1.1, sec:3.2 };
 const viseDoigt=(dx,dy,s)=>({ x:dx/(s*DOIGT.cote)*POST, y:.2+max(0,-dy)/(s*DOIGT.haut)*(BAR-.2) });
-const duelLibre=()=>{ const D=S.duel; return S.phase==='box'&&!!D&&!D.body&&!D.step&&S.ball.mode==='feet'; };
-function tirDoigt({x,y,v}){ if(!duelLibre()) return; const D=S.duel; Object.assign(D,{ vise:null, step:1, doigt:true, tx:x, p:clamp((v-DOIGT.mou)/(DOIGT.sec-DOIGT.mou)) }); S.aim=x; S.aimY=y; S.learn.gli=1; shoot(0); }
+/* L'autre geste, à l'essai dans l'atelier : le ballon va où le doigt va. Le trait du doigt est prolongé jusqu'au but affiché ; parti loin du ballon, il est ramené sur lui. */
+const ecranDe=(x,y,z)=>{ const p=new THREE.Vector3(x,y,z).project(camera); return [(p.x*.5+.5)*innerWidth,(.5-p.y*.5)*innerHeight]; };
+function viseDroit(sx,sy,ex,ey){ const z=S.goalZ, bas=x=>ecranDe(x,-dip(x,z),z), g=bas(-POST), d=bas(POST), B=ecranDe(S.ball.x,S.ball.y,S.ball.z), k=clamp((hypot(sx-B[0],sy-B[1])-60)/120), ox=(B[0]-sx)*k, oy=(B[1]-sy)*k, pente=(d[1]-g[1])/(d[0]-g[0]), sous=(x,y)=>y-g[1]-(x-g[0])*pente;
+  const h0=sous(sx+ox,sy+oy), h1=sous(ex+ox,ey+oy); const court=h1>0; if(court&&(h0<4||h0-h1<8)) return null; /* vu de biais, le ballon peut être à hauteur du but : arrivé dans le but, le doigt suffit */ const x1=court?sx+ox+(ex-sx)*h0/(h0-h1):ex+ox, x=clamp(((x1-g[0])/(d[0]-g[0])*2-1)*POST,-9,9); if(court) return { x, y:.3 };
+  const X=clamp(x,-POST,POST), r=-h1/max(1,bas(X)[1]-ecranDe(X,BAR-dip(X,z),z)[1]); return { x, y:max(.2,r<.9?r*BAR:.9*BAR+max(0,r-1.6)*1.5) }; } // un doigt qui dépasse un peu la barre reste cadré
+const duelLibre=()=>{ const D=S.duel; return S.phase==='box'&&!!D&&!D.body&&!D.step&&S.ball.mode==='feet'&&!(S.lab&&labBusy()); };
+function tirDoigt({x,y,v}){ if(!duelLibre()) return; const D=S.duel; Object.assign(D,{ vise:null, step:1, doigt:true, tx:x, p:clamp((v-DOIGT.mou)/(DOIGT.sec-DOIGT.mou)) }); S.aim=x; S.aimY=y; S.learn.gli=1; shoot(0); if(S.lab) labFire(sign(x)); }
 function shoot(n){ const D=S.duel, d=goalDist(); if(S.ball.mode!=='feet') return; if(!D){ pop('Trop loin','','#cfd8ff'); return; } if(n&&!S.stars) return;
   if(!n&&!D.step){ D.step=1; D.tx=S.aim; D.u=0; S.aimY=0; sfx.lock(); return; }
   const kx=keeper.x, sh=SHOTS[n], [tx,ty]=n?sh.vise?.(S.aim,kx)??[clamp(D.step?D.tx:S.aim,-3.2,3.2),.55+rnd()*1.35]:[D.tx,max(.2,S.aimY)], dir=sign(tx-kx)||1, /* un super tir se mérite : il marque toujours */ [res,g]=n?['goal']:judge(tx,ty,(D.body?lerp(1.12,.85,D.p):D.doigt&&!D.gk?lerp(DOIGT.lent,DOIGT.vif,D.p):1)*(D.force?FORCE.reach:1));
@@ -225,7 +230,7 @@ function tick(rt){ if(S.eq&&equipeTick(rt)) return; if(S.demo!==demoWas){ demoWa
 
   // actions : une touche pressée pendant une passe attend l'arrivée du ballon
   while(S.q.length){ const {a,t,v}=S.q[0]; if(b.mode==='fly'&&(S.phase==='attack'||S.phase==='box')){ if(S.clock-t<(body.on?.8:.22)) break; S.q.shift(); continue; }
-    if(body.on&&S.phase==='attack'&&w0&&w0.ttc>R.good&&w0.ttc<R.good+EARLY&&S.clock-t<1) break; S.q.shift();
+    if(body.on&&S.phase==='attack'&&w0&&w0.ttc>R.good&&w0.ttc<R.good+EARLY&&S.clock-t<1) break; S.q.shift(); if(S.lab?.mode==='doigt'&&a!=='doigt') continue;
     if(S.phase==='attack'){ if(a==='left') doPass(-1,v); else if(a==='right') doPass(1,v); else if(a==='act') doFeint(); else if(a==='super') doLob(v); else if(a==='jump') doSaut(); }
     else if(S.phase==='box'){ if(S.faute?.k>.25) continue; if(a==='left') S.duel?crochet(-1):doPass(-1); else if(a==='right') S.duel?crochet(1):doPass(1); else if(a==='act') shoot(0); else if(a==='kick') kickShot(v); else if(a==='doigt') tirDoigt(v); else if(a==='super'&&!S.duel) doLob(v); else if(a==='super'&&S.stars){ if(v!==undefined&&S.duel) S.aim=v; shoot(S.stars); } } }
 

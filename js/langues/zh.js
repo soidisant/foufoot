@@ -494,12 +494,20 @@ const TEXTES={
   "Choisis « Sur l'écran d'accueil »": "选择“添加到主屏幕”",
   "Touche « Ajouter »": "点击“添加”",
   "Le ballon arrive à côté de tes autres applis, et le jeu s'ouvre en plein écran.": "足球图标会出现在其他应用旁边，游戏将全屏打开。",
-  "Glisse vers le but, lâche pour tirer": "向球门滑动，松手射门",
   "Glisse à plat pour te décaler": "水平滑动横移",
   "Glisser vers le but": "向球门滑动",
   "Glisser à plat": "水平滑动",
   "Toucher deux fois": "点按两次",
   "Tirer : le viseur suit ton doigt, lâcher tire. Si tu traînes, le gardien te lit": "射门：准星跟随手指，松手即射。拖得太久会被门将看穿",
+
+  // Atelier au doigt
+  "Geste court": "短滑",
+  "Geste direct": "直滑",
+  "Petit geste : le viseur suit ton doigt, lâche pour tirer": "小幅滑动：准星跟随手指，松手射门",
+  "Glisse du ballon jusqu'à la cible, puis lâche": "从球滑到靶子，然后松手",
+  "Geste trop haut": "滑得太高",
+  "Geste un peu trop haut": "滑得稍高",
+  "Essayer l'autre geste": "试试另一种滑法",
 
   // Menu L'équipe
   "L'équipe": "球队",
