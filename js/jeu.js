@@ -138,9 +138,9 @@ function startDuel(){ const x=me().x; S.duel={ t:body.on?0:rnd()*S.R.aim, u:0, s
 function blocker(tx,ty){ const b=S.ball; return S.guards.find(r=>{ if(!r.block||r.free) return false; const k=(b.z-r.z)/(b.z-S.goalZ); return k>.05&&k<1&&abs(lerp(b.x,tx,k)-r.x)<.5&&lerp(CFG.ball,ty,k)+sin(PI*k)*.55<1.75; }); }
 /* Aux tirs au but, le gardien ne montre rien : il sautille au milieu et choisit au moment de la frappe, un côté ou le centre. Son choix et sa réussite sont tirés une fois par tir (D.gk), pour que judge() réponde toujours pareil.
    Parti du bon côté, il arrête presque tout ce qui est mal placé, et de moins en moins près du poteau, en hauteur ou en force. Il progresse à chaque tour. Mesuré avec de vraies frappes : voir outils/essais/seance.js */
-const PLONGE={ cote:.36, loin:.62, pres:.98, tour:.03, milieu:.85 };
+const PLONGE={ cote:.36, loin:.62, pres:.98, tour:.035, milieu:.85, reste:.045 };
 function choixGardien(T){ const h=mulberry(S.seed+T.tour*131+T.i*17+7), a=h(); return { c:a<PLONGE.cote?-1:a<2*PLONGE.cote?1:0, u:h(), tour:T.tour }; }
-function arrete({c,u,tour},tx,ty,k){ const ax=abs(tx), e=sign(tx), haut=clamp((ty-1.2)/.8); if(!c) return u<clamp(1.75-ax)*k; if(ax<PLONGE.milieu||c!==e) return false; return u<clamp((lerp(PLONGE.pres,PLONGE.loin,clamp((ax-1.1)/2.25))-.16*haut+PLONGE.tour*tour)*k,.1,.98); }
+function arrete({c,u,tour},tx,ty,k){ const ax=abs(tx), e=sign(tx), haut=clamp((ty-1.2)/.8); if(!c) return u<clamp(1.75-ax)*k; if(ax<PLONGE.milieu) return u<min(.5,PLONGE.reste*tour); /* le milieu surprend de moins en moins : au fil des tirs, il attend plus souvent */ if(c!==e) return false; return u<clamp((lerp(PLONGE.pres,PLONGE.loin,clamp((ax-1.1)/2.25))-.16*haut+PLONGE.tour*tour)*k,.1,.98); }
 function judge(tx,ty,k=1){ const g=blocker(tx,ty), ax=abs(tx), h=ty>1.65?.72:ty<.45?.9:1; if(g) return ['block',g]; if(ax>POST+.14||ty>BAR+.14) return [ax>POST+.14?'wide':'over']; if(ax>POST-.14) return ['post']; if(ty>BAR-.1) return ['bar'];
   if(S.duel?.gk) return [arrete(S.duel.gk,tx,ty,k)?'save':'goal'];
   return [abs(tx-keeper.x)>S.R.reach*h*k*(S.duel?.pen&&!S.tab?FAUTE.reach:1)?'goal':'save']; }
