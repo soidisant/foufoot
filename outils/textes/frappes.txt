@@ -1,5 +1,6 @@
 @ Les super frappes des joueurs
 La frappe du python vaudou¦The Voodoo Python¦La pitón vudú¦ブードゥーパイソン¦巫毒巨蟒
 La frappe du ventre mou¦The Belly Flop¦El panzazo¦ぽよぽよおなかシュート¦软肚皮射门
+La frappe Cubik¦The Cubik Shot¦El tiro Cubik¦キュービックシュート¦魔方射门
 La frappe chokbar¦The Chokbar Shot¦El tiro chokbar¦チョクバールシュート¦乔克巴尔射门
 La frappe des frérots¦The Bros' Blast¦El tiro de los hermanitos¦兄弟ツインシュート¦兄弟双响射门

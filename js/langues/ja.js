@@ -578,6 +578,7 @@ const TEXTES={
   "Court après tous les ballons, même ceux du terrain d'à côté. Son frérot Ben ne regarde plus : il sait que la passe arrive.": "どんなボールも追いかける。となりのコートのボールまで。兄弟Benはもう見もしない。パスが来ると知っているから。",
   "Prépare chaque tir comme une surprise d'anniversaire. Le gardien fait toujours la même tête.": "シュートはいつも、誕生日のサプライズのように準備する。キーパーの顔は毎回同じ。",
   "Avance en zigzag, même pour aller boire à la mi-temps. Les défenseurs en ont encore le tournis.": "ハーフタイムの水飲みにもジグザグで向かう。ディフェンダーはまだ目が回っている。",
+  "Regarde le terrain comme un casse-tête, et trouve toujours la bonne combinaison. Le gardien, lui, cherche encore.": "ピッチはパズル。正しい組み合わせを必ず見つける。キーパーは、まだ考え中。",
   "Repère toujours l'endroit où la défense s'endort. Le ballon passe par là, sur la pointe des pieds.": "守備が居眠りしている場所を必ず見つける。ボールはそこを、つま先立ちで通りぬける。",
   "Tire si haut que les oiseaux changent de route. Le ballon, lui, retrouve toujours le chemin du but.": "シュートが高すぎて、鳥たちが道を変える。それでもボールは必ずゴールへの道を見つける。",
   "Laisse derrière chaque tir une belle trace dans l'herbe. Le jardinier du stade demande une petite pause.": "シュートのたびに、芝生に見事な跡が残る。スタジアムの庭師は、少し休みたいそうだ。",
@@ -585,6 +586,7 @@ const TEXTES={
   // Les super frappes des joueurs
   "La frappe du python vaudou": "ブードゥーパイソン",
   "La frappe du ventre mou": "ぽよぽよおなかシュート",
+  "La frappe Cubik": "キュービックシュート",
   "La frappe chokbar": "チョクバールシュート",
   "La frappe des frérots": "兄弟ツインシュート",
 };

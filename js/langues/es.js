@@ -578,6 +578,7 @@ const TEXTES={
   "Court après tous les ballons, même ceux du terrain d'à côté. Son frérot Ben ne regarde plus : il sait que la passe arrive.": "Corre tras todos los balones, hasta los del campo de al lado. Su hermanito Ben ya ni mira: sabe que el pase llega.",
   "Prépare chaque tir comme une surprise d'anniversaire. Le gardien fait toujours la même tête.": "Prepara cada tiro como una fiesta sorpresa. El portero siempre pone la misma cara.",
   "Avance en zigzag, même pour aller boire à la mi-temps. Les défenseurs en ont encore le tournis.": "Avanza en zigzag hasta para ir a beber en el descanso. Los defensas siguen mareados.",
+  "Regarde le terrain comme un casse-tête, et trouve toujours la bonne combinaison. Le gardien, lui, cherche encore.": "Mira el campo como un rompecabezas y siempre encuentra la combinación. El portero todavía la está buscando.",
   "Repère toujours l'endroit où la défense s'endort. Le ballon passe par là, sur la pointe des pieds.": "Siempre ve dónde se duerme la defensa. El balón pasa por ahí, de puntillas.",
   "Tire si haut que les oiseaux changent de route. Le ballon, lui, retrouve toujours le chemin du but.": "Tira tan alto que los pájaros cambian de ruta. El balón siempre encuentra el camino a la portería.",
   "Laisse derrière chaque tir une belle trace dans l'herbe. Le jardinier du stade demande une petite pause.": "Deja una buena marca en el césped con cada tiro. El jardinero del estadio pide un descansito.",
@@ -585,6 +586,7 @@ const TEXTES={
   // Les super frappes des joueurs
   "La frappe du python vaudou": "La pitón vudú",
   "La frappe du ventre mou": "El panzazo",
+  "La frappe Cubik": "El tiro Cubik",
   "La frappe chokbar": "El tiro chokbar",
   "La frappe des frérots": "El tiro de los hermanitos",
 };

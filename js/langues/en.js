@@ -578,6 +578,7 @@ const TEXTES={
   "Court après tous les ballons, même ceux du terrain d'à côté. Son frérot Ben ne regarde plus : il sait que la passe arrive.": "Chases every ball, even the ones on the next pitch. His bro Ben no longer looks: he knows the pass is coming.",
   "Prépare chaque tir comme une surprise d'anniversaire. Le gardien fait toujours la même tête.": "Plans every shot like a surprise birthday party. The keeper always makes the same face.",
   "Avance en zigzag, même pour aller boire à la mi-temps. Les défenseurs en ont encore le tournis.": "Moves in zigzags, even to get a drink at half-time. The defenders are still dizzy.",
+  "Regarde le terrain comme un casse-tête, et trouve toujours la bonne combinaison. Le gardien, lui, cherche encore.": "Sees the pitch as a puzzle, and always finds the right combination. The keeper is still working on it.",
   "Repère toujours l'endroit où la défense s'endort. Le ballon passe par là, sur la pointe des pieds.": "Always spots where the defence is dozing off. The ball slips through there, on tiptoe.",
   "Tire si haut que les oiseaux changent de route. Le ballon, lui, retrouve toujours le chemin du but.": "Shoots so high that birds change course. The ball still always finds its way to the goal.",
   "Laisse derrière chaque tir une belle trace dans l'herbe. Le jardinier du stade demande une petite pause.": "Leaves a fine trail in the grass after every shot. The groundskeeper is asking for a little break.",
@@ -585,6 +586,7 @@ const TEXTES={
   // Les super frappes des joueurs
   "La frappe du python vaudou": "The Voodoo Python",
   "La frappe du ventre mou": "The Belly Flop",
+  "La frappe Cubik": "The Cubik Shot",
   "La frappe chokbar": "The Chokbar Shot",
   "La frappe des frérots": "The Bros' Blast",
 };

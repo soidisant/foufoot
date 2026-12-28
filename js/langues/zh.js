@@ -578,6 +578,7 @@ const TEXTES={
   "Court après tous les ballons, même ceux du terrain d'à côté. Son frérot Ben ne regarde plus : il sait que la passe arrive.": "什么球都追，连隔壁球场的也不放过。兄弟Ben看都不用看，知道传球一定会到。",
   "Prépare chaque tir comme une surprise d'anniversaire. Le gardien fait toujours la même tête.": "每次射门都像准备生日惊喜。门将每次都是同一副表情。",
   "Avance en zigzag, même pour aller boire à la mi-temps. Les défenseurs en ont encore le tournis.": "走路都是之字形，中场去喝水也一样。后卫们到现在还头晕。",
+  "Regarde le terrain comme un casse-tête, et trouve toujours la bonne combinaison. Le gardien, lui, cherche encore.": "把球场当成一道谜题，总能找到正确的组合。守门员还在苦苦思索。",
   "Repère toujours l'endroit où la défense s'endort. Le ballon passe par là, sur la pointe des pieds.": "总能发现防线打瞌睡的地方。球就从那里踮着脚溜过去。",
   "Tire si haut que les oiseaux changent de route. Le ballon, lui, retrouve toujours le chemin du but.": "射得太高，连鸟儿都要改道。球却总能找到回球门的路。",
   "Laisse derrière chaque tir une belle trace dans l'herbe. Le jardinier du stade demande une petite pause.": "每次射门都在草皮上留下一道漂亮的痕迹。球场园丁请求休息一下。",
@@ -585,6 +586,7 @@ const TEXTES={
   // Les super frappes des joueurs
   "La frappe du python vaudou": "巫毒巨蟒",
   "La frappe du ventre mou": "软肚皮射门",
+  "La frappe Cubik": "魔方射门",
   "La frappe chokbar": "乔克巴尔射门",
   "La frappe des frérots": "兄弟双响射门",
 };

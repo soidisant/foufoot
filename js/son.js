@@ -112,6 +112,12 @@ const sfx={
   anneau(i=0){ hiss(.30,.42,'bandpass',520+90*i,260,1.6,0,.06); hiss(.22,.16,'bandpass',2100,1300,2,.02,.05); tone('sine',92+8*i,58,.28,.34); },
   tss(d=.7){ hiss(d,.36,'highpass',5200,3800,.8,0,.10); hiss(d*.9,.22,'bandpass',7200,5600,3,.03,.12); },
   happe(){ clac(900,.06,.8,.9); clac(260,.13,.9,.8,.004); tone('sine',150,60,.12,.35); },
+  // Cubik : l'éclair sur les lunettes ; le ballon devient cube ; une tranche qui tourne, plastique contre plastique ; les vingt-sept morceaux qui passent ; le dernier clic
+  lunettes(){ tone('sine',2350,3100,.42,.13); tone('sine',4700,6200,.30,.05,.015); hiss(.18,.10,'highpass',6500,9000,.8); },
+  cube(){ clac(1500,.05,.7,.9); clac(620,.09,.7,.9,.03); tone('triangle',420,840,.14,.16); },
+  cran(i=0,g=1){ clac(1250+170*(i%4),.035,.55*g,1.1); clac(2900+210*(i%3),.022,.34*g,1.6,.028); clac(430+30*(i%4),.05,.42*g,.9,.034); },
+  cascade(){ for(let i=0;i<20;i++) clac(900+((i*7)%11)*190,.03,.26+.10*((i*5)%3),1.3,.02+i*.036+((i*13)%7)*.006); hiss(.9,.34,'bandpass',700,2600,1.2,0,.3); },
+  clic(){ clac(2100,.03,1,1.2); clac(760,.07,.95,.9,.004); clac(3400,.03,.5,1.6,.012); for(const [i,f] of [523.25,659.25,783.99,1046.5].entries()) tone('triangle',f,f*1.002,.55,.10,.05+i*.045); },
   encore(){ foule('ouais',.36,{d:2.4,ton:1.04}); },                                                   // la tribune reprend de plus belle
   roar(d=2.4){ foule('ouais',.68,{d:max(1.4,d*1.25)}); },
   ole(){ foule('ole',.42); },
