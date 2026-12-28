@@ -1,6 +1,7 @@
 'use strict';
 /* ============ 8 bis. L'effectif : une fiche par joueur ============
    Pour ajouter un joueur : une fiche ici, sa coiffure et ses dessins de visage dans personnages.js (VISAGES, REGARD), sa frappe dans frappes.js. Le reste du jeu suit.
+   taille : sa taille (1 si rien n'est dit) ;
    face : visage de tous les jours ; joie : heureux ; cri : il crie ; chute : il est tombé ; effort : pendant son super tir (le cri si rien n'est dit) ; tir : le nom de sa frappe ; fete : sa célébration quand il marque (FETES dans monde.js), le bond et le poing au ciel si rien n'est dit ;
    mot : une ou deux phrases pour le menu L'équipe, pure fiction de football, rien sur la vraie vie de qui que ce soit (à traduire dans outils/textes/equipe.txt) */
 // kit : liseré d'épaule (1 large, 2 double), bord de manche, motif (1 rayures, 2 cerceaux, 3 bande, 4 écharpe, 5 moitiés, -1 flancs), étoile
@@ -11,11 +12,12 @@ const EFFECTIF=[
   { id:'max',    nom:'Max',    num:9,  style:'raie',     skin:0xf6cda8, hair:0x15151d, face:0,  joie:4,  cri:15, chute:20, tir:'chokbar', fete:'chokbar', mot:'Prépare chaque tir comme une surprise d\'anniversaire. Le gardien fait toujours la même tête.' },
   { id:'senou',  nom:'Sénou',  num:5,  style:'degarni',  skin:0xb2673b, hair:0x32241c, face:24, joie:25, cri:26, chute:27, tir:'python', fete:'python', mot:'Avance en zigzag, même pour aller boire à la mi-temps. Les défenseurs en ont encore le tournis.' },
   { id:'gaelle', nom:'Gaëlle', num:6,  style:'carre',    skin:0xf0bc90, hair:0x30201a, face:29, joie:30, cri:31, chute:32, tir:'ventre', fete:'ventre', mot:'Repère toujours l\'endroit où la défense s\'endort. Le ballon passe par là, sur la pointe des pieds.' },
+  { id:'favi',   nom:'Favi',   num:3,  style:'frise',    skin:0xdca274, hair:0x472a1c, face:34, joie:35, cri:36, chute:37, tir:'feuille', fete:'bond', taille:.96, mot:'Regarde le terrain comme un casse-tête, et trouve toujours la bonne combinaison. Le gardien, lui, cherche encore.' },
   { id:'zephyr', nom:'Zéphyr', num:11, style:'vent',     skin:0xe8b088, hair:0x8a4b1f, face:3,  joie:5,  cri:6,  chute:10, tir:'feuille', effort:1, fete:'glissade', mot:'Tire si haut que les oiseaux changent de route. Le ballon, lui, retrouve toujours le chemin du but.' },
   { id:'sirius', nom:'Sirius', num:8,  style:'ras',      skin:0x8a5636, hair:0x14121a, face:8,  joie:7,  cri:1,  chute:10, tir:'comete', fete:'etoile', mot:'Laisse derrière chaque tir une belle trace dans l\'herbe. Le jardinier du stade demande une petite pause.' },
 ];
 const cri=d=>d.cri, effort=d=>d.effort??d.cri;
-const joueurs=EFFECTIF.map(d=>({ d, f:new Fighter({style:d.style,pal:KIT(d.skin,d.hair),num:d.num,face:d.face}), jauge:0 })), joueur=id=>joueurs.find(j=>j.d.id===id);
+const joueurs=EFFECTIF.map(d=>({ d, f:new Fighter({style:d.style,pal:KIT(d.skin,d.hair),num:d.num,face:d.face,size:d.taille||1}), jauge:0 })), joueur=id=>joueurs.find(j=>j.d.id===id);
 // Les cinq titulaires, de gauche à droite : mates[i] garde la place sur le terrain, on y change le joueur. Les autres sont sur le banc
 const DEPART=['adrien','senou','ben','gaelle','max'];
 const mates=DEPART.map((_,i)=>({ f:null, d:null, j:null, i, x:0, z:-3, off:0, hop:-1, down:0 }));
