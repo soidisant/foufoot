@@ -9,7 +9,8 @@
    À zéro, le géant se disloque et les cinq reprennent le match là où il en était, sans perdre de vie.
    Un geste par danger : côté libre (roulette), bas (saut), haut (séisme). Toucher ou Espace fait la roulette du bon côté, pour moitié moins de points. Un mauvais geste ne se rattrape pas : le tacle arrive.
    Pas à la caméra pour l'instant. */
-const MEGA={ taille:2.6, lent:.5, fen:.62, net:.30, ts:.34, ecart:1.5, vu:2.1, large:3.4, but:33, auto:2.2, mult:4 };
+const MEGA={ taille:2.6, lent:.5, fen:.62, net:.30, ts:.34, ecart:1.5, vu:2.1, large:3.4, but:33, auto:2.2, mult:4,
+  /* la caméra de course, [recul, hauteur, hauteur visée, distance visée, angle] : assez haute pour lire le danger par-dessus lui. Debout, puis couché */ haut:[9.4,9.5,2.4,8.5,57], bas:[8.4,8.7,1.1,9,55] };
 const MEGATIR={ name:'Méga-tir', glow:'#ffd34a', bg:[0xf6e2a0,0x23408f] };
 const BONGESTE={ cote:w=>w.dir<0?'right':'left', glisse:()=>'jump', mur:()=>'super' }, SAIT={ cote:'mgc', glisse:'mgg', mur:'mgm' }; // SAIT : ce que le joueur a déjà appris à faire
 const megaPret=()=>!S.demo&&!S.lab&&!S.tab&&!S.eq&&!S.mega&&!body.on&&S.phase==='attack'&&S.done<S.total*LOIN&&(mates.every(pretM)||(S.deblo||revient())&&mates.some(pretM));
@@ -57,7 +58,7 @@ const aApprendre=()=>['cote','glisse','mur'].find(k=>!S.learn[SAIT[k]]); // tant
 function megaMenace(){ const M=S.mega, m=me(), tuto=aApprendre(), h=rnd(), dir=rnd()<.5?-1:1; let k=tuto??(h<.4?'cote':h<.7?'glisse':'mur'); if(k===M.k0&&!tuto&&rnd()<.6) k={cote:'mur',glisse:'cote',mur:'glisse'}[k]; M.k0=k;
   const w={ k, dir, ttc:MEGA.vu, ok:false, rs:[] }, n=k==='mur'?3:k==='cote'?2:1; for(let i=0;i<n;i++){ const r=takeRival(m.x,m.z-40); if(r){ r.rang=i; w.rs.push(r); } } M.file.push(w); M.reste--; M.next=max(1.08,MEGA.ecart-.04*S.level)*(.92+rnd()*.16); megaPlace(w,0); }
 function megaPlace(w,dt){ const m=me(), t=max(0,w.ttc), cl=S.speed+4, L=MEGA.taille; for(const r of w.rs){ if(r.free||r.leave) continue; const f=r.f, i=r.rang; f.rage=1; f.pace=11; let x,z,y=PI;
-    if(w.k==='cote'){ x=m.x+w.dir*(L*.34+t*5.2+i*1.1); z=m.z-.35-t*cl*.42-i*.75; y=PI-w.dir*(t<.4?1.15:.72); if(t<.26&&f.act?.name!=='slide'){ f.play('slide',1.1,{stay:true}); dire(f,.4); } }
+    if(w.k==='cote'){ const p=camera.aspect<1; x=m.x+w.dir*(L*.34+t*(p?1.9:5.2)+i*1.1); z=m.z-.35-t*cl*(p?.7:.42)-i*.75; /* l'écran debout est étroit : ils arrivent plus de face, pour qu'on les voie venir */ y=PI-w.dir*(t<.4?1.15:.72); if(t<.26&&f.act?.name!=='slide'){ f.play('slide',1.1,{stay:true}); dire(f,.4); } }
     else if(w.k==='glisse'){ x=m.x+w.dir*(.25+t*3.7); z=m.z-.7-t*cl; y=PI-w.dir*.34; if(t<1.35&&f.act?.name!=='slide'){ f.play('slide',1.2,{stay:true}); dire(f,.6); sfx.glisse(); } if(t<1.35&&dt>0) sillage(r); }
     else { x=m.x+(i-1)*1.5; z=m.z-(w.ok?2.4:1.5)-t*cl; f.pace=6; }
     r.x=dt?damp(r.x,x,14,dt):x; r.z=dt?damp(r.z,z,26,dt):z; f.yaw=dt?damp(f.yaw,y,12,dt):y; r.alerte=w===menace()&&!w.ok?(t<=MEGA.fen?2:1):false; } }
@@ -145,7 +146,8 @@ function megaCadre(m,T,tp,tl){ const M=S.mega, L=MEGA.taille, b=S.ball, g=S.goal
     if(M.vue===6){ const k=seg(t,A.titre,A.chute); tp.set(-1.5+.5*k,.55,-(6.7-.7*k)*T); tl.set(0,T>1?2.5:2.75,0); return { fov:52, roll:-.06, rate:60 }; }
     if(M.vue===7){ tp.set(2.7,.7,-(7.6*T)); tl.set(0,lerp(6,2.4,ease(seg(t,A.chute,A.sol))),0); return { fov:58, roll:.06, rate:60 }; }
     const v=V??[[-2.3,3.9,-4.3],[0,3.2,0],50,0], e=T>1?1.3:1; tp.set(v[0][0]*e,v[0][1],v[0][2]*e); tl.set(...v[1]); return { fov:v[2], roll:v[3], rate:60 }; }
-  if(M.etape==='course'||M.etape==='but'){ const h=M.f.hy>1.05?(M.f.hy-1.05)*L*.5:0, z=T>1?11.2:7.9, y=T>1?3.4:2.7; tp.set(m.x*.75,y+h*.6,m.z+z); tl.set(m.x*.68,(T>1?2.7:2.75)+h,m.z-6); if(M.pret){ tp.y=1.7; tp.x+=2.6; tl.y=2.4; } return { fov:T>1?54:52, roll:0, rate:5 }; }
+  if(M.etape==='course'||M.etape==='but'){ if(M.pret){ tp.set(m.x*.75+2.6,1.7,m.z+(T>1?11.2:7.9)); tl.set(m.x*.68,2.4,m.z-6); return { fov:T>1?54:52, roll:0, rate:5 }; } // face au but, elle redescend derrière lui : il redevient immense
+    const [z,y,ly,lz,fov]=T>1?MEGA.haut:MEGA.bas, h=M.f.hy>1.05?(M.f.hy-1.05)*L*.2:0; tp.set(m.x*.75,y+h*2.4,m.z+z); tl.set(m.x*.68,ly+h*.6,m.z-lz); return { fov, roll:0, rate:5 }; } // quand il saute, elle monte plus haut que lui : le danger suivant reste en vue
   if(M.etape==='disloque'){ tp.set(m.x+3.2,1.3,m.z-8.5*T); tl.set(m.x,2.2,m.z); return { fov:50, roll:-.05, rate:60 }; }
   if(M.etape==='tir'){ if(!M.pose) return { fov:cam.f, roll:0, rate:0 };
     if(M.st<=1){ const k=clamp(M.t/.85); tp.set((-3.6+.5*k)*T,.5,-6.6*T+1); tl.set(.2,2.5,-.2); return { fov:58, roll:-.12, rate:60 }; }
