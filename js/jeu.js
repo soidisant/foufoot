@@ -48,7 +48,7 @@ const slotZ=i=>(S.demo?[0,2.4,3.4,5,6]:[0,-3.2,-5.4,-7,-8.2])[abs(i-S.carrier)];
 
 // efface toute mise en scène en cours : appelé quand on quitte ou relance une partie
 let titleT=0;
-function tidy(){ labOff(); tabOff(); finMega(); finSuper(); finFaute(); Object.assign(S,{bonus:null,party:0,plan:0,fade:0,fadeTo:0,slowT:0,shake:0,punch:0,duel:null}); ballM.scale.set(1,1,1); ballOnTop(false); aura.forEach(a=>a.visible=false); trails.forEach(t=>t.p.length=0); for(const id of ['card','cut','pop']) $(id).classList.remove('go'); }
+function tidy(){ labOff(); tabOff(); finMega(); finSuper(); finFaute(); Object.assign(S,{bonus:null,retour:0,party:0,plan:0,fade:0,fadeTo:0,slowT:0,shake:0,punch:0,duel:null}); ballM.scale.set(1,1,1); ballOnTop(false); aura.forEach(a=>a.visible=false); trails.forEach(t=>t.p.length=0); for(const id of ['card','cut','pop']) $(id).classList.remove('go'); }
 const retiens=()=>store.set(sk('learn'),JSON.stringify(S.learn)); // les conseils déjà compris ne reviennent pas à la partie suivante
 const keepBest=()=>{ if(S.lab||S.tab) return false; const rec=S.score>S.best; if(rec){ S.best=S.score; store.set(sk('best'),S.best); } retiens(); return rec; };
 function home(){ if(S.phase!=='over') keepBest(); if(!body.on||!mains()) camStop(); tidy(); /* revenu avec la main : la caméra reste allumée, pour choisir la suite sans toucher l'écran */ robot=null; Object.assign(S,{demo:true,level:1,R:levelRules(1),rival:RIVALS[0],total:99,done:0,lives:3,score:0,combo:0,speed:9}); aligne(titulaires()); videJauges(); setPhase('attack'); applyTheme(0); rivals.forEach(r=>r.f.pal=rivalPal(S.rival,r.i)); keeper.f.pal=keeperPal(RIVALS.indexOf(S.rival)); kickoff(99);

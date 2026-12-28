@@ -3,20 +3,22 @@
    Quand les cinq étoiles brillent, les cinq joueurs s'assemblent en un footballeur géant, seul contre toute l'équipe adverse jusqu'au but.
    Une seule phase, 'mega', et son état dans S.mega : etape vaut assemble, course, but, tir ou disloque. Rien du match normal (vagues, passes, vies, jauges) ne passe par ici.
    L'énergie, ce sont les étoiles elles-mêmes : un tacle en éteint une, celle de la tête en dernier ; le méga-tir coûte la dernière touchée, ou celle de la tête ; les autres restent à leurs joueurs.
+   Tant qu'il reste une étoile, il peut revenir au niveau suivant (S.retour = ce niveau-là), abîmé : les membres sans étoile sont éteints. C'est au joueur de choisir, sinon il garde ses étoiles.
    À zéro, le géant se disloque et les cinq reprennent le match là où il en était, sans perdre de vie.
    Un geste par danger : côté libre (roulette), bas (saut), haut (séisme). Toucher ou Espace fait la roulette du bon côté, pour moitié moins de points. Un mauvais geste ne se rattrape pas : le tacle arrive.
    Pas à la caméra pour l'instant. */
 const MEGA={ taille:2.6, lent:.5, fen:.62, net:.30, ts:.34, ecart:1.5, vu:2.1, large:3.4, but:33, auto:2.2, mult:4 };
 const MEGATIR={ name:'Méga-tir', glow:'#ffd34a', bg:[0xf6e2a0,0x23408f] };
 const BONGESTE={ cote:w=>w.dir<0?'right':'left', glisse:()=>'jump', mur:()=>'super' }, SAIT={ cote:'mgc', glisse:'mgg', mur:'mgm' }; // SAIT : ce que le joueur a déjà appris à faire
-const megaPret=()=>!S.demo&&!S.lab&&!S.tab&&!S.eq&&!S.mega&&!body.on&&S.phase==='attack'&&S.done<S.total*LOIN&&mates.every(pretM);
+const megaPret=()=>!S.demo&&!S.lab&&!S.tab&&!S.eq&&!S.mega&&!body.on&&S.phase==='attack'&&S.done<S.total*LOIN&&(mates.every(pretM)||revient()&&mates.some(pretM));
+const revient=()=>S.retour===S.level; // il a marqué au niveau d'avant
 const enMega=e=>S.phase==='mega'&&S.mega.etape===e, menace=()=>S.mega.file.find(w=>!w.ok);
 
 /* ---- entrer, sortir ---- */
 function megaLance(){ if(!megaPret()||S.ball.mode!=='feet') return; const m=me(), R=S.R; clearWaves(); finFaute(); Object.assign(S,{ bonus:null, feint:0, lock:0, combo:0, last:null, lobs:0 }); m.hop=-1; m.off=0; S.learn.mega=(S.learn.mega||0)+1; S.stat.mega=(S.stat.mega||0)+1;
-  S.mega={ etape:'assemble', t:0, c:S.carrier, avant:[S.done,S.total], reste:clamp(Math.round(R.waves*.7*(1-S.done/S.total)),4,11), next:1.1, file:[], chaine:0, belle:0, touches:0, lock:0, k0:'', f:geant(m) };
-  { const [bg,jg,jd,bd]=mates.filter(o=>o!==m); S.mega.membres=[[jg,-1,0],[jd,1,0],[bg,-1,1],[bd,1,1]].map(([o,sd,haut],p)=>({o,sd,haut,p})); armure.met(S.mega.f,S.mega.membres.map(q=>q.o.j),m.d.num); } // de gauche à droite : bras, jambe, jambe, bras
-  S.total=S.mega.reste; S.done=0; buildTrack(); S.left=0; note('mega',{niv:S.level}); setPhase('mega'); sfx.star(); }
+  S.mega={ etape:'assemble', court:revient(), t:0, c:S.carrier, avant:[S.done,S.total], reste:clamp(Math.round(R.waves*.7*(1-S.done/S.total)),4,11), next:1.1, file:[], chaine:0, belle:0, touches:0, lock:0, k0:'', f:geant(m) };
+  { const [bg,jg,jd,bd]=mates.filter(o=>o!==m); S.mega.membres=[[jg,-1,0],[jd,1,0],[bg,-1,1],[bd,1,1]].map(([o,sd,haut],p)=>({o,sd,haut,p})); armure.met(S.mega.f,S.mega.membres.map(q=>q.o.j),m.d.num); for(const q of S.mega.membres) if(!pretM(q.o)) armure.pieces[q.p].u.uVie.value=0; } // de gauche à droite : bras, jambe, jambe, bras
+  S.total=S.mega.reste; S.done=0; buildTrack(); S.left=0; note('mega',{niv:S.level,retour:+S.mega.court}); setPhase('mega'); sfx.star(); }
 // on rend les vrais joueurs, à n'importe quel moment
 function finMega(){ const M=S.mega; if(!M) return; M.f.on=false; M.f.act=null; for(const m of mates) m.f=m.j.f; megaTitre(false); fils.forEach(q=>q.p.length=0); ballG.visible=true; ballM.scale.setScalar(1); goalG.position.y=0; goalG.rotation.set(0,0,0); S.mega=null; }
 const geants={};
@@ -29,17 +31,19 @@ const ASM={ saut:.80, ciel:1.45, un:.40, tete:3.45, titre:4.10, chute:5.05, sol:
 const PART=[[-6,6,1],[6,5,2],[-9,8,-1],[9,9,1],[0,10,4],[2,13,-2]]; // où part chaque pièce quand il se disloque
 const pieceA=p=>ASM.ciel+.12+ASM.un*ASM.ordre.indexOf(p);
 function megaAppel(){ const M=S.mega; S.speed=0; S.ball.mode='held'; ballG.visible=false; if(!fils.length) for(const c of FILS){ const t=new Trail(22); t.col.set(c); t.w=.34; fils.push(t); trails.push(t); } let k=0; const haut=camera.aspect<1; for(const o of mates){ const e=k++-2; o.x=e*(haut?.66:1.02); o.z=abs(e)*(haut?.52:.28); o.off=0; o.f.on=true; o.f.yaw=0; o.f.lean=0; o.f.base='idle'; o.f.face=o.d.face; o.f.play('pose',1,{stay:true,n:3,net:1}); } S.cam.cut=true; }
-function megaAssemble(rt){ const M=S.mega, A=ASM, t0=M.t, t=M.t+=rt, m=me(), f=M.f, passe=q=>t0<q&&t>=q;
+function megaAssemble(rt){ const M=S.mega, A=ASM, m=me(), f=M.f; let t0=M.t; if(M.court&&t0<A.ciel&&t0+rt>=A.ciel){ megaRetombe(); M.t=t0=A.chute-rt/2; } const t=M.t+=rt, passe=q=>t0<q&&t>=q;
   if(t0===0) megaAppel(); if(passe(.34)) for(const o of mates){ o.f.play('pose',1,{stay:true,n:1}); o.f.face=cri(o.d); dire(o.f,.6); } if(passe(.38)){ sfx.star(); sfx.roar(2); S.jump=1.2; }
   if(passe(A.saut)){ sfx.swoop(); sfx.fly(1); S.shake=.6; for(const o of mates){ o.f.on=false; puff(o.x,.1,o.z,7,{s:.26,c:0xfff6dc,v:3.4,up:1.4,l:.6}); puff(o.x,1,o.z,8,{s:.09,k:2,c:0xe9b93c,v:3,up:4,l:.7}); } FX.uF.value.set(1,1,1,calm?0:.7); }
   if(t>=A.saut&&t<A.ciel) mates.forEach((o,i)=>{ const k=(t-A.saut)/(A.ciel-A.saut), a=i*1.257+k*5, r=lerp(abs(o.x),1.5,min(1,k*2)); fils[i].add(lerp(o.x,cos(a)*r,min(1,k*2)),1+26*k*k,lerp(o.z,sin(a)*r,min(1,k*2))); });
   if(passe(A.ciel)){ m.f=f; f.on=true; f.mesh.visible=f.ink.visible=false; m.x=m.z=0; m.off=0; f.base='idle'; f.alt=0; f.play('pose',1,{stay:true,n:4,net:1}); for(const p of armure.pieces) p.voir(false); M.fond=MEGATIR.bg; M.motif=0; fils.forEach(q=>q.p.length=0); S.cam.cut=true; }
-  for(let p=0;p<5;p++){ const a=pieceA(p), q=armure.pieces[p], u=q.u, k=(t-a+.20)/.20; if(t>=a-.20&&t<A.tete){ if(!q.mesh.visible){ q.voir(true); S.cam.cut=true; M.vue=p; } const e=k<1?(1-k*k)*1.35:0; u.uVol.value.set(...VIENT[p]).multiplyScalar(e); } if(passe(a)){ M.motif=1; S.shake=.55; S.punch=1; u.uFl.value=1; sfx.verrou(p); const o=M.membres.find(z=>z.p===p); if(o) pop(o.o.d.nom,armure.NOMS[p],'#ffffff'); for(let i=0;i<7;i++) puff(m.x+(art()-.5)*2,(p<2?1:3)+art()*1.2,-.9,1,{s:.12,k:2,c:i%2?0xffffff:0xffd34a,v:5,up:2,l:.4}); } u.uFl.value=max(0,u.uFl.value-rt*5); }
+  if(!M.court) for(let p=0;p<5;p++){ const a=pieceA(p), q=armure.pieces[p], u=q.u, k=(t-a+.20)/.20; if(t>=a-.20&&t<A.tete){ if(!q.mesh.visible){ q.voir(true); S.cam.cut=true; M.vue=p; } const e=k<1?(1-k*k)*1.35:0; u.uVol.value.set(...VIENT[p]).multiplyScalar(e); } if(passe(a)){ M.motif=1; S.shake=.55; S.punch=1; u.uFl.value=1; sfx.verrou(p); const o=M.membres.find(z=>z.p===p); if(o) pop(o.o.d.nom,armure.NOMS[p],'#ffffff'); for(let i=0;i<7;i++) puff(m.x+(art()-.5)*2,(p<2?1:3)+art()*1.2,-.9,1,{s:.12,k:2,c:i%2?0xffffff:0xffd34a,v:5,up:2,l:.4}); } u.uFl.value=max(0,u.uFl.value-rt*5); }
   if(passe(A.tete)){ f.mesh.visible=f.ink.visible=true; armure.pieces[5].voir(true); f.face=m.d.joie; M.vue=5; S.cam.cut=true; FX.uF.value.set(1,1,1,calm?0:.9); sfx.verrou(5); S.punch=1; } if(passe(A.tete+.34)){ f.face=cri(m.d); }
   if(passe(A.titre)){ M.vue=6; f.play('heros',1,{stay:true,net:1}); S.cam.cut=true; megaTitre(true); sfx.boom(); sfx.roar(3); S.shake=1; }
   if(passe(A.chute)){ M.fond=null; M.vue=7; f.alt=9; f.play('leap',2,{stay:true,net:1}); S.cam.cut=true; megaTitre(false); hiss(.5,.6,'bandpass',2600,300,1.4); }
   if(t>=A.chute){ const k=clamp((t-A.chute)/(A.sol-A.chute)); f.alt=9*(1-k*k); } if(passe(A.sol)){ f.alt=0; f.play('pose_sol',.7,{stay:true}); S.shake=1.6; S.jump=1.6; sfx.boom(); sfx.verrou(4); shock.position.set(0,.06,0); shockT=0; for(let i=0;i<20;i++){ const a=i/20*2*PI; puff(cos(a)*1.5,.1,sin(a)*1.2,1,{s:.42,c:0xf6f3e0,vx:cos(a)*6,vz:sin(a)*4,v:.8,up:1,l:.9}); puff(cos(a),.1,sin(a),1,{s:.18,k:3,c:0x5a4630,v:3,up:5,l:1}); } }
   if(t>=A.fin) megaEntre(); }
+// il revient : pas de nouvel assemblage pièce par pièce, il retombe du ciel tel qu'on l'a laissé
+function megaRetombe(){ const M=S.mega, m=me(), f=M.f; m.f=f; f.on=f.mesh.visible=f.ink.visible=true; m.x=m.z=0; m.off=0; f.base='idle'; f.face=cri(m.d); for(const p of armure.pieces){ p.voir(true); p.u.uVol.value.set(0,0,0); p.u.uFl.value=0; } fils.forEach(q=>q.p.length=0); FX.uF.value.set(1,1,1,calm?0:.6); }
 function megaTitre(v){ const e=$('megat'); e.classList.remove('go'); e.hidden=!v; if(v){ void e.offsetWidth; e.classList.add('go'); } }
 function megaEntre(){ const M=S.mega, m=me(); megaTitre(false); mates.forEach(o=>o.f.on=false); m.f=M.f; m.f.on=m.f.mesh.visible=m.f.ink.visible=true; m.f.face=m.d.face; m.f.act=null; m.f.base='run'; m.f.alt=0; for(const p of armure.pieces){ p.voir(true); p.u.uVol.value.set(0,0,0); p.u.uFl.value=0; } fils.forEach(q=>q.p.length=0); M.fond=null; ballG.visible=true; S.speed=S.R.speed*.6; S.ball.x=.3; S.ball.y=3; S.ball.z=-2; m.x=0; m.z=0; M.etape='course'; M.t=0; ballM.scale.setScalar(MEGA.taille*.92); S.cam.cut=true; }
 
@@ -74,7 +78,8 @@ function megaChoc(w){ const m=me(); S.shake=1.1; S.jump=1.2; sfx.boom(); shock.p
 
 /* ---- touché ---- */
 function megaTouche(w){ const M=S.mega, m=me(), L=M.membres.filter(q=>pretM(q.o)), n=q=>(q.sd===w.dir?0:2)+q.haut, v=L.sort((a,b)=>n(a)-n(b))[0], o=v?.o??m; if(v) v.eteint=.5; w.ok=true; // d'abord la jambe du côté du tacle, la tête en dernier
-  o.j.jauge=0; M.touches++; M.chaine=0; S.done++; S.stat.megat=(S.stat.megat||0)+1; note('megat',{k:w.k,faux:+!!w.faux});
+  o.j.jauge=0; M.touches++; M.chaine=0; S.done++; S.stat.megat=(S.stat.megat||0)+1; note('megat',{k:w.k,faux:+!!w.faux}); S.learn[SAIT[w.k]]=min(1,S.learn[SAIT[w.k]]||0); // la consigne de ce geste revient jusqu'à la prochaine réussite
+ 
   S.shake=.9; sfx.tackle(); sfx.metal(); sfx.groan(); slow(.3,.3); m.f.play('choc',.5,{dir:w.dir}); puff(m.x+w.dir*.5,1.2,m.z-.5,14,{s:.12,k:2,c:0xe9b93c,v:5,up:2.6,l:.8}); puff(m.x,.1,m.z-.4,8,{s:.28,c:0xf6f3e0,v:3,l:.6});
   for(const r of w.rs) if(!r.free&&!r.leave){ r.alerte=false; r.leave=true; r.v=-S.speed-(w.k==='glisse'?7:3); r.px=w.k==='mur'?ecarte(r,w):m.x+w.dir*(2.8+r.rang*.7); r.f.play('blown',.9,{dir:w.dir,stay:true}); }
   pop('Touché !',`${o.d.nom} perd son étoile`,'#ff3b30',true); for(const k of M.file) if(!k.ok) k.ttc+=.55; M.next=max(M.next,.8); if(!mates.some(pretM)){ M.etape='disloque'; M.t=0; M.file.forEach(k=>k.rs.forEach(r=>{ if(!r.leave) dropRival(r); })); } }
@@ -119,13 +124,13 @@ ACTS.pose_sol=(T,k,a)=>{ const r=ease(clamp((k-.55)/.45)); T.fill(0); T[0]=-1; m
 ACTS.choc=(T,k,a)=>{ const h=sin(PI*clamp(k)); mix(T,h,{3:-.34*a.dir,7:-.4,8:.4*a.dir,10:.3,13:-1.7,14:.4,16:1.7,17:.4,18:.5,20:-.9,22:.2,24:-.9}); };
 ACTS.chute2=(T,k)=>{ const h=ease(clamp(k*1.6)); T.fill(0); T[0]=lerp(.93,.52,h); mix(T,h,{4:.05,7:-.55,10:.7,12:.5,13:-.35,14:.5,15:.5,16:.35,17:.5,18:-.1,19:-.2,20:-1.5,21:-.6,22:-.1,23:.2,24:-1.5,25:-.6}); T[3]=.05*sin(k*60)*(1-k); };
 
-/* ---- ce qu'on dit au joueur : les deux premières fois, le geste ; ensuite, à lui de lire le danger ---- */
+/* ---- ce qu'on dit au joueur : les deux premières fois, et après chaque tacle reçu, le geste ; ensuite, à lui de lire le danger ---- */
 function megaHint(){ const M=S.mega, t=touch(); if(M.etape==='but') return M.pret?['b',t?'Touche l\'écran : méga-tir !':`${key('Espace')} Méga-tir !`]:null; if(M.etape!=='course') return null; const w=menace(); if(!w||w.faux||(S.learn[SAIT[w.k]]||0)>=2) return null; const pres=w.ttc<=MEGA.fen;
   if(w.k==='cote'){ const g=BONGESTE.cote(w)==='left'; return pres?['b',t?(g?'Glisse à gauche : roulette !':'Glisse à droite : roulette !'):`${key(g?'←':'→')} Roulette !`]:['','Esquive du côté libre']; }
   if(w.k==='glisse') return pres?['b',t?'Glisse vers le bas : saute !':`${key('↓')} Saute !`]:['','Tacle glissé ! Prépare-toi à sauter'];
   return pres?['b',t?'Glisse vers le haut : séisme !':`${key('↑')} Séisme !`]:['','Un mur ! Prépare-toi à frapper le sol']; }
 // le géant laisse sa place aux cinq joueurs, juste avant que la caméra passe devant les visages
-function megaSepare(){ const m=me(); finMega(); m.x=0; m.z=0; puff(0,1.6,-.2,18,{s:.3,c:0xfff6dc,v:5,up:1.6,l:.6}); puff(0,1.6,-.2,16,{s:.1,k:2,c:0xe9b93c,v:5,up:2.6,l:.8}); FX.uF.value.set(1,1,1,calm?0:.8); }
+function megaSepare(){ const m=me(); finMega(); if(mates.some(pretM)) S.retour=S.level+1; m.x=0; m.z=0; puff(0,1.6,-.2,18,{s:.3,c:0xfff6dc,v:5,up:1.6,l:.6}); puff(0,1.6,-.2,16,{s:.1,k:2,c:0xe9b93c,v:5,up:2.6,l:.8}); FX.uF.value.set(1,1,1,calm?0:.8); }
 
 /* ---- la caméra ---- */
 function megaCadre(m,T,tp,tl){ const M=S.mega, L=MEGA.taille, b=S.ball, g=S.goalZ??0; if(S.phase==='goal'&&S.party) return null;

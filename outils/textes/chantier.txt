@@ -97,6 +97,10 @@ Méga-saut !¦Mega jump!¦¡Megasalto!¦メガジャンプ！¦超级跳跃！
 Séisme !¦Earthquake!¦¡Terremoto!¦大地震！¦地震！
 Bouton doré¦Gold button¦Botón dorado¦金のボタン¦金色按钮
 Bouton doré : Méga-Foufoot !¦Gold button: Mega Foufoot!¦¡Botón dorado: Mega-Foufoot!¦金のボタンでメガFouFoot！¦金色按钮：超级FouFoot！
+Bouton doré : le géant revient !¦Gold button: the giant returns!¦¡Botón dorado: vuelve el gigante!¦金のボタンで巨人が再登場！¦金色按钮：巨人归来！
+Le géant revient !¦The giant returns!¦¡Vuelve el gigante!¦巨人が再登場！¦巨人归来！
+Niveau suivant¦Next level¦Nivel siguiente¦次のレベル¦下一关
+Le géant peut revenir tant qu'il reste une étoile. Sinon, garde-les pour tes super tirs¦The giant can return while a star is left. Or keep them for your super shots¦El gigante puede volver mientras quede una estrella. Si no, guárdalas para tus supertiros¦星が1つでも残っていれば巨人は再登場できる。必殺シュート用に取っておいてもいい¦只要还有一颗星，巨人就能归来。也可以留着用于超级射门
 jambe gauche¦left leg¦pierna izquierda¦左足¦左腿
 jambe droite¦right leg¦pierna derecha¦右足¦右腿
 bras gauche¦left arm¦brazo izquierdo¦左腕¦左臂

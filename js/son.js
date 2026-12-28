@@ -143,7 +143,7 @@ function generique(){ const n=performance.now()/1000, dt=min(.1,n-gen.t); gen.t=
   if(gen.bloque){ gen.v=0; gen.k=''; return; }
   const a=gen.a, coupe=!snd.on||document.hidden||(paused&&!S.demo)||$('disques').open, k=S.lab?'':S.demo?'accueil':G==='intro'&&S.level===1?'envoi':G==='goal'&&S.t>.3?'but':G==='mega'?'mega':G==='over'&&S.t>1.5?'fin':'';
   if(k&&k!==gen.k){ // on n'interrompt pas ce qui joue déjà, sauf pour lancer un refrain
-    const joue=!a.paused&&gen.v>.05; if(k==='but') aller(S.shot?.n||S.shot?.top?air().final:air().refrains[gen.tour++%2]); else if(k==='mega') aller(air().refrains[gen.tour%2]-ASM.titre+2); /* « FouFoot ! » tombe sur le titre */ else if(k==='fin') aller(air().final); else if(!joue) aller(0); }
+    const joue=!a.paused&&gen.v>.05; if(k==='but') aller(S.shot?.n||S.shot?.top?air().final:air().refrains[gen.tour++%2]); else if(k==='mega') aller(air().refrains[gen.tour%2]-(S.mega.court?ASM.ciel+ASM.sol-ASM.chute:ASM.titre)+2); /* « FouFoot ! » tombe sur le titre, ou quand il retombe au sol */ else if(k==='fin') aller(air().final); else if(!joue) aller(0); }
   gen.k=k; gen.suite=k==='but'||k==='envoi'||k==='mega'||(gen.suite&&(G==='intro'||G==='attack'));
   const vise=coupe?0:k==='accueil'?($('camd').open?.16:.5):k==='envoi'?.5:k==='but'?.66:k==='mega'?(S.mega.etape==='assemble'?.62:.42):k==='fin'?.5:0, vite=coupe?9:vise>gen.v?(k==='but'?5:1.6):gen.suite?.152:k||G==='intro'?.5:.9, v0=gen.v; gen.v+=clamp(vise-gen.v,-vite*dt*.62,vite*dt*.62);
   if(gen.fixe&&!coupe&&!vise&&v0>.01){ const m=floor((a.currentTime-air().final)/1.6), fini=m!==gen.mes&&(!gen.suite||(G==='attack'&&S.t>1.5)); gen.v=fini?0:max(gen.v,.02); gen.mes=m; } // sans réglage du volume, pas de fondu : on coupe à la fin d'une mesure
