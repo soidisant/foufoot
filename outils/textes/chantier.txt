@@ -85,3 +85,37 @@ Super tir de loin, dès la moitié du terrain, si le porteur a son étoile¦Long
 Perdre le ballon¦Lose the ball¦Perder el balón¦ボールを失う¦丢球
 Coûte une vie, ou seulement son étoile si le porteur en a une¦Costs a life, or only the star if the player on the ball has one¦Cuesta una vida, o solo la estrella si quien lleva el balón la tiene¦ライフを1つ失う。ボールを持つ選手に星があれば、失うのは星だけ¦失去一条命；如果持球球员有星星，则只失去星星
 La défense attend le lob : passe au sol !¦They expect the lob: pass along the ground!¦La defensa espera el globo: ¡pasa a ras de suelo!¦ロブは読まれてる！足元へパス¦对方在等挑传：改用地面传球！
+@ le Méga-Foufoot
+Méga-Foufoot¦Mega Foufoot¦Mega-Foufoot¦メガFouFoot¦超级FouFoot
+Méga¦Mega¦Mega¦メガ¦超级
+Méga-tir¦Mega shot¦Megatiro¦メガシュート¦终极射门
+Méga-tir !¦Mega shot!¦¡Megatiro!¦メガシュート！¦终极射门！
+Méga-but !¦Mega goal!¦¡Megagol!¦メガゴール！¦终极进球！
+Méga-Foufoot !¦Mega Foufoot!¦¡Mega-Foufoot!¦メガFouFoot！¦超级FouFoot！
+Méga-roulette !¦Mega roulette!¦¡Megarruleta!¦メガルーレット！¦超级马赛回旋！
+Méga-saut !¦Mega jump!¦¡Megasalto!¦メガジャンプ！¦超级跳跃！
+Séisme !¦Earthquake!¦¡Terremoto!¦大地震！¦地震！
+Bouton doré¦Gold button¦Botón dorado¦金のボタン¦金色按钮
+Bouton doré : Méga-Foufoot !¦Gold button: Mega Foufoot!¦¡Botón dorado: Mega-Foufoot!¦金のボタンでメガFouFoot！¦金色按钮：超级FouFoot！
+jambe gauche¦left leg¦pierna izquierda¦左足¦左腿
+jambe droite¦right leg¦pierna derecha¦右足¦右腿
+bras gauche¦left arm¦brazo izquierdo¦左腕¦左臂
+bras droit¦right arm¦brazo derecho¦右腕¦右臂
+Mauvais geste¦Wrong move¦Gesto equivocado¦その技じゃない¦动作不对
+Touché !¦Hit!¦¡Tocado!¦被弾！¦被击中！
+{} perd son étoile¦{} loses the star¦{} pierde su estrella¦{}の星が消えた¦{}失去了星星
+Disloqué !¦Broken apart!¦¡Desmontado!¦合体解除！¦解体了！
+les cinq reprennent le match¦the five play on¦los cinco siguen el partido¦5人で試合続行¦五人继续比赛
+Esquive du côté libre¦Dodge to the free side¦Esquiva por el lado libre¦空いている側へかわせ¦向空的一侧闪避
+Glisse à gauche : roulette !¦Swipe left: roulette!¦Desliza a la izquierda: ¡ruleta!¦左にスワイプでルーレット！¦向左滑：马赛回旋！
+Glisse à droite : roulette !¦Swipe right: roulette!¦Desliza a la derecha: ¡ruleta!¦右にスワイプでルーレット！¦向右滑：马赛回旋！
+Glisse vers le haut : séisme !¦Swipe up: earthquake!¦Desliza hacia arriba: ¡terremoto!¦上にスワイプで大地震！¦向上滑：地震！
+Un mur ! Prépare-toi à frapper le sol¦A wall! Get ready to stomp¦¡Una barrera! Prepárate para golpear el suelo¦壁だ！地面を踏み鳴らす準備を¦人墙！准备猛踏地面
+Touche l'écran : méga-tir !¦Tap the screen: mega shot!¦Toca la pantalla: ¡megatiro!¦画面をタップでメガシュート！¦点击屏幕：终极射门！
+Le Méga-Foufoot¦Mega Foufoot mode¦El Mega-Foufoot¦メガFouFoot合体¦超级FouFoot合体
+Quand les cinq étoiles brillent, avant la moitié du terrain : les cinq joueurs s'assemblent¦When all five stars shine, before halfway: the five players join together¦Con las cinco estrellas encendidas, antes de la mitad del campo: los cinco jugadores se unen¦5つの星が光ったら、ハーフラインの手前で：5人が合体する¦五颗星全亮时，过半场之前：五名球员合体
+Roulette, du côté libre¦Roulette, to the free side¦Ruleta, por el lado libre¦空いている側へルーレット¦向空的一侧做马赛回旋
+Séisme, contre un mur de défenseurs¦Earthquake, against a wall of defenders¦Terremoto, contra una barrera de defensores¦ディフェンダーの壁には大地震¦地震，对付防守人墙
+Roulette du bon côté, pour moitié moins de points. Face au but, méga-tir¦Roulette to the correct side, for half the points. In front of goal, mega shot¦Ruleta por el lado bueno, por la mitad de puntos. Ante la portería, megatiro¦正しい側へルーレット（得点は半分）。ゴール前ではメガシュート¦自动向正确一侧做马赛回旋，得分减半。面对球门时终极射门
+Se faire tacler¦Get tackled¦Recibir una entrada¦タックルされる¦被铲中
+Éteint une étoile, jamais une vie. Le méga-tir en coûte une aussi, les autres te restent¦Puts out a star, never a life. The mega shot costs one too, you keep the rest¦Apaga una estrella, nunca una vida. El megatiro también cuesta una; conservas las demás¦消えるのは星1つで、ライフは減らない。メガシュートにも星を1つ使い、残りは手元に残る¦只熄灭一颗星，不会丢命。终极射门也消耗一颗，其余的保留
