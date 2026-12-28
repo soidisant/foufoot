@@ -35,7 +35,7 @@ const debute=()=>S.level===1&&S.tut<9&&!S.learn.shot; // n'a encore jamais marqu
 const setPhase=p=>{ S.phase=p; S.t=0; S.q.length=0; };
 const slow=(k,t)=>{ S.slowK=k; S.slowT=t; };
 
-function takeRival(x,z){ const r=rivals.find(r=>r.free); if(!r) return null; Object.assign(r,{alerte:false,tueur:false,file:0,free:false,x,z,v:0,leave:false,px:null,lane:null,guard:null}); const f=r.f; f.act=null; f.base='run'; f.rage=0; f.yaw=PI; f.lean=0; f.alt=0; f.vx=0; f.lx=null; f.on=true; return r; }
+function takeRival(x,z){ const r=rivals.find(r=>r.free); if(!r) return null; Object.assign(r,{alerte:false,tueur:false,file:0,free:false,x,z,v:0,leave:false,px:null,lane:null,guard:null}); const f=r.f; f.act=null; f.base='run'; f.rage=0; f.yaw=PI; f.lean=0; f.alt=0; f.vx=0; f.lx=null; f.on=true; f.neuf=1; /* il revient d'ailleurs : pas de fondu depuis sa dernière pose */ return r; }
 // ce que soulève un corps qui glisse : herbe et poussière, ou gerbes d'eau sous la pluie
 function sillage(r){ const z=r.z-.35; if(S.eau){ for(const e of [-1,1]) puff(r.x+e*.3,.05,z,1,{s:.10,k:2,c:0xdfeaf2,vx:e*2.4,v:1.6,up:2.2,l:.42,g:1.2}); puff(r.x,.03,z,1,{s:.24,c:0xe9f0f2,v:1.8,up:.8,l:.5}); } else { if(art()<.6) puff(r.x,.03,z,1,{s:.17,c:0xf6f3e0,v:1.2,up:.6,l:.6}); if(art()<.7) puff(r.x,.05,z,1,{s:.08,k:2,c:0x5d8a3c,v:3,up:1.3}); } }
 function dropRival(r){ if(r){ r.free=true; r.f.on=false; } }

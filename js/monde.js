@@ -102,7 +102,7 @@ function pose(f,dt){
   const cote=!f.act&&(f.base==='garde'||f.base==='keep'); f.net=cote?min(1,(f.net||0)+dt*5):0; let hard=f.rate; // une fois en place, les jambes suivent le pas sans retard
   if(f.act){ const a=f.act; a.t+=dt; const k=a.t/a.d; if(k>=1&&!a.stay) f.act=null; else { ACTS[a.name](T,min(k,1),a); hard=a.name==='strike'?60:a.name==='volee'?900:a.name==='encaisse'?110:a.name==='serre'?45:30; } }
   T[3]+=f.lean;
-  if(f.act&&f.act.n!==4&&!f.act.libre){ T[26]*=.25; T[27]*=.25; } const net=f.act?.net; if(net){ f.act.net=0; hard=1e5; if(f.tresses) for(const t of f.tresses) t.on=false; } // l'image vient d'être coupée : pas de fondu
+  if(f.act&&f.act.n!==4&&!f.act.libre){ T[26]*=.25; T[27]*=.25; } const net=f.act?.net||f.neuf; if(net){ if(f.act) f.act.net=0; f.neuf=0; hard=1e5; if(f.tresses) for(const t of f.tresses) t.on=false; } // l'image vient d'être coupée : pas de fondu
   for(let i=0;i<28;i++) J[i]=i===2?T[2]:damp(J[i],T[i],cote&&(i===3||i===6||i>17&&i<26)?lerp(hard,600,f.net*f.net):hard,dt);
   const b=f.bones, foot=(t,k,c)=>.41*cos(J[4]+t)+.41*cos(J[4]+t+k)+max(.11,.07-.2*sin(J[4]+t+k+c)); // la pointe compte quand le talon se lève
   let ground=max(foot(J[18],J[20],J[21]),foot(J[22],J[24],J[25])); const chute=f.act&&(f.act.name==='fall'||f.act.name==='slide'); if(vol&&!f.act) ground=max(ground,vol); if(f.act?.name==='slide') ground=foot(J[18],J[20],J[21]); if(f.act?.libre){ const r=J[3]+J[6], h=(t,k,c,z)=>(foot(t,k,c)-.11)*cos(r+z)+.11; ground=max(h(J[18],J[20],J[21],J[19]),h(J[22],J[24],J[25],J[23])); } // jambes écartées : on descend d'autant

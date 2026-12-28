@@ -252,6 +252,8 @@ kbd{border-radius:3px 5px 3px 4px;box-shadow:none}h1::after{-webkit-text-stroke-
 @media(min-aspect-ratio:1/1){#pop.mal.bas{top:auto;bottom:11%}}
 #superb.loin{width:82px;height:82px;font-size:14px}
 #pop.lent.go{animation-duration:1.35s}
+/* pendant la course du géant, écran couché : au-dessus de l'horizon, pour ne pas couvrir le danger suivant */
+@media(min-aspect-ratio:1/1){#pop.geant{top:11%;font-size:min(8vh,58px)}}
 #superb{touch-action:none}
 @media(min-aspect-ratio:1/1) and (max-height:480px){#pop.lent.bas{bottom:25%}}
 #superb .mg,#superb.mega .st{display:none}#superb.mega .mg{display:inline}#superb.mega{background:#e2ad2c;color:var(--ink);width:96px;height:96px;font-size:21px}
