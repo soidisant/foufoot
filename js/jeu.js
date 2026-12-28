@@ -103,7 +103,7 @@ function doPass(dir,voulu){ // voulu : côté demandé, quand la passe est renvo
   else if(S.phase==='box'&&body.on) pop(`Pour ${mates[to].d.nom} !`,'','#ffffff');
 }
 // à la caméra, avant la surface : une dernière passe est possible jusqu'à 4 m du duel. Elle va droit au coéquipier dont le super tir est prêt, même s'il est loin ; sinon, au voisin du côté du pied
-const passeFinale=()=>S.phase==='box'&&!S.duel&&!S.tab&&!S.stars&&S.ball.mode==='feet'&&!(S.faute?.k>.25)&&-S.goalZ>CFG.duel+4;
+const passeFinale=()=>S.phase==='box'&&!S.duel&&!S.tab&&!S.stars&&S.ball.mode==='feet'&&-S.goalZ>CFG.duel+4;
 const pretProche=()=>mates.filter(m=>m!==me()&&pretM(m)).sort((a,b)=>abs(a.i-S.carrier)-abs(b.i-S.carrier))[0];
 function donneA(m){ const loin=abs(m.i-S.carrier)>1; kickTo(m.i); if(loin){ Object.assign(S.ball,{d:CFG.lob,arc:2.9,lob:true}); sfx.lob(); } S.ball.q=0; S.carrier=m.i; S.last=null; pop(`Pour ${m.d.nom} !`,'super tir prêt','#e9b93c'); }
 function doLob(dir){ // par-dessus la défense : sûr, mais remplit moins les étoiles
@@ -163,7 +163,7 @@ function tirDoigt({x,y,v}){ if(!duelLibre()) return; const D=S.duel; Object.assi
 /* Le super tir de loin : dès la moitié de la montée, un porteur qui a son étoile peut tirer sans attendre le face-à-face, même avec des défenseurs devant lui.
    Le prix : les passes qui restaient, leurs points et leurs jauges. Pas à la caméra, où l'on n'aurait pas le temps de tenir la pose. */
 const LOIN=.5;
-const loinPret=()=>!S.demo&&!S.lab&&!S.tab&&!S.eq&&!body.on&&pretM(me())&&(S.phase==='attack'?S.done>=S.total*LOIN:S.phase==='box'&&!S.duel&&!(S.faute?.k>.25));
+const loinPret=()=>!S.demo&&!S.lab&&!S.tab&&!S.eq&&!body.on&&pretM(me())&&(S.phase==='attack'?S.done>=S.total*LOIN:S.phase==='box'&&!S.duel);
 function superLoin(){ if(!loinPret()||S.ball.mode!=='feet') return; const m=me(); if(S.phase==='attack'){ S.waves=[]; S.marks=[]; S.left=0; S.guards=[]; S.bonus=null; S.goalZ=-CFG.goalFrom; keeper.x=0; keeper.f.act=null; keeper.f.on=true; } finFaute(); m.hop=0; S.feint=S.lock=0; S.q.length=0; S.learn.loin=1; S.stat.loin=(S.stat.loin||0)+1; S.aim=(rnd()<.5?-1:1)*(2.2+rnd()*.5); shoot(S.stars,true); } // superTick remet les défenseurs en place, une fois le bandeau à l'écran
 function shoot(n,loin){ const D=S.duel, d=goalDist(); if(S.ball.mode!=='feet') return; if(!D&&!loin){ pop('Trop loin','','#cfd8ff'); return; } if(n&&!S.stars) return;
   if(!n&&!D.step){ D.step=1; D.tx=S.aim; D.u=0; S.aimY=0; sfx.lock(); return; }
@@ -235,10 +235,10 @@ function tick(rt){ if(S.eq&&equipeTick(rt)) return; if(S.demo!==demoWas){ demoWa
   const w0=head(); if(!S.demo&&S.phase==='attack'&&w0&&b.mode==='feet'&&w0.ttc<R.perfect+.1&&(S.tut<2||(!S.learn.out&&closed(w0))||(w0.parti&&S.learn.saut<3))) ts=min(ts,w0.ttc<.1?0:.16); else if(debute()&&w0&&!S.demo&&S.phase==='attack'&&b.mode==='feet'&&w0.ttc<R.good) ts=min(ts,.45); // la première fois, le jeu attend la touche ; puis il ralentit encore, jusqu'au premier but
   if(body.on&&S.phase==='attack'&&w0&&b.mode==='feet'&&w0.ttc<.7) ts=min(ts,lerp(.5,1,clamp((S.level-1)/7)),body.g?.foot&&!body.g.foot.used?.35:1); // caméra : le temps ralentit quand le tacle arrive, et pendant le geste
   if(body.on&&body.vu&&S.phase==='attack'&&!S.demo&&w0&&b.mode==='feet'&&performance.now()-body.vu>220) ts=min(ts,.12); // la caméra a un trou : le tacle attend qu'elle revoie le joueur
-  if(S.phase==='box'&&S.duel) ts=.5; if(S.phase==='attack'&&body.on&&(body.g?.slim>.04||body.g?.bond)&&head()?.ttc<.45) ts=min(ts,.35); if(S.phase==='super') ts=superScale(); if(S.phase==='mega') ts=min(ts,megaTemps()); S.ts=ts; const dt=rt*ts;
+  if(S.phase==='box'&&S.duel&&!S.faute) ts=.5; if(S.phase==='attack'&&body.on&&(body.g?.slim>.04||body.g?.bond)&&head()?.ttc<.45) ts=min(ts,.35); if(S.phase==='super') ts=superScale(); if(S.phase==='mega') ts=min(ts,megaTemps()); S.ts=ts; const dt=rt*ts;
 
   // vitesse du monde
-  let v=R.speed; if(S.demo) v=9.5; if(S.phase==='box') v=S.duel?S.duel.wait||S.duel.pen?0:(CFG.duel-CFG.shootTo)*2/R.duel:R.speed; if(S.phase==='lost') v=S.t<.75?2.5:R.speed*.8; if(S.lab) v=0; if(['shot','saved','goal'].includes(S.phase)) v=S.phase==='shot'?3:0; if(S.phase==='faute') v=S.t<.75?2.5:0; if(S.phase==='over'||S.phase==='tour'||S.phase==='bilan') v=0; if(S.phase==='super') v=S.sup.stage<2?3.5:0; if(S.phase==='mega') v=megaVitesse();
+  let v=R.speed; if(S.demo) v=9.5; if(S.phase==='box') v=S.duel?S.faute?min(R.speed,FAUTE.v):S.duel.wait||S.duel.pen?0:(CFG.duel-CFG.shootTo)*2/R.duel:R.speed; if(S.phase==='lost') v=S.t<.75?2.5:R.speed*.8; if(S.lab) v=0; if(['shot','saved','goal'].includes(S.phase)) v=S.phase==='shot'?3:0; if(S.phase==='faute') v=S.t<.75?2.5:0; if(S.phase==='over'||S.phase==='tour'||S.phase==='bilan') v=0; if(S.phase==='super') v=S.sup.stage<2?3.5:0; if(S.phase==='mega') v=megaVitesse();
   S.speed=S.phase==='super'?v:damp(S.speed,v,S.phase==='goal'||S.phase==='saved'||S.duel?9:3.4,dt);
   S.feint=max(0,S.feint-dt); S.lock=max(0,S.lock-(ts<.2?rt:dt)); /* quand le jeu attend la bonne touche, le temps est arrêté : le verrou, lui, continue */
 
@@ -248,7 +248,7 @@ function tick(rt){ if(S.eq&&equipeTick(rt)) return; if(S.demo!==demoWas){ demoWa
     if(S.phase==='mega'){ megaGeste(a); continue; } if(a==='loin'&&megaPret()){ megaLance(); continue; }
     if(a==='loin'){ if(loinPret()){ superLoin(); continue; } if(S.phase==='attack'&&pretM(me())&&!body.on){ pop('Trop loin','attends la moitié du terrain','#cfd8ff'); continue; } a='super'; } // ailleurs, la touche X fait comme la flèche du haut
     if(S.phase==='attack'){ if(a==='left') doPass(-1,v); else if(a==='right') doPass(1,v); else if(a==='act') doFeint(); else if(a==='super') doLob(v); else if(a==='jump') doSaut(); }
-    else if(S.phase==='box'){ if(S.faute?.k>.25) continue; if(a==='left') S.duel?crochet(-1):doPass(-1); else if(a==='right') S.duel?crochet(1):doPass(1); else if(a==='act') shoot(0); else if(a==='kick') kickShot(v); else if(a==='doigt') tirDoigt(v); else if(a==='super'&&!S.duel) doLob(v); else if(a==='super'&&S.stars){ if(v!==undefined&&S.duel) S.aim=v; shoot(S.stars); } } }
+    else if(S.phase==='box'){ if(S.faute&&S.duel&&(a!=='act'||S.duel.step)){ if(a!=='left'&&a!=='right') S.faute.arme=1; continue; } /* trop tard : le tacle arrive avant la frappe */ if(a==='left') S.duel?crochet(-1):doPass(-1); else if(a==='right') S.duel?crochet(1):doPass(1); else if(a==='act') shoot(0); else if(a==='kick') kickShot(v); else if(a==='doigt') tirDoigt(v); else if(a==='super'&&!S.duel) doLob(v); else if(a==='super'&&S.stars){ if(v!==undefined&&S.duel) S.aim=v; shoot(S.stars); } } }
 
   if(S.phase==='intro'){ if(!S.ready&&S.t>.45){ S.ready=true; applyTheme(floor((S.level-1)/2)%THEMES.length); rivals.forEach(r=>r.f.pal=rivalPal(S.rival,r.i)); keeper.f.pal=keeperPal(RIVALS.indexOf(S.rival)); tourne(S.level); kickoff(R.waves); buildTrack(); } if(S.t>1.55){ setPhase('attack'); if(S.level===2) pop('On tourne !','chacun change de place','#e9b93c'); } }
   if(S.phase==='attack') attack(dt);
@@ -307,9 +307,10 @@ function attack(dt){ const R=S.R, b=S.ball; let w=head();
 
 function box(dt,rt){ const R=S.R, D=S.duel, m=me(); const garde=S.bonus?sign(S.bonus.x):0; let kt=clamp(m.x*.4,-1.5,1.5)*(garde?.5:1)+sin(S.clock*1.7)*.35+garde*CIBLE.garde, mv=(2.4+.25*S.level)*dt;
   if(D?.gk){ kt=.42*sin(S.clock*2.3)*sin(S.clock*.9+1); mv=1.7*dt; }
-  if(!D){ if(S.faute) assassin(dt); else if(-S.goalZ<=CFG.duel&&S.ball.mode==='feet') startDuel(); }
+  if(D&&S.faute){ assassin(dt); if(S.phase!=='box') return; }
+  if(!D){ if(-S.goalZ<=CFG.duel&&S.ball.mode==='feet') startDuel(); }
   else if(D.body){ D.t+=rt; const f=body.foot; S.aim=damp(S.aim,f?f.x:0,f?30:5,rt); S.aimY=damp(S.aimY,f?f.h:.35,f?30:5,rt); // le rond suit le pied
-    if((D.kw-=rt)<=0){ D.ks*=-1; const u=rnd(), ici=garde===D.ks; D.kt=D.ks*(!garde?1.1+u*.9:ici?1.8+u*.5:.2+u*.8); D.kw=abs(D.kt-keeper.x)/R.kv+.35+rnd()*.5+(ici?.6:0); } if(!D.gk){ kt=D.kt; mv=R.kv*rt*(!D.ready?1:f?.1:.45); } charge(D,rt); if(S.phase!=='box') return; D.back=damp(D.back,body.g?.K.live?.back??0,18,rt); if(D.back>.08&&(D.ready||!(D.hold>.08))){ if(m.f.act?.name!=='elan') m.f.play('elan',1,{stay:true}); m.f.act.e=D.back; } else if(m.f.act?.name==='elan') m.f.act=null; /* le joueur arme sa frappe avec toi */ } // le gardien va d'un côté à l'autre : on tire du côté qu'il laisse libre
+    if((D.kw-=rt)<=0){ D.ks*=-1; const u=rnd(), ici=garde===D.ks; D.kt=D.ks*(!garde?1.1+u*.9:ici?1.8+u*.5:.2+u*.8); D.kw=abs(D.kt-keeper.x)/R.kv+.35+rnd()*.5+(ici?.6:0); } if(!D.gk){ kt=D.kt; mv=R.kv*rt*(!D.ready?1:f?.1:.45); } if(!S.faute) charge(D,rt); if(S.phase!=='box') return; D.back=damp(D.back,body.g?.K.live?.back??0,18,rt); if(D.back>.08&&(D.ready||!(D.hold>.08))){ if(m.f.act?.name!=='elan') m.f.play('elan',1,{stay:true}); m.f.act.e=D.back; } else if(m.f.act?.name==='elan') m.f.act=null; /* le joueur arme sa frappe avec toi */ } // le gardien va d'un côté à l'autre : on tire du côté qu'il laisse libre
   else { D.cd-=rt; if(D.vise&&!D.step){ const V=D.vise; D.t+=rt; V.t+=rt; S.aim=V.x; S.aimY=V.y; if(!D.gk&&V.t>DOIGT.vu){ kt=clamp(V.x,-2.6,2.6); mv=min(1+.22*S.level,3.4)*DOIGT.suit*rt; } } /* le gardien suit le doigt qui hésite */ else if(!D.step){ D.t+=rt; S.aim=aimX(D.t); } else { D.u+=rt; S.aim=D.tx; S.aimY=aimYat(D.u); if(!D.gk){ kt=clamp(D.tx,-2.4,2.4); mv=(.55+.12*S.level)*rt; } } } // le gardien lit le côté choisi
   keeper.x+=clamp(kt-keeper.x,-mv,mv);
   if(-S.goalZ<CFG.shootTo){ S.shot={n:0,tx:m.x*.3,ty:.5,kx:keeper.x,dir:1,res:'save',goal:false,late:1}; S.kz=0; stopped('Trop tard !'); } }

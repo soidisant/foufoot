@@ -492,7 +492,6 @@ const TEXTES={
   "Choisis « Sur l'écran d'accueil »": "Elige «Añadir a pantalla de inicio»",
   "Touche « Ajouter »": "Toca «Añadir»",
   "Le ballon arrive à côté de tes autres applis, et le jeu s'ouvre en plein écran.": "El balón aparece junto a tus otras apps y el juego se abre a pantalla completa.",
-  "Glisse à plat pour te décaler": "Desliza en horizontal para apartarte",
   "Glisser vers le but": "Deslizar hacia la portería",
   "Glisser à plat": "Deslizar en horizontal",
   "Tirer : le viseur suit ton doigt, lâcher tire. Si tu traînes, le gardien te lit": "Tirar: la mira sigue tu dedo y al soltar tiras. Si tardas, el portero te lee",
@@ -559,6 +558,7 @@ const TEXTES={
   "On reprend le niveau": "Se repite el nivel",
   "on reprend le niveau": "se repite el nivel",
   "nouvel essai": "nuevo intento",
+  "Tirer à ras de terre": "Tirar a ras de suelo",
 
   // Menu L'équipe
   "L'équipe": "El equipo",
