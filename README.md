@@ -14,7 +14,7 @@ Un jeu de foot en 3D dans le navigateur, dessiné comme un dessin animé japonai
 - **Saute par-dessus les tacles.** Dès le niveau 3, des défenseurs se jettent de loin. Sous la pluie, ils glissent encore plus vite.
 - **Tire.** Chaque remontée du terrain finit face au gardien. Une frappe en force est plus dure à arrêter, et peut déchirer le filet. Un tir raté ne coûte pas de vie : le gardien dégage et tu reprends le niveau au début, sans le score ni les jauges que tu y avais gagnés.
 - **Fais briller tes joueurs.** Chaque belle passe remplit la jauge de celui qui la reçoit, et chaque but celle du buteur. Une flèche dorée montre le joueur le plus près de son super tir. Entre deux niveaux, les jauges baissent un peu, sauf celle du joueur le plus avancé. Quand une jauge est pleine, l'étoile du joueur s'allume et reste jusqu'à son super tir : donne-lui le ballon avant la surface, et il tire sa frappe à lui. Au clavier et au doigt, il peut même tirer de loin, dès la moitié du terrain. Et s'il perd le ballon, il perd son étoile, pas une vie, et garde la moitié de sa jauge.
-- **Assemble le Méga-Foufoot.** Quand les cinq étoiles brillent ensemble, les cinq joueurs s'assemblent en un footballeur géant, seul contre toute l'équipe adverse. Plus de passes : roulette, saut ou séisme, à chaque danger son geste, au ralenti. Un tacle éteint une étoile, jamais une vie, et le méga-tir en coûte une. Tant qu'il en reste, le géant peut revenir au niveau suivant. Au clavier et au doigt pour l'instant.
+- **Assemble le Méga-Foufoot.** Dès que les cinq étoiles brillent ensemble, il est débloqué pour une fois, même si tu en perds ensuite : les cinq joueurs s'assemblent en un footballeur géant, seul contre toute l'équipe adverse. Plus de passes : roulette, saut ou séisme, à chaque danger son geste, au ralenti. Un tacle éteint une étoile, jamais une vie, et le méga-tir en coûte une. Tant qu'il en reste, le géant peut revenir au niveau suivant. Au clavier et au doigt pour l'instant.
 - **Gare au tacle assassin.** De temps en temps, un défenseur te fauche par derrière. Un arbitre était caché par là : carton rouge, et penalty !
 - **Regagne tes vies.** Quand il t'en manque une, une cible apparaît dans un coin du but. La toucher rend une vie, mais le gardien la protège et un super tir ne compte pas.
 - **Monte de niveau.** Les équipes adverses sont de plus en plus rapides et nombreuses.
@@ -36,7 +36,7 @@ Un mode à part, de un à six joueurs sur le même écran. Chacun choisit son pe
 | Feinte | Espace | toucher | un tour sur toi-même |
 | Saut | ↓ | glisser vers le bas | un petit saut sur place |
 | Super tir de loin | X | toucher le bouton rouge | |
-| Méga-Foufoot, cinq étoiles allumées | X, puis ← → ↓ ↑ | toucher le bouton doré, puis glisser | |
+| Méga-Foufoot, une fois débloqué | X, puis ← → ↓ ↑ | toucher le bouton doré, puis glisser | |
 | Tir | Espace, deux fois : le côté, puis la hauteur | glisser vers le but, lâcher pour tirer | frappe du pied ; avec de l'élan, elle part plus fort |
 | Super tir | ↑ | glisser vers le haut | tenir la pose affichée, puis frapper |
 | Pause | Échap ou P | bouton en bas à droite | les bras en croix |

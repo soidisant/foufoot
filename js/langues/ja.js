@@ -547,7 +547,7 @@ const TEXTES={
   "Un mur ! Prépare-toi à frapper le sol": "壁だ！地面を踏み鳴らす準備を",
   "Touche l'écran : méga-tir !": "画面をタップでメガシュート！",
   "Le Méga-Foufoot": "メガFouFoot合体",
-  "Quand les cinq étoiles brillent, avant la moitié du terrain : les cinq joueurs s'assemblent": "5つの星が光ったら、ハーフラインの手前で：5人が合体する",
+  "Avant la moitié du terrain : les cinq joueurs s'assemblent. Cinq étoiles allumées ensemble le débloquent pour une fois, même si tu en perds ensuite": "ハーフラインの手前で：5人が合体する。星が5つ同時に光ると1回分使えるようになり、そのあと星を失っても消えない",
   "Roulette, du côté libre": "空いている側へルーレット",
   "Séisme, contre un mur de défenseurs": "ディフェンダーの壁には大地震",
   "Roulette du bon côté, pour moitié moins de points. Face au but, méga-tir": "正しい側へルーレット（得点は半分）。ゴール前ではメガシュート",
@@ -559,6 +559,10 @@ const TEXTES={
   "on reprend le niveau": "レベルの最初から",
   "nouvel essai": "再挑戦",
   "Tirer à ras de terre": "グラウンダーのシュート",
+  "Méga-Foufoot débloqué !": "メガFouFoot解放！",
+  "Touche le bouton doré": "金のボタンをタップ",
+  "Touche X": "Xキーを押す",
+  "Il t'attend au prochain niveau": "次のレベルで待っている",
 
   // Menu L'équipe
   "L'équipe": "チーム",

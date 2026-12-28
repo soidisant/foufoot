@@ -547,7 +547,7 @@ const TEXTES={
   "Un mur ! Prépare-toi à frapper le sol": "¡Una barrera! Prepárate para golpear el suelo",
   "Touche l'écran : méga-tir !": "Toca la pantalla: ¡megatiro!",
   "Le Méga-Foufoot": "El Mega-Foufoot",
-  "Quand les cinq étoiles brillent, avant la moitié du terrain : les cinq joueurs s'assemblent": "Con las cinco estrellas encendidas, antes de la mitad del campo: los cinco jugadores se unen",
+  "Avant la moitié du terrain : les cinq joueurs s'assemblent. Cinq étoiles allumées ensemble le débloquent pour une fois, même si tu en perds ensuite": "Antes de la mitad del campo: los cinco jugadores se unen. Encender las cinco estrellas a la vez lo desbloquea para una ocasión, aunque luego pierdas alguna",
   "Roulette, du côté libre": "Ruleta, por el lado libre",
   "Séisme, contre un mur de défenseurs": "Terremoto, contra una barrera de defensores",
   "Roulette du bon côté, pour moitié moins de points. Face au but, méga-tir": "Ruleta por el lado bueno, por la mitad de puntos. Ante la portería, megatiro",
@@ -559,6 +559,10 @@ const TEXTES={
   "on reprend le niveau": "se repite el nivel",
   "nouvel essai": "nuevo intento",
   "Tirer à ras de terre": "Tirar a ras de suelo",
+  "Méga-Foufoot débloqué !": "¡Mega-Foufoot desbloqueado!",
+  "Touche le bouton doré": "Toca el botón dorado",
+  "Touche X": "Pulsa X",
+  "Il t'attend au prochain niveau": "Te espera en el próximo nivel",
 
   // Menu L'équipe
   "L'équipe": "El equipo",

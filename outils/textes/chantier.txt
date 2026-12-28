@@ -116,7 +116,7 @@ Glisse vers le haut : séisme !¦Swipe up: earthquake!¦Desliza hacia arriba: ¡
 Un mur ! Prépare-toi à frapper le sol¦A wall! Get ready to stomp¦¡Una barrera! Prepárate para golpear el suelo¦壁だ！地面を踏み鳴らす準備を¦人墙！准备猛踏地面
 Touche l'écran : méga-tir !¦Tap the screen: mega shot!¦Toca la pantalla: ¡megatiro!¦画面をタップでメガシュート！¦点击屏幕：终极射门！
 Le Méga-Foufoot¦Mega Foufoot mode¦El Mega-Foufoot¦メガFouFoot合体¦超级FouFoot合体
-Quand les cinq étoiles brillent, avant la moitié du terrain : les cinq joueurs s'assemblent¦When all five stars shine, before halfway: the five players join together¦Con las cinco estrellas encendidas, antes de la mitad del campo: los cinco jugadores se unen¦5つの星が光ったら、ハーフラインの手前で：5人が合体する¦五颗星全亮时，过半场之前：五名球员合体
+Avant la moitié du terrain : les cinq joueurs s'assemblent. Cinq étoiles allumées ensemble le débloquent pour une fois, même si tu en perds ensuite¦Before halfway: the five players join together. Lighting all five stars at once unlocks it for one use, even if you lose some later¦Antes de la mitad del campo: los cinco jugadores se unen. Encender las cinco estrellas a la vez lo desbloquea para una ocasión, aunque luego pierdas alguna¦ハーフラインの手前で：5人が合体する。星が5つ同時に光ると1回分使えるようになり、そのあと星を失っても消えない¦过半场之前：五名球员合体。五颗星同时点亮即可解锁一次，之后失去星星也不会取消
 Roulette, du côté libre¦Roulette, to the free side¦Ruleta, por el lado libre¦空いている側へルーレット¦向空的一侧做马赛回旋
 Séisme, contre un mur de défenseurs¦Earthquake, against a wall of defenders¦Terremoto, contra una barrera de defensores¦ディフェンダーの壁には大地震¦地震，对付防守人墙
 Roulette du bon côté, pour moitié moins de points. Face au but, méga-tir¦Roulette to the correct side, for half the points. In front of goal, mega shot¦Ruleta por el lado bueno, por la mitad de puntos. Ante la portería, megatiro¦正しい側へルーレット（得点は半分）。ゴール前ではメガシュート¦自动向正确一侧做马赛回旋，得分减半。面对球门时终极射门
@@ -128,3 +128,7 @@ On reprend le niveau¦Back to the start of the level¦Se repite el nivel¦レベ
 on reprend le niveau¦back to the start of the level¦se repite el nivel¦レベルの最初から¦本关重新开始
 nouvel essai¦new try¦nuevo intento¦再挑戦¦再来一次
 Tirer à ras de terre¦Shoot along the ground¦Tirar a ras de suelo¦グラウンダーのシュート¦打地滚球
+Méga-Foufoot débloqué !¦Mega Foufoot unlocked!¦¡Mega-Foufoot desbloqueado!¦メガFouFoot解放！¦超级FouFoot已解锁！
+Touche le bouton doré¦Tap the gold button¦Toca el botón dorado¦金のボタンをタップ¦点击金色按钮
+Touche X¦Press X¦Pulsa X¦Xキーを押す¦按 X 键
+Il t'attend au prochain niveau¦It's waiting for you in the next level¦Te espera en el próximo nivel¦次のレベルで待っている¦它在下一关等你

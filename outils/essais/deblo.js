@@ -1,0 +1,18 @@
+(()=>{ // le géant débloqué pour une fois : attendu, obtenu
+const g=__game,S=g.S,d=g.debug,out=[]; d.manual(true); mode(true); const dit=(n,a,o)=>out.push((String(a)===String(o)?'ok  ':'NON ')+n+' : '+o+(String(a)===String(o)?'':' (attendu '+a+')')), av=(f,m=1500)=>{ let i=0; while(!f()&&i++<m) g.sim(1); return i<=m; };
+const titre=()=>document.getElementById('pop').innerText.replace(/\s+/g,' ').trim(), nb=()=>mates.filter(pretM).length, etat=()=>`débloqué ${S.deblo||0}, ${nb()} étoile(s), prêt ${megaPret()}`;
+const debut=(L,j,garde)=>{ if(!garde){ d.home(); newGame(); } g.setSeed(L*7+3); S.learn={feint:1,mark:1,saut:9,sup:1,shot:1,dec:1,out:1,loin:1,mgc:9,mgg:9,mgm:9,mega:3}; S.tut=9; d.level(L); S.fauteNiv=99; if(j) mates.forEach((m,i)=>m.j.jauge=j[i]); av(()=>S.phase==='attack'); g.sim(3); };
+const tacle=()=>{ const v=S.lives; let i=0; av(()=>S.ball.mode==='feet'&&S.phase==='attack'); while(S.phase==='attack'&&i++<900) g.sim(1); return S.phase+' '+(v-S.lives); };
+debut(6,[1,1,1,1,.9]); dit('quatre étoiles : rien','débloqué 0, 4 étoile(s), prêt false',etat());
+debut(6,[1,1,1,1,.97]); S.done=Math.ceil(S.total*.6); S.carrier=4; addPts(3,mates[4]); g.sim(2); dit('la cinquième arrive après la moitié : débloqué, mais trop tard pour ce niveau','débloqué 1, 5 étoile(s), prêt false',etat()); av(()=>!S.dit,200); dit('… et c\'est annoncé','Méga-Foufoot débloqué ! Il t\'attend au prochain niveau',titre());
+dit('… un tacle prend une étoile, pas une vie','lost 0',tacle()); dit('… toujours débloqué','1 4',S.deblo+' '+nb());
+debut(7,null,true); dit('au niveau suivant, avec moins de cinq étoiles : prêt',true,S.deblo===1&&nb()<5&&nb()>0&&megaPret()); g.step(1); dit('… bouton doré et consigne','false true Bouton doré : Méga-Foufoot !',$('superb').hidden+' '+$('superb').classList.contains('mega')+' '+hintText()?.[1]);
+{ const e=nb(); press('loin'); g.sim(3); dit('… il s\'assemble en entier, avec un membre éteint par étoile manquante',`mega false ${5-e} 0`,S.phase+' '+S.mega.court+' '+(S.mega.membres.filter(q=>armure.pieces[q.p].u.uVie.value===0).length+(pretM(me())?0:1))+' '+S.deblo); }
+debut(8,[1,1,1,0,0]); dit('servi : trois étoiles ne suffisent plus','débloqué 0, 3 étoile(s), prêt false',etat()); mates.forEach(m=>m.j.jauge=1); g.sim(2); dit('… cinq à nouveau : débloqué à nouveau','débloqué 1, 5 étoile(s), prêt true',etat()); av(()=>!S.dit,200); dit('… annoncé avant la moitié','Méga-Foufoot débloqué ! Touche le bouton doré',titre());
+mates.forEach(m=>m.j.jauge=.3); g.sim(2); dit('plus aucune étoile : il attend','débloqué 1, 0 étoile(s), prêt false',etat()); mates[1].j.jauge=1; dit('… une seule suffit','débloqué 1, 1 étoile(s), prêt true',etat());
+debut(6,[1,1,1,1,1]); { d.box(); av(()=>S.duel); g.sim(10); press('super'); g.sim(2); const p=S.phase; av(()=>S.level===7&&S.phase==='attack',3000); dit('une étoile dépensée en super tir : toujours débloqué','super 1 true',p+' '+S.deblo+' '+megaPret()); }
+debut(6,[1,1,1,1,1]); { d.box(); av(()=>S.duel); S.bonus=null; shoot(0); shoot(0); Object.assign(S.shot,{res:'save',goal:false,g:null,end:1}); av(()=>S.phase==='saved'); av(()=>S.phase==='attack',1500); dit('tir raté, niveau repris : toujours débloqué','6 1',S.level+' '+S.deblo); }
+newGame(); av(()=>S.phase==='attack'); dit('nouvelle partie : tout repart de zéro',0,S.deblo);
+{ const b=body, a=[b.on,b.live,b.g]; debut(6,[.1,.1,.1,.1,.1]); b.on=b.live=true; b.g=d.newPose(); mates.forEach(m=>m.j.jauge=1); g.sim(5); dit('à la caméra, où il n\'existe pas encore : rien n\'est annoncé','0 0',(S.deblo||0)+' '+(S.dit||0)); [b.on,b.live,b.g]=a; }
+mode(false); debut(6,[1,1,1,1,1]); av(()=>!S.dit,200); dit('au clavier : la touche X','Méga-Foufoot débloqué ! Touche X',titre()); mode(true);
+d.home(); return out.join('\n'); })()
