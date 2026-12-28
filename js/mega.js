@@ -50,16 +50,16 @@ function megaMenace(){ const M=S.mega, m=me(), tuto=aApprendre(), h=rnd(), dir=r
 function megaPlace(w,dt){ const m=me(), t=max(0,w.ttc), cl=S.speed+4, L=MEGA.taille; for(const r of w.rs){ if(r.free||r.leave) continue; const f=r.f, i=r.rang; f.rage=1; f.pace=11; let x,z,y=PI;
     if(w.k==='cote'){ x=m.x+w.dir*(L*.34+t*5.2+i*1.1); z=m.z-.35-t*cl*.42-i*.75; y=PI-w.dir*(t<.4?1.15:.72); if(t<.26&&f.act?.name!=='slide'){ f.play('slide',1.1,{stay:true}); dire(f,.4); } }
     else if(w.k==='glisse'){ x=m.x+w.dir*(.25+t*3.7); z=m.z-.7-t*cl; y=PI-w.dir*.34; if(t<1.35&&f.act?.name!=='slide'){ f.play('slide',1.2,{stay:true}); dire(f,.6); sfx.glisse(); } if(t<1.35&&dt>0) sillage(r); }
-    else { x=m.x+(i-1)*1.5; z=m.z-1.5-t*cl; f.pace=6; }
+    else { x=m.x+(i-1)*1.5; z=m.z-(w.ok?2.4:1.5)-t*cl; f.pace=6; }
     r.x=dt?damp(r.x,x,14,dt):x; r.z=dt?damp(r.z,z,26,dt):z; f.yaw=dt?damp(f.yaw,y,12,dt):y; r.alerte=w===menace()&&!w.ok?(t<=MEGA.fen?2:1):false; } }
 
 /* ---- les gestes ---- */
-function megaGeste(a){ const M=S.mega, m=me(), f=m.f, D=1/MEGA.lent; if(M.etape==='assemble'){ if(M.t>.5&&S.learn.mega>1){ megaEntre(); sfx.verrou(5); S.shake=.8; } return; } if(M.etape==='but'){ if(M.pret) megaTir(); return; } if(M.etape!=='course'||M.lock>0||a==='loin') return;
+function megaGeste(a){ const M=S.mega, m=me(), f=m.f, D=1/MEGA.lent; if(M.etape==='assemble'){ if(M.t>.5&&S.learn.mega>1){ megaEntre(); sfx.verrou(5); S.shake=.8; } return; } if(M.etape==='but'){ if(M.pret&&M.att>.15) megaTir(); return; } if(M.etape!=='course'||M.lock>0||a==='loin') return;
   const w=menace(); if(!w||w.faux) return; if(w.ttc>MEGA.fen){ M.lock=.25; sfx.early(); pop('Trop tôt','','#cfd8ff'); return; }
   const bon=BONGESTE[w.k](w), auto=a==='act', g=auto?(w.k==='cote'?bon:w.dir<0?'right':'left'):a, neuf=!S.learn[SAIT[w.k]];
   if(g!==bon&&neuf){ M.lock=.3; sfx.early(); pop('Mauvais geste','','#cfd8ff'); return; } // la première fois, le jeu attend le bon
   const ok=g===bon, q=!ok?0:auto?1:w.ttc<=MEGA.net?2:1; w.g=g; megaBouge(g,w,ok); if(!ok){ w.faux=true; return; }
-  w.ok=true; S.learn[SAIT[w.k]]=min(9,(S.learn[SAIT[w.k]]||0)+1); S.done++; pip(S.done-1,q); M.chaine++; M.belle=max(M.belle,M.chaine); S.score+=(auto?50:q===2?150:100)*M.chaine; S.lines=.7;
+  w.ok=true; S.learn[SAIT[w.k]]=min(9,(S.learn[SAIT[w.k]]||0)+1); if(neuf) retiens(); S.done++; pip(S.done-1,q); M.chaine++; M.belle=max(M.belle,M.chaine); S.score+=(auto?50:q===2?150:100)*M.chaine; S.lines=.7;
   if(q===2){ sfx.perfect(M.chaine%10); S.punch=1; } else sfx.good(); if(M.chaine%5===0) sfx.ole(); S.jump=max(S.jump,.8);
   pop({cote:'Méga-roulette !',glisse:'Méga-saut !',mur:'Séisme !'}[w.k],M.chaine>1?`${M.chaine} de suite`:'',q===2?'#e9b93c':'#ffffff'); megaPasse(w); }
 function megaBouge(g,w,ok){ const M=S.mega, m=me(), f=m.f, D=1/MEGA.lent, L=MEGA.taille;
@@ -68,14 +68,15 @@ function megaBouge(g,w,ok){ const M=S.mega, m=me(), f=m.f, D=1/MEGA.lent, L=MEGA
   else { f.play('seisme',.27); M.choc={ t:0, w:ok?w:null }; } }
 // ce que deviennent les défenseurs évités ; ceux du mur s'envolent quand le pied touche le sol
 function megaPasse(w){ const m=me(); for(const r of w.rs){ if(r.free) continue; r.alerte=false; if(w.k==='cote'){ r.leave=true; r.v=1.5; r.px=m.x+w.dir*.3-r.rang*.5*w.dir; if(r.f.act?.name!=='slide') r.f.play('slide',1.1,{stay:true}); } else if(w.k==='glisse'){ r.leave=true; r.v=6; r.px=m.x+w.dir*.1; r.file=.9; } } }
+const ecarte=(r,w)=>me().x+(r.rang===1?w.dir*2.5:(r.rang-1)*3.5); // un défenseur projeté passe à côté du géant, jamais à travers
 function megaChoc(w){ const m=me(); S.shake=1.1; S.jump=1.2; sfx.boom(); shock.position.set(m.x+.4,.06,m.z-1.2); shockT=0; for(let i=0;i<14;i++){ const a=i/14*2*PI; puff(m.x+.4+cos(a)*1.6,.05,m.z-1.2+sin(a)*1.3,1,{s:.34,c:0xf6f3e0,vx:cos(a)*4,vz:sin(a)*3,v:.8,up:1,l:.7}); puff(m.x+.4+cos(a)*1.1,.1,m.z-1.2+sin(a),1,{s:.16,k:3,c:0x5a4630,v:2.4,up:5,l:.9}); }
-  if(w) for(const r of w.rs) if(!r.free&&!r.leave){ r.alerte=false; r.leave=true; r.v=-7-r.rang; r.px=r.x+(r.rang-1)*3.4; r.f.play('blown',1.25+.12*r.rang,{dir:r.rang===1?1:r.rang-1,stay:true}); dire(r.f,1); } }
+  if(w) for(const r of w.rs) if(!r.free&&!r.leave){ r.alerte=false; r.leave=true; r.v=-S.speed-1-r.rang; r.px=ecarte(r,w); r.f.play('blown',1.25+.12*r.rang,{dir:r.rang===1?1:r.rang-1,stay:true}); dire(r.f,1); } }
 
 /* ---- touché ---- */
 function megaTouche(w){ const M=S.mega, m=me(), L=M.membres.filter(q=>pretM(q.o)), n=q=>(q.sd===w.dir?0:2)+q.haut, v=L.sort((a,b)=>n(a)-n(b))[0], o=v?.o??m; if(v) v.eteint=.5; w.ok=true; // d'abord la jambe du côté du tacle, la tête en dernier
   o.j.jauge=0; M.touches++; M.chaine=0; S.done++; S.stat.megat=(S.stat.megat||0)+1; note('megat',{k:w.k,faux:+!!w.faux});
   S.shake=.9; sfx.tackle(); sfx.metal(); sfx.groan(); slow(.3,.3); m.f.play('choc',.5,{dir:w.dir}); puff(m.x+w.dir*.5,1.2,m.z-.5,14,{s:.12,k:2,c:0xe9b93c,v:5,up:2.6,l:.8}); puff(m.x,.1,m.z-.4,8,{s:.28,c:0xf6f3e0,v:3,l:.6});
-  for(const r of w.rs) if(!r.free&&!r.leave){ r.alerte=false; r.leave=true; r.v=-2; r.px=r.x+(w.k==='mur'?(r.rang-1)*1.6:w.dir*1.2); r.f.play('blown',.9,{dir:w.dir,stay:true}); }
+  for(const r of w.rs) if(!r.free&&!r.leave){ r.alerte=false; r.leave=true; r.v=-S.speed-(w.k==='glisse'?7:3); r.px=w.k==='mur'?ecarte(r,w):m.x+w.dir*(2.8+r.rang*.7); r.f.play('blown',.9,{dir:w.dir,stay:true}); }
   pop('Touché !',`${o.d.nom} perd son étoile`,'#ff3b30',true); for(const k of M.file) if(!k.ok) k.ttc+=.55; M.next=max(M.next,.8); if(!mates.some(pretM)){ M.etape='disloque'; M.t=0; M.file.forEach(k=>k.rs.forEach(r=>{ if(!r.leave) dropRival(r); })); } }
 // plus d'énergie : les cinq joueurs jaillissent, et le match reprend à la même hauteur
 function megaDisloque(){ const M=S.mega, m=me(), x=m.x, [fait,total]=M.avant, part=S.total?S.done/S.total:0; puff(x,2.2,m.z,26,{s:.3,c:0xfff6dc,v:6,up:2,l:.7}); puff(x,2,m.z,20,{s:.12,k:2,c:0xe9b93c,v:6,up:3,l:.9}); sfx.boom(); S.shake=1; FX.uF.value.set(1,1,1,calm?0:.8);
@@ -94,7 +95,7 @@ function megaTirTick(dt,rt){ const M=S.mega, m=me(), b=S.ball, f=m.f, L=MEGA.tai
     if(k>.93&&!M.gard){ M.gard=true; keeper.f.play('blown',1.1,{dir:-1,stay:true}); } if(k>=1){ M.etape='envol'; M.t=0; scored(); } } }
 // le but s'arrache et part avec le ballon, au-dessus des tribunes
 function megaEnvol(dt){ const M=S.mega, u=S.t, b=S.ball; if(!M||M.etape!=='envol') return; const e=u*u; b.mode='geant'; goalG.position.y=min(60,2.2*u+15*e); M.recul=11*u+26*e; goalG.rotation.set(-1.5*u-1.1*e,.35*u,.25*u); b.x=.1; b.y=goalG.position.y+1.2; b.z=S.goalZ-M.recul-.5; keeper.x=damp(keeper.x,2.6,2.5,dt); if(u<.12) puff(b.x,.2,S.goalZ,6,{s:.4,c:0xf6f3e0,v:5,up:2,l:.8});
-  if(u>.95&&!M.pret2){ M.pret2=true; const m=me(); m.f.face=cri(m.d); m.f.play('joy',9,{stay:true,n:0}); S.cam.cut=true; } }
+  if(u>.95&&!M.pret2){ M.pret2=true; const m=me(); m.f.face=cri(m.d); m.f.play('heros',9,{stay:true,net:1}); S.cam.cut=true; } }
 
 /* ---- un pas ---- */
 const megaVitesse=()=>{ const M=S.mega; return M.etape==='course'?S.R.speed:M.etape==='but'?S.R.speed*.8:M.etape==='tir'?(M.st<2?3.5:0):M.etape==='disloque'?3:0; };
