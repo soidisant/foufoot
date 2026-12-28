@@ -215,7 +215,8 @@ const crowdC=canvasTex(TW,TH,(c,w,h)=>{ const r=mulberry(12), pick=a=>a[floor(r(
   rail(3.4,1.05); rail(-8.7,1); c.strokeStyle='#0b1230'; c.lineWidth=4; for(const y of [3.4,.3,-8.7,-10.4]){ c.beginPath(); c.moveTo(0,tY(y)); c.lineTo(w,tY(y)); c.stroke(); }
   drawBoards(c); });
 crowdC.wrapS=THREE.RepeatWrapping; crowdC.anisotropy=2;
-document.fonts?.load(GROS(60),mots.join('')).then(()=>{ drawBoards(crowdC.image.getContext('2d')); crowdC.needsUpdate=true; }).catch(()=>{});
+const panneaux=()=>{ drawBoards(crowdC.image.getContext('2d')); crowdC.needsUpdate=true; }, panneauxLettres=()=>document.fonts?.load(GROS(60),mots.join('')).then(panneaux).catch(()=>{}); panneauxLettres();
+auChangement.push(()=>{ mots.length=0; panneaux(); const l=document.querySelector('link[href*="Noto+Sans+SC"]'); if(LANG==='zh'&&l&&!l.sheet) l.addEventListener('load',panneauxLettres,{once:true}); else panneauxLettres(); }); // la langue a changé en pause : on repeint, puis encore une fois quand les lettres sont là
 const crowdU={ uJump:{value:0}, uT:{value:0}, uCrowd:{value:new THREE.Color()}, uHaze:{value:new THREE.Color()}, map:{value:crowdC}, ...BG };
 const stand=new THREE.Mesh(new THREE.CylinderGeometry(150,150,54,120,1,true).translate(0,TT-27,0), new THREE.ShaderMaterial({ uniforms:crowdU, side:THREE.BackSide, vertexShader:'varying vec3 vQ;void main(){vQ=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
   fragmentShader:`varying vec3 vQ;uniform sampler2D map;uniform float uJump,uT;uniform vec3 uCrowd,uHaze;`+NOISE+BGGLSL+`

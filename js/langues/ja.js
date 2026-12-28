@@ -1,7 +1,7 @@
 'use strict';
 /* 日本語 : à gauche le texte français du jeu, à droite sa traduction.
    # remplace un nombre, {} un morceau de phrase traduit à part ; #1, #2, {1}, {2} quand l'ordre change. */
-const TEXTES={
+var TEXTES={
   // Accueil
   "Remonte le terrain de passe en passe, puis fais trembler les filets.": "パスをつないで攻め上がれ。そしてゴールネットを揺らせ！",
   "passer": "パス",
@@ -565,6 +565,7 @@ const TEXTES={
   "Dès que tu vois le danger : le géant retient ton geste et le fait au bon moment. Attendre la dernière seconde rapporte plus": "危険が見えたらすぐでOK：巨人が操作を覚えて、ちょうどいい瞬間に動く。ギリギリまで待つと得点アップ",
   "Se tromper": "まちがえたら",
   "La première fois, tu peux te rattraper, mais la série repart de zéro": "1回目はやり直せるが、連続記録はゼロに戻る",
+  "Pas de réseau : cette langue ne peut pas être chargée": "オフラインのため、この言語は読み込めません",
 
   // Menu L'équipe
   "L'équipe": "チーム",

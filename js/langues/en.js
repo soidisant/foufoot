@@ -1,7 +1,7 @@
 'use strict';
 /* English : à gauche le texte français du jeu, à droite sa traduction.
    # remplace un nombre, {} un morceau de phrase traduit à part ; #1, #2, {1}, {2} quand l'ordre change. */
-const TEXTES={
+var TEXTES={
   // Accueil
   "Remonte le terrain de passe en passe, puis fais trembler les filets.": "Move upfield pass by pass, then make the net shake.",
   "passer": "pass",
@@ -565,6 +565,7 @@ const TEXTES={
   "Dès que tu vois le danger : le géant retient ton geste et le fait au bon moment. Attendre la dernière seconde rapporte plus": "As soon as you see the danger: the giant remembers your move and makes it at the right moment. Waiting until the last second scores more",
   "Se tromper": "Making a mistake",
   "La première fois, tu peux te rattraper, mais la série repart de zéro": "The first time, you can still recover, but your streak starts over",
+  "Pas de réseau : cette langue ne peut pas être chargée": "No connection: this language can't be loaded",
 
   // Menu L'équipe
   "L'équipe": "The team",

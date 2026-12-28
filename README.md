@@ -59,7 +59,7 @@ L'image est analysée sur ton appareil : elle n'est ni enregistrée, ni envoyée
 
 ## Les langues
 
-Le jeu suit la langue du navigateur, et on peut en changer en haut à droite de l'accueil. Le générique existe en japonais et en français : la page « Musique » de l'accueil permet de les écouter en entier et de choisir celui du jeu.
+Le jeu suit la langue du navigateur, et on peut en changer en haut à droite de l'accueil, ou pendant une pause sans perdre le match. Le générique existe en japonais et en français : la page « Musique » de l'accueil permet de les écouter en entier et de choisir celui du jeu.
 
 Une tournure sonne faux ? Les textes sont dans `outils/textes/`, une phrase par ligne dans les cinq langues ; `python3 outils/textes.py` refait ensuite `js/langues/`.
 

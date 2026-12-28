@@ -12,5 +12,5 @@ for f in sorted((R/'outils/textes').glob('*.txt')):
         p = l.split('¦'); assert len(p) == 5, f'{f.name} : il faut cinq langues : {l}'; assert p[0] not in vus, f'{f.name} : texte déjà présent : {p[0]}'; vus.add(p[0])
         for k, v in zip(N, p[1:]):
             assert v.strip(), l; T[k].append('  '+json.dumps(p[0], ensure_ascii=False)+': '+json.dumps(v, ensure_ascii=False)+',')
-for k in N: (R/f'js/langues/{k}.js').write_text("'use strict';\n/* "+NOM[k]+" : à gauche le texte français du jeu, à droite sa traduction.\n   # remplace un nombre, {} un morceau de phrase traduit à part ; #1, #2, {1}, {2} quand l'ordre change. */\nconst TEXTES={"+'\n'.join(T[k])+'\n};\n')
+for k in N: (R/f'js/langues/{k}.js').write_text("'use strict';\n/* "+NOM[k]+" : à gauche le texte français du jeu, à droite sa traduction.\n   # remplace un nombre, {} un morceau de phrase traduit à part ; #1, #2, {1}, {2} quand l'ordre change. */\nvar TEXTES={"+'\n'.join(T[k])+'\n};\n')
 print(len(vus), 'textes par langue')

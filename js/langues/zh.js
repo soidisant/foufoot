@@ -1,7 +1,7 @@
 'use strict';
 /* 简体中文 : à gauche le texte français du jeu, à droite sa traduction.
    # remplace un nombre, {} un morceau de phrase traduit à part ; #1, #2, {1}, {2} quand l'ordre change. */
-const TEXTES={
+var TEXTES={
   // Accueil
   "Remonte le terrain de passe en passe, puis fais trembler les filets.": "一脚一脚传上前场，然后让球网颤抖！",
   "passer": "传球",
@@ -565,6 +565,7 @@ const TEXTES={
   "Dès que tu vois le danger : le géant retient ton geste et le fait au bon moment. Attendre la dernière seconde rapporte plus": "看到危险就可以出招：巨人会记住动作并在合适时机使出。等到最后一刻得分更高",
   "Se tromper": "出错时",
   "La première fois, tu peux te rattraper, mais la série repart de zéro": "第一次还能补救，但连击会清零",
+  "Pas de réseau : cette langue ne peut pas être chargée": "没有网络：无法加载这种语言",
 
   // Menu L'équipe
   "L'équipe": "球队",

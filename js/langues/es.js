@@ -1,7 +1,7 @@
 'use strict';
 /* Español : à gauche le texte français du jeu, à droite sa traduction.
    # remplace un nombre, {} un morceau de phrase traduit à part ; #1, #2, {1}, {2} quand l'ordre change. */
-const TEXTES={
+var TEXTES={
   // Accueil
   "Remonte le terrain de passe en passe, puis fais trembler les filets.": "Avanza por el campo pase a pase y haz temblar la red.",
   "passer": "pasar",
@@ -565,6 +565,7 @@ const TEXTES={
   "Dès que tu vois le danger : le géant retient ton geste et le fait au bon moment. Attendre la dernière seconde rapporte plus": "En cuanto veas el peligro: el gigante guarda tu gesto y lo hace en el momento justo. Esperar al último segundo da más puntos",
   "Se tromper": "Equivocarse",
   "La première fois, tu peux te rattraper, mais la série repart de zéro": "La primera vez puedes corregirlo, pero la racha vuelve a empezar",
+  "Pas de réseau : cette langue ne peut pas être chargée": "Sin conexión: no se puede cargar este idioma",
 
   // Menu L'équipe
   "L'équipe": "El equipo",

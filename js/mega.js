@@ -9,7 +9,7 @@
    À zéro, le géant se disloque et les cinq reprennent le match là où il en était, sans perdre de vie.
    Un geste par danger : côté libre (roulette), bas (saut), haut (séisme). Toucher ou Espace fait la roulette du bon côté, pour moitié moins de points.
    Le geste compte dès qu'on voit le danger : fait tôt, le géant le retient (w.pret, une coche, son armure brille), le temps file, et il l'exécute au bon moment (MEGA.feu). L'attendre rapporte plus, c'est un choix.
-   Un premier mauvais geste casse seulement la série ; le second, sur le même danger, ne se rattrape pas.
+   De loin, se tromper ne coûte rien. Une fois le danger tout près (MEGA.fen), un premier mauvais geste casse seulement la série ; le second ne se rattrape pas.
    Pas à la caméra pour l'instant. */
 const MEGA={ taille:2.6, lent:.5, fen:.72, net:.30, ts:.34, vite:1.7, feu:{ cote:.44, glisse:.50, mur:.66 }, ecart:1.5, vu:2.1, large:3.4, but:33, auto:2.2, mult:4,
   /* la caméra de course, [recul, hauteur, hauteur visée, distance visée, angle] : assez haute pour lire le danger par-dessus lui. Debout, puis couché */ haut:[9.4,9.5,2.4,8.5,57], bas:[8.4,8.7,1.1,9,55] };
@@ -63,17 +63,17 @@ function megaPlace(w,dt){ const m=me(), t=max(0,w.ttc), cl=S.speed+4, L=MEGA.tai
     if(w.k==='cote'){ const p=camera.aspect<1; x=m.x+w.dir*(L*.34+t*(p?1.9:5.2)+i*1.1); z=m.z-.35-t*cl*(p?.7:.42)-i*.75; /* l'écran debout est étroit : ils arrivent plus de face, pour qu'on les voie venir */ y=PI-w.dir*(t<.4?1.15:.72); if(t<.26&&f.act?.name!=='slide'){ f.play('slide',1.1,{stay:true}); dire(f,.4); } }
     else if(w.k==='glisse'){ x=m.x+w.dir*(.25+t*3.7); z=m.z-.7-t*cl; y=PI-w.dir*.34; if(t<1.35&&f.act?.name!=='slide'){ f.play('slide',1.2,{stay:true}); dire(f,.6); sfx.glisse(); } if(t<1.35&&dt>0) sillage(r); }
     else { x=m.x+(i-1)*1.5; z=m.z-(w.ok?2.4:1.5)-t*cl; f.pace=6; }
-    r.x=dt?damp(r.x,x,14,dt):x; r.z=dt?damp(r.z,z,26,dt):z; f.yaw=dt?damp(f.yaw,y,12,dt):y; r.alerte=w===menace()&&!w.ok?(w.pret?3:t<=MEGA.fen?2:1):false; } }
+    r.x=dt?damp(r.x,x,14,dt):x; r.z=dt?damp(r.z,z,26,dt):z; f.yaw=dt?damp(f.yaw,y,12,dt):y; const h=menace(); r.alerte=w===h?(w.pret?3:t<=MEGA.fen?2:1):h?.pret&&w===S.mega.file.find(q=>!q.ok&&q!==h)?(w.pret?5:4):false; } } // 4 et 5 : le danger d'après, dont on peut déjà choisir le geste
 
 /* ---- les gestes ---- */
 function megaGeste(a){ const M=S.mega, m=me(), f=m.f, D=1/MEGA.lent; if(M.etape==='assemble'){ if(M.t>.5&&S.learn.mega>1){ megaEntre(); sfx.verrou(5); S.shake=.8; } return; } if(M.etape==='but'){ if(M.pret&&M.att>.15) megaTir(); return; } if(M.etape!=='course'||a==='loin') return;
   const w0=menace(); if(!w0||w0.faux) return; const w=w0.pret?M.file.find(w=>!w.ok&&!w.pret):w0; if(!w) return; // le premier est réglé : le geste vaut pour le suivant, s'il est déjà en vue
   const bon=BONGESTE[w.k](w), auto=a==='act', g=auto?(w.k==='cote'?bon:w.dir<0?'right':'left'):a, neuf=!S.learn[SAIT[w.k]];
-  if(g!==bon){ if(w!==w0||M.lock>0) return; if(!auto&&!neuf&&w.rate){ megaBouge(g,w,false); w.faux=true; return; } // un geste répété pour le danger d'avant ne coûte rien
-    if(!auto&&!neuf){ w.rate=1; M.chaine=0; } M.lock=.15; w.aide=true; sfx.early(); pop('Mauvais geste','','#cfd8ff'); return; } // la première fois, ou un glissé trop court : le jeu attend le bon
+  if(g!==bon){ if(w!==w0||M.lock>0||(g===M.der&&M.derT>0)) return; const compte=!auto&&!neuf&&w.ttc<=MEGA.fen; if(compte&&w.rate){ megaBouge(g,w,false); w.faux=true; return; } // un geste répété pour le danger d'avant ne coûte rien
+    if(compte){ w.rate=1; M.chaine=0; } /* de loin, se tromper ne coûte rien */ M.lock=.15; w.aide=true; sfx.early(); pop('Mauvais geste','','#cfd8ff'); return; } // la première fois, ou un glissé trop court : le jeu attend le bon
   w.pret={ g, auto, neuf, q:auto?1:w.ttc<=MEGA.net?2:1 }; if(w===w0&&w.ttc<=MEGA.feu[w.k]) megaFait(w); else { sfx.verrou(2); M.recu=.35; } }
 // le geste retenu part : tout de suite s'il est temps, sinon quand le danger est à portée
-function megaFait(w){ const M=S.mega, { g, auto, neuf, q }=w.pret; megaBouge(g,w,true);
+function megaFait(w){ const M=S.mega, { g, auto, neuf, q }=w.pret; M.der=g; M.derT=.45; megaBouge(g,w,true);
   w.ok=true; S.learn[SAIT[w.k]]=min(9,(S.learn[SAIT[w.k]]||0)+1); if(neuf) retiens(); S.done++; pip(S.done-1,q); M.chaine++; M.belle=max(M.belle,M.chaine); S.score+=(auto?50:q===2?150:100)*M.chaine; S.lines=.7;
   if(q===2){ sfx.perfect(M.chaine%10); S.punch=1; } else sfx.good(); if(M.chaine%5===0) sfx.ole(); S.jump=max(S.jump,.8);
   pop({cote:'Méga-roulette !',glisse:'Méga-saut !',mur:'Séisme !'}[w.k],M.chaine>1?`${M.chaine} de suite`:'',q===2?'#e9b93c':'#ffffff'); megaPasse(w); }
@@ -116,7 +116,7 @@ function megaEnvol(dt){ const M=S.mega, u=S.t, b=S.ball; if(!M||M.etape!=='envol
 /* ---- un pas ---- */
 const megaVitesse=()=>{ const M=S.mega; return M.etape==='course'?S.R.speed:M.etape==='but'?S.R.speed*.8:M.etape==='tir'?(M.st<2?3.5:0):M.etape==='disloque'?3:0; };
 function megaTemps(){ const M=S.mega; if(M.etape==='but') return M.pret?.12:1; if(M.etape!=='course') return 1; const w=menace(); if(w?.pret) return MEGA.vite; if(!w||w.faux||w.ttc>MEGA.fen) return 1; return !S.learn[SAIT[w.k]]&&w.ttc<.12?0:clamp(MEGA.ts+.02*(S.level-5),MEGA.ts,.6); }
-function megaTick(dt,rt){ const M=S.mega, m=me(), b=S.ball, L=MEGA.taille; M.lock=max(0,M.lock-rt);
+function megaTick(dt,rt){ const M=S.mega, m=me(), b=S.ball, L=MEGA.taille; M.lock=max(0,M.lock-rt); M.derT=max(0,(M.derT||0)-rt);
   if(M.etape==='assemble') return megaAssemble(rt);
   if(M.etape==='tir') return megaTirTick(dt,rt);
   M.t+=dt; { const c=sin(m.f.ph), v=M.vol; let h=0; if(v){ v.t+=dt; const k=v.t/v.d; if(k>=1){ M.vol=null; S.shake=.7; sfx.boom(); puff(m.x,.05,m.z,14,{s:.3,c:0xf6f3e0,v:4,up:.8,l:.7}); shock.position.set(m.x,.06,m.z); shockT=0; } else h=sin(PI*k)*2.3; } b.mode='geant'; b.x=damp(b.x,m.x+.34,22,dt); b.z=damp(b.z,m.z-.62*L-.42*c,22,dt); b.y=damp(b.y,CFG.ball*L*.92+h,30,dt); ballM.rotation.x-=S.speed*dt/(CFG.ball*L); }
@@ -125,7 +125,7 @@ function megaTick(dt,rt){ const M=S.mega, m=me(), b=S.ball, L=MEGA.taille; M.loc
   if(M.choc){ M.choc.t+=dt; if(M.choc.t>.36){ const w=M.choc.w; M.choc=null; megaChoc(w); } }
   for(const w of M.file){ if(!w.ok) w.ttc-=dt; if(!w.ok||(w.k==='mur'&&w.rs.some(r=>!r.leave))) { if(w.ok) w.ttc-=dt; megaPlace(w,dt); } } M.file=M.file.filter(w=>!w.ok||w.rs.some(r=>!r.free&&!r.leave));
   if(M.etape==='disloque'){ if(m.f.act?.name!=='chute2'&&M.t>.12) m.f.play('chute2',.8,{stay:true}); const e=max(0,M.t-.62); armure.pieces.forEach((q,p)=>{ const [x,y,z]=PART[p], u=q.u; u.uVol.value.set(x*e,y*e-7*e*e,z*e); u.uVie.value=floor(M.t*16)%2?.35:0; if(e>0&&art()<.5) puff(m.x+x*e,1.6+y*e,m.z+z*e,1,{s:.10,k:2,c:p%2?0xffffff:0xe9b93c,v:2,up:1,l:.5}); }); if(e>0&&!M.eclat){ M.eclat=true; m.f.mesh.visible=m.f.ink.visible=false; sfx.boom(); sfx.metal(); S.shake=1.1; FX.uF.value.set(1,1,1,calm?0:.7); puff(m.x,2.2,m.z,20,{s:.34,c:0xfff6dc,v:6,up:2,l:.7}); } if(M.t>1.05) megaDisloque(); return; }
-  if(M.etape==='course'){ const p=menace(); if(p?.pret&&p.ttc<=MEGA.feu[p.k]) megaFait(p); if(M.reste>0&&(M.next-=dt)<=0&&!(aApprendre()&&menace())) megaMenace(); const w=menace(); if(w&&w.ttc<=0) return megaTouche(w);
+  if(M.etape==='course'){ const p=menace(); if(p?.pret&&p.ttc<=MEGA.feu[p.k]&&(!M.vol||p.ttc<=.42)) megaFait(p); /* il finit d'abord son saut */ if(M.reste>0&&(M.next-=dt)<=0&&!(aApprendre()&&menace())) megaMenace(); const w=menace(); if(w&&w.ttc<=0) return megaTouche(w);
     if(!w&&!M.reste&&!M.choc&&!M.vol&&!M.file.length){ M.etape='but'; M.t=0; S.goalZ=-68; keeper.x=0; keeper.f.act=null; keeper.f.on=true; S.guards=gardes(max(2,S.R.wall)); } }
   if(M.etape==='but'){ keeper.x=damp(keeper.x,.9*sin(S.clock*2),3,dt); if(!M.pret&&-S.goalZ<=MEGA.but){ M.pret=true; M.att=0; sfx.swoop(); dire(keeper.f,1.2); } if(M.pret&&(M.att+=rt)>MEGA.auto) megaTir(); } }
 
@@ -137,7 +137,7 @@ ACTS.choc=(T,k,a)=>{ const h=sin(PI*clamp(k)); mix(T,h,{3:-.34*a.dir,7:-.4,8:.4*
 ACTS.chute2=(T,k)=>{ const h=ease(clamp(k*1.6)); T.fill(0); T[0]=lerp(.93,.52,h); mix(T,h,{4:.05,7:-.55,10:.7,12:.5,13:-.35,14:.5,15:.5,16:.35,17:.5,18:-.1,19:-.2,20:-1.5,21:-.6,22:-.1,23:.2,24:-1.5,25:-.6}); T[3]=.05*sin(k*60)*(1-k); };
 
 /* ---- ce qu'on dit au joueur : les deux premières fois, et après chaque tacle reçu, le geste ; ensuite, à lui de lire le danger ---- */
-function megaHint(){ const M=S.mega, t=touch(); if(M.etape==='but') return M.pret?['b',t?'Touche l\'écran : méga-tir !':`${key('Espace')} Méga-tir !`]:null; if(M.etape!=='course') return null; const w=menace(); if(!w||w.faux||w.pret||(!w.aide&&(S.learn[SAIT[w.k]]||0)>=2)) return null;
+function megaHint(){ const M=S.mega, t=touch(); if(M.etape==='but') return M.pret?['b',t?'Touche l\'écran : méga-tir !':`${key('Espace')} Méga-tir !`]:null; if(M.etape!=='course') return null; const h=menace(), w=h?.pret?M.file.find(q=>!q.ok&&!q.pret):h; if(!w||w.faux||(!w.aide&&(S.learn[SAIT[w.k]]||0)>=2)) return null;
   if(w.k==='cote'){ const g=BONGESTE.cote(w)==='left'; return ['b',t?(g?'Glisse à gauche : roulette !':'Glisse à droite : roulette !'):`${key(g?'←':'→')} Roulette !`]; }
   if(w.k==='glisse') return ['b',t?'Glisse vers le bas : saute !':`${key('↓')} Saute !`];
   return ['b',t?'Glisse vers le haut : séisme !':`${key('↑')} Séisme !`]; }
