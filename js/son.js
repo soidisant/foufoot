@@ -3,7 +3,7 @@
 const snd={ on:store.get('mute','0')!=='1', ctx:null, out:null, crowd:null, noise:null, next:0, beat:0, voix:{}, pret:null };
 const flou=(v,a=.1)=>v*(1+a*(Math.random()*2-1)); // deux touches de balle ne sonnent jamais tout à fait pareil
 function audioInit(){
-  if(snd.ctx){ if(snd.ctx.state==='suspended'&&!paused) snd.ctx.resume(); return; }
+  if(snd.ctx){ if(snd.ctx.state!=='running'&&!paused&&!document.hidden) snd.ctx.resume(); return; }
   try{
     const essai=new URLSearchParams(location.search).get('son'), c=snd.ctx=new (window.AudioContext||window.webkitAudioContext)(essai==='large'?{latencyHint:'playback'}:{}); // pour chercher un grésillement sur un téléphone : ?son=large (plus d'avance de calcul), ?son=doux (sans les graves)
     snd.out=c.createGain(); snd.out.gain.value=snd.on?.8:0; const comp=c.createDynamicsCompressor(); if(essai==='doux'){ const h=c.createBiquadFilter(); h.type='highpass'; h.frequency.value=180; snd.out.connect(h); h.connect(comp); } else snd.out.connect(comp); comp.connect(c.destination);
@@ -156,4 +156,6 @@ function ouvreMusique(){ const a=gen.a=new Audio(); a.preload='auto'; a.loop=tru
 function chanson(c){ gen.c=c; store.set('chanson',c); const a=gen.a; if(!a){ gen.panne=false; return; } gen.panne=false; gen.att=false; gen.prep=-1; a.src=air().src; aller(air().refrains[0]); if(gen.v>.01) a.play().catch(()=>{}); }
 for(const e of ['click','touchend','keydown']) addEventListener(e,x=>{ if(x.key==='Escape') return; bloque(false); if(gen.libre||gen.panne||!snd.on||$('disques').open) return; if(!gen.a) ouvreMusique(); gen.a.play().catch(()=>{}); }); // certains navigateurs n'acceptent la musique que lancée dans le geste lui-même
 function aller(t){ if(abs(gen.a.currentTime-t)>.25) try{ gen.a.currentTime=t; }catch{} }
-document.addEventListener('visibilitychange',()=>{ if(document.hidden&&gen.a){ gen.a.pause(); gen.v=0; } });
+// écran éteint ou autre appli : tout se tait, où qu'on soit dans le jeu. Au retour le son reprend, sauf si le jeu est en pause
+function veille(v){ if(v&&gen.a){ gen.a.pause(); gen.v=0; } if(snd.ctx) v||paused?snd.ctx.suspend():snd.ctx.resume(); }
+document.addEventListener('visibilitychange',()=>veille(document.hidden)); addEventListener('pagehide',()=>veille(true)); addEventListener('pageshow',e=>{ if(e.persisted) veille(document.hidden); });
