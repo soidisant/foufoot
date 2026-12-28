@@ -94,6 +94,7 @@ const sfx={
   net(){ hiss(.3,.35,'highpass',2500,1500); clac(420,.2,.4,.8); },
   // chokbar : le poteau sonne comme une cloche fêlée ; puis le tube cède par à-coups ; puis il vibre
   chokbar(){ cuir(1.0,.8); clac(1500,.07,.45,.9); for(const [f,g,d] of [[196,.19,1.5],[541,.17,1.2],[1060,.14,.9],[1752,.08,.6],[2617,.05,.4]]) tone('sine',flou(f,.01),f*.985,d,g); tone('sine',120,30,.6,.48); rafales(.9,.9,'lowpass',240,.7); },
+  verrou(i=0){ clac(520+60*i,.10,.9,1); clac(1500-90*i,.06,.55,1.6,.02); for(const [f,g,d] of [[147,.22,.9],[392,.16,.7],[931,.10,.5],[1873,.06,.35]]) tone('sine',flou(f*(1+.04*i),.01),f*.985,d,g); tone('sine',110,38,.3,.6); hiss(.22,.35,'highpass',3200,1600,.8,.04); }, // une pièce du Méga-Foufoot s'accroche
   metal(){ for(let i=0,t=0;i<13;i++){ const k=i/12; clac(flou(1500-700*k,.25),.05,.34*(1-.5*k),2.6,t); tone('square',flou(230-90*k,.12),flou(150-60*k,.1),.055,.045,t); t+=.016+.030*k; } tone('sawtooth',340,74,.42,.10); hiss(.42,.30,'bandpass',2600,520,5); tone('sine',150,52,.35,.42); },
   ressort(g=1){ vibre('triangle',146,1.0,.17*g,.30,13); vibre('sine',438,.7,.10*g,.22,13); },
   rebond(){ cuir(.5,.7); tone('sine',150,82,.12,.28); },
@@ -119,15 +120,15 @@ const sfx={
 
 /* ---- le tambour des supporters, le niveau de la foule ---- */
 function drums(){ generique(); const c=snd.ctx; if(!c||c.state!=='running') return; if(snd.next<c.currentTime-.3) snd.next=c.currentTime+.05;
-  const play=!S.demo&&!S.lab&&(S.phase==='attack'||S.phase==='box'), st=60/(112+min(S.level,14)*4)/4;
+  const play=!S.demo&&!S.lab&&(S.phase==='attack'||S.phase==='box'||enMega('course')||enMega('but')), st=60/(112+min(S.level,14)*4)/4;
   while(snd.next<c.currentTime+.12){ const i=snd.beat++%16, at=snd.next-c.currentTime; if(play){ const bar=snd.bar=(snd.bar||0)+(i===0), chaud=min(S.combo,20)/20, but=S.phase==='box', chant=!but&&bar%4>(S.combo>5?0:1), tam=(g)=>{ tone('sine',flou(104,.02),52,.17,.28*g,at); clac(flou(210),.09,.15*g,.8,at); };
       if(but){ if(i%2===0) tam(.45+.55*(i/14)); if(i%4===0) foule('mains',.26,{at}); }                    // face au but : le tambour roule
       else if(chant){ if(i===0) foule('fou',.34+.16*chaud,{at}); if([0,3].includes(i)) tam(1); if([8,10,12].includes(i)){ tam(.8); foule('mains',.34+.14*chaud,{at}); } } // « Fou-Foot ! » clap clap clap
       else { if([0,6,8,11].includes(i)) tam(1); if(i===4||i===12||(i===14&&S.combo>5)) foule('mains',.22+.12*chaud,{at}); } } snd.next+=st; }
-  const ex=S.demo?.035:S.lab?.07:S.phase==='goal'?.34:S.phase==='super'?.32:S.phase==='box'?.42:.36+min(S.combo,20)*.003+(S.phase==='attack'&&(head()?.ttc??9)<1?.06:0); // elle monte avec la série, et quand un tacle arrive
+  const ex=S.demo?.035:S.lab?.07:S.phase==='goal'?.34:S.phase==='super'?.32:S.phase==='mega'?.44:S.phase==='box'?.42:.36+min(S.combo,20)*.003+(S.phase==='attack'&&(head()?.ttc??9)<1?.06:0); // elle monte avec la série, et quand un tacle arrive
   snd.crowd.gain.setTargetAtTime(ex,c.currentTime,.3); snd.rain.gain.setTargetAtTime(S.eau&&S.phase!=='super'?.055:0,c.currentTime,.4);
   const chante=gen.v>.2&&S.phase!=='intro'&&S.phase!=='attack', fete=chante&&S.phase==='goal'&&S.t>1; // au but, la tribune explose, puis elle passe derrière le refrain
-  snd.out.gain.setTargetAtTime(!snd.on?0:S.demo?.3:fete?.27:chante?.5:.8,c.currentTime,fete?.35:.08); }
+  snd.out.gain.setTargetAtTime(!snd.on?0:S.demo?.3:fete?.27:chante?S.phase==='mega'?.68:.5:.8,c.currentTime,fete?.35:.08); }
 
 /* ============ Le générique : un fichier à part, demandé une fois la page affichée, lu pendant qu'il arrive ============
    Il joue à l'accueil, au coup d'envoi, après chaque but (un refrain, qui s'éteint en douceur sur le début du niveau suivant) et à la fin. Pendant l'action il se tait : on doit entendre le jeu.
@@ -140,11 +141,11 @@ const gen={ a:null, bloque:false, eveil:-9e3, v:0, k:'', tour:0, t:0, panne:fals
 function generique(){ const n=performance.now()/1000, dt=min(.1,n-gen.t); gen.t=n; if(gen.panne) return; const G=S.phase;
   if(!gen.a){ if(!(navigator.userActivation?navigator.userActivation.hasBeenActive:snd.ctx)||!snd.on) return; ouvreMusique(); }
   if(gen.bloque){ gen.v=0; gen.k=''; return; }
-  const a=gen.a, coupe=!snd.on||document.hidden||(paused&&!S.demo)||$('disques').open, k=S.lab?'':S.demo?'accueil':G==='intro'&&S.level===1?'envoi':G==='goal'&&S.t>.3?'but':G==='over'&&S.t>1.5?'fin':'';
+  const a=gen.a, coupe=!snd.on||document.hidden||(paused&&!S.demo)||$('disques').open, k=S.lab?'':S.demo?'accueil':G==='intro'&&S.level===1?'envoi':G==='goal'&&S.t>.3?'but':G==='mega'?'mega':G==='over'&&S.t>1.5?'fin':'';
   if(k&&k!==gen.k){ // on n'interrompt pas ce qui joue déjà, sauf pour lancer un refrain
-    const joue=!a.paused&&gen.v>.05; if(k==='but') aller(S.shot?.n||S.shot?.top?air().final:air().refrains[gen.tour++%2]); else if(k==='fin') aller(air().final); else if(!joue) aller(0); }
-  gen.k=k; gen.suite=k==='but'||k==='envoi'||(gen.suite&&(G==='intro'||G==='attack'));
-  const vise=coupe?0:k==='accueil'?($('camd').open?.16:.5):k==='envoi'?.5:k==='but'?.66:k==='fin'?.5:0, vite=coupe?9:vise>gen.v?(k==='but'?5:1.6):gen.suite?.152:k||G==='intro'?.5:.9, v0=gen.v; gen.v+=clamp(vise-gen.v,-vite*dt*.62,vite*dt*.62);
+    const joue=!a.paused&&gen.v>.05; if(k==='but') aller(S.shot?.n||S.shot?.top?air().final:air().refrains[gen.tour++%2]); else if(k==='mega') aller(air().refrains[gen.tour%2]-ASM.titre+2); /* « FouFoot ! » tombe sur le titre */ else if(k==='fin') aller(air().final); else if(!joue) aller(0); }
+  gen.k=k; gen.suite=k==='but'||k==='envoi'||k==='mega'||(gen.suite&&(G==='intro'||G==='attack'));
+  const vise=coupe?0:k==='accueil'?($('camd').open?.16:.5):k==='envoi'?.5:k==='but'?.66:k==='mega'?(S.mega.etape==='assemble'?.62:.42):k==='fin'?.5:0, vite=coupe?9:vise>gen.v?(k==='but'?5:1.6):gen.suite?.152:k||G==='intro'?.5:.9, v0=gen.v; gen.v+=clamp(vise-gen.v,-vite*dt*.62,vite*dt*.62);
   if(gen.fixe&&!coupe&&!vise&&v0>.01){ const m=floor((a.currentTime-air().final)/1.6), fini=m!==gen.mes&&(!gen.suite||(G==='attack'&&S.t>1.5)); gen.v=fini?0:max(gen.v,.02); gen.mes=m; } // sans réglage du volume, pas de fondu : on coupe à la fin d'une mesure
   const fort=clamp(gen.v*gen.v*1.5); a.volume=fort; if(fort<.9&&a.volume===1) gen.fixe=true; // l'oreille entend en logarithme
   if(gen.v>.01){ gen.prep=-1; if(a.paused&&!gen.att){ gen.att=true; a.play().then(()=>gen.att=false,e=>{ gen.att=false; if(e.name==='NotSupportedError') gen.panne=true; else if(e.name==='NotAllowedError') bloque(true); }); } } else if(!a.paused){ if(!gen.att) a.pause(); } else if(G==='attack'&&!S.demo&&!coupe&&gen.prep!==air().refrains[gen.tour%2]) aller(gen.prep=air().refrains[gen.tour%2]); } // en silence, on prépare déjà le refrain du prochain but : une seule demande, car un navigateur qui se cale à peu près la verrait revenir à chaque image

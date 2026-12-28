@@ -629,14 +629,15 @@ const KITGLSL=`
   sha=clamp(sha,0.,1.); 
 `;
 const TETE=.95;
+const SANSCORPS='\nif(uMega>.5&&(vSlot<5.5||vSlot>6.5&&vSlot<10.5)&&vRest.y<1.47) discard;\n'; // le Méga-Foufoot ne garde que la tête, les cheveux et le cou : le reste est en armure
 class Fighter {
   constructor({style='pics',pal,num=9,face=0,size=1}){
-    this.group=new THREE.Group(); this.group.visible=false; this.u={ uPal:{value:null}, uShd:{value:null}, uKit:{value:new THREE.Vector4(0,0,0,0)}, uShine:{value:new THREE.Color()}, uNumO:{value:new THREE.Color()}, uAtlas:{value:atlas}, uPlis:{value:plis}, uNum:{value:numRect(num)}, uFace:{value:faceRect(face)}, uBou:{value:new THREE.Vector4(0,0,0,1)}, uPau:{value:new THREE.Vector4()}, uFringe:{value:['ras','gardien','brosse','criniere','raie','boucle','degarni','carre'].includes(style)?0:1}, uBarbe:{value:style==='criniere'?1:style==='boucle'?.5:style==='raie'||style==='degarni'||style==='carre'?.25:0}, uQui:{value:{carre:1,degarni:2}[style]||0} }; /* uQui : le n° 6 (brassard) et le n° 5 */ this.pal=pal;
+    this.group=new THREE.Group(); this.group.visible=false; this.u={ uPal:{value:null}, uShd:{value:null}, uKit:{value:new THREE.Vector4(0,0,0,0)}, uShine:{value:new THREE.Color()}, uNumO:{value:new THREE.Color()}, uAtlas:{value:atlas}, uPlis:{value:plis}, uNum:{value:numRect(num)}, uFace:{value:faceRect(face)}, uBou:{value:new THREE.Vector4(0,0,0,1)}, uPau:{value:new THREE.Vector4()}, uFringe:{value:['ras','gardien','brosse','criniere','raie','boucle','degarni','carre'].includes(style)?0:1}, uMega:{value:0}, uBarbe:{value:style==='criniere'?1:style==='boucle'?.5:style==='raie'||style==='degarni'||style==='carre'?.25:0}, uQui:{value:{carre:1,degarni:2}[style]||0} }; /* uQui : le n° 6 (brassard) et le n° 5 */ this.pal=pal;
     const m=new THREE.MeshToonMaterial({gradientMap:ramp,side:THREE.DoubleSide,shadowSide:THREE.BackSide}); m.customProgramCacheKey=()=>'fighter';
     m.onBeforeCompile=s=>{ Object.assign(s.uniforms,this.u,LIT,{uCurve:K,uDroit:DROIT,uYeux:{value:yeux}});
       s.vertexShader='uniform float uDroit;attribute float aSlot;attribute vec2 aUv;flat varying float vSlot;varying vec2 vDuv;varying vec3 vRest,vHaut;\n'+curveGLSL+s.vertexShader.replace('#include <project_vertex>',CURVED+REDRESSE+'\nvHaut=(viewMatrix*modelMatrix*(bindMatrixInverse*(boneMatX*(bindMatrix*vec4(0.,1.,0.,0.))))).xyz;').replace('#include <begin_vertex>','#include <begin_vertex>\nvSlot=aSlot; vDuv=aUv; vRest=position;');
-      s.fragmentShader='uniform sampler2D uAtlas,uPlis,uYeux;uniform vec4 uNum,uFace,uKit,uBou,uPau;uniform float uFringe,uBarbe,uQui;uniform vec3 uPal[10],uShd[10],uShine,uNumO;flat varying float vSlot;varying vec2 vDuv;varying vec3 vRest,vHaut;\nfloat ax_(float y){return mix(.161,.205,clamp((1.42-y)/.5,0.,1.));}\n'+s.fragmentShader.replace('#include <shadowmap_pars_fragment>',CELPARS)
-        .replace('#include <color_fragment>',KITGLSL).replace(OUTLIGHT,celMain('base','shd','','(s>=11?-.34:.06)').replace('rm*uRim.a','rm*uRim.a*.3').replace('lt=min(lt,','lt*=1.-sha; lt=min(lt,')+'\noutgoingLight=mix(outgoingLight,mix(outgoingLight*.32,vec3(.014,.009,.014),.6),ink*.88);'); };
+      s.fragmentShader='uniform sampler2D uAtlas,uPlis,uYeux;uniform vec4 uNum,uFace,uKit,uBou,uPau;uniform float uFringe,uBarbe,uQui,uMega;uniform vec3 uPal[10],uShd[10],uShine,uNumO;flat varying float vSlot;varying vec2 vDuv;varying vec3 vRest,vHaut;\nfloat ax_(float y){return mix(.161,.205,clamp((1.42-y)/.5,0.,1.));}\n'+s.fragmentShader.replace('#include <shadowmap_pars_fragment>',CELPARS)
+        .replace('#include <color_fragment>',SANSCORPS+KITGLSL).replace(OUTLIGHT,celMain('base','shd','','(s>=11?-.34:.06)').replace('rm*uRim.a','rm*uRim.a*.3').replace('lt=min(lt,','lt*=1.-sha; lt=min(lt,')+'\noutgoingLight=mix(outgoingLight,mix(outgoingLight*.32,vec3(.014,.009,.014),.6),ink*.88);'); };
     const geo=bodyOf(style), lg=style==='criniere', elle=style==='carre', R_=lg?[...REST,...TRESSE]:elle?[...REST,...PENDANTS]:REST, P_=lg?[...PARENT,...TPAR]:elle?[...PARENT,2,2]:PARENT; this.bones=R_.map(()=>new THREE.Bone());
     R_.forEach((r,i)=>{ const p=P_[i]; const o=p<0?[0,0,0]:R_[p]; this.bones[i].position.set(r[0]-o[0],r[1]-o[1],r[2]-o[2]); if(p>=0) this.bones[p].add(this.bones[i]); });
     this.mesh=new THREE.SkinnedMesh(geo,m); this.ink=new THREE.SkinnedMesh(geo,inkBody); this.mesh.add(this.bones[0]); this.mesh.castShadow=true;
@@ -650,5 +651,5 @@ class Fighter {
   set face(i){ this.visage=i; this.u.uFace.value=faceRect(i); }
   play(name,d,o={}){ this.act={name,d,t:0,...o}; }
   get on(){ return this.group.visible; } set on(v){ this.group.visible=v; }
-  tick(dt){ pose(this,dt); if(this.epaule<1) for(const i of [4,6,18,19]) this.bones[i].position.x*=this.epaule; }
+  tick(dt){ pose(this,dt); if(this.epaule!==1) for(const i of [4,6,18,19]) this.bones[i].position.x*=this.epaule; }
 }

@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-title" content="FouFoot"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" crossorigin href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=M+PLUS+Rounded+1c:wght@800&display=swap">
-<link rel="stylesheet" href="css/foufoot.css?v=eaab5596">
+<link rel="stylesheet" href="css/foufoot.css?v=6b3a9a20">
 <link rel="stylesheet" href="css/tirs.css?v=47975ed5">
 <link rel="stylesheet" href="css/equipe.css?v=9e1b1340">
 <script>
@@ -60,7 +60,8 @@ if(LANG==='zh') document.write('<link rel="stylesheet" crossorigin href="https:/
   <div id="coin"><button class="soft" id="musb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg><span class="ouvre">Musique</span><span class="lance">Lancer la musique</span></button><label class="soft" id="langb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3.2 3 3.2 15 0 18M12 3c-3.2 3-3.2 15 0 18"/></svg><select id="langue"></select></label></div>
 </div>
 <div id="over" class="layer" hidden><h2 class="ink">Coup de sifflet final</h2><p id="sum"></p><div id="mvp" hidden><img alt=""><p><small>Star du match</small><b id="mvpn"></b><span id="mvpb"></span> <span id="mvpa"></span></p></div><p id="why"></p><div><button type="button" class="go-line">Rejouer</button></div><div class="b"><span class="arms" style="display:inline-block">Montre un bouton avec la main, ou garde les deux bras levés pour rejouer</span></div><div><button class="soft b tr" id="garde" style="background:#ffffff26">Enregistrer mes gestes</button> <button class="soft" id="homeb" style="background:#ffffff26">Retour à l'accueil</button></div></div>
-<button id="superb" hidden>Super<br>tir</button>
+<div id="megat" class="ink" hidden>Méga-Foufoot</div>
+<button id="superb" hidden><span class="st">Super<br>tir</span><span class="mg">Méga</span></button>
 <button id="mute" aria-label="Couper le son"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path id="wave" d="M16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/></svg></button>
 <button id="pauseb" aria-label="Mettre en pause"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="4" width="5" height="16" rx="1.6"/><rect x="14" y="4" width="5" height="16" rx="1.6"/></svg></button>
 <div id="ready" class="ink" hidden>Prêt ?</div>
@@ -212,15 +213,17 @@ if(LANG==='zh') document.write('<link rel="stylesheet" crossorigin href="https:/
 <!-- la langue passe avant le moteur : la page s'affiche traduite sans attendre son téléchargement -->
 <script defer src="js/langue.js?v=1162b6ff"></script>
 <script type="module">import * as THREE from 'three'; window.THREE=THREE;</script>
-<script defer src="js/personnages.js?v=dbf070fe"></script>
+<script defer src="js/personnages.js?v=ad1c9d1d"></script>
 <script defer src="js/monde.js?v=d1a7d57d"></script>
-<script defer src="js/son.js?v=06e713a2"></script>
+<script defer src="js/son.js?v=94afc768"></script>
 <script defer src="js/effectif.js?v=6481473b"></script>
 <script defer src="js/effets.js?v=1a46011d"></script>
+<script defer src="js/armure.js?v=02d3b737"></script>
 <script defer src="js/frappes.js?v=1058aaaa"></script>
-<script defer src="js/jeu.js?v=a6b876c4"></script>
+<script defer src="js/jeu.js?v=8c7fdb4c"></script>
 <script defer src="js/penalty.js?v=59d2a31c"></script>
-<script defer src="js/ecran.js?v=98526d73"></script>
+<script defer src="js/mega.js?v=45ca4f63"></script>
+<script defer src="js/ecran.js?v=47bbc15c"></script>
 <script defer src="js/jauges.js?v=c18651ea"></script>
 <script defer src="js/tirs.js?v=6f756a4b"></script>
 <script defer src="js/disques.js?v=ce23b037"></script>
