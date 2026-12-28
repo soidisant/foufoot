@@ -78,7 +78,7 @@ function megaChoc(w){ const m=me(); S.shake=1.1; S.jump=1.2; sfx.boom(); shock.p
 
 /* ---- touché ---- */
 function megaTouche(w){ const M=S.mega, m=me(), L=M.membres.filter(q=>pretM(q.o)), n=q=>(q.sd===w.dir?0:2)+q.haut, v=L.sort((a,b)=>n(a)-n(b))[0], o=v?.o??m; if(v) v.eteint=.5; w.ok=true; // d'abord la jambe du côté du tacle, la tête en dernier
-  o.j.jauge=0; M.touches++; M.chaine=0; S.done++; S.stat.megat=(S.stat.megat||0)+1; note('megat',{k:w.k,faux:+!!w.faux}); S.learn[SAIT[w.k]]=min(1,S.learn[SAIT[w.k]]||0); // la consigne de ce geste revient jusqu'à la prochaine réussite
+  o.j.jauge=JAUGE.rendu; M.touches++; M.chaine=0; S.done++; S.stat.megat=(S.stat.megat||0)+1; note('megat',{k:w.k,faux:+!!w.faux}); S.learn[SAIT[w.k]]=min(1,S.learn[SAIT[w.k]]||0); // la consigne de ce geste revient jusqu'à la prochaine réussite
  
   S.shake=.9; sfx.tackle(); sfx.metal(); sfx.groan(); slow(.3,.3); m.f.play('choc',.5,{dir:w.dir}); puff(m.x+w.dir*.5,1.2,m.z-.5,14,{s:.12,k:2,c:0xe9b93c,v:5,up:2.6,l:.8}); puff(m.x,.1,m.z-.4,8,{s:.28,c:0xf6f3e0,v:3,l:.6});
   for(const r of w.rs) if(!r.free&&!r.leave){ r.alerte=false; r.leave=true; r.v=-S.speed-(w.k==='glisse'?7:3); r.px=w.k==='mur'?ecarte(r,w):m.x+w.dir*(2.8+r.rang*.7); r.f.play('blown',.9,{dir:w.dir,stay:true}); }

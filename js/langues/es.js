@@ -513,7 +513,7 @@ const TEXTES={
   "Super tir de loin, dès la moitié du terrain, si le porteur a son étoile": "Supertiro de lejos, desde la mitad del campo, si quien lleva el balón tiene su estrella",
   "{} perd son étoile, pas une vie": "{} pierde su estrella, no una vida",
   "Perdre le ballon": "Perder el balón",
-  "Coûte une vie, ou seulement son étoile si le porteur en a une": "Cuesta una vida, o solo la estrella si quien lleva el balón la tiene",
+  "Coûte une vie. Si le porteur a son étoile, il la perd à la place, et garde la moitié de sa jauge": "Cuesta una vida. Si quien lleva el balón tiene su estrella, la pierde en su lugar y conserva la mitad del indicador",
   "La défense attend le lob : passe au sol !": "La defensa espera el globo: ¡pasa a ras de suelo!",
 
   // le Méga-Foufoot
@@ -553,7 +553,12 @@ const TEXTES={
   "Séisme, contre un mur de défenseurs": "Terremoto, contra una barrera de defensores",
   "Roulette du bon côté, pour moitié moins de points. Face au but, méga-tir": "Ruleta por el lado bueno, por la mitad de puntos. Ante la portería, megatiro",
   "Se faire tacler": "Recibir una entrada",
-  "Éteint une étoile, jamais une vie. Le méga-tir en coûte une aussi, les autres te restent": "Apaga una estrella, nunca una vida. El megatiro también cuesta una; conservas las demás",
+  "Éteint une étoile, jamais une vie, et laisse la moitié de la jauge. Le méga-tir en coûte une aussi, les autres te restent": "Apaga una estrella, nunca una vida, y deja la mitad del indicador. El megatiro también cuesta una; conservas las demás",
+  "Rater son tir": "Fallar el tiro",
+  "Pas de vie perdue, mais on reprend le niveau au début, sans ce qu'on y avait gagné": "No pierdes ninguna vida, pero el nivel vuelve a empezar, sin lo que habías ganado en él",
+  "On reprend le niveau": "Se repite el nivel",
+  "on reprend le niveau": "se repite el nivel",
+  "nouvel essai": "nuevo intento",
 
   // Menu L'équipe
   "L'équipe": "El equipo",

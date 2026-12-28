@@ -513,7 +513,7 @@ const TEXTES={
   "Super tir de loin, dès la moitié du terrain, si le porteur a son étoile": "Long-range super shot, from halfway, if the player on the ball has a star",
   "{} perd son étoile, pas une vie": "{} loses the star, not a life",
   "Perdre le ballon": "Lose the ball",
-  "Coûte une vie, ou seulement son étoile si le porteur en a une": "Costs a life, or only the star if the player on the ball has one",
+  "Coûte une vie. Si le porteur a son étoile, il la perd à la place, et garde la moitié de sa jauge": "Costs a life. If the player on the ball has a star, that is lost instead, and half the gauge is kept",
   "La défense attend le lob : passe au sol !": "They expect the lob: pass along the ground!",
 
   // le Méga-Foufoot
@@ -553,7 +553,12 @@ const TEXTES={
   "Séisme, contre un mur de défenseurs": "Earthquake, against a wall of defenders",
   "Roulette du bon côté, pour moitié moins de points. Face au but, méga-tir": "Roulette to the correct side, for half the points. In front of goal, mega shot",
   "Se faire tacler": "Get tackled",
-  "Éteint une étoile, jamais une vie. Le méga-tir en coûte une aussi, les autres te restent": "Puts out a star, never a life. The mega shot costs one too, you keep the rest",
+  "Éteint une étoile, jamais une vie, et laisse la moitié de la jauge. Le méga-tir en coûte une aussi, les autres te restent": "Puts out a star, never a life, and leaves half the gauge. The mega shot costs one too, you keep the rest",
+  "Rater son tir": "Missing your shot",
+  "Pas de vie perdue, mais on reprend le niveau au début, sans ce qu'on y avait gagné": "No life lost, but the level starts again, without what you had gained in it",
+  "On reprend le niveau": "Back to the start of the level",
+  "on reprend le niveau": "back to the start of the level",
+  "nouvel essai": "new try",
 
   // Menu L'équipe
   "L'équipe": "The team",

@@ -513,7 +513,7 @@ const TEXTES={
   "Super tir de loin, dès la moitié du terrain, si le porteur a son étoile": "ハーフラインを越えたら、星を持つ選手がボールを持っていれば遠くから必殺シュート",
   "{} perd son étoile, pas une vie": "{}は星を失ったが、ライフは無事",
   "Perdre le ballon": "ボールを失う",
-  "Coûte une vie, ou seulement son étoile si le porteur en a une": "ライフを1つ失う。ボールを持つ選手に星があれば、失うのは星だけ",
+  "Coûte une vie. Si le porteur a son étoile, il la perd à la place, et garde la moitié de sa jauge": "ライフを1つ失う。ボールを持つ選手に星があれば、代わりに星を失い、ゲージは半分残る",
   "La défense attend le lob : passe au sol !": "ロブは読まれてる！足元へパス",
 
   // le Méga-Foufoot
@@ -553,7 +553,12 @@ const TEXTES={
   "Séisme, contre un mur de défenseurs": "ディフェンダーの壁には大地震",
   "Roulette du bon côté, pour moitié moins de points. Face au but, méga-tir": "正しい側へルーレット（得点は半分）。ゴール前ではメガシュート",
   "Se faire tacler": "タックルされる",
-  "Éteint une étoile, jamais une vie. Le méga-tir en coûte une aussi, les autres te restent": "消えるのは星1つで、ライフは減らない。メガシュートにも星を1つ使い、残りは手元に残る",
+  "Éteint une étoile, jamais une vie, et laisse la moitié de la jauge. Le méga-tir en coûte une aussi, les autres te restent": "消えるのは星だけで、ライフは減らず、ゲージは半分残る。メガシュートも星を1つ使うが、残りはそのまま",
+  "Rater son tir": "シュート失敗",
+  "Pas de vie perdue, mais on reprend le niveau au début, sans ce qu'on y avait gagné": "ライフは減らないが、レベルの最初からやり直し。そのレベルで得たものは失う",
+  "On reprend le niveau": "レベルの最初から",
+  "on reprend le niveau": "レベルの最初から",
+  "nouvel essai": "再挑戦",
 
   // Menu L'équipe
   "L'équipe": "チーム",

@@ -513,7 +513,7 @@ const TEXTES={
   "Super tir de loin, dès la moitié du terrain, si le porteur a son étoile": "过半场后，持球球员有星星时可远距离超级射门",
   "{} perd son étoile, pas une vie": "{}失去星星，但保住了生命",
   "Perdre le ballon": "丢球",
-  "Coûte une vie, ou seulement son étoile si le porteur en a une": "失去一条命；如果持球球员有星星，则只失去星星",
+  "Coûte une vie. Si le porteur a son étoile, il la perd à la place, et garde la moitié de sa jauge": "失去一条命。如果持球球员有星星，则改为失去星星，并保留一半能量槽",
   "La défense attend le lob : passe au sol !": "对方在等挑传：改用地面传球！",
 
   // le Méga-Foufoot
@@ -553,7 +553,12 @@ const TEXTES={
   "Séisme, contre un mur de défenseurs": "地震，对付防守人墙",
   "Roulette du bon côté, pour moitié moins de points. Face au but, méga-tir": "自动向正确一侧做马赛回旋，得分减半。面对球门时终极射门",
   "Se faire tacler": "被铲中",
-  "Éteint une étoile, jamais une vie. Le méga-tir en coûte une aussi, les autres te restent": "只熄灭一颗星，不会丢命。终极射门也消耗一颗，其余的保留",
+  "Éteint une étoile, jamais une vie, et laisse la moitié de la jauge. Le méga-tir en coûte une aussi, les autres te restent": "只会熄灭一颗星星，不会丢命，并保留一半能量槽。终极射门也会消耗一颗，其余的保留",
+  "Rater son tir": "射门不进",
+  "Pas de vie perdue, mais on reprend le niveau au début, sans ce qu'on y avait gagné": "不会丢命，但要从头重玩本关，本关所得会清零",
+  "On reprend le niveau": "本关重新开始",
+  "on reprend le niveau": "本关重新开始",
+  "nouvel essai": "再来一次",
 
   // Menu L'équipe
   "L'équipe": "球队",
