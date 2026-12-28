@@ -540,11 +540,9 @@ const TEXTES={
   "{} perd son étoile": "{}の星が消えた",
   "Disloqué !": "合体解除！",
   "les cinq reprennent le match": "5人で試合続行",
-  "Esquive du côté libre": "空いている側へかわせ",
   "Glisse à gauche : roulette !": "左にスワイプでルーレット！",
   "Glisse à droite : roulette !": "右にスワイプでルーレット！",
   "Glisse vers le haut : séisme !": "上にスワイプで大地震！",
-  "Un mur ! Prépare-toi à frapper le sol": "壁だ！地面を踏み鳴らす準備を",
   "Touche l'écran : méga-tir !": "画面をタップでメガシュート！",
   "Le Méga-Foufoot": "メガFouFoot合体",
   "Avant la moitié du terrain : les cinq joueurs s'assemblent. Débloqué pour une fois quand chacun a allumé son étoile, même s'il l'a perdue depuis : elle reste marquée en creux sur son portrait": "ハーフラインの手前で：5人が合体する。5人それぞれが一度でも星を光らせると、1回分使える。星を失っても、顔の横に輪郭だけ残る",
@@ -563,6 +561,10 @@ const TEXTES={
   "Touche le bouton doré": "金のボタンをタップ",
   "Touche X": "Xキーを押す",
   "Il t'attend au prochain niveau": "次のレベルで待っている",
+  "Quand le faire": "タイミング",
+  "Dès que tu vois le danger : le géant retient ton geste et le fait au bon moment. Attendre la dernière seconde rapporte plus": "危険が見えたらすぐでOK：巨人が操作を覚えて、ちょうどいい瞬間に動く。ギリギリまで待つと得点アップ",
+  "Se tromper": "まちがえたら",
+  "La première fois, tu peux te rattraper, mais la série repart de zéro": "1回目はやり直せるが、連続記録はゼロに戻る",
 
   // Menu L'équipe
   "L'équipe": "チーム",

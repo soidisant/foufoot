@@ -540,11 +540,9 @@ const TEXTES={
   "{} perd son étoile": "{}失去了星星",
   "Disloqué !": "解体了！",
   "les cinq reprennent le match": "五人继续比赛",
-  "Esquive du côté libre": "向空的一侧闪避",
   "Glisse à gauche : roulette !": "向左滑：马赛回旋！",
   "Glisse à droite : roulette !": "向右滑：马赛回旋！",
   "Glisse vers le haut : séisme !": "向上滑：地震！",
-  "Un mur ! Prépare-toi à frapper le sol": "人墙！准备猛踏地面",
   "Touche l'écran : méga-tir !": "点击屏幕：终极射门！",
   "Le Méga-Foufoot": "超级FouFoot合体",
   "Avant la moitié du terrain : les cinq joueurs s'assemblent. Débloqué pour une fois quand chacun a allumé son étoile, même s'il l'a perdue depuis : elle reste marquée en creux sur son portrait": "过半场之前：五名球员合体。每人都点亮过自己的星星后即可使用一次；即使之后失去，头像上仍会留下星星轮廓",
@@ -563,6 +561,10 @@ const TEXTES={
   "Touche le bouton doré": "点击金色按钮",
   "Touche X": "按 X 键",
   "Il t'attend au prochain niveau": "它在下一关等你",
+  "Quand le faire": "何时出招",
+  "Dès que tu vois le danger : le géant retient ton geste et le fait au bon moment. Attendre la dernière seconde rapporte plus": "看到危险就可以出招：巨人会记住动作并在合适时机使出。等到最后一刻得分更高",
+  "Se tromper": "出错时",
+  "La première fois, tu peux te rattraper, mais la série repart de zéro": "第一次还能补救，但连击会清零",
 
   // Menu L'équipe
   "L'équipe": "球队",

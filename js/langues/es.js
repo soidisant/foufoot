@@ -540,11 +540,9 @@ const TEXTES={
   "{} perd son étoile": "{} pierde su estrella",
   "Disloqué !": "¡Desmontado!",
   "les cinq reprennent le match": "los cinco siguen el partido",
-  "Esquive du côté libre": "Esquiva por el lado libre",
   "Glisse à gauche : roulette !": "Desliza a la izquierda: ¡ruleta!",
   "Glisse à droite : roulette !": "Desliza a la derecha: ¡ruleta!",
   "Glisse vers le haut : séisme !": "Desliza hacia arriba: ¡terremoto!",
-  "Un mur ! Prépare-toi à frapper le sol": "¡Una barrera! Prepárate para golpear el suelo",
   "Touche l'écran : méga-tir !": "Toca la pantalla: ¡megatiro!",
   "Le Méga-Foufoot": "El Mega-Foufoot",
   "Avant la moitié du terrain : les cinq joueurs s'assemblent. Débloqué pour une fois quand chacun a allumé son étoile, même s'il l'a perdue depuis : elle reste marquée en creux sur son portrait": "Antes de la mitad del campo: los cinco jugadores se unen. Se desbloquea para una ocasión cuando cada uno ha encendido su estrella, aunque la haya perdido después: queda su contorno en el retrato",
@@ -563,6 +561,10 @@ const TEXTES={
   "Touche le bouton doré": "Toca el botón dorado",
   "Touche X": "Pulsa X",
   "Il t'attend au prochain niveau": "Te espera en el próximo nivel",
+  "Quand le faire": "Cuándo hacerlo",
+  "Dès que tu vois le danger : le géant retient ton geste et le fait au bon moment. Attendre la dernière seconde rapporte plus": "En cuanto veas el peligro: el gigante guarda tu gesto y lo hace en el momento justo. Esperar al último segundo da más puntos",
+  "Se tromper": "Equivocarse",
+  "La première fois, tu peux te rattraper, mais la série repart de zéro": "La primera vez puedes corregirlo, pero la racha vuelve a empezar",
 
   // Menu L'équipe
   "L'équipe": "El equipo",

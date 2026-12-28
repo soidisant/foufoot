@@ -540,11 +540,9 @@ const TEXTES={
   "{} perd son étoile": "{} loses the star",
   "Disloqué !": "Broken apart!",
   "les cinq reprennent le match": "the five play on",
-  "Esquive du côté libre": "Dodge to the free side",
   "Glisse à gauche : roulette !": "Swipe left: roulette!",
   "Glisse à droite : roulette !": "Swipe right: roulette!",
   "Glisse vers le haut : séisme !": "Swipe up: earthquake!",
-  "Un mur ! Prépare-toi à frapper le sol": "A wall! Get ready to stomp",
   "Touche l'écran : méga-tir !": "Tap the screen: mega shot!",
   "Le Méga-Foufoot": "Mega Foufoot mode",
   "Avant la moitié du terrain : les cinq joueurs s'assemblent. Débloqué pour une fois quand chacun a allumé son étoile, même s'il l'a perdue depuis : elle reste marquée en creux sur son portrait": "Before halfway: the five players join together. Unlocked for one use once each of them has lit their star, even if it was lost since: it stays as an outline on their portrait",
@@ -563,6 +561,10 @@ const TEXTES={
   "Touche le bouton doré": "Tap the gold button",
   "Touche X": "Press X",
   "Il t'attend au prochain niveau": "It's waiting for you in the next level",
+  "Quand le faire": "When to do it",
+  "Dès que tu vois le danger : le géant retient ton geste et le fait au bon moment. Attendre la dernière seconde rapporte plus": "As soon as you see the danger: the giant remembers your move and makes it at the right moment. Waiting until the last second scores more",
+  "Se tromper": "Making a mistake",
+  "La première fois, tu peux te rattraper, mais la série repart de zéro": "The first time, you can still recover, but your streak starts over",
 
   // Menu L'équipe
   "L'équipe": "The team",
