@@ -547,7 +547,7 @@ const TEXTES={
   "Un mur ! Prépare-toi à frapper le sol": "A wall! Get ready to stomp",
   "Touche l'écran : méga-tir !": "Tap the screen: mega shot!",
   "Le Méga-Foufoot": "Mega Foufoot mode",
-  "Avant la moitié du terrain : les cinq joueurs s'assemblent. Cinq étoiles allumées ensemble le débloquent pour une fois, même si tu en perds ensuite": "Before halfway: the five players join together. Lighting all five stars at once unlocks it for one use, even if you lose some later",
+  "Avant la moitié du terrain : les cinq joueurs s'assemblent. Débloqué pour une fois quand chacun a allumé son étoile, même s'il l'a perdue depuis : elle reste marquée en creux sur son portrait": "Before halfway: the five players join together. Unlocked for one use once each of them has lit their star, even if it was lost since: it stays as an outline on their portrait",
   "Roulette, du côté libre": "Roulette, to the free side",
   "Séisme, contre un mur de défenseurs": "Earthquake, against a wall of defenders",
   "Roulette du bon côté, pour moitié moins de points. Face au but, méga-tir": "Roulette to the correct side, for half the points. In front of goal, mega shot",

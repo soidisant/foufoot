@@ -547,7 +547,7 @@ const TEXTES={
   "Un mur ! Prépare-toi à frapper le sol": "¡Una barrera! Prepárate para golpear el suelo",
   "Touche l'écran : méga-tir !": "Toca la pantalla: ¡megatiro!",
   "Le Méga-Foufoot": "El Mega-Foufoot",
-  "Avant la moitié du terrain : les cinq joueurs s'assemblent. Cinq étoiles allumées ensemble le débloquent pour une fois, même si tu en perds ensuite": "Antes de la mitad del campo: los cinco jugadores se unen. Encender las cinco estrellas a la vez lo desbloquea para una ocasión, aunque luego pierdas alguna",
+  "Avant la moitié du terrain : les cinq joueurs s'assemblent. Débloqué pour une fois quand chacun a allumé son étoile, même s'il l'a perdue depuis : elle reste marquée en creux sur son portrait": "Antes de la mitad del campo: los cinco jugadores se unen. Se desbloquea para una ocasión cuando cada uno ha encendido su estrella, aunque la haya perdido después: queda su contorno en el retrato",
   "Roulette, du côté libre": "Ruleta, por el lado libre",
   "Séisme, contre un mur de défenseurs": "Terremoto, contra una barrera de defensores",
   "Roulette du bon côté, pour moitié moins de points. Face au but, méga-tir": "Ruleta por el lado bueno, por la mitad de puntos. Ante la portería, megatiro",

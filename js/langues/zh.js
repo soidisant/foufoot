@@ -547,7 +547,7 @@ const TEXTES={
   "Un mur ! Prépare-toi à frapper le sol": "人墙！准备猛踏地面",
   "Touche l'écran : méga-tir !": "点击屏幕：终极射门！",
   "Le Méga-Foufoot": "超级FouFoot合体",
-  "Avant la moitié du terrain : les cinq joueurs s'assemblent. Cinq étoiles allumées ensemble le débloquent pour une fois, même si tu en perds ensuite": "过半场之前：五名球员合体。五颗星同时点亮即可解锁一次，之后失去星星也不会取消",
+  "Avant la moitié du terrain : les cinq joueurs s'assemblent. Débloqué pour une fois quand chacun a allumé son étoile, même s'il l'a perdue depuis : elle reste marquée en creux sur son portrait": "过半场之前：五名球员合体。每人都点亮过自己的星星后即可使用一次；即使之后失去，头像上仍会留下星星轮廓",
   "Roulette, du côté libre": "向空的一侧做马赛回旋",
   "Séisme, contre un mur de défenseurs": "地震，对付防守人墙",
   "Roulette du bon côté, pour moitié moins de points. Face au but, méga-tir": "自动向正确一侧做马赛回旋，得分减半。面对球门时终极射门",

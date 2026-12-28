@@ -25,7 +25,7 @@ canvas#view{position:fixed;inset:0;width:100%;height:100%;display:block;outline:
 #power{--jg:clamp(38px,4.2vw,58px)}
 .jg img{display:block;width:100%;height:100%;border-radius:50%;background:#7fb0c8;object-fit:cover}
 .jg svg{position:absolute;right:-14%;top:-16%;width:52%;height:52%;transform:scale(0);transition:transform .3s cubic-bezier(.2,1.8,.4,1)}
-.jg.on svg{transform:none}.jg.on img{background:#f0bf3a}
+.jg.vu svg{transform:scale(.78)}.jg.vu:not(.on) path{fill:#14204a;stroke:#f0bf3a;stroke-width:5}.jg.on svg{transform:none}.jg.on img{background:#f0bf3a}
 .jg.moi{transform:translateY(-14%) scale(1.22);margin:0 5px}
 #feint{position:absolute;left:var(--side);bottom:var(--bot);display:flex;align-items:center;gap:8px}
 #feint i{--c:var(--sun);width:34px;height:34px;border-radius:50%;border:4px solid var(--navy);background:conic-gradient(var(--c) var(--p,100%),#1a2446cc 0)}#feint.wait i{--c:#fff}#feint.wait{opacity:.75}#feint.range,#hud.chute>:is(#track,#hint){opacity:0;transition:none}

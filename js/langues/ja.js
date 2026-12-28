@@ -547,7 +547,7 @@ const TEXTES={
   "Un mur ! Prépare-toi à frapper le sol": "壁だ！地面を踏み鳴らす準備を",
   "Touche l'écran : méga-tir !": "画面をタップでメガシュート！",
   "Le Méga-Foufoot": "メガFouFoot合体",
-  "Avant la moitié du terrain : les cinq joueurs s'assemblent. Cinq étoiles allumées ensemble le débloquent pour une fois, même si tu en perds ensuite": "ハーフラインの手前で：5人が合体する。星が5つ同時に光ると1回分使えるようになり、そのあと星を失っても消えない",
+  "Avant la moitié du terrain : les cinq joueurs s'assemblent. Débloqué pour une fois quand chacun a allumé son étoile, même s'il l'a perdue depuis : elle reste marquée en creux sur son portrait": "ハーフラインの手前で：5人が合体する。5人それぞれが一度でも星を光らせると、1回分使える。星を失っても、顔の横に輪郭だけ残る",
   "Roulette, du côté libre": "空いている側へルーレット",
   "Séisme, contre un mur de défenseurs": "ディフェンダーの壁には大地震",
   "Roulette du bon côté, pour moitié moins de points. Face au but, méga-tir": "正しい側へルーレット（得点は半分）。ゴール前ではメガシュート",

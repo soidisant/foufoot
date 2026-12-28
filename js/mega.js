@@ -3,7 +3,8 @@
    Quand les cinq étoiles brillent, les cinq joueurs s'assemblent en un footballeur géant, seul contre toute l'équipe adverse jusqu'au but.
    Une seule phase, 'mega', et son état dans S.mega : etape vaut assemble, course, but, tir ou disloque. Rien du match normal (vagues, passes, vies, jauges) ne passe par ici.
    L'énergie, ce sont les étoiles elles-mêmes : un tacle en éteint une, celle de la tête en dernier ; le méga-tir coûte la dernière touchée, ou celle de la tête ; les autres restent à leurs joueurs.
-   Dès que les cinq ont brillé ensemble, il est débloqué pour une fois (S.deblo) : perdre une étoile ensuite, ou les dépenser, ne l'enlève plus ; il suffit d'en avoir une allumée pour l'appeler.
+   Quand chacun des cinq a allumé son étoile (j.brille), même à des moments différents, il est débloqué pour une fois (S.deblo) : perdre une étoile, ou la dépenser en super tir, n'enlève rien ; il suffit d'en avoir une allumée pour l'appeler.
+   Un niveau à refaire reprend les étoiles qu'on y avait allumées, marques comprises ; débloqué, il le reste.
    Tant qu'il reste une étoile, il peut revenir au niveau suivant (S.retour = ce niveau-là), abîmé : les membres sans étoile sont éteints. C'est au joueur de choisir, sinon il garde ses étoiles.
    À zéro, le géant se disloque et les cinq reprennent le match là où il en était, sans perdre de vie.
    Un geste par danger : côté libre (roulette), bas (saut), haut (séisme). Toucher ou Espace fait la roulette du bon côté, pour moitié moins de points. Un mauvais geste ne se rattrape pas : le tacle arrive.
@@ -12,13 +13,14 @@ const MEGA={ taille:2.6, lent:.5, fen:.62, net:.30, ts:.34, ecart:1.5, vu:2.1, l
 const MEGATIR={ name:'Méga-tir', glow:'#ffd34a', bg:[0xf6e2a0,0x23408f] };
 const BONGESTE={ cote:w=>w.dir<0?'right':'left', glisse:()=>'jump', mur:()=>'super' }, SAIT={ cote:'mgc', glisse:'mgg', mur:'mgm' }; // SAIT : ce que le joueur a déjà appris à faire
 const megaPret=()=>!S.demo&&!S.lab&&!S.tab&&!S.eq&&!S.mega&&!body.on&&S.phase==='attack'&&S.done<S.total*LOIN&&(mates.every(pretM)||(S.deblo||revient())&&mates.some(pretM));
-function debloque(){ if(S.deblo||S.mega||S.demo||S.lab||S.tab||S.eq||body.on||!mates.every(pretM)) return; S.deblo=1; note('deblo',{niv:S.level}); S.dit=.7; } // l'annonce laisse d'abord lire « Super tir prêt »
+const oublieEtoiles=()=>joueurs.forEach(j=>j.brille=0);
+function debloque(){ if(S.deblo||S.mega||S.demo||S.lab||S.tab||S.eq||body.on) return; for(const m of mates) if(pretM(m)) m.j.brille=1; if(!mates.every(m=>m.j.brille)) return; S.deblo=1; note('deblo',{niv:S.level}); S.dit=.7; } // l'annonce laisse d'abord lire « Super tir prêt »
 function annonce(rt){ if(!S.dit||S.phase!=='attack'&&S.phase!=='box'||S.duel||(S.dit-=rt)>0) return; S.dit=0; pop('Méga-Foufoot débloqué !',megaPret()?touch()?'Touche le bouton doré':'Touche X':'Il t\'attend au prochain niveau','#ffd34a'); sfx.star(); }
 const revient=()=>S.retour===S.level; // il a marqué au niveau d'avant
 const enMega=e=>S.phase==='mega'&&S.mega.etape===e, menace=()=>S.mega.file.find(w=>!w.ok);
 
 /* ---- entrer, sortir ---- */
-function megaLance(){ if(!megaPret()||S.ball.mode!=='feet') return; const m=me(), R=S.R; clearWaves(); finFaute(); Object.assign(S,{ bonus:null, feint:0, lock:0, combo:0, last:null, lobs:0 }); m.hop=-1; m.off=0; S.deblo=S.dit=0; S.learn.mega=(S.learn.mega||0)+1; S.stat.mega=(S.stat.mega||0)+1;
+function megaLance(){ if(!megaPret()||S.ball.mode!=='feet') return; const m=me(), R=S.R; clearWaves(); finFaute(); Object.assign(S,{ bonus:null, feint:0, lock:0, combo:0, last:null, lobs:0 }); m.hop=-1; m.off=0; S.deblo=S.dit=0; oublieEtoiles(); S.learn.mega=(S.learn.mega||0)+1; S.stat.mega=(S.stat.mega||0)+1;
   S.mega={ etape:'assemble', court:revient(), t:0, c:S.carrier, avant:[S.done,S.total], reste:clamp(Math.round(R.waves*.7*(1-S.done/S.total)),4,11), next:1.1, file:[], chaine:0, belle:0, touches:0, lock:0, k0:'', f:geant(m) };
   { const [bg,jg,jd,bd]=mates.filter(o=>o!==m); S.mega.membres=[[jg,-1,0],[jd,1,0],[bg,-1,1],[bd,1,1]].map(([o,sd,haut],p)=>({o,sd,haut,p})); armure.met(S.mega.f,S.mega.membres.map(q=>q.o.j),m.d.num); for(const q of S.mega.membres) if(!pretM(q.o)) armure.pieces[q.p].u.uVie.value=0; } // de gauche à droite : bras, jambe, jambe, bras
   S.total=S.mega.reste; S.done=0; buildTrack(); S.left=0; note('mega',{niv:S.level,retour:+S.mega.court}); setPhase('mega'); sfx.star(); }
