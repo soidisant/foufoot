@@ -107,7 +107,7 @@ const BG={ uBg:{value:new THREE.Vector4(0,.5,.5,1)}, uBa:{value:new THREE.Color(
 // uBm : le motif, un par frappe (champ motif de la fiche) — 0 rayons droits, 1 éclats en étoile, 2 rayons qui ondulent et losanges d'écailles, 3 ronds mous, 4 tourbillon, 5 pluie de comètes
 const BGGLSL=`uniform vec4 uBg;uniform vec3 uBa,uBb,uInk;uniform vec2 uRes;uniform float uBt,uBm;float bh(float n){return fract(sin(n*91.7)*43758.5);}
 float bl(float d,float w){float a=max(fwidth(d),.0008);return 1.-smoothstep(w-a*.6,w+a*.6,abs(d));}
-float bz(float a,float n,float g){float x=a*n,i=floor(x),f=fract(x);float e=abs(2.*f-1.);return (.42+.58*bh((f<.5?i:mod(i+1.,n))+g))*(.34+.66*e*sqrt(e))+.02;}
+float bz(float a,float n,float g){float x=a*n,i=floor(x),f=fract(x);float e=abs(2.*f-1.);return mix(.24,.42+.58*bh((f<.5?i:mod(i+1.,n))+g),e*sqrt(e))+.02;}
 vec3 bgm(vec2 p){ float r=length(p), A=atan(p.y,p.x)/6.28318+.5, t=floor(uBt*12.), l=0.; vec3 k=mix(uBa,uBb,smoothstep(.04,.78,r));
   if(uBm<.5||uBm>3.5&&uBm<4.5){ // des traits d'encre qui filent vers le bord : droits ou en spirale
     float ond=uBm<.5?0.:.20*log(r+.06)+uBt*.16; float n=uBm<.5?210.:72., a=fract(A+ond)*n, i=floor(a), f=abs(fract(a)-.5)*2., s=bh(i+(uBm<3.?t*13.:floor(t*.5)*13.)); l=step(uBm<.5?.38:.30,s)*step(f,clamp((r-.24-s*.34)*1.5,0.,.62));

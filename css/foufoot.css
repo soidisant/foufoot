@@ -257,3 +257,4 @@ kbd{border-radius:3px 5px 3px 4px;box-shadow:none}h1::after{-webkit-text-stroke-
 #superb .mg,#superb.mega .st{display:none}#superb.mega .mg{display:inline}#superb.mega{background:#e2ad2c;color:var(--ink);width:96px;height:96px;font-size:21px}
 #megat{position:fixed;left:0;right:0;bottom:12%;z-index:6;pointer-events:none;text-align:center;text-wrap:balance;padding:0 14px;font:400 clamp(40px,min(9.6vw,20vh),140px)/.98 var(--big);color:#ffd968;paint-order:stroke;-webkit-text-stroke:.13em #15112b;text-shadow:0 .07em 0 #a8483c}#megat.go{animation:megat .95s cubic-bezier(.2,1.4,.4,1) both}
 @keyframes megat{0%{opacity:0;transform:scale(3) rotate(-7deg)}22%{opacity:1;transform:scale(.95) rotate(-4deg)}34%{transform:scale(1.03) rotate(-4deg)}100%{opacity:1;transform:scale(1.07) rotate(-4deg)}}
+@media(max-aspect-ratio:1/1){#megat{font-size:15.5vw;bottom:14%}}
