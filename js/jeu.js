@@ -114,11 +114,11 @@ function doLob(dir){ // par-dessus la défense : sûr, mais remplit moins les é
   if(q) gain(q,q-1,q===2?'Lob parfait !':'Lob !'); else if(w){ S.combo=0; if(!S.demo) pop('Trop tôt','attends le défenseur','#cfd8ff'); } }
 /* Le saut avec le ballon : passe au-dessus de tous les tacles. Contre un tacle glissé lancé de loin il est toujours prêt et rapporte autant qu'une passe ;
    contre un défenseur debout il partage le délai de la roulette et rapporte moins : la passe reste le meilleur choix. */
-const SAUT={ part:.5, tot:.4 }; // face à un tacle lancé de loin, au doigt et au clavier (secondes réelles) : le saut peut partir à 0,5 s du contact ; demandé jusqu'à 0,4 s avant la fenêtre normale, il est retenu et part de lui-même. Réagir vite au départ du tacle n'est donc plus une faute
-const sautDes=w=>w.parti&&!body.on?max(S.R.good,SAUT.part*S.R.glK):S.R.good;
-function doSaut(){ const w=head(), R=S.R, b=S.ball, m=me(), gl=w?.parti; if(S.lock>0) return; if(gl&&!body.on&&w.ttc>sautDes(w)&&w.ttc<=R.good+SAUT.tot*R.glK){ w.saute=true; return; } if(!w||w.ttc>sautDes(w)){ S.lock=.25; if(w){ sfx.early(); pop('Trop tôt','attends le tacle','#cfd8ff'); } return; }
+const SAUT={ part:.5, vol:.6 }; /* face à un tacle lancé de loin, au doigt et au clavier (secondes réelles) : le saut peut partir à 0,5 s du contact. Demandé plus tôt, dès le départ du tacle ou pendant que le ballon vole encore, il est retenu et part de lui-même : réagir vite n'est plus une faute */
+const sautDes=w=>w.parti&&!body.on?max(S.R.good,SAUT.part*S.R.glK):S.R.good, vaGlisser=w=>!body.on&&!!w&&(w.parti||w.gl&&w.ttc<=S.R.glDe);
+function doSaut(){ const w=head(), R=S.R, b=S.ball, m=me(), gl=w?.parti; if(vaGlisser(w)&&w.ttc>sautDes(w)){ w.saute=true; return; } if(S.lock>0) return; if(!w||w.ttc>sautDes(w)){ S.lock=.25; if(w){ sfx.early(); pop('Trop tôt','attends le tacle','#cfd8ff'); } return; }
   if(!gl){ if(S.feint>0){ S.lock=.25; sfx.early(); pop('Pas encore','fais une passe','#cfd8ff'); return; } S.feint=body.on?1.2:CFG.feintCd; }
-  note('saut',{gl:+!!gl,ttc:w.ttc,niv:S.level}); const q=w.ttc<=R.perfect?2:1, r=w.r, tc=clamp(w.ttc/(gl?R.glK:1),.17,.5), d=max(.64,tc*1.9), loin=r?m.z-r.z:0; // tc : quand il passe dessous
+  note('saut',{gl:+!!gl,ttc:w.ttc,niv:S.level}); const q=w.ttc<=R.perfect?2:1, r=w.r, tc=clamp(w.ttc/(gl?R.glK:1),.17,gl&&!body.on?.5:.46), d=max(.64,tc*1.9), loin=r?m.z-r.z:0; // tc : quand il passe dessous
   m.f.play('saut',d,{h:.98}); Object.assign(b,{mode:'fly',lob:false,suit:m,t:0,d:d*.94,q,fx:b.x,fy:b.y,fz:b.z,to:m,arc:.98}); beat(w,q); if(r){ r.px=m.x+w.dir*.22; r.v=max(4.5,loin/tc-S.speed); r.file=tc; }
   sfx.saut(); puff(m.x,.04,m.z,4,{s:.15,c:0xf6f3e0,v:1.5,l:.5}); puff(m.x,.05,m.z,9,{s:.07,k:2,c:0x5d8a3c,v:2.8,up:1.8}); S.last=null; S.stat.sauts=(S.stat.sauts||0)+1; if(gl){ S.learn.saut=3; S.learn.sauts=(S.learn.sauts||0)+1; } if(closed(w)) S.learn.out=1;
   gain(q,gl?q:q-1,q===2?'Saut parfait !':'Saut !'); if(q===2) slow(.32,.34); }
@@ -245,11 +245,11 @@ function tick(rt){ if(S.eq&&equipeTick(rt)) return; if(S.demo!==demoWas){ demoWa
   S.feint=max(0,S.feint-dt); S.lock=max(0,S.lock-(ts<.2?rt:dt)); /* quand le jeu attend la bonne touche, le temps est arrêté : le verrou, lui, continue */
 
   // actions : une touche pressée pendant une passe attend l'arrivée du ballon
-  while(S.q.length){ const {t,v}=S.q[0]; let {a}=S.q[0]; if(b.mode==='fly'&&(S.phase==='attack'||S.phase==='box')){ if(S.clock-t<(body.on?.8:a==='loin'&&pretM(me())?1:.22)) break; S.q.shift(); continue; }
+  while(S.q.length){ const {t,v}=S.q[0]; let {a}=S.q[0]; if(b.mode==='fly'&&(S.phase==='attack'||S.phase==='box')){ if(S.clock-t<(body.on?.8:a==='loin'&&pretM(me())?1:a==='jump'&&!b.suit?SAUT.vol:.22)) break; S.q.shift(); continue; }
     if(body.on&&S.phase==='attack'&&w0&&w0.ttc>R.good&&w0.ttc<R.good+EARLY&&S.clock-t<1) break; S.q.shift(); if(S.lab?.mode==='doigt'&&a!=='doigt') continue;
     if(S.phase==='mega'){ megaGeste(a); continue; } if(a==='loin'&&megaPret()){ megaLance(); continue; }
     if(a==='loin'){ if(loinPret()){ superLoin(); continue; } if(S.phase==='attack'&&pretM(me())&&!body.on){ pop('Trop loin','attends la moitié du terrain','#cfd8ff'); continue; } a='super'; } // ailleurs, la touche X fait comme la flèche du haut
-    if(w0&&a!=='jump') w0.saute=false; /* le dernier geste l'emporte */ if(S.phase==='attack'){ if(a==='left') doPass(-1,v); else if(a==='right') doPass(1,v); else if(a==='act') doFeint(); else if(a==='super') doLob(v); else if(a==='jump') doSaut(); }
+    if(a==='jump'&&!body.on&&S.clock-t>.25&&S.phase==='attack'&&!vaGlisser(w0)) continue; /* gardé longtemps en vol, il ne vaut que face à un tacle glissé */ if(w0&&a!=='jump') w0.saute=false; /* le dernier geste l'emporte */ if(S.phase==='attack'){ if(a==='left') doPass(-1,v); else if(a==='right') doPass(1,v); else if(a==='act') doFeint(); else if(a==='super') doLob(v); else if(a==='jump') doSaut(); }
     else if(S.phase==='box'){ if(S.faute&&S.duel&&(a!=='act'||S.duel.step)){ if(a!=='left'&&a!=='right') S.faute.arme=1; continue; } /* trop tard : le tacle arrive avant la frappe */ if(a==='left') S.duel?crochet(-1):doPass(-1); else if(a==='right') S.duel?crochet(1):doPass(1); else if(a==='act') shoot(0); else if(a==='kick') kickShot(v); else if(a==='doigt') tirDoigt(v); else if(a==='super'&&!S.duel) doLob(v); else if(a==='super'&&S.stars){ if(v!==undefined&&S.duel) S.aim=v; shoot(S.stars); } } }
 
   if(S.phase==='intro'){ if(!S.ready&&S.t>.45){ S.ready=true; applyTheme(floor((S.level-1)/2)%THEMES.length); rivals.forEach(r=>r.f.pal=rivalPal(S.rival,r.i)); keeper.f.pal=keeperPal(RIVALS.indexOf(S.rival)); tourne(S.level); kickoff(R.waves); buildTrack(); } if(S.t>1.55){ setPhase('attack'); if(S.level===2) pop('On tourne !','chacun change de place','#e9b93c'); } }
