@@ -2,9 +2,9 @@
 /* ============ 10 bis. Le tacle assassin, l'arbitre caché, le penalty ============
    De temps en temps, le face-à-face commence comme d'habitude, et un défenseur surgit de derrière la caméra pour faucher le porteur juste avant sa frappe : rien à faire, et rien ne l'annonce. Un buisson remue, l'arbitre en sort, carton rouge, point de penalty.
    Penalty : pas de mur, pas de chrono, un gardien un peu moins fort, et raté il ne coûte pas de vie. */
-const FAUTE={ des:2, chance:.24, garanti:4, course:1, vu:.45, ou:14.5, plan:[1.35,3.75,5.5], reach:.85 };
-// tirage à part, pour ne pas décaler celui du match ; jamais deux niveaux de suite, et le premier arrive au plus tard au niveau 4
-function fauteIci(){ const L=S.level; if(S.demo||S.lab||S.tab||L<FAUTE.des||L-(S.fauteNiv||-9)<2) return null; if(!S.fauteForce&&!(!S.fauteNiv&&L>=FAUTE.garanti)&&mulberry(S.seed*3+L*977)()>FAUTE.chance) return null; S.fauteNiv=L; return { k:0, r:null, dir:mulberry(S.seed+L)()<.5?-1:1 }; }
+const FAUTE={ des:2, chance:.18, garanti:4, ecart:3 /* deux niveaux tranquilles entre deux fautes */, course:1, vu:.45, ou:14.5, plan:[1.35,3.75,5.5], reach:.85 };
+// tirage à part, pour ne pas décaler celui du match ; au moins deux niveaux tranquilles entre deux fautes, et la première arrive au plus tard au niveau 4
+function fauteIci(){ const L=S.level; if(S.demo||S.lab||S.tab||L<FAUTE.des||L-(S.fauteNiv||-9)<FAUTE.ecart) return null; if(!S.fauteForce&&!(!S.fauteNiv&&L>=FAUTE.garanti)&&mulberry(S.seed*3+L*977)()>FAUTE.chance) return null; S.fauteNiv=L; return { k:0, r:null, dir:mulberry(S.seed+L)()<.5?-1:1 }; }
 // il court plus vite que nous et glisse dans les jambes ; si le ballon change de pied entre-temps, il change de proie
 // tant qu'il n'est pas à l'image, tout va comme dans un vrai face-à-face, ralenti compris ; ensuite le temps repart et on entre dans la surface
 const surgi=()=>!!S.faute&&S.faute.k>FAUTE.vu, elanFaute=()=>clamp((-S.goalZ-FAUTE.ou)/max(.05,(1-S.faute.k)*FAUTE.course),6,30);
