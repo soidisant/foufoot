@@ -21,7 +21,7 @@ Un jeu de foot en 3D dans le navigateur, dessiné comme un dessin animé japonai
 
 ## L'équipe
 
-Cinq titulaires sur le terrain, des remplaçants sur le banc, et un super tir différent pour chacun. Le menu « L'équipe » de l'accueil sert à les découvrir, à revoir leur frappe et à composer ton équipe.
+Cinq titulaires sur le terrain, des remplaçants sur le banc, et un super tir différent pour chacun. Le menu « L'équipe » de l'accueil sert à les découvrir, à revoir leur frappe et à composer ton équipe. La vignette dorée montre le Méga-Foufoot que formeraient tes cinq titulaires, et sa frappe.
 
 ## Les tirs au but
 

@@ -19,7 +19,7 @@ const etincelle=(()=>{ const m=new THREE.Mesh(new THREE.PlaneGeometry(2,2),flat(
 // le ballon passe devant sa flamme et devant le soir, mais reste derrière ce qui est plus près de nous
 function ballonFeu(v){ ballOnTop(false); ballM.renderOrder=v?12:0; ballInk.renderOrder=v?11.9:5; for(const m of [ballM.material,ballInk.material]){ m.transparent=v; m.needsUpdate=true; } aura.forEach((a,i)=>{ a.renderOrder=(v?9:3)+i*.5; if(!v) a.visible=false; }); }
 function flamme(b,r,long,dir){ const e=r/(CFG.ball*1.3)*.68; for(const a of aura){ a.visible=true; a.position.set(b.x,b.y,b.z); a.quaternion.setFromUnitVectors(S3.set(0,0,1),dir); a.scale.set(e,e,e*long); } }
-const EN_L_AIR=new THREE.Vector3(0,1,0), VERS_NOUS=new THREE.Vector3(0,0,1), P_MAIN=new THREE.Vector3(), P_BADGE=new THREE.Vector3(), CIEL_=new THREE.Vector3(), ACCRO=new THREE.Vector3(), MG=new THREE.Matrix4(), EU=new THREE.Euler();
+const EN_L_AIR=new THREE.Vector3(0,1,0), VERS_NOUS=new THREE.Vector3(0,0,1), P_MAIN=new THREE.Vector3(), P_BADGE=new THREE.Vector3(), CIEL_=new THREE.Vector3(), ACCRO=new THREE.Vector3(), MTX_=new THREE.Matrix4(), EU=new THREE.Euler();
 const osDe=(f,i,y,v)=>v.set(0,y,0).applyMatrix4(f.bones[i].matrixWorld);
 // un ruban tourne autour du ballon, chacun dans son plan
 function ruban(i,x,y,z,r,t){ const a=t*10+i*1.257, c=cos(a)*r, s=sin(a)*r, p=i*.63; fils[i].add(x+c,y+s*cos(p),z+s*sin(p)); }
@@ -59,9 +59,9 @@ COUPS[7]=(T,e,h,f)=>{ const q=ease(clamp((e-.10)*3.4)); mix(T,1,{0:lerp(1.5,1.22
 function megaEnvol(dt){ const M=S.mega, u=S.t, b=S.ball, m=me(), B=MT.but; if(!M||M.etape!=='envol') return; b.mode='geant'; if(M.impact!=null) M.impact+=dt; soir(1-ease(seg(u,.05,.5)));
   if(u<B.etoile){ filet.tick(dt); const w=max(0,u-B.craque), t=min(1,u/B.craque), n=filet.b||{x:0,y:.2,z:-1.5}; // il résiste un instant, puis tout part
     if(w>0&&!M.arrache){ M.arrache=true; sfx.boom(); sfx.metal(); sfx.roar(2.5); S.shake=calm?0:1.4; S.jump=1.6; for(const x of [-GOAL.w,GOAL.w]) for(const z of [0,-GOAL.d]){ puff(x,.1,S.goalZ+z,7,{s:.24,k:3,c:0x5a4630,v:4,up:6,l:1.1,g:1}); puff(x,.1,S.goalZ+z,4,{s:.42,c:0xf6f3e0,v:3,up:1.4,l:.8}); } }
-    const w4=w**4; M.recul=3*w+20*w*w+150*w4; goalG.position.y=.05*t+3*w+15*w*w+46*w4+CFG.curve*((M.recul+10)**2-100); EU.set(-.10*t*t+(calm?0:.02*sin(u*70)*t)-.95*w,.55*w,.42*w); goalG.rotation.copy(EU); MG.makeRotationFromEuler(EU).setPosition(0,goalG.position.y,S.goalZ-M.recul);
-    const p=CIEL_.set(n.x,n.y+GOAL.h/2,n.z-GOAL.d).applyMatrix4(MG); b.x=p.x; b.y=p.y; b.z=p.z; ballM.scale.setScalar(MT.R/CFG.ball); if(w>0){ for(let i=0;i<5;i++) ruban(i,b.x,b.y,b.z,1.7+w*2,u); }
-    ACCRO.set(2.3,GOAL.h,.06).applyMatrix4(MG); if(keeper.f.act?.name==='agrippe') keeper.f.act.s=.25+.75*ease(clamp(w*4)); }
+    const w4=w**4; M.recul=3*w+20*w*w+150*w4; goalG.position.y=.05*t+3*w+15*w*w+46*w4+CFG.curve*((M.recul+10)**2-100); EU.set(-.10*t*t+(calm?0:.02*sin(u*70)*t)-.95*w,.55*w,.42*w); goalG.rotation.copy(EU); MTX_.makeRotationFromEuler(EU).setPosition(0,goalG.position.y,S.goalZ-M.recul);
+    const p=CIEL_.set(n.x,n.y+GOAL.h/2,n.z-GOAL.d).applyMatrix4(MTX_); b.x=p.x; b.y=p.y; b.z=p.z; ballM.scale.setScalar(MT.R/CFG.ball); if(w>0){ for(let i=0;i<5;i++) ruban(i,b.x,b.y,b.z,1.7+w*2,u); }
+    ACCRO.set(2.3,GOAL.h,.06).applyMatrix4(MTX_); if(keeper.f.act?.name==='agrippe') keeper.f.act.s=.25+.75*ease(clamp(w*4)); }
   else if(!M.parti){ M.parti=true; M.etl=0; keeper.f.on=false; ballG.visible=false; fils.forEach(q=>q.p.length=0); sfx.lunettes(); CIEL_.set(b.x*.4,b.y,b.z); }
   if(M.parti&&u<B.pose){ const k=u-B.etoile, s=ease(clamp(k/.10))*(1-.45*clamp((k-.10)/.25)+(calm?0:.12*sin(k*26)))*(k>.8?1-clamp((k-.8)/.18):1); const fin=u>=B.regarde; if(fin) P_BADGE.set(m.x-(camera.aspect<1?8:13),23+dip(m.x-8,m.z-70),m.z-70); etincelle.montre(fin?P_BADGE:CIEL_,max(0,s)*(fin?8:15),calm?0:k*1.6); } else etincelle.cache();
   if(u>=B.regarde&&!M.pret2){ M.pret2=true; m.f.face=m.d.joie; m.f.act=null; m.f.base='idle'; m.f.neuf=1; m.f.alt=0; S.cam.cut=true; }
