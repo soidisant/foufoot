@@ -269,7 +269,7 @@ function tick(rt){ if(S.eq&&equipeTick(rt)) return; if(S.demo!==demoWas){ demoWa
 
   // coéquipiers ; le porteur qui recule vers la caméra fait gagner du terrain
   // pendant le duel, les autres s'écartent, puis passent derrière l'objectif sans jamais le traverser
-  let drift=0; const free=!['super','goal','saved'].includes(S.phase)&&(S.phase!=='intro'||S.ready)&&!enMega('assemble'); /* sous le bandeau du niveau, on ne change de place qu'une fois l'écran couvert */
+  let drift=0; const free=!['super','goal','saved'].includes(S.phase)&&(S.phase!=='intro'||S.ready)&&!enMega('assemble')&&!enMega('tir'); /* sous le bandeau du niveau, on ne change de place qu'une fois l'écran couvert */
   for(const m of mates){ const i=m.i, mine=i===S.carrier; if(m.hop>=0){ m.hop-=dt; if(m.hop<0) m.f.play('hop',.42); } m.off=damp(m.off,0,2.4,dt);
     if(free){ const ox=m.x, oz=m.z; if(m.down&&(S.phase==='lost'||S.phase==='faute')){ const k=1-exp(-5.5*dt); m.x+=(m.tx-m.x)*k; const e=(-.55-m.tz)*k; m.tz+=e; m.z+=S.speed*dt+e; m.f.yaw=damp(m.f.yaw,m.sens*.62,7,dt); } else { if(m.down){ m.down=0; m.f.face=m.d.face; m.f.yaw=0; m.f.act=null; m.z=6.5; m.x=laneX(i); } const D=S.duel; m.x=damp(m.x,(D?mine?D.x:D.x+(i-S.carrier)*S.gapX+sign(i-S.carrier)*3.2:S.mega?0:laneX(i))+m.off+(mine?0:sin(S.clock*1.3+i*2)*.16),mine?9:4,dt); m.z=damp(m.z,D&&!mine&&(D.pen||abs(m.x-me().x-1.35*D.side)>1.7)?7:slotZ(i)+(mine?0:sin(S.clock*.9+i)*.18),mine?3:2.1,dt); if(mine) drift=m.z-oz; }
       if(dt>0) m.f.lean=damp(m.f.lean,clamp(-(m.x-ox)/dt*.05,-.3,.3),9,dt); m.f.pace=S.speed; m.f.base=S.speed<1.2?'idle':'run'; }
@@ -287,9 +287,9 @@ function tick(rt){ if(S.eq&&equipeTick(rt)) return; if(S.demo!==demoWas){ demoWa
   if(S.goalZ!==null){ keeper.z=S.goalZ+.55+(S.kz||0); }
 
   ballTick(dt,dz);
-  for(const m of renforts.length?[...mates,...renforts]:mates) if(m.f.on){ m.f.group.position.set(m.x,0,m.z); m.f.tick(dt*(m.f.lent||1)); if(S.speed>5&&m.f.base==='run'&&!m.f.act&&art()<.05) puff(m.x,.05,m.z+.25,2,{s:.055,k:2,c:0x6b9646,v:1.6,up:1.4,l:.4}); }
+  for(const m of renforts.length?[...mates,...renforts]:mates) if(m.f.on&&!m.f.esprit){ m.f.group.position.set(m.x,0,m.z); m.f.tick(dt*(m.f.lent||1)); if(S.speed>5&&m.f.base==='run'&&!m.f.act&&art()<.05) puff(m.x,.05,m.z+.25,2,{s:.055,k:2,c:0x6b9646,v:1.6,up:1.4,l:.4}); }
   for(const r of rivals) if(!r.free){ r.f.group.position.set(r.x,0,r.z); r.f.tick(dt); if(r.f.act?.name==='slide'&&r.f.act.t<.5&&(r.v>1||r.v<-2)) { puff(r.x,.03,r.z+.7,1,{s:.2,c:0xf6f3e0,v:1.4,up:.6}); puff(r.x,.05,r.z+.7,2,{s:.08,k:2,c:0x5d8a3c,v:3,up:1.3}); } }
-  if(keeper.f.on){ keeper.f.group.position.set(keeper.x,0,keeper.z); keeper.f.pace=6; keeper.f.tick(dt); const a=keeper.f.act; if(a?.name==='dive'&&a.sol&&a.t>a.sol&&!a.pose){ a.pose=1; puff(keeper.x+a.dir*.5,.05,keeper.z,5,{s:.16,c:0xf6f3e0,v:1.6,l:.5}); puff(keeper.x+a.dir*.4,.08,keeper.z,7,{s:.06,k:2,c:0x5d8a3c,v:2.6,up:1.4}); } if(S.ball.mode==='hands') enMain(dt); }
+  if(keeper.f.on){ keeper.f.group.position.set(keeper.x,0,keeper.z); keeper.f.pace=6; keeper.f.tick(dt); const a=keeper.f.act; if(a?.name==='dive'&&a.sol&&a.t>a.sol&&!a.pose){ a.pose=1; puff(keeper.x+a.dir*.5,.05,keeper.z,5,{s:.16,c:0xf6f3e0,v:1.6,l:.5}); puff(keeper.x+a.dir*.4,.08,keeper.z,7,{s:.06,k:2,c:0x5d8a3c,v:2.6,up:1.4}); } if(S.ball.mode==='hands') enMain(dt); if(S.mega) megaAccroche(); }
   bitsTick(dt,dz); eauTick(dt,dz,mouille()); trails.forEach(t=>t.age(dt,dz)); S.shake=max(0,S.shake-rt*1.6); S.jump=damp(S.jump,S.phase==='goal'?1:0,1.6,rt); S.punch=damp(S.punch||0,0,7,rt); shockT+=dt; shock.position.z+=dz;
 }
 

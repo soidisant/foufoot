@@ -286,17 +286,17 @@ const netBack=new THREE.Mesh(new THREE.PlaneGeometry(GOAL.w*2,GOAL.h,44,16),netM
 const FIL={ nx:44, ny:16, pas:1/120, tours:4, raide:.5, mou:.985, g:7, frein:.988, touche:.36, entre:.1, tient:.3, craque:.075 };
 const filet=(()=>{ const N=netBack.geometry.attributes.position, I=netBack.geometry.index, P=N.array, repos=P.slice(), avant=P.slice(), faces=I.array.slice(), {nx,ny}=FIL, w=nx+1, libre=new Float32Array(w*(ny+1)), A=[],B=[],L=[],vif=[],bord=[]; // vif : le fil tient encore ; bord : les mailles qu'il borde
   for(let y=0;y<=ny;y++) for(let x=0;x<=nx;x++){ const i=y*w+x; libre[i]=y===0||x===0||x===nx?0:y===ny?.25:1; if(x<nx){ A.push(i); B.push(i+1); L.push(GOAL.w*2/nx*FIL.mou); bord.push([y?(y-1)*nx+x:-1,y<ny?y*nx+x:-1]); } if(y<ny){ A.push(i); B.push(i+w); L.push(GOAL.h/ny*FIL.mou); bord.push([x?y*nx+x-1:-1,x<nx?y*nx+x:-1]); } }
-  const f={ b:null, k:0, reste:0, trou:false, fort:false, creux:1.15, bouge:false };
+  const f={ b:null, k:0, reste:0, trou:false, fort:false, creux:1.15, bouge:false, gros:0 }; // gros : rayon du ballon s'il n'a pas la taille habituelle
   f.pose=()=>{ P.set(repos); avant.set(repos); I.array.set(faces); I.needsUpdate=N.needsUpdate=true; vif.length=0; for(let i=0;i<A.length;i++) vif.push(1); f.b=null; f.trou=f.bouge=false; for(const m of coteFilet) m.position.copy(m.userData.p); };
   f.frappe=(x,y,creux,fort)=>{ f.pose(); Object.assign(f,{ b:{x,y:y-GOAL.h/2,z:.16,vx:0,vy:0,vz:0}, k:0, reste:0, fort, creux, bouge:true }); };
   const dechire=()=>{ const b=f.b, bras=[0,1,2,3,4,5].map(i=>[i*1.047+art()*.7,.55+art()*.5]); f.trou=true; const parti=new Set; for(let y=0;y<ny;y++) for(let x=0;x<nx;x++){ const dx=(x+.5)/nx*GOAL.w*2-GOAL.w-b.x, dy=GOAL.h/2-(y+.5)/ny*GOAL.h-b.y, r=hypot(dx,dy), a=Math.atan2(dy,dx); if(r<.36+art()*.12||bras.some(([t,l])=>r<l&&abs(sin(a-t))*r<.09&&cos(a-t)>0)){ const c=y*nx+x; parti.add(c); for(let k=0;k<6;k++) I.array[c*6+k]=0; } }
     I.needsUpdate=true; for(let i=0;i<A.length;i++) if(bord[i].every(c=>c<0||parti.has(c))) vif[i]=0; for(let i=0,j=0;i<libre.length;i++,j+=3){ const r=hypot(P[j]-b.x,P[j+1]-b.y); if(libre[i]&&r<1.1) avant[j+2]=P[j+2]+.05*(1.1-r); } /* les bords du trou claquent vers l'extérieur */ b.vz=-9; b.vy=1.1; b.vx=b.x*.25; puff(b.x,b.y+GOAL.h/2,S.goalZ-GOAL.d+b.z,14,{s:.05,k:2,c:0xf4f6f8,v:3.4,up:1.2,l:.9}); S.shake=max(S.shake,.6); };
-  const pas=h=>{ const b=f.b, R=CFG.ball; f.k+=h; const k=f.k;
+  const pas=h=>{ const b=f.b, R=f.gros||CFG.ball, W=f.gros?f.gros*1.3:FIL.touche; f.k+=h; const k=f.k;
     if(!f.trou&&k<FIL.tient){ b.z=.16-f.creux*ease(min(1,k/FIL.entre)); if(f.fort&&k>FIL.craque) dechire(); if(k>FIL.entre){ b.y-=(k-FIL.entre)*h*2.2; } if(k+h>=FIL.tient) b.vz=2.4; }
     else { b.vy-=9.8*h; b.x+=b.vx*h; b.y+=b.vy*h; b.z+=b.vz*h; b.vz*=1-(f.trou?.25:1.1)*h; const sol=R-GOAL.h/2; if(b.y<sol){ b.y=sol; b.vy*=-.42; b.vx*=.8; b.vz*=.86; } if(f.trou&&b.z<-6.2){ b.z=-6.2; b.vz*=-.25; } }
     const G=FIL.g*h*h; for(let i=0,j=0;i<libre.length;i++,j+=3){ const m=libre[i]; if(!m) continue; for(let q=0;q<3;q++){ const v=(P[j+q]-avant[j+q])*FIL.frein; avant[j+q]=P[j+q]; P[j+q]+=v*(m<1?.6:1); } P[j+1]-=G*(m<1?0:1); if(m<1) for(let q=0;q<3;q++) P[j+q]+=(repos[j+q]-P[j+q])*.12; }
     for(let n=0;n<FIL.tours;n++){ for(let i=0;i<A.length;i++){ if(!vif[i]) continue; const a=A[i]*3, c=B[i]*3, x=P[c]-P[a], y=P[c+1]-P[a+1], z=P[c+2]-P[a+2], d=sqrt(x*x+y*y+z*z); if(d<=L[i]) continue; const u=libre[A[i]], v=libre[B[i]], s=u+v; if(!s) continue; const e=(d-L[i])/d*FIL.raide/s; P[a]+=x*e*u; P[a+1]+=y*e*u; P[a+2]+=z*e*u; P[c]-=x*e*v; P[c+1]-=y*e*v; P[c+2]-=z*e*v; }
-      if(!f.trou&&b.z<.4) for(let i=0,j=0;i<libre.length;i++,j+=3){ if(!libre[i]) continue; const d=hypot(P[j]-b.x,P[j+1]-b.y); if(d<FIL.touche){ const z=b.z-R*1.28*sqrt(max(0,1-(d/FIL.touche)**2)); /* un peu plus large que le ballon : entre deux nœuds, le fil passerait au travers */ if(P[j+2]>z) P[j+2]=z; } } } };
+      if(!f.trou&&b.z<.4) for(let i=0,j=0;i<libre.length;i++,j+=3){ if(!libre[i]) continue; const d=hypot(P[j]-b.x,P[j+1]-b.y); if(d<W){ const z=b.z-R*(f.gros?1.05:1.28)*sqrt(max(0,1-(d/W)**2)); /* un peu plus large que le ballon : entre deux nœuds, le fil passerait au travers */ if(P[j+2]>z) P[j+2]=z; } } } };
   f.tick=dt=>{ if(!f.b) return; f.reste=min(.1,f.reste+dt); while(f.reste>=FIL.pas){ pas(FIL.pas); f.reste-=FIL.pas; } const a=.11*exp(-f.k*2.6)*sin(f.k*19); coteFilet.forEach((m,i)=>{ m.position.copy(m.userData.p); if(i) m.position.x+=a*.6; else m.position.y+=a*.5; }); };
   f.montre=()=>{ N.needsUpdate=true; }; return f; })();
 const coteFilet=[]; { const top=new THREE.Mesh(new THREE.PlaneGeometry(GOAL.w*2,GOAL.d,8,2).rotateX(-PI/2),netMat(30,7,.26)); top.position.set(0,GOAL.h,-GOAL.d/2); goalG.add(top); coteFilet.push(top);
@@ -335,13 +335,13 @@ const trailMat=()=>new THREE.ShaderMaterial({ uniforms:{uCol:{value:new THREE.Co
   #include <colorspace_fragment>
   }` });
 const auraT={value:0};
-class Trail { constructor(n=20){ this.n=n; this.p=[]; const g=new THREE.BufferGeometry(); this.a=new Float32Array(n*6); this.c=new Float32Array(n*6); g.setAttribute('position',new THREE.BufferAttribute(this.a,3)); g.setAttribute('aT',new THREE.BufferAttribute(this.c,3));
+class Trail { constructor(n=20){ this.n=n; this.fin=.02; this.p=[]; const g=new THREE.BufferGeometry(); this.a=new Float32Array(n*6); this.c=new Float32Array(n*6); g.setAttribute('position',new THREE.BufferAttribute(this.a,3)); g.setAttribute('aT',new THREE.BufferAttribute(this.c,3));
     const ix=[]; for(let i=0;i<n-1;i++){ const a=i*2; ix.push(a,a+1,a+2,a+1,a+3,a+2); } g.setIndex(ix); this.m=new THREE.Mesh(g,trailMat()); this.m.frustumCulled=false; this.m.visible=false; scene.add(this.m); this.col=this.m.material.uniforms.uCol.value; this.w=.16; }
   add(x,y,z){ this.p.unshift([x,y,z,1]); if(this.p.length>this.n) this.p.length=this.n; }
   age(dt,dz){ for(const q of this.p){ q[2]+=dz; q[3]-=dt*3.4; } while(this.p.length&&this.p.at(-1)[3]<=0) this.p.pop(); }
   draw(){ const P=this.p; this.m.visible=P.length>2; if(!this.m.visible) return; // la largeur reste modeste à l'écran, et nulle derrière la caméra
     const e=camera.position,f=camera.matrixWorld.elements,N=P.length-1; for(let i=0;i<this.n;i++){ const j=min(i,N),q=P[j],r=P[min(j+1,N)],s=P[max(j-1,0)]; let dx=s[0]-r[0],dy=s[1]-r[1],d=s[2]-r[2], vx=q[0]-e.x,vy=q[1]-e.y,vz=q[2]-e.z; const depth=-(vx*f[8]+vy*f[9]+vz*f[10]), k=j/N;
-      let nx=dy*vz-d*vy,ny=d*vx-dx*vz,nz=dx*vy-dy*vx,l=hypot(nx,ny,nz)||1,w=depth<.5?0:min(this.w,depth*.02)*min(1,.6+k*4)*pow(1-k,.6); nx*=w/l;ny*=w/l;nz*=w/l; const o=i*6; this.a.set([q[0]+nx,q[1]+ny,q[2]+nz,q[0]-nx,q[1]-ny,q[2]-nz],o); this.c.set([k,0,q[3],k,1,q[3]],o); }
+      let nx=dy*vz-d*vy,ny=d*vx-dx*vz,nz=dx*vy-dy*vx,l=hypot(nx,ny,nz)||1,w=depth<.5?0:min(this.w,depth*this.fin)*min(1,.6+k*4)*pow(1-k,.6); nx*=w/l;ny*=w/l;nz*=w/l; const o=i*6; this.a.set([q[0]+nx,q[1]+ny,q[2]+nz,q[0]-nx,q[1]-ny,q[2]-nz],o); this.c.set([k,0,q[3],k,1,q[3]],o); }
     this.m.geometry.attributes.position.needsUpdate=this.m.geometry.attributes.aT.needsUpdate=true; } }
 const trails=[new Trail(22),new Trail(22)];
 

@@ -28,7 +28,7 @@ function megaLance(){ if(!megaPret()||S.ball.mode!=='feet') return; const m=me()
   { const [bg,jg,jd,bd]=mates.filter(o=>o!==m); S.mega.membres=[[jg,-1,0],[jd,1,0],[bg,-1,1],[bd,1,1]].map(([o,sd,haut],p)=>({o,sd,haut,p})); armure.met(S.mega.f,S.mega.membres.map(q=>q.o.j),m.d.num); for(const q of S.mega.membres) if(!pretM(q.o)) armure.pieces[q.p].u.uVie.value=0; } // de gauche à droite : bras, jambe, jambe, bras
   S.total=S.mega.reste; S.done=0; buildTrack(); S.left=0; note('mega',{niv:S.level,retour:+S.mega.court}); setPhase('mega'); sfx.star(); }
 // on rend les vrais joueurs, à n'importe quel moment
-function finMega(){ const M=S.mega; if(!M) return; M.f.on=false; M.f.act=null; for(const m of mates) m.f=m.j.f; megaTitre(false); fils.forEach(q=>q.p.length=0); ballG.visible=true; ballM.scale.setScalar(1); goalG.position.y=0; goalG.rotation.set(0,0,0); S.mega=null; }
+function finMega(){ const M=S.mega; if(!M) return; megaRange(M); M.f.on=false; M.f.act=null; for(const m of mates) m.f=m.j.f; megaTitre(false); fils.forEach(q=>q.p.length=0); ballG.visible=true; ballM.scale.setScalar(1); goalG.position.y=0; goalG.rotation.set(0,0,0); S.mega=null; }
 const geants={};
 // le contour du corps d'origine s'efface avec lui ; ailleurs, le même trait que les autres, ramené à sa taille
 const encreTete=inkBody.clone(); encreTete.customProgramCacheKey=()=>'encreTete'; encreTete.onBeforeCompile=s=>{ inkBody.onBeforeCompile(s); s.uniforms.uTrait={ get value(){ return TRAIT.value/MEGA.taille*1.15; } }; s.vertexShader='flat varying float vS_;varying float vY_;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvS_=aSlot; vY_=position.y;'); s.fragmentShader='flat varying float vS_;varying float vY_;\n'+s.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\nif((vS_<5.5||vS_>6.5&&vS_<10.5)&&vY_<1.47) discard;'); };
@@ -66,7 +66,7 @@ function megaPlace(w,dt){ const m=me(), t=max(0,w.ttc), cl=S.speed+4, L=MEGA.tai
     r.x=dt?damp(r.x,x,14,dt):x; r.z=dt?damp(r.z,z,26,dt):z; f.yaw=dt?damp(f.yaw,y,12,dt):y; const h=menace(); r.alerte=w===h?(w.pret?3:t<=MEGA.fen?2:1):h?.pret&&w===S.mega.file.find(q=>!q.ok&&q!==h)?(w.pret?5:4):false; } } // 4 et 5 : le danger d'après, dont on peut déjà choisir le geste
 
 /* ---- les gestes ---- */
-function megaGeste(a){ const M=S.mega, m=me(), f=m.f, D=1/MEGA.lent; if(M.etape==='assemble'){ if(M.t>.5&&S.learn.mega>1){ megaEntre(); sfx.verrou(5); S.shake=.8; } return; } if(M.etape==='but'){ if(M.pret&&M.att>.15) megaTir(); return; } if(M.etape!=='course'||a==='loin') return;
+function megaGeste(a){ const M=S.mega, m=me(), f=m.f, D=1/MEGA.lent; if(M.etape==='tir'){ if(M.tt>1.4) M.fast=true; return; } if(M.etape==='assemble'){ if(M.t>.5&&S.learn.mega>1){ megaEntre(); sfx.verrou(5); S.shake=.8; } return; } if(M.etape==='but'){ if(M.pret&&M.att>.15) megaTir(); return; } if(M.etape!=='course'||a==='loin') return;
   const w0=menace(); if(!w0||w0.faux) return; const w=w0.pret?M.file.find(w=>!w.ok&&!w.pret):w0; if(!w) return; // le premier est réglé : le geste vaut pour le suivant, s'il est déjà en vue
   const bon=BONGESTE[w.k](w), auto=a==='act', g=auto?(w.k==='cote'?bon:w.dir<0?'right':'left'):a, neuf=!S.learn[SAIT[w.k]];
   if(g!==bon){ if(w!==w0||M.lock>0||(g===M.der&&M.derT>0)) return; const compte=!auto&&!neuf&&w.ttc<=MEGA.fen; if(compte&&w.rate){ megaBouge(g,w,false); w.faux=true; return; } // un geste répété pour le danger d'avant ne coûte rien
@@ -98,24 +98,9 @@ function megaTouche(w){ const M=S.mega, m=me(), L=M.membres.filter(q=>pretM(q.o)
 function megaDisloque(){ const M=S.mega, m=me(), x=m.x, [fait,total]=M.avant, part=S.total?S.done/S.total:0; puff(x,2.2,m.z,26,{s:.3,c:0xfff6dc,v:6,up:2,l:.7}); puff(x,2,m.z,20,{s:.12,k:2,c:0xe9b93c,v:6,up:3,l:.9}); sfx.boom(); S.shake=1; FX.uF.value.set(1,1,1,calm?0:.8);
   finMega(); clearWaves(); S.total=total; S.done=min(total-1,Math.round(fait+(total-fait)*part)); S.left=total-S.done; buildTrack(); lineUp(); mates.forEach(o=>{ o.x=x+(laneX(o.i)-x)*.15; o.z*=.3; o.f.play('hop',.7,{h:1.3}); }); Object.assign(S,{ second:false, nextGap:S.R.gap, tail:CFG.reveal-S.R.gap+.9 }); Object.assign(S.ball,{ mode:'fly', lob:false, suit:null, t:0, d:.7, q:0, fx:x, fy:1.6, fz:S.ball.z, to:me(), arc:1.6 }); setPhase('attack'); S.cam.cut=true; pop('Disloqué !','les cinq reprennent le match','#ffffff',true); }
 
-/* ---- le but ---- */
-function megaTir(){ const M=S.mega, m=me(); M.etape='tir'; M.t=0; M.st=0; (pretM(m)?m:mates.find(pretM)).j.jauge=0; S.stat.megab=(S.stat.megab||0)+1; S.shot={ n:0, mega:true, tx:.2, ty:1.3, kx:keeper.x, dir:1, res:'goal', goal:true, g:null, top:false, dived:false }; cutin(MEGATIR); sfx.cutin(); }
-function megaTirTick(dt,rt){ const M=S.mega, m=me(), b=S.ball, f=m.f, L=MEGA.taille; M.t+=rt;
-  if(M.st===0&&M.t>.35&&!M.pose){ M.pose=true; S.goalZ=-54; m.x=0; m.z=0; m.off=0; f.lean=0; f.yaw=0; f.face=effort(m.d); f.act=null; keeper.x=0; keeper.f.act=null; for(const r of rivals) if(!r.free&&!S.guards.includes(r)) dropRival(r); S.guards.forEach((r,i)=>{ r.x=r.guard=[-1.5,1.7,.1][i]; r.gz=[30,20,11][i]; r.vu=false; }); b.x=.35; b.y=CFG.ball*L; b.z=-2.6; S.cam.cut=true; }
-  if(M.st===0&&M.t>=1.15){ M.st=1; M.t=0; f.play('windup',.8/MEGA.lent,{stay:true}); hiss(.8,.45,'bandpass',160,2000,2); S.cam.cut=true; }
-  if(M.st===1){ f.act.e=clamp(M.t/.85); if(art()<.5) puff((art()-.5)*5,.05,b.z+(art()-.5)*3,1,{s:.10,k:3,c:0x1d2350,up:3,g:-.15,v:.8,l:.7}); if(M.t>=.85){ M.st=2; M.t=0; f.play('volee',1,{stay:true}); S.cam.cut=true; } }
-  if(M.st===2){ f.act.e=M.t<.2?.42*M.t/.2:.42+.5*(M.t-.2)/.35; if(M.t>=.2&&!M.touche){ M.touche=true; sfx.boom(); sfx.tir(); S.shake=1.4; shockT=0; shock.position.set(b.x,.06,b.z); FX.uF.value.set(1,1,1,calm?0:.9); for(let i=0;i<16;i++) puff(b.x+(art()-.5)*2,.1,b.z,1,{s:.4,c:0xfff3dc,v:5,up:1.4,l:.8}); puff(b.x,.2,b.z,16,{s:.18,k:3,c:0x5a4630,v:5,up:4,l:.9}); }
-    if(M.t>=.55){ M.st=3; M.t=0; M.z0=b.z; sfx.fly(1.1); sfx.roar(1.6); S.cam.cut=true; } }
-  if(M.st===3){ const k=clamp(M.t/1.15); b.x=lerp(.35,.1,k); b.y=lerp(CFG.ball*L,1.25,k)+sin(PI*k)*1.1; b.z=lerp(M.z0,S.goalZ-.6,k); trails[0].col.set(0xffd34a); trails[0].w=.55; trails[0].add(b.x,b.y,b.z); ballM.rotation.x-=dt*30; M.k=k; if(art()<.7) puff(b.x,.05,b.z+.8,2,{s:.3,c:0xf6f3e0,v:3,up:.8,l:.6});
-    for(const r of S.guards) if(!r.free&&!r.vu&&b.z<r.z+2){ r.vu=true; r.guard=null; r.leave=true; r.v=-9; r.px=r.x+sign(r.x-b.x||1)*6; r.f.play('blown',1.4,{dir:r.x>b.x?-1:1,stay:true}); dire(r.f,1); }
-    if(k>.93&&!M.gard){ M.gard=true; keeper.f.play('blown',1.1,{dir:-1,stay:true}); } if(k>=1){ M.etape='envol'; M.t=0; scored(); } } }
-// le but s'arrache et part avec le ballon, au-dessus des tribunes
-function megaEnvol(dt){ const M=S.mega, u=S.t, b=S.ball; if(!M||M.etape!=='envol') return; const e=u*u; b.mode='geant'; goalG.position.y=min(60,2.2*u+15*e); M.recul=11*u+26*e; goalG.rotation.set(-1.5*u-1.1*e,.35*u,.25*u); b.x=.1; b.y=goalG.position.y+1.2; b.z=S.goalZ-M.recul-.5; keeper.x=damp(keeper.x,2.6,2.5,dt); if(u<.12) puff(b.x,.2,S.goalZ,6,{s:.4,c:0xf6f3e0,v:5,up:2,l:.8});
-  if(u>.95&&!M.pret2){ M.pret2=true; const m=me(); m.f.face=cri(m.d); m.f.play('heros',9,{stay:true,net:1}); S.cam.cut=true; } }
-
 /* ---- un pas ---- */
-const megaVitesse=()=>{ const M=S.mega; return M.etape==='course'?S.R.speed:M.etape==='but'?S.R.speed*.8:M.etape==='tir'?(M.st<2?3.5:0):M.etape==='disloque'?3:0; };
-function megaTemps(){ const M=S.mega; if(M.etape==='but') return M.pret?.12:1; if(M.etape!=='course') return 1; const w=menace(); if(w?.pret) return MEGA.vite; if(!w||w.faux||w.ttc>MEGA.fen) return 1; return !S.learn[SAIT[w.k]]&&w.ttc<.12?0:clamp(MEGA.ts+.02*(S.level-5),MEGA.ts,.6); }
+const megaVitesse=()=>{ const M=S.mega; return M.etape==='course'?S.R.speed:M.etape==='but'?S.R.speed*.8:M.etape==='disloque'?3:0; };
+function megaTemps(){ const M=S.mega; if(M.etape==='but') return M.pret?.12:1; if(M.etape==='tir') return M.fast?1:M.st===2?.55:M.st===3?.2:M.st===4&&M.k>MT.V.dos?.5:1; if(M.etape!=='course') return 1; const w=menace(); if(w?.pret) return MEGA.vite; if(!w||w.faux||w.ttc>MEGA.fen) return 1; return !S.learn[SAIT[w.k]]&&w.ttc<.12?0:clamp(MEGA.ts+.02*(S.level-5),MEGA.ts,.6); }
 function megaTick(dt,rt){ const M=S.mega, m=me(), b=S.ball, L=MEGA.taille; M.lock=max(0,M.lock-rt); M.derT=max(0,(M.derT||0)-rt);
   if(M.etape==='assemble') return megaAssemble(rt);
   if(M.etape==='tir') return megaTirTick(dt,rt);
@@ -155,9 +140,5 @@ function megaCadre(m,T,tp,tl){ const M=S.mega, L=MEGA.taille, b=S.ball, g=S.goal
   if(M.etape==='course'||M.etape==='but'){ if(M.pret){ tp.set(m.x*.75+2.6,1.7,m.z+(T>1?11.2:7.9)); tl.set(m.x*.68,2.4,m.z-6); return { fov:T>1?54:52, roll:0, rate:5 }; } // face au but, elle redescend derrière lui : il redevient immense
     const [z,y,ly,lz,fov]=T>1?MEGA.haut:MEGA.bas, h=M.f.hy>1.05?(M.f.hy-1.05)*L*.2:0; tp.set(m.x*.75,y+h*2.4,m.z+z); tl.set(m.x*.68,ly+h*.6,m.z-lz); return { fov, roll:0, rate:5 }; } // quand il saute, elle monte plus haut que lui : le danger suivant reste en vue
   if(M.etape==='disloque'){ tp.set(m.x+3.2,1.3,m.z-8.5*T); tl.set(m.x,2.2,m.z); return { fov:50, roll:-.05, rate:60 }; }
-  if(M.etape==='tir'){ if(!M.pose) return { fov:cam.f, roll:0, rate:0 };
-    if(M.st<=1){ const k=clamp(M.t/.85); tp.set((-3.6+.5*k)*T,.5,-6.6*T+1); tl.set(.2,2.5,-.2); return { fov:58, roll:-.12, rate:60 }; }
-    if(M.st===2){ tp.set(b.x+3.1*T,.8,b.z-1.2); tl.set(b.x-.3,1.5,b.z+1.6); return { fov:60, roll:.1, rate:60 }; }
-    const k=M.k||0; tp.set(b.x+1.8,lerp(1.2,2.6,k),b.z+6.5*T); tl.set(b.x*.6,1.6,b.z-8); return { fov:58, roll:.05*sin(k*8), rate:30 }; }
-  if(M.etape==='envol'){ if(S.t<=.95){ tp.set(1.6,1.5,S.goalZ+13*T); tl.set(.4,lerp(2,16,ease(clamp(S.t/.9))),S.goalZ-6); return { fov:56, roll:-.04, rate:30 }; } const k=S.t-.95; tp.set(m.x-3.2+.5*k,.6+.12*k,m.z-(7.6-.3*k)*T); tl.set(m.x,2.9,m.z); return { fov:54, roll:-.05, rate:60 }; }
+  if(M.etape==='tir'||M.etape==='envol') return megaTirCadre(m,T,tp,tl);
   return null; }
