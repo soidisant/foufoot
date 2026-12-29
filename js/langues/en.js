@@ -567,6 +567,12 @@ var TEXTES={
   "La première fois, tu peux te rattraper, mais la série repart de zéro": "The first time, you can still recover, but your streak starts over",
   "Pas de réseau : cette langue ne peut pas être chargée": "No connection: this language can't be loaded",
 
+  // le géant sur la page L'équipe
+  "Fusion": "Fusion",
+  "Les cinq du terrain ne font plus qu'un ! Le porteur du ballon fait la tête, les autres les bras et les jambes.": "The five on the pitch become one! Whoever has the ball is the head, the others are the arms and legs.",
+  "Pour l'appeler": "To call him",
+  "cinq étoiles à allumer": "light up five stars",
+
   // Menu L'équipe
   "L'équipe": "The team",
   "Sur le terrain": "On the pitch",

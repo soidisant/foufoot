@@ -104,7 +104,7 @@ function aimCamera(rt){ const m=me(), b=S.ball, u=S.sup, T=cam.tall; let rate=6,
       const v=S.shot&&SHOTS[u.n].cam?.(u,S.shot,b,k,T,tp,tl); if(v){ fov=v.fov??fov; roll=v.roll??0; rate=v.rate??60; if(v.vue!==u.vue2){ u.vue2=v.vue; S.cam.cut=true; } } } }
   if(S.phase!=='saved') S.prise=0; if(S.chute&&S.phase!=='lost'&&S.phase!=='faute'){ S.chute=0; S.cam.cut=true; } if(S.phase!=='shot'){ S.shotCam=0; S.shotCut=0; } if(S.phase!=='goal') S.derriere=0;
   if(S.phase==='attack'&&b.mode==='fly'&&b.lob){ const h=sin(PI*clamp(b.t/b.d)); const x=lerp(b.x,m.x,ease(clamp(b.t/b.d*1.15-.15)))*.93; tp.x=x; tl.x=x; tp.y+=.35*h; tp.z+=1.7*h; tl.y+=1.7*h; fov+=6*h; rate=9; } // le lob reste à l'image
-  if(S.phase==='super'&&u.stage===0&&!u.set) return; 
+  if((S.phase==='super'&&u.stage===0&&!u.set)||(enMega('tir')&&!S.mega.pose)) return; 
   if(S.cam.cut){ cam.p.copy(tp); cam.l.copy(tl); cam.f=fov; S.cam.cut=false; } const k=1-exp(-rate*rt); cam.p.lerp(tp,k); cam.l.lerp(tl,k); cam.f=lerp(cam.f,fov-(S.punch||0)*4,k);
   const q=calm?0:S.shake*.12; camera.position.set(cam.p.x+(art()-.5)*q,cam.p.y+(art()-.5)*q,cam.p.z); camera.up.set(sin(roll),cos(roll),0); camera.lookAt(cam.l); if(abs(camera.fov-cam.f)>.01){ camera.fov=cam.f; } camera.updateProjectionMatrix(); }
 const dip=(x,z)=>CFG.curve*((x-camera.position.x)**2+(z-camera.position.z)**2);

@@ -567,6 +567,12 @@ var TEXTES={
   "La première fois, tu peux te rattraper, mais la série repart de zéro": "1回目はやり直せるが、連続記録はゼロに戻る",
   "Pas de réseau : cette langue ne peut pas être chargée": "オフラインのため、この言語は読み込めません",
 
+  // le géant sur la page L'équipe
+  "Fusion": "合体",
+  "Les cinq du terrain ne font plus qu'un ! Le porteur du ballon fait la tête, les autres les bras et les jambes.": "ピッチの5人がひとつに合体！ボールを持つ選手が頭、残りの4人が腕と脚になる。",
+  "Pour l'appeler": "呼び出すには",
+  "cinq étoiles à allumer": "星を5つ灯す",
+
   // Menu L'équipe
   "L'équipe": "チーム",
   "Sur le terrain": "スタメン",

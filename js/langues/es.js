@@ -567,6 +567,12 @@ var TEXTES={
   "La première fois, tu peux te rattraper, mais la série repart de zéro": "La primera vez puedes corregirlo, pero la racha vuelve a empezar",
   "Pas de réseau : cette langue ne peut pas être chargée": "Sin conexión: no se puede cargar este idioma",
 
+  // le géant sur la page L'équipe
+  "Fusion": "Fusión",
+  "Les cinq du terrain ne font plus qu'un ! Le porteur du ballon fait la tête, les autres les bras et les jambes.": "¡Los cinco del campo se convierten en uno! Quien lleva el balón es la cabeza; los demás, los brazos y las piernas.",
+  "Pour l'appeler": "Para llamarlo",
+  "cinq étoiles à allumer": "encender cinco estrellas",
+
   // Menu L'équipe
   "L'équipe": "El equipo",
   "Sur le terrain": "En el campo",

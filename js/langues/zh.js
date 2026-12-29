@@ -567,6 +567,12 @@ var TEXTES={
   "La première fois, tu peux te rattraper, mais la série repart de zéro": "第一次还能补救，但连击会清零",
   "Pas de réseau : cette langue ne peut pas être chargée": "没有网络：无法加载这种语言",
 
+  // le géant sur la page L'équipe
+  "Fusion": "合体",
+  "Les cinq du terrain ne font plus qu'un ! Le porteur du ballon fait la tête, les autres les bras et les jambes.": "场上五人合为一体！持球的人当头，其余四人当手臂和双腿。",
+  "Pour l'appeler": "召唤条件",
+  "cinq étoiles à allumer": "点亮五颗星",
+
   // Menu L'équipe
   "L'équipe": "球队",
   "Sur le terrain": "首发",
