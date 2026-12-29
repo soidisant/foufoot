@@ -71,12 +71,12 @@ const CURVED=`vec4 wp=vec4(transformed,1.);
 #ifdef USE_INSTANCING
 wp=instanceMatrix*wp;
 #endif
-wp=modelMatrix*wp; vec2 cd=wp.xz-cameraPosition.xz; wp.y-=dot(cd,cd)*uCurve;
-vec4 mvPosition=viewMatrix*wp; gl_Position=projectionMatrix*mvPosition;`;
+wp=modelMatrix*wp; if(uCurve<0.) wp.y=-wp.y; vec2 cd=wp.xz-cameraPosition.xz; wp.y-=dot(cd,cd)*abs(uCurve);
+vec4 mvPosition=viewMatrix*wp; gl_Position=projectionMatrix*mvPosition; if(uCurve<0.) gl_Position.y=-gl_Position.y;`; // courbure négative : le reflet dans l'eau. Le corps est retourné avant la courbure, il reste collé aux pieds partout ; l'image aussi, pour que les faces gardent leur sens
 const curveGLSL='uniform float uCurve;\n';
 // Un grand angle étire en largeur ce qui est au bord de l'image : chaque personnage est resserré d'autant autour de son axe. Le cadrage et les appuis au sol ne bougent pas
 const DROIT={ value:1 }, REDRESSE=`
-{ vec4 ce=modelMatrix*vec4(0.,1.,0.,1.); vec2 ch=ce.xz-cameraPosition.xz; ce.y-=dot(ch,ch)*uCurve; ce=viewMatrix*ce; if(ce.z<-.5&&mvPosition.z<-.05){ float cx=ce.x/-ce.z, px_=mvPosition.x/-mvPosition.z; gl_Position.x=(cx+(px_-cx)*mix(1.,inversesqrt(1.+cx*cx),uDroit))*projectionMatrix[0][0]*gl_Position.w; } }`;
+{ vec4 ce=modelMatrix*vec4(0.,1.,0.,1.); if(uCurve<0.) ce.y=-ce.y; vec2 ch=ce.xz-cameraPosition.xz; ce.y-=dot(ch,ch)*abs(uCurve); ce=viewMatrix*ce; if(ce.z<-.5&&mvPosition.z<-.05){ float cx=ce.x/-ce.z, px_=mvPosition.x/-mvPosition.z; gl_Position.x=(cx+(px_-cx)*mix(1.,inversesqrt(1.+cx*cx),uDroit))*projectionMatrix[0][0]*gl_Position.w; } }`;
 function curved(m,extra){ m.onBeforeCompile=s=>{ s.uniforms.uCurve=K; s.vertexShader=curveGLSL+s.vertexShader.replace('#include <project_vertex>',CURVED); extra?.(s); }; m.customProgramCacheKey=()=>'c'+(extra?extra.toString().length:0); return m; }
 const ramp=new THREE.DataTexture(new Uint8Array([150,150,150,255, 255,255,255,255, 255,255,255,255]),3,1);
 ramp.minFilter=ramp.magFilter=THREE.NearestFilter; ramp.needsUpdate=true;

@@ -134,11 +134,11 @@ function cheveux(f,dt){ const {A,D,C,S:Z,Q,I,W}=CH, tour=f.meche&&racine(f,dt), 
 
 /* ============ 6. Le stade : décor peint ============ */
 const far=new THREE.Group(); scene.add(far);         // ciel, nuages, tribunes : suivent la caméra
-const G={ uWet:{value:0}, uEau:{value:new THREE.Color()}, uScroll:{value:0}, uGoal:{value:-1e4}, uMid:{value:-1e4}, uG1:{value:new THREE.Color()}, uG2:{value:new THREE.Color()}, uG3:{value:new THREE.Color()} };
+const G={ uMir:{value:null}, uRef:{value:0}, uRt:{value:0}, uWet:{value:0}, uEau:{value:new THREE.Color()}, uScroll:{value:0}, uGoal:{value:-1e4}, uMid:{value:-1e4}, uG1:{value:new THREE.Color()}, uG2:{value:new THREE.Color()}, uG3:{value:new THREE.Color()} };
 const ground=new THREE.Mesh(new THREE.PlaneGeometry(260,260,72,120).rotateX(-PI/2), new THREE.MeshToonMaterial({gradientMap:ramp}));
-ground.material.onBeforeCompile=s=>{ Object.assign(s.uniforms,G,LIT,BG,{uCurve:K});
+ground.material.onBeforeCompile=s=>{ Object.assign(s.uniforms,G,LIT,BG,{uCurve:K,uC1:skyU.uTop,uC2:skyU.uMidC,uC3:skyU.uLow,uC4:cloudU.uCl});
   s.vertexShader='varying vec2 vG;\n'+curveGLSL+s.vertexShader.replace('#include <project_vertex>',CURVED+'\nvG=wp.xz;');
-  s.fragmentShader=`varying vec2 vG;uniform float uScroll,uGoal,uMid,uWet;uniform vec3 uG1,uG2,uG3,uEau;
+  s.fragmentShader=`varying vec2 vG;uniform sampler2D uMir;uniform float uScroll,uGoal,uMid,uWet,uRef,uRt;uniform vec3 uG1,uG2,uG3,uEau,uC1,uC2,uC3,uC4;
   `+NOISE+BGGLSL+`float ln(float d,float w){float a=max(fwidth(d),.0015);return 1.-smoothstep(w-a*.5,w+a*.5,abs(d));}
   `+s.fragmentShader.replace('#include <shadowmap_pars_fragment>',CELPARS).replace('#include <color_fragment>',`
   vec2 g=vec2(vG.x,vG.y-uScroll); float dist=distance(vG,cameraPosition.xz), near=1.-smoothstep(10.,58.,dist), nn=1.-smoothstep(5.,17.,dist);
@@ -149,15 +149,23 @@ ground.material.onBeforeCompile=s=>{ Object.assign(s.uniforms,G,LIT,BG,{uCurve:K
   c=mix(c,uG3,smoothstep(9.,46.,dist)*.55);
   { vec2 q=g/vec2(.36,.58), ci=floor(q), f=fract(q)-.5; float r=h2(ci+3.); if(r>.87&&nn>0.){ vec2 o=f-vec2(h2(ci+9.)-.5,h2(ci+21.)-.5)*.4; float t=clamp(.5-o.y*2.2,0.,1.), bl=0.; for(int k=-1;k<=1;k++){ float fk=float(k); bl=max(bl,(1.-smoothstep(.022*(1.-t)+.006,.03*(1.-t)+.02,abs(o.x-fk*.075-fk*.13*t)))*step(abs(o.y),.2+.05*float(k==0))); } c=mix(c,r>.95?mix(c,uG3,.6):c*vec3(.58,.76,.68),bl*nn*.8*smoothstep(1.6,3.2,dist)); } }
   // terrain trempé : herbe plus sombre, flaques étirées où le ciel se reflète
-  if(uWet>0.){ c*=mix(vec3(1.),vec3(.78,.86,.88),uWet); vec2 gw=g+vec2(ns(g*.45+11.)-.5,ns(g*.45+27.)-.5)*vec2(2.6,1.5); float pf=ns(vec2(gw.x*.16+3.,gw.y*.42))*.75+ns(vec2(gw.x*.7,gw.y*1.7))*.25, fl=smoothstep(.63,.655,pf); c=mix(c,mix(c,uEau,.46),fl*uWet); c=mix(c,mix(c,uEau,.75),fl*smoothstep(.60,.64,ns(vec2(g.x*.35+40.,g.y*2.6)))*uWet); c=mix(c,mix(c,uEau,.35),uWet*smoothstep(12.,50.,dist)*.8); }
+  float eau_=0., bord_=0.; if(uWet>0.){ c*=mix(vec3(1.),vec3(.78,.86,.88),uWet); vec2 gw=g+vec2(ns(g*.45+11.)-.5,ns(g*.45+27.)-.5)*vec2(2.6,1.5); float pf=ns(vec2(gw.x*.16+3.,gw.y*.42))*.75+ns(vec2(gw.x*.7,gw.y*1.7))*.25, fw=max(fwidth(pf),.0004), fl=smoothstep(.642-max(fw*1.3,.003),.642+max(fw*1.3,.003),pf); eau_=fl*uWet; bord_=eau_*(1.-smoothstep(2.6,4.4,(pf-.642)/fw)); c=mix(c,mix(c,uEau,.46),fl*uWet); c=mix(c,mix(c,uEau,.75),fl*smoothstep(.60,.64,ns(vec2(g.x*.35+40.,g.y*2.6)))*uWet); c=mix(c,mix(c,uEau,.35),uWet*smoothstep(12.,50.,dist)*.8); }
   float e=vG.y-uGoal, x=abs(vG.x), w=.075, L=0.;
   L=max(L,ln(x-27.,w));
   if(e>-.2){ L=max(L,ln(e,w)*step(x,27.)); L=max(L,ln(x-9.16,w)*step(e,5.5)); L=max(L,ln(e-5.5,w)*step(x,9.16)); float wa=w*(1.5+dist*.022); L=max(L,ln(x-20.15,wa)*step(e,16.5+wa)); L=max(L,ln(e-16.5,wa)*step(x,20.15+wa)); { float dans=step(x,20.15)*step(e,16.5)*step(0.,e); c=mix(c,c*mix(vec3(.80,.90,.84),vec3(1.06,1.05,.98),smoothstep(-.03,.03,sin(vG.x*PI/3.36))),dans*.85); }
     float r=length(vec2(vG.x,e-11.)); L=max(L,1.-smoothstep(.17,.20,r)); L=max(L,ln(r-9.15,wa)*step(16.5,e)); }
   L=max(L,ln(vG.y-uMid,w)*step(x,27.)); L=max(L,ln(length(vec2(vG.x,vG.y-uMid))-9.15,w));
-  c=mix(c,vec3(.86,.89,.80),L*(1.-.35*step(.80,ns(g*vec2(5.,7.)))*near));
+  c=mix(c,vec3(.86,.89,.80),L*(1.-.35*step(.80,ns(g*vec2(5.,7.)))*near)); eau_*=1.-.75*L;
   float out_=max(smoothstep(30.,30.1,x),1.-smoothstep(-6.1,-6.,e)); vec3 tr=mix(vec3(.66,.19,.09),vec3(.52,.13,.08),step(.55,ns(g*vec2(.5,1.6)))); tr=mix(tr,vec3(.93),ln(fract((x-30.)/1.3)-.5,.03)*step(30.1,x)); c=mix(c,tr,out_);
-  diffuseColor.rgb=c;`).replace(OUTLIGHT,`vec3 outgoingLight; { float sm=smoothstep(.35,.65,getShadowMask()); outgoingLight=bgp(mix(diffuseColor.rgb*vec3(.22,.34,.36)*uFill,diffuseColor.rgb*uKey,sm)); }`); };
+  diffuseColor.rgb=c;`).replace(OUTLIGHT,`vec3 outgoingLight; { float sm=smoothstep(.35,.65,getShadowMask()); vec3 o_=mix(diffuseColor.rgb*vec3(.22,.34,.36)*uFill,diffuseColor.rgb*uKey,sm);
+  if(uWet>0.){ vec2 v_=vG-cameraPosition.xz; float h_=cameraPosition.y/length(vec2(dist,cameraPosition.y)), rid=ns(vec2(vG.x*.9+uRt*.25,vG.y*5.+uRt*.9)), hh_=h_+(rid-.5)*.03;
+    // la flaque renvoie le ciel qui est au-dessus d'elle : les mêmes couleurs, un nuage peint en deux tons, un liseré clair au bord
+    vec3 ciel_=mix(uC3,uC2,smoothstep(.05,.22,hh_)); ciel_=mix(ciel_,uC1,smoothstep(.24,.62,hh_)*.8); float nu=ns(vec2(abs(atan(v_.y,v_.x))*2.6+3.,hh_*26.))*.62+ns(vec2(g.x*.22,g.y*1.9+5.))*.38; ciel_=mix(ciel_,mix(ciel_,uC4,.62),smoothstep(.56,.585,nu)); o_=mix(o_,ciel_,eau_*.78); o_=mix(o_,uC4,bord_*.45*(1.-smoothstep(8.,30.,dist)));
+    // puis les joueurs, à plat et sans encre : teintés par l'eau, coupés de quelques traits de pinceau couchés
+    if(uRef>0.){ float loin=1.-smoothstep(16.,27.,dist); if(loin>0.){ float m1=1./max(abs(dFdx(vG.x))*uRes.x,1e-5); vec2 u=vec2(gl_FragCoord.x/uRes.x+(floor(rid*5.)/4.-.5)*.10*m1,1.-gl_FragCoord.y/uRes.y);
+      vec4 r=(texture2D(uMir,u)*2.+texture2D(uMir,u+vec2(.012*m1,0.))+texture2D(uMir,u-vec2(.012*m1,0.)))*.25; float trait=1.-.55*smoothstep(.70,.73,ns(vec2(vG.x*.7+9.-uRt*.2,vG.y*6.-uRt*1.1)));
+      vec3 q=r.rgb/max(r.a,.001); q=mix(mix(vec3(dot(q,vec3(.2126,.7152,.0722))),q,.80),ciel_,.20); o_=mix(o_,q,r.a*eau_*.86*trait*loin*uRef); } } }
+  outgoingLight=bgp(o_); }`); };
 ground.receiveShadow=true; ground.frustumCulled=false; scene.add(ground);
 
 const skyU={ uTop:{value:new THREE.Color()}, uMidC:{value:new THREE.Color()}, uLow:{value:new THREE.Color()}, uSunC:{value:new THREE.Color()}, uSunP:{value:new THREE.Vector3()}, uStars:{value:0}, uT:{value:0}, ...BG };

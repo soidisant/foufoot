@@ -65,8 +65,15 @@ film.u={ t:{value:film.rt.texture}, uP:{value:new THREE.Vector2(1,1)}, uG:{value
   c+=(1.-c)*max(g-.52,0.)*vec3(.30,.26,.20);                            // halo des blancs
   vec2 q=vU/uP; c+=(gr(q*.95+uG*vec2(37.,17.))*.6+gr(q*.42+uG*vec2(11.,29.))*.4)*.055*(1.-.55*y); // grain
   c*=1.-.16*dot(vU-.5,vU-.5)*2.; gl_FragColor=vec4(c,1.); }` })); m.frustumCulled=false; film.scene.add(m); }
-renderer.render=(s,c)=>{ if(!film.on||s!==scene||renderer.getRenderTarget()) return film.raw(s,c); film.u.uG.value=floor((S.clock||0)*12)%64; renderer.setRenderTarget(film.rt); film.raw(s,c); renderer.setRenderTarget(null); film.raw(film.scene,film.cam); };
-film.size=()=>{ const v=BG.uRes.value, k=v.y/(v.x<v.y?1180:720); film.rt.setSize(v.x,v.y); film.u.uP.value.set(k/v.x,k/v.y); film.u.uL.value=Math.log2(k*26); };
+/* Le miroir des flaques : les corps seuls, sans leur trait d'encre, redessinés tête en bas à mi-définition. Le sol s'en sert (uMir) ; la pellicule passe ensuite sur le tout, une seule fois */
+const REFLET={ on:true, force:1, loin:27, rt:new THREE.WebGLRenderTarget(4,4,{colorSpace:THREE.SRGBColorSpace,generateMipmaps:false}), c:new THREE.Color(), pret:false };
+REFLET.voit=()=>REFLET.on&&film.on&&!!S.eau&&!S.demo&&ground.visible&&BG.uBg.value.x<.9;
+REFLET.peint=c=>{ const M=REFLET, corps=f=>{ if(!f) return; const g=f.group, oui=g.visible&&abs(g.position.z-c.position.z)<M.loin; for(const o of g.children) if(o.isMesh){ if(oui&&o.material.side!==THREE.BackSide) o.layers.enable(1); else o.layers.disable(1); } };
+  if(!M.pret){ M.pret=true; G.uMir.value=M.rt.texture; sun.layers.enable(1); amb.layers.enable(1); ballG.traverse(o=>{ if(o!==ballInk) o.layers.enable(1); }); for(const b of barres) b.layers.enable(1); }
+  for(const j of joueurs) corps(j.f); for(const r of rivals) corps(r.f); for(const r of renforts) corps(r.f); corps(keeper.f); corps(arbitre.f); corps(S.mega?.f);
+  renderer.getClearColor(M.c); const a=renderer.getClearAlpha(); renderer.setClearColor(0x000000,0); K.value=-K.value; c.layers.set(1); renderer.setRenderTarget(M.rt); film.raw(scene,c); K.value=-K.value; c.layers.set(0); renderer.setClearColor(M.c,a); renderer.setRenderTarget(null); };
+renderer.render=(s,c)=>{ if(!film.on||s!==scene||renderer.getRenderTarget()){ G.uRef.value=0; return film.raw(s,c); } const eau=REFLET.voit(); G.uRt.value=(S.clock||0)%900; G.uRef.value=eau?REFLET.force:0; if(eau) REFLET.peint(c); film.u.uG.value=floor((S.clock||0)*12)%64; renderer.setRenderTarget(film.rt); film.raw(s,c); renderer.setRenderTarget(null); film.raw(film.scene,film.cam); };
+film.size=()=>{ const v=BG.uRes.value, k=v.y/(v.x<v.y?1180:720); film.rt.setSize(v.x,v.y); REFLET.rt.setSize(max(1,v.x>>1),max(1,v.y>>1)); film.u.uP.value.set(k/v.x,k/v.y); film.u.uL.value=Math.log2(k*26); };
 
 function resize(){ const w=innerWidth,h=innerHeight,a=w/h; renderer.setPixelRatio(min(devicePixelRatio||1,S.dpr||(film.on?1.6:2))); renderer.setSize(w,h,false); TRAIT.value=max(.0016,1.2/(h*renderer.getPixelRatio())); camera.aspect=a; S.gapX=S.demo?2.1:a<.8?2.8:a<1.15?3.2:3.8; cam.tall=a<1?clamp(1/a*.72,1,1.5):1; cam.D=a>=1.3?5.6:lerp(8.4,5.6,clamp((a-.46)/.84)); cam.base=clamp(2*Math.atan((S.gapX+.85)/((cam.D+3.2)*a))*180/PI,50,68); FX.uA.value=a; BG.uBg.value.w=a; renderer.getDrawingBufferSize(BG.uRes.value); film.size(); S.cam.cut=true; }
 function aimCamera(rt){ const m=me(), b=S.ball, u=S.sup, T=cam.tall; let rate=6, fov=cam.base, roll=0, sienne;
