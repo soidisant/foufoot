@@ -612,5 +612,5 @@ var TEXTES={
   "Au terrain du collège": "En el campo del colegio",
   "Au stade du port": "En el estadio del puerto",
   "Au grand stade": "En el gran estadio",
-  "Dans l’arène": "En la arena",
+  "Dans l'arène": "En la arena",
 };

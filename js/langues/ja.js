@@ -612,5 +612,5 @@ var TEXTES={
   "Au terrain du collège": "学校のグラウンド",
   "Au stade du port": "港のスタジアム",
   "Au grand stade": "大スタジアム",
-  "Dans l’arène": "アリーナ",
+  "Dans l'arène": "アリーナ",
 };
