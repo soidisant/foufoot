@@ -18,8 +18,8 @@ Un jeu de foot en 3D dans le navigateur, dessiné comme un dessin animé japonai
 - **Gare au tacle assassin.** De temps en temps, un défenseur te fauche par derrière. Un arbitre était caché par là : carton rouge, et penalty !
 - **Regagne tes vies.** Quand il t'en manque une, une cible apparaît dans un coin du but. La toucher rend une vie, mais le gardien la protège et un super tir ne compte pas.
 - **Monte de niveau.** Les équipes adverses sont de plus en plus rapides et nombreuses.
-- **Change de stade.** Tous les deux niveaux, le match change de lieu : le terrain du collège, le stade du port, le grand stade, puis l'arène. Ils reviennent ensuite à d'autres heures du jour.
-- **Traverse les saisons.** L'année avance avec les niveaux : pétales au printemps, feuilles mortes en automne, terrain enneigé et ballon orange en hiver.
+- **Change de stade.** On commence au terrain du collège. Ensuite, tous les deux niveaux, le lieu et l'heure sont tirés au sort : le stade du port, le grand stade, l'arène ou de nouveau le collège.
+- **Traverse les saisons.** La saison aussi est tirée au sort : pétales au printemps, feuilles mortes en automne et, plus rarement, terrain enneigé et ballon orange en hiver. Aucune partie ne ressemble à la précédente.
 - **Visite les stades.** Le menu « Les stades » de l'accueil sert à se promener dans les quatre lieux, sans adversaire : on choisit l'heure, la saison, la pluie ou la neige, et on tourne autour des joueurs avec le doigt, la souris ou les flèches. Toucher l'image cache les réglages.
 
 ## L'équipe

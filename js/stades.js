@@ -3,8 +3,14 @@
    Quatre lieux, un tous les deux niveaux : le terrain du collège, le stade du port, le grand stade, l'arène ; puis le tour recommence à une autre heure du jour.
    Le lieu dépend seulement du niveau : il ne touche ni au hasard du match, ni aux règles. L'accueil, les ateliers et les tirs au but restent au grand stade (« maison »), dessiné dans monde.js.
    Chaque lieu est peint à la gouache sur des toiles, petit à petit pendant le match d'avant, puis rendu à la mémoire quand on le quitte. Hauteurs en mètres, 0 = regard ; le pied des tribunes se cache derrière la pelouse vers -14,5. */
-const TOUR=['college','port','grand','arene'], HEURES={ college:[0,1,2,3], port:[2,3,1,0], grand:[1,0,3,2], arene:[2,3,0,3] };
-const lieuDe=L=>{ const b=floor((L-1)/2), k=TOUR[b%4]; return { k, heure:PLUIE(L)?b%4:HEURES[k][floor(b/4)%4], s:(b+3*floor(b/4))%4 /* l'année passe d'un lieu au suivant ; à chaque tour, un lieu retrouve la saison d'avant : le collège au printemps, puis sous la neige, puis en automne */ }; }; // sous la pluie, l'heure d'avant les stades : les flaques gardent leurs couleurs
+const TOUR=['college','port','grand','arene'], POIDS=[3,3,3,1.5]; // printemps, été, automne, hiver : la neige tombe plus rarement
+// Le voyage d'une partie : tous les deux niveaux, un lieu, une saison et une heure tirés au sort. On part du collège, en plein jour et sans neige.
+// Jamais deux fois de suite le même lieu, la même saison ou la même heure ; les quatre lieux passent avant de revenir ; deux hivers sont séparés par au moins trois étapes.
+const auSort=(w,h)=>{ let r=h()*w.reduce((a,b)=>a+b,0); const i=w.findIndex(x=>(r-=x)<0); return i<0?w.findLastIndex(x=>x>0):i; };
+function etape(V,h){ const n=V.length, av=V[n-1], vus=V.slice(n-n%4).map(v=>v.k), k=n?TOUR[auSort(TOUR.map(k=>+(k!==av.k&&!vus.includes(k))),h)]:'college', ici=V.filter(v=>v.k===k);
+  const s=auSort(POIDS.map((p,s)=>s===av?.s||s===3&&(!n||V.slice(-3).some(v=>v.s===3))?0:ici.some(v=>v.s===s)?p*.15:p),h), heure=n?auSort([0,1,2,3].map(i=>+(i!==av.heure&&i!==ici.at(-1)?.heure)),h):0; return { k, s, heure }; }
+const voyage={ an:null, V:[], h:null };
+const lieuDe=(L,an=S.an||0)=>{ const b=floor((L-1)/2), Y=voyage; if(Y.an!==an) Object.assign(Y,{ an, V:[], h:mulberry(an^0x5a17) }); while(Y.V.length<=b) Y.V.push(etape(Y.V,Y.h)); const v=Y.V[b]; return PLUIE(L)?{ ...v, heure:b%4 }:v; }; // sous la pluie, l'heure d'avant les stades : les flaques gardent leurs couleurs
 const teinte=(T,s)=>s?.k?{ ...T, g1:melange(T.g1,s.herbe,s.k), g2:melange(T.g2,s.herbe,s.k*.8), g3:melange(T.g3,s.herbe,s.k*.6) }:T; // l'herbe de chaque lieu
 const LIEUX={}, LAMPE={value:0}, ENCRE='#0b1230', NOIRE=new THREE.DataTexture(new Uint8Array([0,0,0,255]),1,1); NOIRE.needsUpdate=true;
 
@@ -298,7 +304,7 @@ const BLEUS=['#2c5a9c','#3f74b4','#f2f4f2','#e9b93c','#24487e'], MIXTE=[['#f2f0e
 const maison=new THREE.Group(), pylones=new THREE.Group(), toits=new THREE.Group(); { const L=lamps.map(g=>far.children[far.children.indexOf(g)-1]); pylones.add(...L,...lamps); toits.add(...far.children.filter(o=>o!==sky&&o!==clouds&&o!==stand&&o!==trees)); maison.add(stand,trees); far.add(maison,toits,pylones); }
 const atelierLieux={ k:'maison', gens:0, en:null, qui:'', cle:'', attend:false, fini:false }; // le lieu affiché, et celui qu'on est en train de peindre
 /* Chaque lieu est peint pour une langue et une saison. En match, celle du niveau (ou du suivant, qu'on peint d'avance) ; dans la balade (balade.js), celle qu'on a choisie */
-const saisonDe=k=>{ if(S.bal) return (S.bal.veut??S.bal).s; const L=S.demo||S.lab||S.tab?1:S.level||1, a=lieuDe(L), b=lieuDe(L+1); return a.k===k?a.s:b.k===k?b.s:LIEUX[k].saison; }, cleLieu=(k,s=saisonDe(k))=>LANG+s;
+const saisonDe=k=>{ if(S.bal) return (S.bal.veut??S.bal).s; if(S.demo||S.lab||S.tab) return k==='college'?lieuDe(1,S.seed).s:LIEUX[k].saison; /* la partie d'après, déjà tirée */ const L=S.level||1, a=lieuDe(L), b=lieuDe(L+1); return a.k===k?a.s:b.k===k?b.s:LIEUX[k].saison; }, cleLieu=(k,s=saisonDe(k))=>LANG+s;
 function* peintLieu(k,cle,s){ PEINT.s=s===LIEUX[k].saison?null:s; if(!atelierLieux.gens){ yield* peintGens(); atelierLieux.gens=1; } const l=LIEUX[k]; yield* l.peindre(); while(atelierLieux.attend&&k===atelierLieux.k&&S.fade<.97){ atelierLieux.fini=true; yield; } atelierLieux.fini=false; /* le lieu à l'écran change de saison : on attend le voile */ for(const t of l.toiles){ yield; t.needsUpdate=true; renderer.initTexture(t); } // une toile par image vers la carte graphique
   if(!l.chaud){ l.chaud=true; const av=renderer.getRenderTarget(); if(typeof film!=='undefined'&&film.on&&film.rt) renderer.setRenderTarget(film.rt); renderer.compileAsync(l.g,camera,scene).catch(()=>{}); renderer.setRenderTarget(av); } l.pret=cle; }
 function prepare(k){ const A=atelierLieux; if(!LIEUX[k]?.peindre) return; const c=cleLieu(k); if(A.qui===k){ if(A.cle===c) return; LIEUX[k].pret=LIEUX[k].pret&&'?'; } /* on a changé d'avis en route : la toile est déjà entamée, on la reprend */ else if(LIEUX[k].pret===c) return; Object.assign(A,{qui:k,cle:c,fini:false}); A.en=peintLieu(k,c,saisonDe(k)); }
