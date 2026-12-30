@@ -289,13 +289,16 @@ function paintTheme(T,riv,eau=0){ const c=(u,v)=>u.value.set(v); G.uWet.value=ea
 const pas=new THREE.InstancedMesh(new THREE.CircleGeometry(1,26).rotateX(-PI/2),flat(0x07261a,{transparent:true,opacity:.52,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-6}),24); pas.frustumCulled=false; pas.renderOrder=-1; scene.add(pas);
 const goalG=new THREE.Group(); goalG.visible=false; scene.add(goalG);
 const GOAL={ w:3.66,h:2.44,d:1.7 };
-const barres=[]; { const white=toon(0xfafcff), bar=(l)=>new THREE.CylinderGeometry(.075,.075,l,10,24); // 24 anneaux : une super frappe peut les plier
+const barres=[], hautes=[]; { const white=toon(0xfafcff), bar=(l)=>new THREE.CylinderGeometry(.075,.075,l,10,24); // 24 anneaux : une super frappe peut les plier
   for(const s of [-1,1]){ const p=inked(new THREE.Mesh(bar(GOAL.h),white)); p.position.set(s*GOAL.w,GOAL.h/2,0); p.castShadow=true; goalG.add(p); barres.push(p); }
   const b=inked(new THREE.Mesh(bar(GOAL.w*2+.15).rotateZ(PI/2),white)); b.position.y=GOAL.h; b.castShadow=true; goalG.add(b); barres.push(b); goalG.traverse(o=>o.frustumCulled=false); }
 const netTex=canvasTex(64,64,(c)=>{ c.clearRect(0,0,64,64); c.strokeStyle='#ffffff'; c.lineWidth=4.5; c.beginPath(); for(const o of [-64,0,64]){ c.moveTo(o,0); c.lineTo(o+64,64); c.moveTo(o+64,0); c.lineTo(o,64); } c.stroke(); }); netTex.wrapS=netTex.wrapT=THREE.RepeatWrapping; netTex.generateMipmaps=true;
 const netMat=(u,v,op=.55)=>{ const t=netTex.clone(); t.repeat.set(u,v); t.needsUpdate=true; return flat(0xd3dade,{map:t,transparent:true,opacity:op,side:THREE.DoubleSide,depthWrite:false}); };
 const netBack=new THREE.Mesh(new THREE.PlaneGeometry(GOAL.w*2,GOAL.h,44,16),netMat(30,10)); netBack.position.set(0,GOAL.h/2,-GOAL.d); goalG.add(netBack);
-{ const gris=toon(0xc3ccd6), tube=(x,y,z,l,r,rot)=>{ const g=new THREE.CylinderGeometry(r,r,l,7); if(rot) g.rotateZ(PI/2); const m=inked(new THREE.Mesh(g,gris)); m.position.set(x,y,z); m.castShadow=true; goalG.add(m); }; for(const s of [-1,1]) tube(s*GOAL.w,GOAL.h/2,-GOAL.d,GOAL.h,.035); tube(0,GOAL.h,-GOAL.d,GOAL.w*2+.07,.03,1); tube(0,.035,-GOAL.d,GOAL.w*2+.07,.035,1); } // l'armature arrière, où le filet est attaché
+{ const gris=toon(0xc3ccd6), tube=(x,y,z,l,r,rot)=>{ const g=new THREE.CylinderGeometry(r,r,l,7); if(rot) g.rotateZ(PI/2); const m=inked(new THREE.Mesh(g,gris)); m.position.set(x,y,z); m.castShadow=true; goalG.add(m); }; for(const s of [-1,1]) tube(s*GOAL.w,GOAL.h/2,-GOAL.d,GOAL.h,.035); tube(0,GOAL.h,-GOAL.d,GOAL.w*2+.07,.03,1); tube(0,.035,-GOAL.d,GOAL.w*2+.07,.035,1);
+  // l'armature tient au but : deux barres au sol, deux en haut, une boule à chaque angle, un pied qui dépasse
+  const long=(x,y,r)=>{ const m=inked(new THREE.Mesh(new THREE.CylinderGeometry(r,r,GOAL.d,7).rotateX(PI/2),gris)); m.position.set(x,y,-GOAL.d/2); m.castShadow=true; goalG.add(m); return m; }, boule=(x,y,z,r,mat)=>{ const m=inked(new THREE.Mesh(new THREE.SphereGeometry(r,10,8),mat)); m.position.set(x,y,z); goalG.add(m); };
+  for(const s of [-1,1]){ long(s*GOAL.w,.035,.035); hautes.push(long(s*GOAL.w,GOAL.h,.03)); boule(s*GOAL.w,GOAL.h,-GOAL.d,.052,gris); boule(s*GOAL.w,.04,-GOAL.d,.055,gris); } } // l'armature arrière, où le filet est attaché
 /* Le fond du filet est un vrai tissu : des nœuds reliés par des fils qui résistent quand on tire dessus. Le ballon le pousse, l'onde court jusqu'aux poteaux, puis il retombe.
    Un tir en force, ou la frappe des frérots, casse les fils autour du ballon, qui passe à travers. */
 const FIL={ nx:44, ny:16, pas:1/120, tours:4, raide:.5, mou:.985, g:7, frein:.988, touche:.36, entre:.1, tient:.3, craque:.075 };
@@ -318,7 +321,7 @@ const coteFilet=[]; { const top=new THREE.Mesh(new THREE.PlaneGeometry(GOAL.w*2,
   for(const s of [-1,1]){ const m=new THREE.Mesh(new THREE.PlaneGeometry(GOAL.d,GOAL.h,4,12).rotateY(PI/2),netMat(7,10,.42)); m.position.set(s*GOAL.w,GOAL.h/2,-GOAL.d/2); goalG.add(m); coteFilet.push(m); } for(const m of coteFilet) m.userData.p=m.position.clone(); filet.pose(); goalG.traverse(o=>o.frustumCulled=false); }
 /* Un but qui se tord : charpente.plie(côté -1 ou 1, hauteur du choc, enfoncement en mètres) plie un poteau en V, vers l'extérieur et vers l'arrière ; la barre penche et les filets suivent.
    charpente.redresse() remet tout droit. charpente.pli(côté,haut,d) dit où se trouve la pointe du V, là où le ballon est planté */
-const charpente=(()=>{ const V=[...barres,...coteFilet].map(m=>m.geometry.attributes.position), R=V.map(a=>a.array.slice()), H=GOAL.h, W=GOAL.w, UX=.90, UZ=-.44; let tordu=false; // R : le but neuf
+const charpente=(()=>{ const V=[...barres,...coteFilet,...hautes].map(m=>m.geometry.attributes.position), R=V.map(a=>a.array.slice()), H=GOAL.h, W=GOAL.w, UX=.90, UZ=-.44; let tordu=false; // R : le but neuf
   const bout=(h,d)=>{ const a=sqrt(1-min(.96,d/h)**2), b=sqrt(1-min(.96,d/(H-h))**2); return { a, b, haut:h*a+(H-h)*b }; }, cran=h=>round24(h/H)*H, round24=k=>clamp(Math.round(k*24),4,20)/24;
   const redresse=()=>{ if(!tordu) return; V.forEach((a,i)=>{ a.array.set(R[i]); a.needsUpdate=true; }); tordu=false; };
   const plie=(cote,h,d)=>{ h=cran(h); d=max(0,d); if(d<.002) return redresse(); const {a,b,haut}=bout(h,d), t=y=>d*(y<h?y/h:(H-y)/(H-h)), hy=y=>y<h?y*a:h*a+(y-h)*b, ip=cote<0?0:1; V.forEach((q,i)=>q.array.set(R[i])); tordu=true;
@@ -326,6 +329,7 @@ const charpente=(()=>{ const V=[...barres,...coteFilet].map(m=>m.geometry.attrib
     { const p=V[2].array; for(let i=0;i<p.length;i+=3) p[i+1]-=(H-haut)*pow(clamp((p[i]*cote+W)/(2*W)),1.35); }
     { const p=V[3].array; for(let i=0;i<p.length;i+=3) p[i+1]-=(H-haut)*pow(clamp((p[i]*cote+W)/(2*W)),1.35)*clamp(p[i+2]/GOAL.d+.5); }
     { const p=V[4+ip].array; for(let i=0;i<p.length;i+=3){ const y=p[i+1]+H/2, w=clamp(p[i+2]/GOAL.d+.5); p[i]+=cote*UX*t(y)*w; p[i+2]+=UZ*t(y)*w; p[i+1]=lerp(y,hy(y),w)-H/2; } }
+    { const p=V[6+ip].array; for(let i=0;i<p.length;i+=3) p[i+1]-=(H-haut)*clamp(p[i+2]/GOAL.d+.5); } // la barre du haut suit le coin qui descend
     V.forEach(q=>q.needsUpdate=true); };
   const pli=(cote,h,d,o)=>{ h=cran(h); o.set(cote*(W+UX*d),h*bout(h,d).a,UZ*d); return o; };
   return { plie, redresse, pli, get tordu(){ return tordu; } }; })();
