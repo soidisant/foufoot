@@ -4,14 +4,14 @@
    Il prend la couleur du sol sous son pied (tonte, heure, pluie, surface), l'ombre des joueurs, le vent du lieu, et se couche sous les pieds et le ballon. Pas de brin sur les lignes, la terre ni les flaques. */
 const GAZON={ cote:24, touffes:5200, brins:5, fleurs:620, // la parcelle, en mètres, et ce qu'on y sème
   lieu:{ 0:{ haut:.070, vent:.45, fleurs:0 }, 1:{ haut:.120, vent:.9, fleurs:1 }, 2:{ haut:.088, vent:1.4, fleurs:.3 }, 3:{ haut:.052, vent:0, fleurs:0 } } }; // hauteur des brins, force du vent, part de pâquerettes, selon la façon de tondre
-const HU={ uCote:{value:GAZON.cote}, uPortee:{value:16}, uHaut:{value:.06}, uFleurs:{value:0}, uPied:{value:Array.from({length:12},()=>new THREE.Vector3(0,0,0))} };
+const HU={ uCote:{value:GAZON.cote}, uPortee:{value:16}, uHaut:{value:.06}, uFleurs:{value:0}, uCercle:{value:[new THREE.Vector4(),new THREE.Vector4()]}, uPied:{value:Array.from({length:12},()=>new THREE.Vector3(0,0,0))} };
 const herbe=(()=>{ const r=mulberry(31), {cote,touffes,brins,fleurs}=GAZON, pos=[], o=[], v=[]; // position : centre de la touffe ; aO : écart, penché, hasard ; aV : largeur, hauteur, sorte (0 brin, 1 pétales, 2 cœur)
   const som=(x,z,a,b)=>{ pos.push(x,0,z); o.push(...a); v.push(...b); };
   for(let i=0;i<touffes;i++){ const x=r()*cote, z=r()*cote, t=r(); for(let k=0;k<brins;k++){ const e=(k-(brins-1)/2)/brins, a=[e*.11+(r()-.5)*.05,(r()-.5)*.09,e*1.5+(r()-.5)*.7,(t*.7+r()*.3)]; som(x,z,a,[-1,0,0]); som(x,z,a,[1,0,0]); som(x,z,a,[0,.7+r()*.6,0]); } }
   for(let i=0;i<fleurs;i++){ const x=r()*cote, z=r()*cote, a=[0,0,(r()-.5)*.5,r()]; for(const [n,R,s] of [[10,1,1],[5,.36,2]]) for(let k=0;k<n;k++){ const p=k/n*2*PI, q=(k+1)/n*2*PI; som(x,z,a,[0,0,s]); const U=s<2&&k%2?R*.5:R, V=s<2&&!(k%2)?R*.5:R; som(x,z,a,[cos(p)*U,sin(p)*U,s]); som(x,z,a,[cos(q)*V,sin(q)*V,s]); } }
   const g=new THREE.BufferGeometry(), F=(a,n)=>new THREE.Float32BufferAttribute(a,n); g.setAttribute('position',F(pos,3)); g.setAttribute('normal',F(pos.map((_,i)=>i%3===1?1:0),3)); g.setAttribute('aO',F(o,4)); g.setAttribute('aV',F(v,3));
   const m=new THREE.Mesh(g,new THREE.MeshToonMaterial({gradientMap:ramp,side:THREE.DoubleSide})); m.material.onBeforeCompile=s=>{ Object.assign(s.uniforms,G,HU,LIT,BG,{uCurve:K});
-    s.vertexShader=`attribute vec4 aO;attribute vec3 aV;varying vec3 vHe;uniform float uScroll,uGoal,uMid,uWet,uTonte,uCote,uPortee,uHaut,uVent,uFleurs,uHt;uniform vec2 uFla;uniform vec3 uG1,uG2,uG3,uEau,uBordA,uBordB,uPied[12];
+    s.vertexShader=`attribute vec4 aO;attribute vec3 aV;varying vec3 vHe;uniform float uScroll,uGoal,uMid,uWet,uTonte,uCote,uPortee,uHaut,uVent,uFleurs,uHt;uniform vec2 uFla;uniform vec3 uG1,uG2,uG3,uEau,uBordA,uBordB,uPied[12];uniform vec4 uCercle[2];
     `+NOISE+TONTE+curveGLSL+s.vertexShader.replace('#include <begin_vertex>',`vec3 transformed=vec3(0.,-9.,0.); vHe=vec3(0.);
     { vec2 cp=cameraPosition.xz, fd=normalize(-vec2(viewMatrix[0][2],viewMatrix[2][2])+vec2(1e-4)), sc=vec2(0.,uScroll), coin=cp+fd*uCote*.36-uCote*.5, w=coin+mod(position.xz+sc-coin,uCote)+aO.xy, g=w-sc; float d=distance(w,cp), rnd=aO.w, reste=1.-smoothstep(uPortee*.42,uPortee,d), fleur=step(.5,aV.z);
       float garde=step(rnd,reste)*smoothstep(.9,1.5,d); if(fleur>.5) garde*=step(fract(rnd*13.7),uFleurs*smoothstep(.50,.66,ns((g-aO.xy)*.24+60.)))*(1.-smoothstep(uPortee*.55,uPortee*.7,d)); // par plaques, et de près
@@ -22,6 +22,7 @@ const herbe=(()=>{ const r=mulberry(31), {cote,touffes,brins,fleurs}=GAZON, pos=
         c=mix(c,uG3,smoothstep(9.,46.,d)*.55); if(e>0.&&e<16.5&&x<20.15) c*=mix(vec3(.83,.915,.864),vec3(1.05,1.04,.98),step(0.,sin(w.x*PI/3.36)));
         if(uWet>0.){ c*=mix(vec3(1.),vec3(.78,.86,.88),uWet); h*=1.-smoothstep(-.016,-.002,flaque(g)-uFla.y)*uWet; h*=1.-.25*uWet; }
         for(int i=0;i<12;i++){ vec3 p=uPied[i]; if(p.z>0.) h*=mix(.28,1.,smoothstep(p.z*.55,p.z*1.25,distance(w,p.xy))); }
+        for(int i=0;i<2;i++){ vec4 a=uCercle[i]; if(a.z>0.) h*=mix(.1,1.,smoothstep(.06,.34,abs(distance(w,a.xy)-a.z))); } // les cercles de passe couchent l'herbe, pour rester nets
         if(e>0.&&e<7.&&x<4.8) h*=mix(.35,1.,smoothstep(.55,1.,length(vec2(x/4.8,(e-1.2)/5.4)))); // devant le but, l'herbe est usée
         if(h>uHaut*.12){ vec3 dr=normalize(vec3(viewMatrix[0][0],0.,viewMatrix[2][0])), ht=vec3(viewMatrix[0][1],viewMatrix[1][1],viewMatrix[2][1]); float raf=rafale(w), v=(sin(uHt*2.6+g.x*1.3+g.y*.9+rnd*2.)*.22+(raf-.35)*1.3)*uVent; v/=1.+abs(v)*.9; /* même par grand vent, un brin plie sans se coucher */
         vec3 clair=mix(c,uG3,.55)*1.08, sombre=c*vec3(.50,.68,.62); float ton=fract(rnd*9.1); vec3 bout=ton<.34?sombre:ton<.72?mix(c,clair,.45):clair; bout=mix(bout,clair,smoothstep(.56,.62,raf)*min(1.,uVent)*.6);
@@ -32,4 +33,5 @@ const herbe=(()=>{ const r=mulberry(31), {cote,touffes,brins,fleurs}=GAZON, pos=
 /* À chaque image : le vent avance, les pieds et le ballon écrasent l'herbe autour d'eux */
 function gazonTick(){ const on=G.uHerbe.value>0&&BG.uBg.value.x<.3; /* pas d'herbe sur les fonds dessinés des super tirs */ herbe.visible=on; if(!on) return; const l=GAZON.lieu[G.uTonte.value]||GAZON.lieu[0], P=HU.uPied.value, m=pas.instanceMatrix.array, x=camera.position.x, z=camera.position.z; let n=0;
   HU.uHaut.value=l.haut; G.uVent.value=calm?0:l.vent*(1+.4*G.uWet.value); HU.uFleurs.value=l.fleurs; G.uHt.value=(S.clock||0)%900; HU.uPortee.value=clamp(cam.D+10,13,21);
-  for(let i=0;i<pas.count&&n<12;i++){ const j=i*16, px=m[j+12], pz=m[j+14]; if(hypot(px-x,pz-z)<HU.uPortee.value) P[n++].set(px,pz,max(.12,hypot(m[j],m[j+2])*.8)); } for(;n<12;n++) P[n].z=0; }
+  for(let i=0;i<pas.count&&n<12;i++){ const j=i*16, px=m[j+12], pz=m[j+14]; if(hypot(px-x,pz-z)<HU.uPortee.value) P[n++].set(px,pz,max(.12,hypot(m[j],m[j+2])*.8)); } for(;n<12;n++) P[n].z=0;
+  [ringIn,ringOut].forEach((o,i)=>HU.uCercle.value[i].set(o.position.x,o.position.z,o.visible?(i?.95:.61)*o.scale.x:0,0)); }
