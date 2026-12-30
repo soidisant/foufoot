@@ -19,6 +19,7 @@ Un jeu de foot en 3D dans le navigateur, dessiné comme un dessin animé japonai
 - **Regagne tes vies.** Quand il t'en manque une, une cible apparaît dans un coin du but. La toucher rend une vie, mais le gardien la protège et un super tir ne compte pas.
 - **Monte de niveau.** Les équipes adverses sont de plus en plus rapides et nombreuses.
 - **Change de stade.** Tous les deux niveaux, le match change de lieu : le terrain du collège, le stade du port, le grand stade, puis l'arène. Ils reviennent ensuite à d'autres heures du jour.
+- **Visite les stades.** Le menu « Les stades » de l'accueil sert à se promener dans les quatre lieux, sans adversaire : on choisit l'heure, la saison, la pluie ou la neige, et on tourne autour des joueurs avec le doigt, la souris ou les flèches. Toucher l'image cache les réglages.
 
 ## L'équipe
 
@@ -75,7 +76,7 @@ Des fichiers simples, sans installation ni compilation :
 - `index.html` : la page et les menus ;
 - `css/` : le style ;
 - `manifest.json`, `sw.js` et `icones/` : l'appli du téléphone (fiche d'installation, copie hors connexion, icônes dessinées par `python3 outils/icone.py`) ;
-- `js/` : le jeu, un fichier par sujet (langues, effectif, personnages, frappes et leurs effets, monde, son, règles, jauges, penalty, tirs au but, équipe, écran, musique, caméra, leçon, atelier) ;
+- `js/` : le jeu, un fichier par sujet (langues, effectif, personnages, frappes et leurs effets, monde, son, règles, jauges, penalty, tirs au but, équipe, visite des stades, saisons, écran, musique, caméra, leçon, atelier) ;
 - `outils/` : les textes en cinq langues, et de quoi rassembler et essayer le jeu ;
 - `musique/` : les deux versions du générique ; seule celle qui va servir est téléchargée.
 
