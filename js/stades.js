@@ -284,7 +284,8 @@ const BLEUS=['#2c5a9c','#3f74b4','#f2f4f2','#e9b93c','#24487e'], MIXTE=[['#f2f0e
 /* ---------- Changer de lieu ---------- */
 const maison=new THREE.Group(), pylones=new THREE.Group(), toits=new THREE.Group(); { const L=lamps.map(g=>far.children[far.children.indexOf(g)-1]); pylones.add(...L,...lamps); toits.add(...far.children.filter(o=>o!==sky&&o!==clouds&&o!==stand&&o!==trees)); maison.add(stand,trees); far.add(maison,toits,pylones); }
 const atelierLieux={ k:'maison', gens:0, en:null, qui:'' }; // le lieu affiché, et celui qu'on est en train de peindre
-function* peintLieu(k){ if(!atelierLieux.gens){ yield* peintGens(); atelierLieux.gens=1; } const l=LIEUX[k]; yield* l.peindre(); l.toiles.forEach(t=>t.needsUpdate=true); l.pret=LANG; }
+function* peintLieu(k){ if(!atelierLieux.gens){ yield* peintGens(); atelierLieux.gens=1; } const l=LIEUX[k]; yield* l.peindre(); for(const t of l.toiles){ yield; t.needsUpdate=true; renderer.initTexture(t); } // une toile par image vers la carte graphique
+  if(!l.chaud){ l.chaud=true; const av=renderer.getRenderTarget(); if(typeof film!=='undefined'&&film.on&&film.rt) renderer.setRenderTarget(film.rt); renderer.compileAsync(l.g,camera,scene).catch(()=>{}); renderer.setRenderTarget(av); } l.pret=LANG; }
 function prepare(k){ if(!LIEUX[k]?.peindre||LIEUX[k].pret===LANG||atelierLieux.qui===k) return; atelierLieux.qui=k; atelierLieux.en=peintLieu(k); }
 function peintUnPeu(ms=3){ const A=atelierLieux; if(!A.en) return; const t=performance.now(); do if(A.en.next().done){ A.en=null; A.qui=''; break; } while(performance.now()-t<ms); }
 function range(k){ const l=LIEUX[k]; if(!l?.pret) return; l.toiles.forEach(t=>{ t.dispose(); t.image.width=t.image.height=1; }); l.pret=null; }
