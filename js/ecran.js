@@ -68,7 +68,7 @@ film.u={ t:{value:film.rt.texture}, uP:{value:new THREE.Vector2(1,1)}, uG:{value
 /* Le miroir des flaques : les corps seuls, sans leur trait d'encre, redessinés tête en bas à mi-définition. Le sol s'en sert (uMir) ; la pellicule passe ensuite sur le tout, une seule fois */
 const REFLET={ on:true, force:1, loin:27, rt:new THREE.WebGLRenderTarget(4,4,{colorSpace:THREE.SRGBColorSpace,generateMipmaps:false}), c:new THREE.Color(), pret:false };
 REFLET.voit=()=>REFLET.on&&film.on&&!!S.eau&&(!S.demo||!!S.bal)&&ground.visible&&BG.uBg.value.x<.9;
-REFLET.peint=c=>{ const M=REFLET, corps=f=>{ if(!f) return; const g=f.group, oui=g.visible&&abs(g.position.z-c.position.z)<M.loin; for(const o of g.children) if(o.isMesh){ if(oui&&o.material.side!==THREE.BackSide) o.layers.enable(1); else o.layers.disable(1); } };
+REFLET.peint=c=>{ const M=REFLET, corps=f=>{ if(!f) return; const g=f.group, oui=g.visible&&abs(g.position.z-c.position.z)<M.loin; for(const o of g.children) if(o.isMesh&&!o.userData.silhouette){ if(oui&&o.material.side!==THREE.BackSide) o.layers.enable(1); else o.layers.disable(1); } };
   if(!M.pret){ M.pret=true; G.uMir.value=M.rt.texture; sun.layers.enable(1); amb.layers.enable(1); ballG.traverse(o=>{ if(o!==ballInk) o.layers.enable(1); }); for(const b of barres) b.layers.enable(1); }
   for(const j of joueurs) corps(j.f); for(const r of rivals) corps(r.f); for(const r of renforts) corps(r.f); corps(keeper.f); corps(arbitre.f); corps(S.mega?.f);
   renderer.getClearColor(M.c); const a=renderer.getClearAlpha(); renderer.setClearColor(0x000000,0); K.value=-K.value; c.layers.set(1); renderer.setRenderTarget(M.rt); film.raw(scene,c); K.value=-K.value; c.layers.set(0); renderer.setClearColor(M.c,a); renderer.setRenderTarget(null); };
