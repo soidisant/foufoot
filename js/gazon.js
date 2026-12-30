@@ -11,7 +11,7 @@ const herbe=(()=>{ const r=mulberry(31), {cote,touffes,brins,fleurs}=GAZON, pos=
   for(let i=0;i<fleurs;i++){ const x=r()*cote, z=r()*cote, a=[0,0,(r()-.5)*.5,r()]; for(const [n,R,s] of [[10,1,1],[5,.36,2]]) for(let k=0;k<n;k++){ const p=k/n*2*PI, q=(k+1)/n*2*PI; som(x,z,a,[0,0,s]); const U=s<2&&k%2?R*.5:R, V=s<2&&!(k%2)?R*.5:R; som(x,z,a,[cos(p)*U,sin(p)*U,s]); som(x,z,a,[cos(q)*V,sin(q)*V,s]); } }
   const g=new THREE.BufferGeometry(), F=(a,n)=>new THREE.Float32BufferAttribute(a,n); g.setAttribute('position',F(pos,3)); g.setAttribute('normal',F(pos.map((_,i)=>i%3===1?1:0),3)); g.setAttribute('aO',F(o,4)); g.setAttribute('aV',F(v,3));
   const m=new THREE.Mesh(g,new THREE.MeshToonMaterial({gradientMap:ramp,side:THREE.DoubleSide})); m.material.onBeforeCompile=s=>{ Object.assign(s.uniforms,G,HU,LIT,BG,{uCurve:K});
-    s.vertexShader=`attribute vec4 aO;attribute vec3 aV;varying vec3 vHe;uniform float uScroll,uGoal,uMid,uWet,uTonte,uCote,uPortee,uHaut,uVent,uFleurs,uHt;uniform vec2 uFla;uniform vec3 uG1,uG2,uG3,uEau,uBordA,uBordB,uPied[12];uniform vec4 uCercle[2];
+    s.vertexShader=`attribute vec4 aO;attribute vec3 aV;varying vec3 vHe;uniform float uScroll,uGoal,uMid,uWet,uTonte,uCote,uPortee,uHaut,uVent,uFleurs,uHt,uNeige;uniform vec2 uFla;uniform vec3 uNeigeC,uG1,uG2,uG3,uEau,uBordA,uBordB,uPied[12];uniform vec4 uCercle[2];
     `+NOISE+TONTE+curveGLSL+s.vertexShader.replace('#include <begin_vertex>',`vec3 transformed=vec3(0.,-9.,0.); vHe=vec3(0.);
     { vec2 cp=cameraPosition.xz, fd=normalize(-vec2(viewMatrix[0][2],viewMatrix[2][2])+vec2(1e-4)), sc=vec2(0.,uScroll), coin=cp+fd*uCote*.36-uCote*.5, w=coin+mod(position.xz+sc-coin,uCote)+aO.xy, g=w-sc; float d=distance(w,cp), rnd=aO.w, reste=1.-smoothstep(uPortee*.42,uPortee,d), fleur=step(.5,aV.z);
       float garde=step(rnd,reste)*smoothstep(.9,1.5,d); if(fleur>.5) garde*=step(fract(rnd*13.7),uFleurs*smoothstep(.50,.66,ns((g-aO.xy)*.24+60.)))*(1.-smoothstep(uPortee*.55,uPortee*.7,d)); // par plaques, et de près
@@ -21,6 +21,7 @@ const herbe=(()=>{ const r=mulberry(31), {cote,touffes,brins,fleurs}=GAZON, pos=
         float terre=0., bd=abs(fract((g.y+(ns(vec2(g.x*.9,g.y*.6))-.5)*.9)/24.)-.5)*2.; vec3 c=mix(uG1,uG2,smoothstep(.485,.515,bd)); if(uTonte>.5) c=tonte(g,bd,d,terre); h*=1.-.92*smoothstep(.2,.6,terre);
         c=mix(c,uG3,smoothstep(9.,46.,d)*.55); if(e>0.&&e<16.5&&x<20.15) c*=mix(vec3(.83,.915,.864),vec3(1.05,1.04,.98),step(0.,sin(w.x*PI/3.36)));
         if(uWet>0.){ c*=mix(vec3(1.),vec3(.78,.86,.88),uWet); h*=1.-smoothstep(-.016,-.002,flaque(g)-uFla.y)*uWet; h*=1.-.25*uWet; }
+        if(uNeige>0.){ float ne=uNeige*smoothstep(-.02,.02,manteau(g))*smoothstep(.22,.4,l); h*=.75-.40*ne; c=mix(c,uNeigeC*vec3(.74,.82,.86),ne*.62); }
         for(int i=0;i<12;i++){ vec3 p=uPied[i]; if(p.z>0.) h*=mix(.28,1.,smoothstep(p.z*.55,p.z*1.25,distance(w,p.xy))); }
         for(int i=0;i<2;i++){ vec4 a=uCercle[i]; if(a.z>0.) h*=mix(.1,1.,smoothstep(.06,.34,abs(distance(w,a.xy)-a.z))); } // les cercles de passe couchent l'herbe, pour rester nets
         if(e>0.&&e<7.&&x<4.8) h*=mix(.35,1.,smoothstep(.55,1.,length(vec2(x/4.8,(e-1.2)/5.4)))); // devant le but, l'herbe est usée
@@ -36,6 +37,6 @@ if(store.get('herbe')==='0') G.uHerbe.value=0;
 
 /* À chaque image : le vent avance, les pieds et le ballon écrasent l'herbe autour d'eux */
 function gazonTick(){ const on=G.uHerbe.value>0&&BG.uBg.value.x<.3; /* pas d'herbe sur les fonds dessinés des super tirs */ herbe.visible=on; if(!G.uHerbe.value) G.uVent.value=0; if(!on) return; const l=GAZON.lieu[G.uTonte.value]||GAZON.lieu[0], P=HU.uPied.value, m=pas.instanceMatrix.array, x=camera.position.x, z=camera.position.z; let n=0;
-  HU.uHaut.value=l.haut; G.uVent.value=calm?0:l.vent*(1+.4*G.uWet.value); HU.uFleurs.value=l.fleurs; G.uHt.value=(S.clock||0)%900; HU.uPortee.value=clamp(cam.D+10,13,21);
+  HU.uHaut.value=l.haut; G.uVent.value=calm?0:l.vent*(1+.4*G.uWet.value); HU.uFleurs.value=S.bal?max(l.fleurs,.35)*PAQUERETTES[S.bal.s]:l.fleurs; G.uHt.value=(S.clock||0)%900; HU.uPortee.value=clamp(cam.D+10,13,21);
   for(let i=0;i<pas.count&&n<12;i++){ const j=i*16, px=m[j+12], pz=m[j+14]; if(hypot(px-x,pz-z)<HU.uPortee.value) P[n++].set(px,pz,max(.12,hypot(m[j],m[j+2])*.8)); } for(;n<12;n++) P[n].z=0;
   [ringIn,ringOut].forEach((o,i)=>HU.uCercle.value[i].set(o.position.x,o.position.z,o.visible?(i?.95:.61)*o.scale.x:0,0)); }

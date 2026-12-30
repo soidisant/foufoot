@@ -28,3 +28,4 @@
 @media(max-aspect-ratio:1/1){#balade .panneau{grid-template-columns:minmax(0,1fr);gap:8px}#balade .saisons button{flex:1 1 0;flex-direction:column;gap:3px;font-size:clamp(11.5px,3.1vw,14px);min-height:54px;padding:.3em .1em}#balade .saisons button svg{width:22px;height:22px}}
 @media(max-height:480px) and (min-aspect-ratio:1/1){#balade .panneau{padding:7px 9px;gap:4px 10px}#balade .panneau button{min-height:42px;font-size:13.5px;padding:.2em .35em}#balade .panneau .saisons button svg{width:17px;height:17px}#balade .panneau #bae{min-height:42px;width:42px}#bah{height:42px}}
 @media(prefers-reduced-motion:reduce){#balade :is(.tete,.panneau){transition:none}#balade.peint button{animation:none!important}}
+@media(max-width:430px) and (max-aspect-ratio:1/1){#balade .saisons button{font-size:clamp(10px,2.75vw,12px);letter-spacing:-.01em}}

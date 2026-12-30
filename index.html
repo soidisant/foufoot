@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="css/foufoot.css?v=a5095672">
 <link rel="stylesheet" href="css/tirs.css?v=47975ed5">
 <link rel="stylesheet" href="css/equipe.css?v=0469b36f">
-<link rel="stylesheet" href="css/balade.css?v=58cffe1d">
+<link rel="stylesheet" href="css/balade.css?v=f0da6378">
 <script>
 // La langue : ?lang=… dans l'adresse, sinon le dernier choix, sinon celle du navigateur, sinon l'anglais. Seul son tableau de textes est chargé.
 const LANGS={fr:'Français',en:'English',es:'Español',ja:'日本語',zh:'简体中文'}; let LANG=(()=>{ let c; try{ c=localStorage.getItem('foufoot.langue'); }catch{} for(const l of [new URLSearchParams(location.search).get('lang'),c,...(navigator.languages||[navigator.language])]){ const k=String(l||'').toLowerCase().split('-')[0]; if(LANGS[k]) return k; } return 'en'; })();
@@ -240,9 +240,10 @@ if(LANG==='zh') document.write('<link rel="stylesheet" crossorigin href="https:/
 <script defer src="js/langue.js?v=0a23634b"></script>
 <script type="module">import * as THREE from 'three'; window.THREE=THREE;</script>
 <script defer src="js/personnages.js?v=0fe701e6"></script>
-<script defer src="js/monde.js?v=ffb0157d"></script>
-<script defer src="js/gazon.js?v=de8617e9"></script>
-<script defer src="js/stades.js?v=a5727689"></script>
+<script defer src="js/monde.js?v=ccadaad4"></script>
+<script defer src="js/gazon.js?v=4bea78d6"></script>
+<script defer src="js/saisons.js?v=ea0038af"></script>
+<script defer src="js/stades.js?v=b780ba3f"></script>
 <script defer src="js/son.js?v=849e67ba"></script>
 <script defer src="js/effectif.js?v=e6e48c5d"></script>
 <script defer src="js/effets.js?v=16625f97"></script>
@@ -257,7 +258,7 @@ if(LANG==='zh') document.write('<link rel="stylesheet" crossorigin href="https:/
 <script defer src="js/tirs.js?v=6f756a4b"></script>
 <script defer src="js/disques.js?v=ce23b037"></script>
 <script defer src="js/equipe.js?v=cedce68b"></script>
-<script defer src="js/balade.js?v=92478793"></script>
+<script defer src="js/balade.js?v=70da68f2"></script>
 <script defer src="js/camera.js?v=dcf630d3"></script>
 <script defer src="js/lecon.js?v=89962e90"></script>
 <script defer src="js/atelier.js?v=2388e34f"></script>
