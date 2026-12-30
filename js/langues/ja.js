@@ -607,4 +607,10 @@ var TEXTES={
   "La frappe Cubik": "キュービックシュート",
   "La frappe chokbar": "チョクバールシュート",
   "La frappe des frérots": "兄弟ツインシュート",
+
+  // les lieux, sur le carton du début de niveau
+  "Au terrain du collège": "学校のグラウンド",
+  "Au stade du port": "港のスタジアム",
+  "Au grand stade": "大スタジアム",
+  "Dans l’arène": "アリーナ",
 };

@@ -607,4 +607,10 @@ var TEXTES={
   "La frappe Cubik": "El tiro Cubik",
   "La frappe chokbar": "El tiro chokbar",
   "La frappe des frérots": "El tiro de los hermanitos",
+
+  // les lieux, sur le carton du début de niveau
+  "Au terrain du collège": "En el campo del colegio",
+  "Au stade du port": "En el estadio del puerto",
+  "Au grand stade": "En el gran estadio",
+  "Dans l’arène": "En la arena",
 };

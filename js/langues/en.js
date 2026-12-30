@@ -607,4 +607,10 @@ var TEXTES={
   "La frappe Cubik": "The Cubik Shot",
   "La frappe chokbar": "The Chokbar Shot",
   "La frappe des frérots": "The Bros' Blast",
+
+  // les lieux, sur le carton du début de niveau
+  "Au terrain du collège": "At the school ground",
+  "Au stade du port": "At the harbour stadium",
+  "Au grand stade": "At the grand stadium",
+  "Dans l’arène": "In the arena",
 };

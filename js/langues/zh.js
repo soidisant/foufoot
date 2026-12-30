@@ -607,4 +607,10 @@ var TEXTES={
   "La frappe Cubik": "魔方射门",
   "La frappe chokbar": "乔克巴尔射门",
   "La frappe des frérots": "兄弟双响射门",
+
+  // les lieux, sur le carton du début de niveau
+  "Au terrain du collège": "学校球场",
+  "Au stade du port": "港口球场",
+  "Au grand stade": "大球场",
+  "Dans l’arène": "竞技场",
 };

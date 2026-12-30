@@ -142,7 +142,7 @@ ground.material.onBeforeCompile=s=>{ Object.assign(s.uniforms,G,LIT,BG,{uCurve:K
   `+NOISE+BGGLSL+`float ln(float d,float w){float a=max(fwidth(d),.0015);return 1.-smoothstep(w-a*.5,w+a*.5,abs(d));}
   // la pelouse de chaque lieu : 1 collège, herbe folle et plaques de terre ; 2 port, larges diagonales ; 3 arène, damier
   vec3 tonte(vec2 g,float bd,float dist,out float terre){ float n=(ns(vec2(g.x*.9,g.y*.6))-.5)*.9; terre=0.;
-    if(uTonte<1.5){ vec3 c=mix(uG1,uG2,smoothstep(.50,.56,ns(g*vec2(.10,.16)+3.)*.7+ns(g*vec2(.5,.8))*.3)); float s=ns(vec2(g.x*.13+41.,g.y*.17))*.68+ns(vec2(g.x*.8,g.y*1.3))*.32; terre=smoothstep(.665,.68,s); return c; }
+    if(uTonte<1.5){ vec3 c=mix(uG1,uG2,smoothstep(.50,.56,ns(g*vec2(.10,.16)+3.)*.7+ns(g*vec2(.5,.8))*.3)); float s=ns(vec2(g.x*.21+41.,g.y*.42))*.62+ns(vec2(g.x*1.1,g.y*2.6))*.38; terre=smoothstep(.700,.712,s)+.45*smoothstep(.655,.667,s)*(1.-smoothstep(.700,.712,s)); return c; }
     if(uTonte<2.5){ float d=abs(fract((g.x*.82+g.y*.57+n)/15.)-.5)*2.; return mix(uG1,uG2,smoothstep(.485,.515,d)); }
     vec2 q=vec2(g.x+n*.5+4.5,g.y+n)/vec2(9.,12.); float d=mod(floor(q.x)+floor(q.y),2.); return mix(uG1,uG2,d); }
   `+s.fragmentShader.replace('#include <shadowmap_pars_fragment>',CELPARS).replace('#include <color_fragment>',`
@@ -152,7 +152,7 @@ ground.material.onBeforeCompile=s=>{ Object.assign(s.uniforms,G,LIT,BG,{uCurve:K
   // coups de brosse : larges à-plats horizontaux, clairs et sombres
   float wv=(ns(vec2(g.x*.5,g.y*.4))-.5)*.8, b1=ns(vec2(g.x*.085+7.,g.y*1.15+wv)), b2=ns(vec2(g.x*.12+31.,g.y*1.9+wv)), b3=ns(vec2(g.x*.55,g.y*6.));
   c=mix(c,c*vec3(.82,.90,.86),smoothstep(.62,.66,b1)*near); c=mix(c,mix(c,uG3,.2),smoothstep(.68,.72,b2)*near); c=mix(c,mix(c,uG3,.3),smoothstep(.78,.81,b3)*nn);
-  c=mix(c,uG3,smoothstep(9.,46.,dist)*.55); if(terre>0.) c=mix(c,mix(uBordA,uBordB,step(.5,ns(g*vec2(.8,3.))))*mix(vec3(.62),uG3,.35),terre*.62);
+  c=mix(c,uG3,smoothstep(9.,46.,dist)*.55); if(terre>0.) c=mix(c,mix(uBordA,uBordB,step(.5,ns(g*vec2(.8,3.))))*mix(vec3(.70),uG3,.22),terre*.66);
   { vec2 q=g/vec2(.36,.58), ci=floor(q), f=fract(q)-.5; float r=h2(ci+3.); if(r>.87&&nn>0.){ vec2 o=f-vec2(h2(ci+9.)-.5,h2(ci+21.)-.5)*.4; float t=clamp(.5-o.y*2.2,0.,1.), bl=0.; for(int k=-1;k<=1;k++){ float fk=float(k); bl=max(bl,(1.-smoothstep(.022*(1.-t)+.006,.03*(1.-t)+.02,abs(o.x-fk*.075-fk*.13*t)))*step(abs(o.y),.2+.05*float(k==0))); } c=mix(c,r>.95?mix(c,uG3,.6):c*vec3(.58,.76,.68),bl*nn*.8*smoothstep(1.6,3.2,dist)); } }
   // terrain trempé : herbe plus sombre, flaques étirées où le ciel se reflète
   float eau_=0., bord_=0.; if(uWet>0.){ c*=mix(vec3(1.),vec3(.78,.86,.88),uWet); vec2 gw=g+vec2(ns(g*.45+11.)-.5,ns(g*.45+27.)-.5)*vec2(2.6,1.5); float pf=ns(vec2(gw.x*.16*uFla.x+3.,gw.y*.42*uFla.x))*.75+ns(vec2(gw.x*.7*uFla.x,gw.y*1.7*uFla.x))*.25, fw=max(fwidth(pf),.0004), fl=smoothstep(uFla.y-max(fw*1.3,.003),uFla.y+max(fw*1.3,.003),pf); eau_=fl*uWet; bord_=eau_*(1.-smoothstep(2.6,4.4,(pf-uFla.y)/fw)); c=mix(c,mix(c,uEau,.46),fl*uWet); c=mix(c,mix(c,uEau,.75),fl*smoothstep(.60,.64,ns(vec2(g.x*.35+40.,g.y*2.6)))*uWet); c=mix(c,mix(c,uEau,.35),uWet*smoothstep(12.,50.,dist)*.8); }
@@ -232,12 +232,12 @@ const crowdC=canvasTex(TW,TH,(c,w,h)=>{ const r=mulberry(12), pick=a=>a[floor(r(
 crowdC.wrapS=THREE.RepeatWrapping; crowdC.anisotropy=2;
 const panneaux=()=>{ drawBoards(crowdC.image.getContext('2d')); crowdC.needsUpdate=true; }, panneauxLettres=()=>document.fonts?.load(GROS(60),mots.join('')).then(panneaux).catch(()=>{}); panneauxLettres();
 auChangement.push(()=>{ mots.length=0; panneaux(); const l=document.querySelector('link[href*="Noto+Sans+SC"]'); if(LANG==='zh'&&l&&!l.sheet) l.addEventListener('load',panneauxLettres,{once:true}); else panneauxLettres(); }); // la langue a changé en pause : on repeint, puis encore une fois quand les lettres sont là
-const crowdU={ uJump:{value:0}, uT:{value:0}, uCrowd:{value:new THREE.Color()}, uHaze:{value:new THREE.Color()}, map:{value:crowdC}, ...BG };
+const crowdU={ uFlou:{value:1}, uJump:{value:0}, uT:{value:0}, uCrowd:{value:new THREE.Color()}, uHaze:{value:new THREE.Color()}, map:{value:crowdC}, ...BG };
 const stand=new THREE.Mesh(new THREE.CylinderGeometry(150,150,54,120,1,true).translate(0,TT-27,0), new THREE.ShaderMaterial({ uniforms:crowdU, side:THREE.BackSide, vertexShader:'varying vec3 vQ;void main(){vQ=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-  fragmentShader:`varying vec3 vQ;uniform sampler2D map;uniform float uJump,uT;uniform vec3 uCrowd,uHaze;`+NOISE+BGGLSL+`
+  fragmentShader:`varying vec3 vQ;uniform sampler2D map;uniform float uJump,uT,uFlou;uniform vec3 uCrowd,uHaze;`+NOISE+BGGLSL+`
   void main(){ float th=atan(vQ.x,-vQ.z), y=vQ.y, front=1.-smoothstep(.755,.775,min(abs(th),3.14159-abs(th))); float top=mix(6.6,${TT.toFixed(1)},front); if(y>top) discard;
   vec2 u=vec2(th/6.28318*6.,(y-(${TB.toFixed(1)}))/${(TT-TB).toFixed(1)}); float cell=floor(u.x*170.), hh=fract(sin(cell*12.9)*4375.5); float inC=step(-8.2,y)*step(y,-.3)+step(4.6,y); vec2 dx=dFdx(u),dy=dFdy(u); if(abs(dx.x)>.5) dx.x=0.; if(abs(dy.x)>.5) dy.x=0.;
-  u.y-=(.003+uJump*.026)*inC*abs(sin(uT*(3.+uJump*6.)+hh*6.28)); float fl=mix(1.6,5.2,inC); vec3 c=textureGrad(map,u,dx*fl,dy*fl).rgb; { float y=dot(c,vec3(.2126,.7152,.0722)), t=ns(vec2(u.x*46.,y*3.+vQ.y*.35)); c=mix(c,mix(vec3(.05,.10,.24),mix(vec3(.13,.13,.34),vec3(.10,.26,.34),t),smoothstep(.05,.5,y))*2.1*(.35+y),inC*.42); } c*=uCrowd; c=mix(c,vec3(.012,.02,.07),step(top-.26,y)*(1.-front)); c=mix(c,uHaze,.24+.20*step(y,-10.4)*step(-13.7,y)); gl_FragColor=vec4(bgp(c),1.);
+  u.y-=(.003+uJump*.026)*inC*abs(sin(uT*(3.+uJump*6.)+hh*6.28)); float fl=mix(1.6,5.2*uFlou,inC); vec3 c=textureGrad(map,u,dx*fl,dy*fl).rgb; { float y=dot(c,vec3(.2126,.7152,.0722)), t=ns(vec2(u.x*46.,y*3.+vQ.y*.35)); c=mix(c,mix(vec3(.05,.10,.24),mix(vec3(.13,.13,.34),vec3(.10,.26,.34),t),smoothstep(.05,.5,y))*2.1*(.35+y),inC*.42*(uFlou*uFlou)); } c*=uCrowd; c=mix(c,vec3(.012,.02,.07),step(top-.26,y)*(1.-front)); c=mix(c,uHaze,mix(.06,.24,uFlou)+.20*step(y,-10.4)*step(-13.7,y)); gl_FragColor=vec4(bgp(c),1.);
   #include <colorspace_fragment>
   }` })); stand.renderOrder=-8; far.add(stand);
 
