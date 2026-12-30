@@ -210,6 +210,8 @@ var TEXTES={
   "Montre un bouton avec la main, ou garde les deux bras levés pour reprendre": "Señala un botón con la mano o mantén los dos brazos arriba para continuar",
   "Son : activé": "Sonido: activado",
   "Son : coupé": "Sonido: desactivado",
+  "Herbe en relief : activée": "Hierba 3D: activada",
+  "Herbe en relief : coupée": "Hierba 3D: desactivada",
   "Passes : gestes francs": "Pases: solo gestos claros",
   "Passes : tous les gestes": "Pases: cualquier gesto",
   "Recommencer au niveau 1": "Reiniciar desde el nivel 1",

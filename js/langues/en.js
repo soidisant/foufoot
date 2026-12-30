@@ -210,6 +210,8 @@ var TEXTES={
   "Montre un bouton avec la main, ou garde les deux bras levés pour reprendre": "Point at a button with your hand, or keep both arms up to resume",
   "Son : activé": "Sound: on",
   "Son : coupé": "Sound: off",
+  "Herbe en relief : activée": "3D grass: on",
+  "Herbe en relief : coupée": "3D grass: off",
   "Passes : gestes francs": "Passes: clear moves only",
   "Passes : tous les gestes": "Passes: any move",
   "Recommencer au niveau 1": "Restart from level 1",

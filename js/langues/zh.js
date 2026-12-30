@@ -210,6 +210,8 @@ var TEXTES={
   "Montre un bouton avec la main, ou garde les deux bras levés pour reprendre": "伸手指向按钮，或保持双臂高举，即可继续比赛",
   "Son : activé": "声音：开",
   "Son : coupé": "声音：关",
+  "Herbe en relief : activée": "立体草地：开",
+  "Herbe en relief : coupée": "立体草地：关",
   "Passes : gestes francs": "传球：仅限明显动作",
   "Passes : tous les gestes": "传球：小动作也算",
   "Recommencer au niveau 1": "从第1关重新开始",

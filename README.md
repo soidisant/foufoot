@@ -45,6 +45,10 @@ Un mode à part, de un à six joueurs sur le même écran. Chacun choisit son pe
 
 Pour s'exercer à tirer, l'« Atelier de tir » de l'accueil donne douze frappes à placer, sans gardien. Au doigt, un dessin montre à la fin où chaque ballon est arrivé. Avec la caméra, il suit ton pied.
 
+## Sur un appareil plus ancien
+
+Le menu pause et « Toutes les commandes » permettent de couper l'herbe en relief. Le choix est retenu d'une partie à l'autre. Si le jeu ralentit, il la coupe aussi de lui-même, le temps de la visite.
+
 ## Sur le téléphone, comme une appli
 
 - **Android :** le bouton « Installer l'appli » de l'accueil pose le ballon à côté de tes autres applis.

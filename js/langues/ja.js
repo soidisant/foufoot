@@ -210,6 +210,8 @@ var TEXTES={
   "Montre un bouton avec la main, ou garde les deux bras levés pour reprendre": "手でボタンを指すか、両手を上げたままで再開",
   "Son : activé": "サウンド：オン",
   "Son : coupé": "サウンド：オフ",
+  "Herbe en relief : activée": "立体の芝：オン",
+  "Herbe en relief : coupée": "立体の芝：オフ",
   "Passes : gestes francs": "パス：大きな動きだけ",
   "Passes : tous les gestes": "パス：小さな動きもOK",
   "Recommencer au niveau 1": "レベル1からやり直す",

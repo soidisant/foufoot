@@ -114,7 +114,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 #menu dl{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;align-items:center}
 #menu dt{white-space:nowrap}#menu dt.f{white-space:normal}
 #menu kbd{background:var(--navy);color:var(--paper);box-shadow:none}
-#menu[data-kind=aide] .jeu,#menu[data-kind=pause] .aide{display:none}
+#menu[data-kind=aide] .jeu,#menu[data-kind=pause] .aide,body.cam #menu [data-act=herbe]{display:none} /* à la main on ne fait pas défiler le menu : l'herbe se règle depuis l'accueil */
 #ready{position:fixed;left:50%;top:38%;transform:translate(-50%,-50%) rotate(-4deg);font:400 clamp(44px,9vw,110px)/1 var(--big);color:var(--sun);pointer-events:none}
 @media(max-width:700px){#menu[open]{grid-template-columns:1fr}#menu h2{margin-bottom:12px}#menu dl{grid-template-columns:minmax(0,auto) minmax(45%,1fr)}#menu dt{white-space:normal}}
 #superb{position:fixed;right:var(--side);bottom:calc(var(--bot) + 64px);width:104px;height:104px;border-radius:50%;background:var(--red);font:400 17px/1.1 var(--big);box-shadow:0 7px 0 #6e2119;animation:beat .5s ease-in-out infinite alternate}
