@@ -126,10 +126,10 @@ function racine(f,dt){ const {A,D,C,Q,I,Y}=CH, M=f.meche, b=f.bones[20], h=f.bon
   if(neuf){ M.a=but; M.v=0; } else { M.v+=((but-M.a)*90-M.v*17)*dt; M.a+=M.v*dt; } C.copy(M.p).sub(h.position).applyQuaternion(h.quaternion).add(h.position); b.position.copy(M.p).lerp(C,.5); b.position.x+=.012*M.a; return Y.setFromAxisAngle(A.set(0,1,0),M.a); }
 function cheveux(f,dt){ const {A,D,C,S:Z,Q,I,W}=CH, tour=f.meche&&racine(f,dt), g=f.group, souffle=f.act||f.base!=='run'?0:min(1,f.pace/12); g.updateMatrixWorld(true); W.set(sin(f.yaw),0,cos(f.yaw));
   for(const t of f.tresses){ t.par.matrixWorld.decompose(A,Q,Z); A.copy(t.b.position).applyMatrix4(t.par.matrixWorld); const pivote=tour&&t.b===f.bones[20]; if(pivote) Q.multiply(tour); I.copy(Q).invert(); const l=t.l*Z.x;
-    D.copy(t.d).applyQuaternion(Q); D.y-=.55; if(souffle) D.addScaledVector(W,souffle*(t.av?.06:t.bout?.40:.24)*(1+.22*sin(f.ph*2+(t.bout?1.1:0)))); C.copy(D.normalize()).multiplyScalar(l).add(A); // où la mèche voudrait être
+    D.copy(t.n||t.d).applyQuaternion(Q); D.y-=.55; if(souffle&&t.o){ const u=souffle*.30*sin(f.ph-.5+t.s*.22); D.x+=W.z*u; D.z-=W.x*u; } /* de gauche à droite à chaque foulée : c'est ce qui se voit de dos */ if(souffle) D.addScaledVector(W,souffle*(t.o?.15*(1+1.1*sin(f.ph*2+t.s)):(t.av?.06:t.bout?.40:.24)*(1+.22*sin(f.ph*2+(t.bout?1.1:0))))); C.copy(D.normalize()).multiplyScalar(l).add(A); // où la mèche voudrait être
     if(!t.on||t.p.distanceToSquared(C)>1){ t.on=true; t.p.copy(C); t.v.set(0,0,0); }
     const k=t.bout?95:150, c=t.bout?6:8; t.v.addScaledVector(D.copy(C).sub(t.p),k*dt).multiplyScalar(exp(-c*dt)); t.p.addScaledVector(t.v,dt);
-    D.copy(t.p).sub(A).normalize().applyQuaternion(I); if(t.av) D.z=min(D.z,t.d.z+.03); else D.z=max(D.z,t.d.z-.02); D.normalize(); // ni dans le torse, ni dans le dos
+    D.copy(t.p).sub(A).normalize().applyQuaternion(I); if(t.o){ const q=D.dot(t.o)-t.d.dot(t.o)+.06; if(q<0) D.addScaledVector(t.o,-q); } else if(t.av) D.z=min(D.z,t.d.z+.03); else D.z=max(D.z,t.d.z-.02); D.normalize(); // ni dans le torse, ni dans le dos
     const w=D.angleTo(t.d), v=f.act?.name==='volee', m=v?t.av&&!(f.meche?.h>0)?.10:min(t.m??1,.55):t.m??(t.av?.6:1.0); /* couché en arrière pour frapper, il garde le visage dégagé */ if(w>m) D.lerp(t.d,1-m/w).normalize(); t.b.quaternion.setFromUnitVectors(t.d,D); if(pivote) t.b.quaternion.premultiply(tour); t.b.updateMatrixWorld(true); t.p.copy(D.applyQuaternion(Q)).multiplyScalar(l).add(A); } }
 
 /* ============ 6. Le stade : décor peint ============ */
