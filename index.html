@@ -14,6 +14,7 @@
 <link rel="stylesheet" href="css/foufoot.css?v=a5095672">
 <link rel="stylesheet" href="css/tirs.css?v=47975ed5">
 <link rel="stylesheet" href="css/equipe.css?v=0469b36f">
+<link rel="stylesheet" href="css/balade.css?v=58cffe1d">
 <script>
 // La langue : ?lang=… dans l'adresse, sinon le dernier choix, sinon celle du navigateur, sinon l'anglais. Seul son tableau de textes est chargé.
 const LANGS={fr:'Français',en:'English',es:'Español',ja:'日本語',zh:'简体中文'}; let LANG=(()=>{ let c; try{ c=localStorage.getItem('foufoot.langue'); }catch{} for(const l of [new URLSearchParams(location.search).get('lang'),c,...(navigator.languages||[navigator.language])]){ const k=String(l||'').toLowerCase().split('-')[0]; if(LANGS[k]) return k; } return 'en'; })();
@@ -57,7 +58,7 @@ if(LANG==='zh') document.write('<link rel="stylesheet" crossorigin href="https:/
   <div><h1 aria-label="FouFoot"><b>FouFoot</b></h1><p class="ink">Remonte le terrain de passe en passe, puis fais trembler les filets.</p></div>
   <div class="ink"><div class="keys"><span class="k"><kbd>←</kbd> <kbd>→</kbd> passer</span><span class="k"><kbd>↑</kbd> lober, super tir</span><span class="k"><kbd>↓</kbd> sauter</span><span class="k"><kbd>Espace</kbd> feinter, tirer</span><span class="f">Glisse sur le côté pour passer, vers le haut pour lober, vers le bas pour sauter</span><span class="f">Touche pour feinter, glisse vers le but pour tirer</span></div><div class="arms b">Montre un bouton, ou garde les deux bras levés pour jouer</div>
     <button class="soft" id="equipeb">L'équipe</button> <button class="soft" id="tirb">Tirs au but</button>
-    <button type="button" class="go-line">Coup d'envoi</button><p class="more"><button class="soft" id="camb">Jouer avec la caméra</button> <button class="soft" id="lecb">Leçon caméra</button> <button class="soft" id="labb">Atelier de tir</button> <button class="soft" id="aideb">Toutes les commandes</button> <button class="soft fs" id="fsb">Plein écran</button> <button class="soft" id="instb" hidden>Installer l'appli</button> <button class="soft b" id="camx">Arrêter la caméra</button></p><p class="big ink">La caméra se joue mieux sur un ordinateur ou une tablette</p></div>
+    <button type="button" class="go-line">Coup d'envoi</button><p class="more"><button class="soft" id="camb">Jouer avec la caméra</button> <button class="soft" id="lecb">Leçon caméra</button> <button class="soft" id="labb">Atelier de tir</button> <button class="soft" id="stadb">Les stades</button> <button class="soft" id="aideb">Toutes les commandes</button> <button class="soft fs" id="fsb">Plein écran</button> <button class="soft" id="instb" hidden>Installer l'appli</button> <button class="soft b" id="camx">Arrêter la caméra</button></p><p class="big ink">La caméra se joue mieux sur un ordinateur ou une tablette</p></div>
   <div id="coin"><button class="soft" id="musb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg><span class="ouvre">Musique</span><span class="lance">Lancer la musique</span></button><label class="soft" id="langb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3.2 3 3.2 15 0 18M12 3c-3.2 3-3.2 15 0 18"/></svg><select id="langue"></select></label></div>
 </div>
 <div id="over" class="layer" hidden><h2 class="ink">Coup de sifflet final</h2><p id="sum"></p><div id="mvp" hidden><img alt=""><p><small>Star du match</small><b id="mvpn"></b><span id="mvpb"></span> <span id="mvpa"></span></p></div><p id="why"></p><div><button type="button" class="go-line">Rejouer</button></div><div class="b"><span class="arms" style="display:inline-block">Montre un bouton avec la main, ou garde les deux bras levés pour rejouer</span></div><div><button class="soft b tr" id="garde" style="background:#ffffff26">Enregistrer mes gestes</button> <button class="soft" id="homeb" style="background:#ffffff26">Retour à l'accueil</button></div></div>
@@ -175,6 +176,14 @@ if(LANG==='zh') document.write('<link rel="stylesheet" crossorigin href="https:/
   <div><button class="main" id="tirsg">C'est parti</button><button id="tirsc">Jouer avec la caméra</button><button id="tirsx">Retour</button></div>
 </dialog>
 
+<dialog id="balade" aria-labelledby="bat">
+  <div class="tete"><button class="soft" id="baf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7"/></svg>Retour</button><h2 id="bat">Les stades</h2></div>
+  <div class="panneau">
+    <div class="lieux" role="group" aria-label="Le stade"><button data-lieu="college">Collège</button><button data-lieu="port">Port</button><button data-lieu="grand">Grand stade</button><button data-lieu="arene">Arène</button></div>
+    <div class="saisons" role="group" aria-label="La saison et le temps"><button data-saison="0"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 11.2c-2.6-2.4-3-5.6-1.3-8.2L12 4.4 13.3 3c1.7 2.6 1.3 5.8-1.3 8.200Z"/><path d="M12 11.2c-2.6-2.4-3-5.6-1.3-8.2L12 4.4 13.3 3c1.7 2.6 1.3 5.8-1.3 8.200Z" transform="rotate(72 12 12)"/><path d="M12 11.2c-2.6-2.4-3-5.6-1.3-8.2L12 4.4 13.3 3c1.7 2.6 1.3 5.8-1.3 8.200Z" transform="rotate(144 12 12)"/><path d="M12 11.2c-2.6-2.4-3-5.6-1.3-8.2L12 4.4 13.3 3c1.7 2.6 1.3 5.8-1.3 8.200Z" transform="rotate(216 12 12)"/><path d="M12 11.2c-2.6-2.4-3-5.6-1.3-8.2L12 4.4 13.3 3c1.7 2.6 1.3 5.8-1.3 8.200Z" transform="rotate(288 12 12)"/></svg><span>Printemps</span></button><button data-saison="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.6" fill="currentColor"/><path d="M12 1.800v2.600M12 19.600v2.600M1.8 12h2.600M19.6 12h2.600M4.8 4.800l1.8 1.800M17.4 17.400l1.8 1.800M4.8 19.200l1.8-1.800M17.4 6.600l1.8-1.8"/></svg><span>Été</span></button><button data-saison="2"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.500l2.3 4.6 3.5-1.3-.9 4.7 5.1-.3-2.7 3.7 3.2 2.3-6.3 1.3.4 2.3-3.7-.9V22.500h-1.800v-4.600l-3.7.9.4-2.3-6.3-1.3 3.2-2.300L2 9.200l5.1.3-.9-4.7 3.5 1.300Z"/></svg><span>Automne</span></button><button data-saison="3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 2v20M3.3 7l17.4 10M20.7 7L3.3 17M9.3 3.800L12 6.400l2.7-2.600M9.3 20.200l2.7-2.6 2.7 2.600M3 10.700l3.6-1-1-3.600M21 13.300l-3.6 1 1 3.600M3 13.300l3.6 1-1 3.600M21 10.700l-3.6-1 1-3.6"/></svg><span>Hiver</span></button><button id="bac" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M7 13.500a4.3 4.3 0 0 1 .4-8.5 5.6 5.6 0 0 1 10.6 1.7 3.5 3.5 0 0 1-.7 6.800Z" fill="currentColor"/><path d="M8 17.500l-1.2 3.500M12.6 17.500L11.4 21M17.2 17.500L16 21"/></svg><span>Pluie</span></button></div>
+    <div class="heure"><button id="bae" aria-pressed="true" aria-label="Arrêter le temps"><svg class="va" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg><svg class="st" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="5" y="4" width="5" height="16" rx="1.600"/><rect x="14" y="4" width="5" height="16" rx="1.600"/></svg></button><input type="range" id="bah" min="0" max="1435" step="5" aria-label="L'heure"><output id="bao" for="bah"></output></div>
+  </div>
+</dialog>
 <dialog id="equipe" aria-labelledby="eqt">
   <div class="tete"><button class="soft" id="eqf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7"/></svg>Retour</button><h2 id="eqt">L'équipe</h2></div>
   <div id="eqvide" aria-hidden="true"></div>
@@ -233,22 +242,23 @@ if(LANG==='zh') document.write('<link rel="stylesheet" crossorigin href="https:/
 <script defer src="js/personnages.js?v=0fe701e6"></script>
 <script defer src="js/monde.js?v=ffb0157d"></script>
 <script defer src="js/gazon.js?v=de8617e9"></script>
-<script defer src="js/stades.js?v=965a6889"></script>
+<script defer src="js/stades.js?v=a5727689"></script>
 <script defer src="js/son.js?v=849e67ba"></script>
 <script defer src="js/effectif.js?v=e6e48c5d"></script>
 <script defer src="js/effets.js?v=16625f97"></script>
 <script defer src="js/armure.js?v=02256f02"></script>
 <script defer src="js/frappes.js?v=4134da3e"></script>
-<script defer src="js/jeu.js?v=9198c22b"></script>
+<script defer src="js/jeu.js?v=1ce35952"></script>
 <script defer src="js/penalty.js?v=71489f4e"></script>
 <script defer src="js/mega.js?v=d3e5a9f2"></script>
 <script defer src="js/megatir.js?v=6c5b6768"></script>
-<script defer src="js/ecran.js?v=3c15d563"></script>
+<script defer src="js/ecran.js?v=a1a6c5f6"></script>
 <script defer src="js/jauges.js?v=cd0cfe80"></script>
 <script defer src="js/tirs.js?v=6f756a4b"></script>
 <script defer src="js/disques.js?v=ce23b037"></script>
 <script defer src="js/equipe.js?v=cedce68b"></script>
-<script defer src="js/camera.js?v=fe24ed9a"></script>
+<script defer src="js/balade.js?v=92478793"></script>
+<script defer src="js/camera.js?v=dcf630d3"></script>
 <script defer src="js/lecon.js?v=89962e90"></script>
 <script defer src="js/atelier.js?v=2388e34f"></script>
 <script defer src="js/appli.js?v=1c3799dd"></script>

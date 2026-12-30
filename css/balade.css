@@ -1,0 +1,30 @@
+/* Les stades : la vraie scène derrière une fenêtre transparente, les réglages en bas. Un appui sur l'image les cache */
+#balade{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;border:0;padding:var(--top) var(--side) var(--bot);background:none;color:var(--paper);overflow:hidden;touch-action:none;outline:none;cursor:grab}
+#balade:active{cursor:grabbing}#balade::backdrop{background:none}
+#balade[open]{display:flex;flex-direction:column;justify-content:space-between;gap:12px}
+#balade .tete{display:flex;align-items:center;gap:clamp(10px,1.6vw,22px)}
+#balade h2{font:400 clamp(23px,4vw,56px)/1.05 var(--big);color:var(--sun);letter-spacing:-.02em;transform:rotate(-2deg) skewX(-6deg);transform-origin:0 100%;text-shadow:0 3px 0 var(--navy),3px 0 0 var(--navy),-3px 0 0 var(--navy),0 -3px 0 var(--navy),2.2px 2.2px 0 var(--navy),-2.2px 2.2px 0 var(--navy),2.2px -2.2px 0 var(--navy),-2.2px -2.2px 0 var(--navy),0 6px 0 var(--navy)}
+#balade .soft{display:flex;align-items:center;gap:.4em;min-height:48px;flex:none}#balade .soft svg{width:1.3em;height:1.3em}#balade .soft:hover{background:#34437a}
+#balade .panneau{cursor:default;align-self:center;width:100%;max-width:1040px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.45fr);gap:8px 12px;padding:10px;border-radius:18px;background:#1a2446d9}
+#balade .heure{grid-column:1/-1;display:flex;align-items:center;gap:12px}
+#balade :is(.lieux,.saisons){display:flex;gap:6px}
+#balade .panneau button{display:flex;align-items:center;justify-content:center;gap:.35em;min-height:46px;padding:.3em .5em;border-radius:12px;background:#ffffff1a;font-size:clamp(14px,1.25vw,17px);line-height:1.1;color:var(--paper)}
+#balade :is(.lieux,.saisons) button{flex:1 1 auto}
+#balade .panneau button:hover{background:#ffffff33}#balade .panneau button svg{width:20px;height:20px;flex:none}
+#balade :is([data-lieu],[data-saison],#bac)[aria-pressed=true]{background:var(--sun);color:var(--navy)}
+#balade.peint :is([data-lieu],[data-saison])[aria-pressed=true]{animation:beat .4s ease-in-out infinite alternate}
+#balade #bae{width:48px;flex:none;padding:0;border-radius:50%;background:var(--red)}#balade #bae svg{width:22px;height:22px}#bae[aria-pressed=true] .va,#bae[aria-pressed=false] .st{display:none}
+#bao{font:400 clamp(21px,2.3vw,30px)/1 var(--big);min-width:3.3em;text-align:right;color:var(--sun)}
+/* la journée en couleurs : on lit d'avance où sont l'aube, le couchant et la nuit */
+#bah{-webkit-appearance:none;appearance:none;flex:1;height:44px;margin:0;background:none;cursor:pointer;touch-action:none}
+#bah::-webkit-slider-runnable-track{height:16px;border-radius:8px;background:var(--jour);box-shadow:0 0 0 2px #0b1230}
+#bah::-moz-range-track{height:16px;border-radius:8px;background:var(--jour);box-shadow:0 0 0 2px #0b1230}
+#bah::-webkit-slider-thumb{-webkit-appearance:none;width:32px;height:32px;margin-top:-8px;border-radius:50%;border:3px solid #0b1230;background:#f7c948}
+#bah::-moz-range-thumb{width:26px;height:26px;border-radius:50%;border:3px solid #0b1230;background:#f7c948}
+#balade.nuit #bah::-webkit-slider-thumb{background:#e6ecf4}#balade.nuit #bah::-moz-range-thumb{background:#e6ecf4}
+#balade :is(button,input):focus-visible{outline:4px solid #fff;outline-offset:2px}#balade button.hov{outline:6px solid var(--sun);outline-offset:3px}
+#balade :is(.tete,.panneau){transition:opacity .25s,transform .25s}#balade.nu .tete{opacity:0;transform:translateY(-30px);pointer-events:none;visibility:hidden}#balade.nu .panneau{opacity:0;transform:translateY(40px);pointer-events:none;visibility:hidden}
+.balade :is(#mute,#pipbox){display:none!important}
+@media(max-aspect-ratio:1/1){#balade .panneau{grid-template-columns:minmax(0,1fr);gap:8px}#balade .saisons button{flex:1 1 0;flex-direction:column;gap:3px;font-size:clamp(11.5px,3.1vw,14px);min-height:54px;padding:.3em .1em}#balade .saisons button svg{width:22px;height:22px}}
+@media(max-height:480px) and (min-aspect-ratio:1/1){#balade .panneau{padding:7px 9px;gap:4px 10px}#balade .panneau button{min-height:42px;font-size:13.5px;padding:.2em .35em}#balade .panneau .saisons button svg{width:17px;height:17px}#balade .panneau #bae{min-height:42px;width:42px}#bah{height:42px}}
+@media(prefers-reduced-motion:reduce){#balade :is(.tete,.panneau){transition:none}#balade.peint button{animation:none!important}}

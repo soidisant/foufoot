@@ -41,7 +41,7 @@ function sillage(r){ const z=r.z-.35; if(S.eau){ for(const e of [-1,1]) puff(r.x
 function dropRival(r){ if(r){ r.free=true; r.f.on=false; } }
 function clearWaves(){ S.waves=[]; S.marks=[]; rivals.forEach(dropRival); }
 
-const mouille=()=>!!S.eau&&S.phase!=='super'&&!S.demo; // il pleut à l'image
+const mouille=()=>!!S.eau&&S.phase!=='super'&&(!S.demo||!!S.bal); // il pleut à l'image
 function applyTheme(i,lieu='maison'){ S.theme=i; vaA(lieu); const eau=!!S.R?.pluie&&!S.demo&&!S.lab, T0=teinte(THEMES[i],LIEUX[lieu]?.sol), T=eau?averse(T0):T0; LAMPE.value=T.lamp; pavoise(T,S.rival); S.eau=eau; sun.intensity=2.5; paintTheme(T,S.rival,+eau); ciel(S.level||1); }
 function lineUp(){ mates.forEach((m,i)=>{ m.x=laneX(i); m.z=slotZ(i); m.off=0; m.down=0; m.hop=-1; m.f.act=null; m.f.base='run'; m.f.yaw=0; m.f.on=true; m.f.regard=null; m.f.face=S.demo?m.d.joie:m.d.face; }); }
 const slotZ=i=>(S.demo?[0,2.4,3.4,5,6]:[0,-3.2,-5.4,-7,-8.2])[abs(i-S.carrier)];
@@ -130,7 +130,7 @@ const tally=k=>{ if(S.bodyGame) S.passes[k]=(S.passes[k]||0)+1; };
 const why=k=>{ if(S.bodyGame) S.why[k]=(S.why[k]||0)+1; }; // pour dire à la fin ce qui a coûté des ballons
 function lose(word,w){ note('perdu',{mot:word,gl:+!!w?.parti,niv:S.level}); const m=me(); why(word!=='Taclé !'?'inter':performance.now()-body.lastG<1300?'tard':'nonvu'); S.combo=S.lobs=0; const etoile=pretM(m)?JAUGE.sauve&&m:JAUGE.sauve>1&&mates.find(pretM); if(!pretM(m)) m.j.jauge*=JAUGE.tacle; if(etoile){ etoile.j.jauge=JAUGE.rendu; S.stat.sauves=(S.stat.sauves||0)+1; puff(m.x,1.9,m.z,12,{s:.1,k:2,c:0xe9b93c,v:3.6,up:2.2,l:.8}); } else S.lives--; S.last=null; S.lostWave=w; S.shake=.5; S.stat.lost=(S.stat.lost||0)+1; sfx.tackle(); sfx.groan(); setPhase('lost'); pop(word,etoile?`${etoile.d.nom} perd son étoile, pas une vie`:S.lives>0?`${S.lives} ${S.lives>1?'vies':'vie'}`:'','#ff3b30',etoile);
   if(word!=='Taclé !'&&w?.r){ w.r.px=m.x+w.dir*1.05; w.r.leave=true; w.r.v=2.2; } if(word==='Taclé !'){ m.f.play('fall',1.25,{stay:true}); m.f.face=m.d.chute; m.down=1; m.tx=m.x-w.dir*.95; m.tz=0; m.sens=w.dir; if(w.r){ w.r.px=m.x+w.dir*1.22; w.r.leave=true; w.r.v=1.5; if(w.r.f.act?.name!=='slide') w.r.f.play('slide',1.2,{stay:true}); } const b=S.ball; Object.assign(b,{mode:'loose',vx:w.dir*1,vy:4.8,vz:8}); for(const e of [-1,1]) puff(m.x+e*.5,.03,m.z-.1,3,{s:.15,c:0xf6f3e0,v:1.6,l:.55}); puff(m.x,.1,m.z-.3,12,{s:.06,k:2,c:0x5d8a3c,v:3.4,up:1.5}); slow(.3,.35); } }
-function press(a,v){ if(S.demo){ if(a!=='mute'&&!S.eq) newGame(); return; } if(S.phase==='over'){ if(S.t>(v==='voulu'?.8:2.2)) newGame(); return; } /* des touches martelées ne font pas disparaître le score */ if(S.phase==='tour'){ if(S.t>.5) tabTir(); return; } if(S.phase==='bilan'){ if(S.t>1.5) tabStart(); return; }
+function press(a,v){ if(S.demo){ if(a!=='mute'&&!S.eq&&!S.bal) newGame(); return; } if(S.phase==='over'){ if(S.t>(v==='voulu'?.8:2.2)) newGame(); return; } /* des touches martelées ne font pas disparaître le score */ if(S.phase==='tour'){ if(S.t>.5) tabTir(); return; } if(S.phase==='bilan'){ if(S.t>1.5) tabStart(); return; }
   if(S.phase==='faute'){ if(S.t>.9&&S.fa) S.fa.passe=1; return; } if(S.phase==='super'){ if(S.t>1.4&&S.t-(S.sup.asked||0)>.3) S.sup.fast=true; return; } if(S.phase==='goal'&&S.t>1.3){ S.t=max(S.t,FETE.fin+.1); return; } if(S.q.length<2) S.q.push({a,v,t:S.clock}); }
 
 /* ---- face au but : duel au ralenti, on choisit le côté puis la hauteur ---- */
@@ -229,7 +229,7 @@ const bots={ good(){ const w=head(), R=S.R; if(S.phase==='attack'&&w&&S.ball.mod
 
 /* ============ 10. Un pas de simulation ============ */
 let demoWas=true; // à l'accueil, l'équipe court serrée
-function tick(rt){ if(S.eq&&equipeTick(rt)) return; if(S.demo!==demoWas){ demoWas=S.demo; resize(); }
+function tick(rt){ if(S.eq&&equipeTick(rt)) return; if(S.bal) return baladeTick(rt); if(S.demo!==demoWas){ demoWas=S.demo; resize(); }
   S.clock=(S.clock||0)+rt; S.t+=rt; const R=S.R, b=S.ball;
   if(S.demo) vitrine(rt); else if(robot){ const a=bots[robot](); if(a) press(a); }
   // échelle de temps : arrêts sur image et tutoriel comptent en temps réel
