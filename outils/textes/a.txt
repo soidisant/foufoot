@@ -47,6 +47,7 @@ tir¦shot¦tiro¦シュート¦射门
 Niveau #¦Level #¦Nivel #¦レベル#¦第#关
 contre {}¦vs {}¦contra {}¦対 {}¦对阵 {}
 contre {}, sous la pluie¦vs {}, in the rain¦contra {}, bajo la lluvia¦雨の{}戦¦雨中对阵 {}
+contre {}, sous la neige¦vs {}, in the snow¦contra {}, bajo la nieve¦雪の{}戦¦雪中对阵 {}
 à la suite¦Streak¦Racha¦連続¦连续
 # passes¦# passes¦# pases¦パス#本¦#次传球
 Glisse vers un coéquipier¦Swipe towards a teammate¦Desliza hacia un compañero¦味方のほうへスワイプ¦向队友方向滑动

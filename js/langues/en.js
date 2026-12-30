@@ -53,6 +53,7 @@ var TEXTES={
   "Niveau #": "Level #",
   "contre {}": "vs {}",
   "contre {}, sous la pluie": "vs {}, in the rain",
+  "contre {}, sous la neige": "vs {}, in the snow",
   "à la suite": "Streak",
   "# passes": "# passes",
   "Glisse vers un coéquipier": "Swipe towards a teammate",

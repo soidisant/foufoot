@@ -53,6 +53,7 @@ var TEXTES={
   "Niveau #": "レベル#",
   "contre {}": "対 {}",
   "contre {}, sous la pluie": "雨の{}戦",
+  "contre {}, sous la neige": "雪の{}戦",
   "à la suite": "連続",
   "# passes": "パス#本",
   "Glisse vers un coéquipier": "味方のほうへスワイプ",

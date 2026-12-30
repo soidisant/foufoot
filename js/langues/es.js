@@ -53,6 +53,7 @@ var TEXTES={
   "Niveau #": "Nivel #",
   "contre {}": "contra {}",
   "contre {}, sous la pluie": "contra {}, bajo la lluvia",
+  "contre {}, sous la neige": "contra {}, bajo la nieve",
   "à la suite": "Racha",
   "# passes": "# pases",
   "Glisse vers un coéquipier": "Desliza hacia un compañero",

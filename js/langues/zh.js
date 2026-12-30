@@ -53,6 +53,7 @@ var TEXTES={
   "Niveau #": "第#关",
   "contre {}": "对阵 {}",
   "contre {}, sous la pluie": "雨中对阵 {}",
+  "contre {}, sous la neige": "雪中对阵 {}",
   "à la suite": "连续",
   "# passes": "#次传球",
   "Glisse vers un coéquipier": "向队友方向滑动",

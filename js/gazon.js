@@ -37,6 +37,6 @@ if(store.get('herbe')==='0') G.uHerbe.value=0;
 
 /* À chaque image : le vent avance, les pieds et le ballon écrasent l'herbe autour d'eux */
 function gazonTick(){ const on=G.uHerbe.value>0&&BG.uBg.value.x<.3; /* pas d'herbe sur les fonds dessinés des super tirs */ herbe.visible=on; if(!G.uHerbe.value) G.uVent.value=0; if(!on) return; const l=GAZON.lieu[G.uTonte.value]||GAZON.lieu[0], P=HU.uPied.value, m=pas.instanceMatrix.array, x=camera.position.x, z=camera.position.z; let n=0;
-  HU.uHaut.value=l.haut; G.uVent.value=calm?0:l.vent*(1+.4*G.uWet.value); HU.uFleurs.value=S.bal?max(l.fleurs,.35)*PAQUERETTES[S.bal.s]:l.fleurs; G.uHt.value=(S.clock||0)%900; HU.uPortee.value=clamp(cam.D+10,13,21);
+  HU.uHaut.value=l.haut; G.uVent.value=calm?0:l.vent*(1+.4*G.uWet.value); HU.uFleurs.value=S.bal?max(l.fleurs,.35)*PAQUERETTES[S.bal.s]:l.fleurs*(S.sai==null||S.sai===LIEUX[atelierLieux.k]?.saison?1:PAQUERETTES[S.sai]); G.uHt.value=(S.clock||0)%900; HU.uPortee.value=clamp(cam.D+10,13,21);
   for(let i=0;i<pas.count&&n<12;i++){ const j=i*16, px=m[j+12], pz=m[j+14]; if(hypot(px-x,pz-z)<HU.uPortee.value) P[n++].set(px,pz,max(.12,hypot(m[j],m[j+2])*.8)); } for(;n<12;n++) P[n].z=0;
   [ringIn,ringOut].forEach((o,i)=>HU.uCercle.value[i].set(o.position.x,o.position.z,o.visible?(i?.95:.61)*o.scale.x:0,0)); }
