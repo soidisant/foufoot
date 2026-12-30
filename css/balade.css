@@ -9,7 +9,7 @@
 #balade .heure{grid-column:1/-1;display:flex;align-items:center;gap:12px}
 #balade :is(.lieux,.saisons){display:flex;gap:6px}
 #balade .panneau button{display:flex;align-items:center;justify-content:center;gap:.35em;min-height:46px;padding:.3em .5em;border-radius:12px;background:#ffffff1a;font-size:clamp(14px,1.25vw,17px);line-height:1.1;color:var(--paper)}
-#balade :is(.lieux,.saisons) button{flex:1 1 auto}
+#balade :is(.lieux,.saisons) button{flex:1 1 auto;min-width:44px}
 #balade .panneau button:hover{background:#ffffff33}#balade .panneau button svg{width:20px;height:20px;flex:none}
 #balade :is([data-lieu],[data-saison],#bac)[aria-pressed=true]{background:var(--sun);color:var(--navy)}
 #balade.peint :is([data-lieu],[data-saison])[aria-pressed=true]{animation:beat .4s ease-in-out infinite alternate}
@@ -29,3 +29,12 @@
 @media(max-height:480px) and (min-aspect-ratio:1/1){#balade .panneau{padding:7px 9px;gap:4px 10px}#balade .panneau button{min-height:42px;font-size:13.5px;padding:.2em .35em}#balade .panneau .saisons button svg{width:17px;height:17px}#balade .panneau #bae{min-height:42px;width:42px}#bah{height:42px}}
 @media(prefers-reduced-motion:reduce){#balade :is(.tete,.panneau){transition:none}#balade.peint button{animation:none!important}}
 @media(max-width:430px) and (max-aspect-ratio:1/1){#balade .saisons button{font-size:clamp(10px,2.75vw,12px);letter-spacing:-.01em}}
+@media(max-width:350px) and (max-aspect-ratio:1/1){#balade .saisons{gap:4px}#balade .saisons button{font-size:9.4px;letter-spacing:-.03em;padding-inline:0}#balade .lieux{gap:4px}#balade .lieux button{padding-inline:.35em}}
+/* petits téléphones couchés */
+@media(max-height:480px) and (min-aspect-ratio:1/1) and (max-width:800px){#balade .panneau{column-gap:6px}#balade :is(.lieux,.saisons){gap:4px}#balade .panneau button{font-size:12.3px;padding:.2em .2em}#balade .panneau .saisons button{gap:3px}#balade .panneau .saisons button svg{width:14px;height:14px}}
+@media(max-height:480px) and (min-aspect-ratio:1/1) and (max-width:640px){#balade .panneau button{font-size:11px;min-width:40px;letter-spacing:-.02em}#balade .panneau .saisons button svg{display:none}#balade h2{font-size:24px}
+  #title .more{gap:5px}#title .more button{font-size:12px;padding:.3em 5px;line-height:1.12}}
+@media(max-aspect-ratio:1/1) and (max-height:600px){#title .more{gap:6px;margin-top:8px}#title .more button{min-height:40px;padding:.3em}#title>div.ink{gap:7px}}
+@media(min-aspect-ratio:1/1) and (min-height:481px){#balade .tete{padding-top:9px}}
+@media(max-height:480px) and (min-aspect-ratio:1/1) and (max-width:800px){#title .more{gap:5px}#title .more button{min-width:min-content;font-size:12.8px;padding:.35em 6px;line-height:1.14}}
+@media(max-height:480px) and (min-aspect-ratio:1/1) and (max-width:640px){#title .more{gap:4px;padding-right:52px}#title .more button{font-size:11px;padding:.25em 4px;min-height:40px}#title .keys{margin-bottom:4px}}

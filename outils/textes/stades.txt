@@ -3,3 +3,19 @@ Au terrain du collège¦At the school ground¦En el campo del colegio¦学校の
 Au stade du port¦At the harbour stadium¦En el estadio del puerto¦港のスタジアム¦港口球场
 Au grand stade¦At the grand stadium¦En el gran estadio¦大スタジアム¦大球场
 Dans l'arène¦In the arena¦En la arena¦アリーナ¦竞技场
+Les stades¦Stadiums¦Los estadios¦スタジアム¦球场
+Le stade¦Stadium¦El estadio¦スタジアム¦球场
+Collège¦School¦Colegio¦学校¦学校
+Port¦Harbour¦Puerto¦港¦港口
+Grand stade¦Grand stadium¦Gran estadio¦大スタジアム¦大球场
+Arène¦Arena¦Arena¦アリーナ¦竞技场
+La saison et le temps¦Season and weather¦Estación y tiempo¦季節と天気¦季节与天气
+Printemps¦Spring¦Primavera¦春¦春
+Été¦Summer¦Verano¦夏¦夏
+Automne¦Autumn¦Otoño¦秋¦秋
+Hiver¦Winter¦Invierno¦冬¦冬
+Pluie¦Rain¦Lluvia¦雨¦雨
+Neige¦Snow¦Nieve¦雪¦雪
+L'heure¦Time of day¦La hora¦時刻¦时刻
+Arrêter le temps¦Stop time¦Parar el tiempo¦時間を止める¦让时间停下
+Laisser passer le temps¦Let time pass¦Dejar pasar el tiempo¦時間を進める¦让时间流逝
