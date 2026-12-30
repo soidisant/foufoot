@@ -23,7 +23,7 @@ const herbe=(()=>{ const r=mulberry(31), {cote,touffes,brins,fleurs}=GAZON, pos=
         if(uWet>0.){ c*=mix(vec3(1.),vec3(.78,.86,.88),uWet); h*=1.-smoothstep(-.016,-.002,flaque(g)-uFla.y)*uWet; h*=1.-.25*uWet; }
         for(int i=0;i<12;i++){ vec3 p=uPied[i]; if(p.z>0.) h*=mix(.28,1.,smoothstep(p.z*.55,p.z*1.25,distance(w,p.xy))); }
         if(e>0.&&e<7.&&x<4.8) h*=mix(.35,1.,smoothstep(.55,1.,length(vec2(x/4.8,(e-1.2)/5.4)))); // devant le but, l'herbe est usée
-        if(h>uHaut*.12){ vec3 dr=normalize(vec3(viewMatrix[0][0],0.,viewMatrix[2][0])), ht=vec3(viewMatrix[0][1],viewMatrix[1][1],viewMatrix[2][1]); float raf=rafale(w), v=(sin(uHt*2.6+g.x*1.3+g.y*.9+rnd*2.)*.22+(raf-.35)*1.3)*uVent;
+        if(h>uHaut*.12){ vec3 dr=normalize(vec3(viewMatrix[0][0],0.,viewMatrix[2][0])), ht=vec3(viewMatrix[0][1],viewMatrix[1][1],viewMatrix[2][1]); float raf=rafale(w), v=(sin(uHt*2.6+g.x*1.3+g.y*.9+rnd*2.)*.22+(raf-.35)*1.3)*uVent; v/=1.+abs(v)*.9; /* même par grand vent, un brin plie sans se coucher */
         vec3 clair=mix(c,uG3,.55)*1.08, sombre=c*vec3(.50,.68,.62); float ton=fract(rnd*9.1); vec3 bout=ton<.34?sombre:ton<.72?mix(c,clair,.45):clair; bout=mix(bout,clair,smoothstep(.56,.62,raf)*min(1.,uVent)*.6);
         if(fleur<.5){ float la=.0085*(1.+d*.10)*(.8+.5*fract(rnd*3.7)); transformed=vec3(w.x,0.,w.y)+dr*(aV.x*la+aV.y*h*(aO.z*.55+v*.5))+vec3(0.,aV.y*h,0.); vHe=mix(c*vec3(.86,.92,.88),bout,min(1.,aV.y)); }
         else { float R=.024; h=max(h,.05)*1.05; transformed=vec3(w.x,h,w.y)+dr*(aO.z*.4+v*.4)*h+(dr*aV.x+ht*aV.y)*R; vHe=aV.z>1.5?vec3(.90,.62,.12):mix(vec3(.93,.92,.86),uG3,.12); if(l<.2||terre>.4) transformed.y=-9.; if(uWet>0.) vHe*=.8; } } } }`).replace('#include <project_vertex>',CURVED);
