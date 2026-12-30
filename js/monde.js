@@ -134,17 +134,20 @@ function cheveux(f,dt){ const {A,D,C,S:Z,Q,I,W}=CH, tour=f.meche&&racine(f,dt), 
 
 /* ============ 6. Le stade : décor peint ============ */
 const far=new THREE.Group(); scene.add(far);         // ciel, nuages, tribunes : suivent la caméra
-const G={ uFla:{value:new THREE.Vector2(2.4,.67)} /* flaques : finesse (1 = très grandes), seuil (plus haut = moins d'eau) */, uMir:{value:null}, uRef:{value:0}, uRt:{value:0}, uWet:{value:0}, uEau:{value:new THREE.Color()}, uScroll:{value:0}, uGoal:{value:-1e4}, uMid:{value:-1e4}, uTonte:{value:0}, uCouloirs:{value:1}, uBordA:{value:new THREE.Color(1,1,1)}, uBordB:{value:new THREE.Color(1,1,1)}, /* le lieu : façon de tondre (0 = le grand stade), couloirs de la piste, deux tons du bord */ uG1:{value:new THREE.Color()}, uG2:{value:new THREE.Color()}, uG3:{value:new THREE.Color()} };
-const ground=new THREE.Mesh(new THREE.PlaneGeometry(260,260,72,120).rotateX(-PI/2), new THREE.MeshToonMaterial({gradientMap:ramp}));
-ground.material.onBeforeCompile=s=>{ Object.assign(s.uniforms,G,LIT,BG,{uCurve:K,uC1:skyU.uTop,uC2:skyU.uMidC,uC3:skyU.uLow,uC4:cloudU.uCl});
-  s.vertexShader='varying vec2 vG;\n'+curveGLSL+s.vertexShader.replace('#include <project_vertex>',CURVED+'\nvG=wp.xz;');
-  s.fragmentShader=`varying vec2 vG;uniform sampler2D uMir;uniform vec2 uFla;uniform float uScroll,uGoal,uMid,uWet,uRef,uRt,uTonte,uCouloirs;uniform vec3 uBordA,uBordB, uG1,uG2,uG3,uEau,uC1,uC2,uC3,uC4;
-  `+NOISE+BGGLSL+`float ln(float d,float w){float a=max(fwidth(d),.0015);return 1.-smoothstep(w-a*.5,w+a*.5,abs(d));}
-  // la pelouse de chaque lieu : 1 collège, herbe folle et plaques de terre ; 2 port, larges diagonales ; 3 arène, damier
+const G={ uFla:{value:new THREE.Vector2(2.4,.67)} /* flaques : finesse (1 = très grandes), seuil (plus haut = moins d'eau) */, uMir:{value:null}, uRef:{value:0}, uRt:{value:0}, uWet:{value:0}, uEau:{value:new THREE.Color()}, uScroll:{value:0}, uGoal:{value:-1e4}, uMid:{value:-1e4}, uTonte:{value:0}, uCouloirs:{value:1}, uHerbe:{value:1}, uVent:{value:0}, uHt:{value:0} /* brins en relief et vent : gazon.js */, uBordA:{value:new THREE.Color(1,1,1)}, uBordB:{value:new THREE.Color(1,1,1)}, /* le lieu : façon de tondre (0 = le grand stade), couloirs de la piste, deux tons du bord */ uG1:{value:new THREE.Color()}, uG2:{value:new THREE.Color()}, uG3:{value:new THREE.Color()} };
+// la pelouse de chaque lieu : 1 collège, herbe folle et plaques de terre ; 2 port, larges diagonales ; 3 arène, damier. flaque : la même eau que sur le sol, pour que les brins n'y poussent pas
+const TONTE=`float rafale(vec2 w){ return ns(vec2(w.x*.15-uHt*.75,w.y*.13+uHt*.3)); } // le vent : de grandes taches claires qui glissent sur l'herbe
   vec3 tonte(vec2 g,float bd,float dist,out float terre){ float n=(ns(vec2(g.x*.9,g.y*.6))-.5)*.9; terre=0.;
     if(uTonte<1.5){ vec3 c=mix(uG1,uG2,smoothstep(.50,.56,ns(g*vec2(.10,.16)+3.)*.7+ns(g*vec2(.5,.8))*.3)); float s=ns(vec2(g.x*.21+41.,g.y*.42))*.62+ns(vec2(g.x*1.1,g.y*2.6))*.38; terre=smoothstep(.700,.712,s)+.45*smoothstep(.655,.667,s)*(1.-smoothstep(.700,.712,s)); return c; }
     if(uTonte<2.5){ float d=abs(fract((g.x*.82+g.y*.57+n)/15.)-.5)*2.; return mix(uG1,uG2,smoothstep(.485,.515,d)); }
     vec2 q=vec2(g.x+n*.5+4.5,g.y+n)/vec2(9.,12.); float d=mod(floor(q.x)+floor(q.y),2.); return mix(uG1,uG2,d); }
+  float flaque(vec2 g){ vec2 w=g+vec2(ns(g*.45+11.)-.5,ns(g*.45+27.)-.5)*vec2(2.6,1.5); return ns(vec2(w.x*.16*uFla.x+3.,w.y*.42*uFla.x))*.75+ns(vec2(w.x*.7*uFla.x,w.y*1.7*uFla.x))*.25; }
+`;
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(260,260,72,120).rotateX(-PI/2), new THREE.MeshToonMaterial({gradientMap:ramp}));
+ground.material.onBeforeCompile=s=>{ Object.assign(s.uniforms,G,LIT,BG,{uCurve:K,uC1:skyU.uTop,uC2:skyU.uMidC,uC3:skyU.uLow,uC4:cloudU.uCl});
+  s.vertexShader='varying vec2 vG;\n'+curveGLSL+s.vertexShader.replace('#include <project_vertex>',CURVED+'\nvG=wp.xz;');
+  s.fragmentShader=`varying vec2 vG;uniform sampler2D uMir;uniform vec2 uFla;uniform float uScroll,uGoal,uMid,uWet,uRef,uRt,uTonte,uCouloirs,uHerbe,uVent,uHt;uniform vec3 uBordA,uBordB, uG1,uG2,uG3,uEau,uC1,uC2,uC3,uC4;
+  `+NOISE+BGGLSL+TONTE+`float ln(float d,float w){float a=max(fwidth(d),.0015);return 1.-smoothstep(w-a*.5,w+a*.5,abs(d));}
   `+s.fragmentShader.replace('#include <shadowmap_pars_fragment>',CELPARS).replace('#include <color_fragment>',`
   vec2 g=vec2(vG.x,vG.y-uScroll); float dist=distance(vG,cameraPosition.xz), near=1.-smoothstep(10.,58.,dist), nn=1.-smoothstep(5.,17.,dist);
   float bd=abs(fract((g.y+(ns(vec2(g.x*.9,g.y*.6))-.5)*.9)/24.)-.5)*2.; vec3 c=mix(uG1,uG2,smoothstep(.485,.515,bd)); float terre=0.;
@@ -153,10 +156,12 @@ ground.material.onBeforeCompile=s=>{ Object.assign(s.uniforms,G,LIT,BG,{uCurve:K
   float wv=(ns(vec2(g.x*.5,g.y*.4))-.5)*.8, b1=ns(vec2(g.x*.085+7.,g.y*1.15+wv)), b2=ns(vec2(g.x*.12+31.,g.y*1.9+wv)), b3=ns(vec2(g.x*.55,g.y*6.));
   c=mix(c,c*vec3(.82,.90,.86),smoothstep(.62,.66,b1)*near); c=mix(c,mix(c,uG3,.2),smoothstep(.68,.72,b2)*near); c=mix(c,mix(c,uG3,.3),smoothstep(.78,.81,b3)*nn);
   c=mix(c,uG3,smoothstep(9.,46.,dist)*.55); if(terre>0.) c=mix(c,mix(uBordA,uBordB,step(.5,ns(g*vec2(.8,3.))))*mix(vec3(.70),uG3,.22),terre*.66);
-  { vec2 q=g/vec2(.36,.58), ci=floor(q), f=fract(q)-.5; float r=h2(ci+3.); if(r>.87&&nn>0.){ vec2 o=f-vec2(h2(ci+9.)-.5,h2(ci+21.)-.5)*.4; float t=clamp(.5-o.y*2.2,0.,1.), bl=0.; for(int k=-1;k<=1;k++){ float fk=float(k); bl=max(bl,(1.-smoothstep(.022*(1.-t)+.006,.03*(1.-t)+.02,abs(o.x-fk*.075-fk*.13*t)))*step(abs(o.y),.2+.05*float(k==0))); } c=mix(c,r>.95?mix(c,uG3,.6):c*vec3(.58,.76,.68),bl*nn*.8*smoothstep(1.6,3.2,dist)); } }
+  if(uVent>0.&&dist<46.){ float ra=rafale(vG)+(ns(vec2(g.x*1.6,g.y*2.4))-.5)*.10; c=mix(c,mix(c,uG3,.34),smoothstep(.585,.61,ra)*min(1.,uVent)*(1.-smoothstep(22.,46.,dist))*(1.-terre)); }
+  { vec2 q=g/vec2(.36,.58), ci=floor(q), f=fract(q)-.5; float r=h2(ci+3.); if(r>.87&&nn>0.&&uHerbe<.5){ vec2 o=f-vec2(h2(ci+9.)-.5,h2(ci+21.)-.5)*.4; float t=clamp(.5-o.y*2.2,0.,1.), bl=0.; for(int k=-1;k<=1;k++){ float fk=float(k); bl=max(bl,(1.-smoothstep(.022*(1.-t)+.006,.03*(1.-t)+.02,abs(o.x-fk*.075-fk*.13*t)))*step(abs(o.y),.2+.05*float(k==0))); } c=mix(c,r>.95?mix(c,uG3,.6):c*vec3(.58,.76,.68),bl*nn*.8*smoothstep(1.6,3.2,dist)); } }
   // terrain trempé : herbe plus sombre, flaques étirées où le ciel se reflète
   float eau_=0., bord_=0.; if(uWet>0.){ c*=mix(vec3(1.),vec3(.78,.86,.88),uWet); vec2 gw=g+vec2(ns(g*.45+11.)-.5,ns(g*.45+27.)-.5)*vec2(2.6,1.5); float pf=ns(vec2(gw.x*.16*uFla.x+3.,gw.y*.42*uFla.x))*.75+ns(vec2(gw.x*.7*uFla.x,gw.y*1.7*uFla.x))*.25, fw=max(fwidth(pf),.0004), fl=smoothstep(uFla.y-max(fw*1.3,.003),uFla.y+max(fw*1.3,.003),pf); eau_=fl*uWet; bord_=eau_*(1.-smoothstep(2.6,4.4,(pf-uFla.y)/fw)); c=mix(c,mix(c,uEau,.46),fl*uWet); c=mix(c,mix(c,uEau,.75),fl*smoothstep(.60,.64,ns(vec2(g.x*.35+40.,g.y*2.6)))*uWet); c=mix(c,mix(c,uEau,.35),uWet*smoothstep(12.,50.,dist)*.8); }
   float e=vG.y-uGoal, x=abs(vG.x), w=.075, L=0.;
+  if(e>0.&&e<7.5&&x<5.){ float u_=ns(vec2(vG.x*.55+70.,e*.9+20.))+ns(vec2(vG.x*2.3,e*3.4))*.3+.62*(1.-smoothstep(0.,1.,length(vec2(x/4.9,(e-1.1)/5.6)))); c=mix(c,mix(c*vec3(1.22,1.02,.74),vec3(.60,.47,.30)*(.55+.45*uG3),.45),smoothstep(.93,.96,u_)*(uTonte>.5&&uTonte<1.5?.85:.42)); } // là où le gardien piétine, l'herbe s'use
   L=max(L,ln(x-27.,w));
   if(e>-.2){ L=max(L,ln(e,w)*step(x,27.)); L=max(L,ln(x-9.16,w)*step(e,5.5)); L=max(L,ln(e-5.5,w)*step(x,9.16)); float wa=w*(1.5+dist*.022); L=max(L,ln(x-20.15,wa)*step(e,16.5+wa)); L=max(L,ln(e-16.5,wa)*step(x,20.15+wa)); { float dans=step(x,20.15)*step(e,16.5)*step(0.,e); c=mix(c,c*mix(vec3(.80,.90,.84),vec3(1.06,1.05,.98),smoothstep(-.03,.03,sin(vG.x*PI/3.36))),dans*.85); }
     float r=length(vec2(vG.x,e-11.)); L=max(L,1.-smoothstep(.17,.20,r)); L=max(L,ln(r-9.15,wa)*step(16.5,e)); }
