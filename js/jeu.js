@@ -42,7 +42,7 @@ function dropRival(r){ if(r){ r.free=true; r.f.on=false; } }
 function clearWaves(){ S.waves=[]; S.marks=[]; rivals.forEach(dropRival); }
 
 const mouille=()=>!!S.eau&&S.phase!=='super'&&!S.demo; // il pleut à l'image
-function applyTheme(i){ S.theme=i; const eau=!!S.R?.pluie&&!S.demo&&!S.lab, T=eau?averse(THEMES[i]):THEMES[i]; S.eau=eau; sun.intensity=2.5; paintTheme(T,S.rival,+eau); ciel(S.level||1); }
+function applyTheme(i,lieu='maison'){ S.theme=i; vaA(lieu); const eau=!!S.R?.pluie&&!S.demo&&!S.lab, T0=teinte(THEMES[i],LIEUX[lieu]?.sol), T=eau?averse(T0):T0; LAMPE.value=T.lamp; S.eau=eau; sun.intensity=2.5; paintTheme(T,S.rival,+eau); ciel(S.level||1); }
 function lineUp(){ mates.forEach((m,i)=>{ m.x=laneX(i); m.z=slotZ(i); m.off=0; m.down=0; m.hop=-1; m.f.act=null; m.f.base='run'; m.f.yaw=0; m.f.on=true; m.f.regard=null; m.f.face=S.demo?m.d.joie:m.d.face; }); }
 const slotZ=i=>(S.demo?[0,2.4,3.4,5,6]:[0,-3.2,-5.4,-7,-8.2])[abs(i-S.carrier)];
 
@@ -252,7 +252,7 @@ function tick(rt){ if(S.eq&&equipeTick(rt)) return; if(S.demo!==demoWas){ demoWa
     if(a==='jump'&&!body.on&&S.clock-t>.25&&S.phase==='attack'&&!vaGlisser(w0)) continue; /* gardé longtemps en vol, il ne vaut que face à un tacle glissé */ if(w0&&a!=='jump') w0.saute=false; /* le dernier geste l'emporte */ if(S.phase==='attack'){ if(a==='left') doPass(-1,v); else if(a==='right') doPass(1,v); else if(a==='act') doFeint(); else if(a==='super') doLob(v); else if(a==='jump') doSaut(); }
     else if(S.phase==='box'){ if(S.faute&&S.duel&&(a!=='act'||S.duel.step)){ if(a!=='left'&&a!=='right') S.faute.arme=1; continue; } /* trop tard : le tacle arrive avant la frappe */ if(a==='left') S.duel?crochet(-1):doPass(-1); else if(a==='right') S.duel?crochet(1):doPass(1); else if(a==='act') shoot(0); else if(a==='kick') kickShot(v); else if(a==='doigt') tirDoigt(v); else if(a==='super'&&!S.duel) doLob(v); else if(a==='super'&&S.stars){ if(v!==undefined&&S.duel) S.aim=v; shoot(S.stars); } } }
 
-  if(S.phase==='intro'){ if(!S.ready&&S.t>.45){ S.ready=true; applyTheme(floor((S.level-1)/2)%THEMES.length); rivals.forEach(r=>r.f.pal=rivalPal(S.rival,r.i)); keeper.f.pal=keeperPal(RIVALS.indexOf(S.rival)); tourne(S.level); kickoff(R.waves); buildTrack(); } if(S.t>1.55){ setPhase('attack'); if(S.level===2) pop('On tourne !','chacun change de place','#e9b93c'); } }
+  if(S.phase==='intro'){ if(!S.ready&&S.t>.45){ S.ready=true; { const l=lieuDe(S.level); applyTheme(l.heure,l.k); } rivals.forEach(r=>r.f.pal=rivalPal(S.rival,r.i)); keeper.f.pal=keeperPal(RIVALS.indexOf(S.rival)); tourne(S.level); kickoff(R.waves); buildTrack(); } if(S.t>1.55){ setPhase('attack'); if(S.level===2) pop('On tourne !','chacun change de place','#e9b93c'); } }
   if(S.phase==='attack') attack(dt);
   if(S.phase==='lost'&&S.t>1.35){ if(S.lives<=0) gameOver(); else { const back=S.waves.filter(w=>!w.beaten).length; S.waves.forEach(w=>{ if(!w.beaten) dropRival(w.r); w.blockers.forEach(dropRival); }); S.waves=[]; S.left+=back; S.tail=CFG.reveal-R.gap+.7; S.nextGap=R.gap; S.second=false; S.carrier=clamp(S.carrier+(S.carrier>2?-1:1),0,4); b.mode='fly'; Object.assign(b,{t:0,d:.4,suit:null,fx:b.x,fy:b.y,fz:b.z,to:me(),arc:.8,q:0}); setPhase('attack'); } }
   if(S.phase==='box') box(dt,rt);
