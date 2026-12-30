@@ -180,14 +180,14 @@ ground.material.onBeforeCompile=s=>{ Object.assign(s.uniforms,G,LIT,BG,{uCurve:K
   outgoingLight=bgp(o_); }`); };
 ground.receiveShadow=true; ground.frustumCulled=false; scene.add(ground);
 
-const skyU={ uTop:{value:new THREE.Color()}, uMidC:{value:new THREE.Color()}, uLow:{value:new THREE.Color()}, uSunC:{value:new THREE.Color()}, uSunP:{value:new THREE.Vector3()}, uStars:{value:0}, uT:{value:0}, ...BG };
+const skyU={ uTop:{value:new THREE.Color()}, uMidC:{value:new THREE.Color()}, uLow:{value:new THREE.Color()}, uSunC:{value:new THREE.Color()}, uSunP:{value:new THREE.Vector3()}, uStars:{value:0}, uT:{value:0}, uDer:{value:0}, ...BG };
 const sky=new THREE.Mesh(new THREE.SphereGeometry(480,32,24), new THREE.ShaderMaterial({ side:THREE.BackSide, depthWrite:false, uniforms:skyU,
   vertexShader:'varying vec3 vD;void main(){vD=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-  fragmentShader:`varying vec3 vD;uniform vec3 uTop,uMidC,uLow,uSunC,uSunP;uniform float uStars,uT;`+NOISE+BGGLSL+`
+  fragmentShader:`varying vec3 vD;uniform vec3 uTop,uMidC,uLow,uSunC,uSunP;uniform float uStars,uT,uDer;`+NOISE+BGGLSL+`
   void main(){ vec3 d=normalize(vD); float y=clamp(d.y,0.,1.), sz=atan(d.x,-d.z), az=abs(atan(d.z,d.x))+1.57;
   float n=ns(vec2(az*3.+20.,y*26.)), n2=ns(vec2(az*9.+50.+n*2.,y*90.)); float k=y+(n-.5)*.10+(n2-.5)*.022; // poils de brosse
   vec3 c=mix(uLow,uMidC,smoothstep(.02,.24,k)); c=mix(c,uTop,smoothstep(.20,.62,k));
-  float st=ns(vec2(az*2.2+9.,y*34.+az*2.))*.7+ns(vec2(az*14.,y*110.))*.3; c=mix(c,mix(c,uLow,.55),smoothstep(.60,.76,st)*smoothstep(.10,.2,y)*(1.-uStars*.8)); // cirrus
+  float az_=az+uDer, st=ns(vec2(az_*2.2+9.,y*34.+az_*2.))*.7+ns(vec2(az_*14.,y*110.))*.3; c=mix(c,mix(c,uLow,.55),smoothstep(.60,.76,st)*smoothstep(.10,.2,y)*(1.-uStars*.8)); // cirrus
   vec2 s=vec2(sz-uSunP.x,(d.y-uSunP.y)); float sr=length(s)+(n2-.5)*.004; if(uSunP.z>0.){ float bigs=step(.07,uSunP.z); c=mix(c,mix(c,uSunC,.35),(1.-smoothstep(uSunP.z*1.7,uSunP.z*3.1,sr))*bigs); c=mix(c,mix(c,uSunC,.5),(1.-smoothstep(uSunP.z*1.05,uSunP.z*2.0,sr))*bigs); c+=uSunC*.55*exp(-sr*sr/(uSunP.z*uSunP.z*5.))*(1.-bigs); c=mix(c,uSunC,1.-smoothstep(uSunP.z*.98,uSunP.z*1.02,sr)); }
   vec2 a=vec2(az*28.,d.y*44.),i=floor(a),f=fract(a)-.5; float q=h2(i+40.); vec2 o=f-vec2(h2(i+3.)-.5,h2(i+7.)-.5)*.5; float star=max(smoothstep(.13,.03,length(o)),smoothstep(.035,.0,min(abs(o.x),abs(o.y)))*smoothstep(.34,.05,length(o))*step(.965,q));
   c+=uStars*step(.88,q)*star*(.65+.35*sin(uT*3.+q*90.)); gl_FragColor=vec4(bgp(c),1.);
@@ -204,12 +204,16 @@ const cloudTex=[0,1,2].map(v=>canvasTex(400,200,(c,w,h)=>{ const n=vnoise(31+v),
     const best=W>0?Math.log(W)/13:-1; if(W>0){ lx/=W; ly/=W; } const al=clamp(best*4.2+.12+(nf-.5)*.35)*(1-clamp((y/h-.69-(ns_-.5)*.12)*7)), t=clamp(.60-lx*.34-ly*.78+(.50-q)*1.25+(nx-.5)*.34+(nf-.5)*.10-clamp(best-.45)*.25); const k=(y*w+x)*4; D[k]=D[k+1]=D[k+2]=t*255; D[k+3]=al*255; }
   c.putImageData(im,0,0); }));
 cloudTex.forEach(t=>t.colorSpace=THREE.NoColorSpace);
-const cloudU={ uCl:{value:new THREE.Color()}, uCs:{value:new THREE.Color()}, ...BG };
+/* Les nuages dérivent avec le vent, dans le sens des drapeaux : lentement au ras de l'horizon, plus vite là-haut, plus vite aussi au bord de la mer et sous la pluie. v : radians par seconde, en bas puis en haut ; uN : l'horloge de leurs contours, qui bourgeonnent doucement ; uDer : le chemin des voiles de haute altitude */
+const DERIVE={ v:[.0100,.0250], accueil:1.5 };
+function poseNuage(m){ const u=m.userData, a=u.a; m.position.set(sin(a)*400,u.e,-cos(a)*400); m.rotation.set(Math.atan(u.e*.001),-a,0,'YXZ'); }
+function derive(rt){ const M=camera.matrixWorld.elements, l=GAZON.lieu[G.uTonte.value]||GAZON.lieu[0], face=clamp(M[10]*2.2,-1,1) /* le dessin des voiles est en miroir devant et derrière : à l'écran, tout part du même côté que les drapeaux */, k=(S.demo?DERIVE.accueil:1)*(calm?.12:1)*(.8+.35*l.vent)*(1+.35*G.uWet.value)*rt; cloudU.uN.value+=k; skyU.uDer.value+=k*.0075*face; for(const m of clouds.children){ m.userData.a+=lerp(DERIVE.v[0],DERIVE.v[1],m.userData.h)*k; poseNuage(m); } }
+const cloudU={ uN:{value:0}, uCl:{value:new THREE.Color()}, uCs:{value:new THREE.Color()}, ...BG };
 const clouds=new THREE.Group(); far.add(clouds);
-for(let i=0;i<14;i++){ const a=i/14*2*PI+.24, m=new THREE.Mesh(new THREE.PlaneGeometry(2,1),new THREE.ShaderMaterial({ uniforms:{map:{value:cloudTex[i%3]},...cloudU}, transparent:true, depthWrite:false, side:THREE.DoubleSide, vertexShader:'varying vec2 vU;void main(){vU=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-    fragmentShader:'varying vec2 vU;uniform sampler2D map;uniform vec3 uCl,uCs;'+NOISE+BGGLSL+'void main(){vec4 t=texture2D(map,vU);if(uBg.x>.6)discard;float m=texture2D(map,vU,4.6).r*.62+texture2D(map,vU,3.4).r*.26+(vU.y-.42)*.42+.07, br=(ns(vU*vec2(26.,90.))-.5)*.10+(ns(vU*vec2(9.,22.))-.5)*.10; m+=br; float k=.52*smoothstep(.36,.46,m)+.48*smoothstep(.56,.70,m);float bd=min(vU.x,1.-vU.x)+br*.35; float a=smoothstep(.12,.80,(t.a+br*.8)*smoothstep(.01,.13,bd));gl_FragColor=vec4(bgp(mix(uCs,uCl,k)),a*mix(.62,.97,k));\n#include <colorspace_fragment>\n}' }));
+for(let i=0;i<14;i++){ const a=i/14*2*PI+.24, m=new THREE.Mesh(new THREE.PlaneGeometry(2,1),new THREE.ShaderMaterial({ uniforms:{map:{value:cloudTex[i%3]},uG:{value:i*17.3},...cloudU}, transparent:true, depthWrite:false, side:THREE.DoubleSide, vertexShader:'varying vec2 vU;void main(){vU=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+    fragmentShader:'varying vec2 vU;uniform sampler2D map;uniform vec3 uCl,uCs;uniform float uN,uG;'+NOISE+BGGLSL+'void main(){vec2 vU_=vU;{vec2 w=vec2(ns(vU*vec2(5.,3.4)+vec2(uG,uN*.10))-.5,ns(vU*vec2(5.,3.4)+vec2(uN*.085,uG+31.))-.5);w+=.45*vec2(ns(vU*vec2(13.,8.)+vec2(uG+7.,uN*.17))-.5,ns(vU*vec2(13.,8.)+vec2(uG+uN*.15,53.))-.5);vU_+=w*vec2(.045,.060)*smoothstep(0.,.12,min(vU.x,1.-vU.x));}vec4 t=texture2D(map,vU_);if(uBg.x>.6)discard;float m=texture2D(map,vU_,4.6).r*.62+texture2D(map,vU_,3.4).r*.26+(vU.y-.42)*.42+.07, br=(ns(vU*vec2(26.,90.))-.5)*.10+(ns(vU*vec2(9.,22.))-.5)*.10; m+=br; float k=.52*smoothstep(.36,.46,m)+.48*smoothstep(.56,.70,m);float bd=min(vU.x,1.-vU.x)+br*.35; float a=smoothstep(.12,.80,(t.a+br*.8)*smoothstep(.01,.13,bd));gl_FragColor=vec4(bgp(mix(uCs,uCl,k)),a*mix(.62,.97,k));\n#include <colorspace_fragment>\n}' }));
   m.renderOrder=-9; clouds.add(m); }
-function ciel(n){ const r=mulberry(n*7+3), g=.16+r()*.5; clouds.rotation.y=0; clouds.children.forEach((m,i)=>{ const a=(i+(r()-.5)*.85)/14*2*PI+g, h=r(), e=88+118*pow(h,1.3), s=(64+66*r())*(e>150?.82:1); m.visible=r()>.12; m.position.set(sin(a)*400,e,-cos(a)*400); m.scale.set(s*(r()<.5?-1:1)*(1+.35*r()),s,1); m.lookAt(0,e*.6,0); m.renderOrder=-9-e*.001; }); } ciel(1); // un ciel par niveau
+function ciel(n){ const r=mulberry(n*7+3), g=.16+r()*.5; clouds.rotation.y=0; clouds.children.forEach((m,i)=>{ const a=(i+(r()-.5)*.85)/14*2*PI+g, h=r(), e=88+118*pow(h,1.3), s=(64+66*r())*(e>150?.82:1); m.visible=r()>.12; Object.assign(m.userData,{a,e,h:pow(h,1.3)}); poseNuage(m); m.scale.set(s*(r()<.5?-1:1)*(1+.35*r()),s,1); m.renderOrder=-9-e*.001; }); } ciel(1); // un ciel par niveau
 
 /* Tribune : deux étages de foule à l'aquarelle, façade bleue, garde-corps, panneaux. Hauteurs en mètres, 0 = regard */
 const TB=-15, TT=11.5, TW=4096, TH=640, tY=m=>(TT-m)/(TT-TB)*TH, tX=TW/157;
