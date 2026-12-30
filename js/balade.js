@@ -23,8 +23,8 @@ const JOURNEE=new THREE.Vector3();
 function soleilBalade(){ const q=S.bal, [az,y]=q.astre, k=q.jour, e=max(.42,Math.asin(clamp(y))); JOURNEE.set(sin(az)*cos(e),sin(e),-cos(az)*cos(e)).multiplyScalar(19); sun.target.position.set(0,0,-1); sun.position.set(lerp(7,JOURNEE.x,k),lerp(15,JOURNEE.y,k),lerp(7,JOURNEE.z,k)-1); }
 
 /* ---- la scène : cinq amis debout au bord du rond central ---- */
-const BPOSE=[['bras'],['pied',1],['pied'],['bras'],['pied',1]];
-function baladeScene(){ tidy(); S.demo=true; S.t=0; S.phase='attack'; kickoff(0); S.speed=0; S.left=0; S.goalZ=-27; mates.forEach((m,i)=>{ const [a,n]=BPOSE[i]; m.x=(i-2)*(camera.aspect<1?.84:1.12); m.z=abs(i-2)*.28; Object.assign(m.f,{on:true,act:null,base:'idle',yaw:(2-i)*.07,lean:0,alt:0,regard:null,face:m.d.face}); m.f.big[0]=1; m.f.play(a,1,{stay:true,n}); m.f.act.t=i*1.7; m.f.group.position.set(m.x,0,m.z); }); Object.assign(S.ball,{mode:'pose',x:-.16,y:CFG.ball,z:-.40}); ballG.visible=ballM.visible=true; ballM.scale.set(1,1,1); S.cam.cut=true; }
+const BSOL=0, BPOSE=[['bras'],['pied',1],['pied'],['bras'],['pied',1]];
+function baladeScene(){ tidy(); for(const p of bits) p.l=0; S.scroll=BSOL; /* toujours le même coin de pelouse */ S.demo=true; S.t=0; S.phase='attack'; kickoff(0); S.speed=0; S.left=0; S.goalZ=-27; mates.forEach((m,i)=>{ const [a,n]=BPOSE[i]; m.x=(i-2)*(camera.aspect<1?.84:1.12); m.z=abs(i-2)*.28; Object.assign(m.f,{on:true,act:null,base:'idle',yaw:(2-i)*.07,lean:0,alt:0,regard:null,face:m.d.face}); m.f.big[0]=1; m.f.play(a,1,{stay:true,n}); m.f.act.t=i*1.7; m.f.group.position.set(m.x,0,m.z); }); Object.assign(S.ball,{mode:'pose',x:-.16,y:CFG.ball,z:-.40}); ballG.visible=ballM.visible=true; ballM.scale.set(1,1,1); S.cam.cut=true; }
 function baladeTick(rt){ const q=S.bal, A=atelierLieux; S.clock=(S.clock||0)+rt; S.t+=rt; S.speed=0; if(!q.g) q.lache+=rt;
   if(q.file&&!q.veut){ q.h=(q.h+rt/(nuitA(q.h,q.s)?FILE.nuit:FILE.jour))%24; baladeHeure(); }
   q.pl=abs(q.pl-+q.pluie)<.004?+q.pluie:damp(q.pl,+q.pluie,1.5,rt); q.jour=damp(q.jour,q.pl>.5||nuitA(q.h,q.s)?0:1,2.2,rt); q.lune=damp(q.lune,nuitA(q.h,q.s)?1:0,1.2,rt); baladeLumiere();
