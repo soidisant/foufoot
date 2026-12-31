@@ -302,6 +302,7 @@ function tick(rt){ if(S.eq&&equipeTick(rt)) return; if(S.bal) return baladeTick(
   bitsTick(dt,dz); embruns.tick(dt,dz); eauTick(dt,dz,mouille()); trails.forEach(t=>t.age(dt,dz)); S.shake=max(0,S.shake-rt*1.6); S.jump=damp(S.jump,S.phase==='goal'?1:0,1.6,rt); S.punch=damp(S.punch||0,0,7,rt); shockT+=dt; shock.position.z+=dz;
 }
 
+const FREINE=.6, freineDefense=t=>{ if(t>0){ for(const k of S.waves) if(!k.beaten) k.ttc+=t; S.tail+=t; } }; // FREINE : part de sa vitesse que perd le défenseur suivant pendant une roulette
 function attack(dt){ const R=S.R, b=S.ball; let w=head(); if(S.appel) return; // le géant est proposé : la défense attend la réponse
   if(w&&w.delay>0&&w.ttc<R.good+.25){ w.delay-=dt; w.hold=true; } else { for(const k of S.waves) k.ttc-=dt; S.tail-=dt; if(w) w.hold=false; }
   if(S.left>0&&S.tail+S.nextGap<=CFG.reveal){ const t=S.tail+S.nextGap; spawnWave(t,S.second); S.tail=t; S.left--; S.second=!S.second&&rnd()<R.pDouble; S.nextGap=S.second?max(.64,1.02-.04*S.level)*(R.pair??1):R.gap*(.93+rnd()*.14); }
@@ -311,7 +312,8 @@ function attack(dt){ const R=S.R, b=S.ball; let w=head(); if(S.appel) return; //
   if(w.gl&&!w.parti&&w.set&&b.mode==='feet'&&w.ttc<=R.glDe){ if(w.ttc<R.good+(body.on?.14:.22)) w.gl=false; else { w.parti=true; S.stat.gl=(S.stat.gl||0)+1; S.learn.saut=min(3,(S.learn.saut||0)+1); if(w.r){ w.r.f.play('slide',1.2,{stay:true}); dire(w.r.f,.6); } sfx.glisse(); } } // il se jette de loin : dès lors il arrive plus vite
   if(w.saute&&b.mode==='feet'&&w.ttc<=sautDes(w)){ w.saute=false; S.lock=0; doSaut(); return; }
   if(w.parti&&b.mode==='feet'){ const e=dt*(R.glK-1); for(const k of S.waves) k.ttc-=e; S.tail-=e; } // toute l'équipe adverse accélère avec lui : pas de temps mort derrière
-  if(b.mode==='fly'){ let late=(b.suit?R.apresSaut:b.lob?R.apresLob??.5:.12)-w.ttc; if(b.suit||(b.lob&&R.apresLob)) late=min(late,dt*2.2); if(late>0){ for(const k of S.waves) if(!k.beaten) k.ttc+=late; S.tail+=late; } return; } // on laisse le temps de recevoir
+  if(b.mode==='fly'){ let late=(b.suit?R.apresSaut:b.lob?R.apresLob??.5:.12)-w.ttc; if(b.suit||(b.lob&&R.apresLob)) late=min(late,dt*2.2); freineDefense(late); return; } // on laisse le temps de recevoir
+  { const a=me().f.act; if(a?.name==='spin') freineDefense(min(R.apresSaut+max(0,a.d-a.t)-w.ttc,dt*FREINE)); } // la roulette laisse le même temps que le saut pour repartir : le suivant ralentit pendant le tour, sans jamais reculer
   if(w.ttc<=R.good&&w.set&&(S.feint>0||w.parti)&&closed(w)&&lobTo()===undefined){ S.stat.noExit++; const i=[...w.marks][0]; w.marks.delete(i); }
   if(w.ttc<=0&&b.mode==='feet'&&!S.demo) lose('Taclé !',w); }
 
