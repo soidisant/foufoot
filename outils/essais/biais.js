@@ -7,6 +7,7 @@ neuf(2); G(); ok('centre, biais à gauche',S.carrier,0); neuf(2,[],-1); G(); ok(
 neuf(2,[],1); H(); ok('tout droit : à l\'opposé du défenseur, comme avant',S.carrier,0); neuf(2,[],-1); H(); ok('… de l\'autre côté aussi',S.carrier,4);
 neuf(2,[0]); G(); ok('côté visé marqué : l\'autre côté',S.carrier,4); neuf(2,[0,4]); G(); ok('les deux marqués : pas de lob, ballon gardé',S.carrier+' '+S.phase,'2 attack');
 neuf(1); D(); ok('2e, à droite',S.carrier,3); neuf(1); G(); ok('2e, à gauche : le voisin du bord',S.carrier,0); neuf(1,[0]); G(); ok('… s\'il est marqué, l\'autre côté',S.carrier,3); neuf(1); H(); ok('2e, tout droit : comme avant',S.carrier,3);
+neuf(1,[3]); press('super',-1); g.sim(2); ok('à la caméra, rien ne change : 3 marqué, pas de lob vers le bord',S.carrier,1); neuf(1); press('super',-1); g.sim(2); ok('… et sinon deux joueurs plus loin',S.carrier,3);
 neuf(3); D(); ok('4e, à droite : le voisin du bord',S.carrier,4); neuf(3); H(); ok('4e, tout droit : comme avant',S.carrier,1); neuf(0); G(); ok('tout à gauche, vers la gauche : le seul possible',S.carrier,2); neuf(4); D(); ok('tout à droite, vers la droite : le seul possible',S.carrier,2);
 { const w=neuf(1,[3]); w.recul=true; G(); ok('la défense attend le lob : le biais ne la contourne pas',S.carrier,1); }
 neuf(2); gl(-80,-60); ok('trop couché : une passe au sol, comme avant',S.carrier+' '+S.ball.lob,'1 false'); neuf(2); gl(-20,-80); ok('un pouce qui dévie un peu reste tout droit (14°)',S.carrier,0); neuf(2,[],-1); gl(-20,-80); ok('… dans l\'autre sens aussi',S.carrier,4);

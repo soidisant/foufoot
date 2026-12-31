@@ -29,8 +29,8 @@ const POSES={deux:['deux','les deux bras levés',3],croix:['croix','les bras en 
 const rulesFor=L=>body.on?bodyRules(L):levelRules(L), sk=k=>S.bodyGame?k+(k==='learn'?'Pied':'Cam'):k; // records et conseils séparés
 const laneX=i=>(i-2)*S.gapX, me=()=>mates[S.carrier], head=()=>S.waves.find(w=>!w.beaten), sides=()=>[S.carrier-1,S.carrier+1].filter(i=>i>=0&&i<5), closed=w=>!sides().some(i=>!w.marks.has(i));
 // cible du lob : deux couloirs plus loin ; depuis le centre, du côté demandé (glissé en biais, pied), sinon du côté opposé au défenseur.
-// S'il n'y a que le voisin de ce côté, c'est lui, sauf quand la défense attend le lob (repli) : le geste ne part jamais à l'opposé tant que quelqu'un y est libre
-function lobTo(dir){ const w=head(), c=S.carrier, d=dir||-(w?.dir??1), loin=c+2*d, bord=dir&&!mates[loin]&&!w?.recul?c+d:-1; return [loin,bord,c-2*d].find(i=>i>=0&&i<5&&!w?.marks.has(i)); }
+// Au doigt (glisse), s'il n'y a que le voisin de ce côté, c'est lui, sauf quand la défense attend le lob (repli) : le geste ne part jamais à l'opposé tant que quelqu'un y est libre
+function lobTo(dir,glisse){ const w=head(), c=S.carrier, d=dir||-(w?.dir??1), loin=c+2*d, bord=glisse&&!mates[loin]&&!w?.recul?c+d:-1; return [loin,bord,c-2*d].find(i=>i>=0&&i<5&&!w?.marks.has(i)); }
 const learnt=()=>{ try{ return JSON.parse(store.get(sk('learn'),'{}'))||{}; }catch{ return {}; } };
 const debute=()=>S.level===1&&S.tut<9&&!S.learn.shot; // n'a encore jamais marqué
 const setPhase=p=>{ S.phase=p; S.t=0; S.q.length=0; };
@@ -114,7 +114,7 @@ const pretProche=d=>mates.filter(m=>m!==me()&&pretM(m)&&(!d||(m.i-S.carrier)*d>0
 function donneA(m){ const loin=abs(m.i-S.carrier)>1; kickTo(m.i); if(loin){ Object.assign(S.ball,{d:CFG.lob,arc:2.9,lob:true}); sfx.lob(); } S.ball.q=0; S.carrier=m.i; S.last=null; pop(`Pour ${m.d.nom} !`,'super tir prêt','#e9b93c'); }
 function doLob(v){ const dir=v?.cote??v; // par-dessus la défense : sûr, mais remplit moins les étoiles. v : le côté, donné par le pied (nombre) ou par un glissé en biais ({cote})
   { const p=S.phase==='box'&&!head()&&!pretM(me())&&(pretProche(dir)||(!mates[S.carrier+dir]&&pretProche())); if(p) return donneA(p); } // avant la surface : au coéquipier dont le super tir est prêt, du côté montré s'il y en a un
-  const from0=S.carrier, to=lobTo(dir), w=head(), R=S.R, m=me(); if(to===undefined){ sfx.early(); pop('Marqué !','personne au loin','#cfd8ff'); return; }
+  const from0=S.carrier, to=lobTo(dir,!!v?.cote), w=head(), R=S.R, m=me(); if(to===undefined){ sfx.early(); pop('Marqué !','personne au loin','#cfd8ff'); return; }
   const q=!w?0:w.ttc<=R.perfect?2:w.ttc<=R.good?1:0; if(q){ if(closed(w)) S.learn.out=1; m.hop=max(0,w.ttc-.24); beat(w,q); S.lobs=(S.lobs||0)+1; }
   kickTo(to); Object.assign(S.ball,{q,d:CFG.lob,arc:2.9,lob:true}); S.carrier=to; S.last=null; sfx.lob(); labFire(sign(to-from0),true);
   if(q) gain(q,q-1,q===2?'Lob parfait !':'Lob !'); else if(w){ S.combo=0; if(!S.demo) pop('Trop tôt','attends le défenseur','#cfd8ff'); } }
