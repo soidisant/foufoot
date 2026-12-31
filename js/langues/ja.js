@@ -581,6 +581,7 @@ var TEXTES={
   "Le géant revient ? Lève les bras !": "巨人をもう一度？両手を上げて！",
   "Tourne sur toi-même : roulette !": "その場で一回転、ルーレット！",
   "Lève les deux bras : séisme !": "両手を上げて大地震！",
+  "Lève un bras : méga-tir !": "片手を上げてメガシュート！",
   "Frappe : méga-tir !": "キックでメガシュート！",
   "Au tout début du niveau, quand le jeu te le propose : les cinq joueurs s'assemblent. Débloqué pour une fois quand chacun a allumé son étoile": "レベルの開始直後、合図が出たときに：5人が合体する。5人それぞれが一度でも星を光らせると、1回分使える",
   "Méga-tir, face au but": "ゴール前でメガシュート",

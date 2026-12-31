@@ -581,6 +581,7 @@ var TEXTES={
   "Le géant revient ? Lève les bras !": "再召唤巨人？举起双臂！",
   "Tourne sur toi-même : roulette !": "原地转一圈：马赛回旋！",
   "Lève les deux bras : séisme !": "举起双臂：地震！",
+  "Lève un bras : méga-tir !": "举起一只手臂：终极射门！",
   "Frappe : méga-tir !": "踢出去：终极射门！",
   "Au tout début du niveau, quand le jeu te le propose : les cinq joueurs s'assemblent. Débloqué pour une fois quand chacun a allumé son étoile": "关卡刚开始、游戏提示时：五名球员合体。每人都点亮过自己的星星后即可使用一次",
   "Méga-tir, face au but": "面对球门时，终极射门",

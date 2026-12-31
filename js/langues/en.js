@@ -581,6 +581,7 @@ var TEXTES={
   "Le géant revient ? Lève les bras !": "Giant again? Arms up!",
   "Tourne sur toi-même : roulette !": "Turn all the way round: roulette!",
   "Lève les deux bras : séisme !": "Raise both arms: earthquake!",
+  "Lève un bras : méga-tir !": "Raise an arm: mega shot!",
   "Frappe : méga-tir !": "Kick: mega shot!",
   "Au tout début du niveau, quand le jeu te le propose : les cinq joueurs s'assemblent. Débloqué pour une fois quand chacun a allumé son étoile": "Right at the start of the level, when the game offers it: the five players join together. Unlocked for one use once each of them has lit their star",
   "Méga-tir, face au but": "Mega shot, in front of goal",

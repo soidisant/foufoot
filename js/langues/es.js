@@ -581,6 +581,7 @@ var TEXTES={
   "Le géant revient ? Lève les bras !": "¿Vuelve el gigante? ¡Brazos arriba!",
   "Tourne sur toi-même : roulette !": "Da una vuelta completa: ¡ruleta!",
   "Lève les deux bras : séisme !": "Brazos arriba: ¡terremoto!",
+  "Lève un bras : méga-tir !": "Levanta un brazo: ¡megatiro!",
   "Frappe : méga-tir !": "Chuta: ¡megatiro!",
   "Au tout début du niveau, quand le jeu te le propose : les cinq joueurs s'assemblent. Débloqué pour une fois quand chacun a allumé son étoile": "Al empezar el nivel, cuando el juego te lo propone: los cinco jugadores se unen. Se desbloquea para una ocasión cuando cada uno ha encendido su estrella",
   "Méga-tir, face au but": "Megatiro, frente a la portería",

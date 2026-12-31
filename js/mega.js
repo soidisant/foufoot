@@ -19,10 +19,10 @@ const BONGESTE={ cote:w=>w.dir<0?'right':'left', glisse:()=>'jump', mur:()=>'sup
 const APPEL={ t:2.4, neuf:3.5, tient:.22 }, CORPS={ vite:1.2, plus:.5, net:.5, auto:3.4 };
 const aGeant=()=>mates.every(pretM)||(S.deblo||revient())&&mates.some(pretM), megaPret=()=>!S.demo&&!S.lab&&!S.tab&&!S.eq&&!S.mega&&(!body.on||!!S.appel)&&S.phase==='attack'&&S.done<S.total*LOIN&&aGeant();
 // à la caméra : dès que le terrain est en place, la question est posée ; sans réponse, le niveau commence comme d'habitude. Des bras déjà levés (la joie du but) ne comptent pas : il faut les avoir baissés
-const appelGeant=()=>{ const t=S.learn.mega?APPEL.t:APPEL.neuf; S.appel=body.on&&!S.lab&&!S.tab&&aGeant()?{ t, d:t, tenu:0, bas:false }:null; if(S.appel) sfx.star(); };
+const appelGeant=()=>{ S.appelT=-9; const t=S.learn.mega?APPEL.t:APPEL.neuf; S.appel=body.on&&!S.lab&&!S.tab&&aGeant()?{ t, d:t, tenu:0, bas:false }:null; if(S.appel) sfx.star(); };
 function appelTick(rt){ const A=S.appel, g=body.g; if(!A) return; if(!body.on||!g||S.mega||(S.phase!=='intro'&&S.phase!=='attack')){ S.appel=null; return; }
   const haut=g.arm[0].r>.15&&g.arm[1].r>.15; if(!haut){ A.bas=true; A.tenu=0; } else if(A.bas) A.tenu+=rt;
-  if(S.phase!=='attack') return; if(A.tenu>=APPEL.tient){ note('appel',{niv:S.level,reste:A.t}); return megaLance(); } if(!A.tenu&&(A.t-=rt)<=0) S.appel=null; }
+  if(S.phase!=='attack') return; if(A.tenu>=APPEL.tient){ if(S.ball.mode!=='feet') return; note('appel',{niv:S.level,reste:A.t}); return megaLance(); } if(!A.tenu&&(A.t-=rt)<=0){ S.appel=null; S.appelT=S.t; } }
 const oublieEtoiles=()=>joueurs.forEach(j=>j.brille=0);
 function debloque(){ if(S.deblo||S.mega||S.demo||S.lab||S.tab||S.eq) return; for(const m of mates) if(pretM(m)) m.j.brille=1; if(!mates.every(m=>m.j.brille)) return; S.deblo=1; note('deblo',{niv:S.level}); S.dit=.7; } // l'annonce laisse d'abord lire « Super tir prêt »
 function annonce(rt){ if(!S.dit||S.phase!=='attack'&&S.phase!=='box'||S.duel||(S.dit-=rt)>0) return; S.dit=0; pop('Méga-Foufoot débloqué !',megaPret()&&!body.on?touch()?'Touche le bouton doré':'Touche X':'Il t\'attend au prochain niveau','#ffd34a'); sfx.star(); }
@@ -132,7 +132,7 @@ ACTS.choc=(T,k,a)=>{ const h=sin(PI*clamp(k)); mix(T,h,{3:-.34*a.dir,7:-.4,8:.4*
 ACTS.chute2=(T,k)=>{ const h=ease(clamp(k*1.6)); T.fill(0); T[0]=lerp(.93,.52,h); mix(T,h,{4:.05,7:-.55,10:.7,12:.5,13:-.35,14:.5,15:.5,16:.35,17:.5,18:-.1,19:-.2,20:-1.5,21:-.6,22:-.1,23:.2,24:-1.5,25:-.6}); T[3]=.05*sin(k*60)*(1-k); };
 
 /* ---- ce qu'on dit au joueur : les deux premières fois, et après chaque tacle reçu, le geste ; ensuite, à lui de lire le danger ---- */
-function megaHint(){ const M=S.mega, t=touch(), c=body.on; if(M.etape==='but') return M.pret?['b',c?'Frappe : méga-tir !':t?'Touche l\'écran : méga-tir !':`${key('Espace')} Méga-tir !`]:null; if(M.etape!=='course') return null; const h=menace(), w=h?.pret?M.file.find(q=>!q.ok&&!q.pret):h; if(!w||w.faux||(!c&&!w.aide&&(S.learn[SAIT[w.k]]||0)>=2)) return null; if(c) return ['b',{ cote:'Tourne sur toi-même : roulette !', glisse:'Saute !', mur:'Lève les deux bras : séisme !' }[w.k]]; // de loin, le geste s'affiche à chaque fois
+function megaHint(){ const M=S.mega, t=touch(), c=body.on; if(M.etape==='but') return M.pret?['b',c?body.feet?'Frappe : méga-tir !':'Lève un bras : méga-tir !':t?'Touche l\'écran : méga-tir !':`${key('Espace')} Méga-tir !`]:null; if(M.etape!=='course') return null; const h=menace(), w=h?.pret?M.file.find(q=>!q.ok&&!q.pret):h; if(!w||w.faux||(!c&&!w.aide&&(S.learn[SAIT[w.k]]||0)>=2)) return null; if(c) return ['b',{ cote:'Tourne sur toi-même : roulette !', glisse:'Saute !', mur:'Lève les deux bras : séisme !' }[w.k]]; // de loin, le geste s'affiche à chaque fois
   if(w.k==='cote'){ const g=BONGESTE.cote(w)==='left'; return ['b',t?(g?'Glisse à gauche : roulette !':'Glisse à droite : roulette !'):`${key(g?'←':'→')} Roulette !`]; }
   if(w.k==='glisse') return ['b',t?'Glisse vers le bas : saute !':`${key('↓')} Saute !`];
   return ['b',t?'Glisse vers le haut : séisme !':`${key('↑')} Séisme !`]; }
