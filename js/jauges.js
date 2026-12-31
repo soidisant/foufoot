@@ -4,14 +4,14 @@
 const photos={}, STUDIO={ rt:new THREE.WebGLRenderTarget(224,224,{samples:4,colorSpace:THREE.SRGBColorSpace}), cam:new THREE.PerspectiveCamera(10.5,1,.1,30), scene:new THREE.Scene() };
 STUDIO.sun=new THREE.DirectionalLight(0xffffff,2.5); STUDIO.sun.position.set(-4,8,-7); STUDIO.scene.add(STUDIO.sun,new THREE.HemisphereLight(0xffffff,0xb8d8a8,1.5));
 const portrait=(j,face=j.d.joie)=>cliche(j.f,j.d.id+'/'+face,face);
-function cliche(f,id,face,k=1,bas=0){ if(photos[id]) return photos[id]; const g=f.group, N=224, av={ on:f.on, v:f.visage, y:f.yaw, a:f.act, base:f.base, p:g.position.clone(), t:TRAIT.value, d:DROIT.value, c:renderer.getClearAlpha() };
-  f.on=true; f.face=face; f.act=null; f.base='idle'; f.yaw=0; g.position.set(0,0,0); for(let i=0;i<20;i++) f.tick(1/30); STUDIO.scene.add(g); g.updateMatrixWorld(true); const h=f.bones[2].matrixWorld.elements; STUDIO.cam.position.set(-.6*k,h[13]+.14*k-bas,-2.9*k); STUDIO.cam.lookAt(h[12],h[13]+.13*k-bas,h[14]); STUDIO.cam.updateMatrixWorld();
+function cliche(f,id,face,k=1,bas=0,yaw=0){ if(photos[id]) return photos[id]; const g=f.group, N=224, av={ on:f.on, v:f.visage, y:f.yaw, a:f.act, base:f.base, p:g.position.clone(), t:TRAIT.value, d:DROIT.value, c:renderer.getClearAlpha() };
+  f.on=true; f.face=face; f.act=null; f.base='idle'; f.yaw=yaw; g.position.set(0,0,0); for(let i=0;i<20;i++) f.tick(1/30); STUDIO.scene.add(g); g.updateMatrixWorld(true); const h=f.bones[2].matrixWorld.elements; STUDIO.cam.position.set(-.6*k,h[13]+.14*k-bas,-2.9*k); STUDIO.cam.lookAt(h[12],h[13]+.13*k-bas,h[14]); STUDIO.cam.updateMatrixWorld();
   TRAIT.value=.004; DROIT.value=0; renderer.setClearAlpha(0); renderer.setRenderTarget(STUDIO.rt); renderer.clear(); film.raw(STUDIO.scene,STUDIO.cam); const px=new Uint8Array(N*N*4); renderer.readRenderTargetPixels(STUDIO.rt,0,0,N,N,px); renderer.setRenderTarget(null); renderer.setClearAlpha(av.c); TRAIT.value=av.t; DROIT.value=av.d;
   scene.add(g); g.position.copy(av.p); f.on=av.on; f.face=av.v; f.act=av.a; f.base=av.base; f.yaw=av.y;
   const c=document.createElement('canvas'), x=c.getContext('2d'), im=x.createImageData(N,N); c.width=c.height=N; for(let y=0;y<N;y++) im.data.set(px.subarray((N-1-y)*N*4,(N-y)*N*4),y*N*4); x.putImageData(im,0,0); return photos[id]=c.toDataURL(); }
 
 const etoile=`<svg viewBox="0 0 40 40" aria-hidden="true"><path d="${STAR}" fill="#e9b93c" stroke="#1a2446" stroke-width="4" stroke-linejoin="round"/></svg>`;
-function jaugesNeuves(){ $('power').innerHTML=mates.map(m=>`<i class="jg"><img src="${portrait(m.j)}" alt="">${etoile}</i>`).join(''); for(const k in shown) if(k.startsWith('jg')) delete shown[k]; }
+function jaugesNeuves(){ $('power').innerHTML=mates.map(m=>`<i class="jg"><img src="${portrait(m.j)}" alt="">${etoile}</i>`).join(''); for(const k in shown) if(k.startsWith('jg')) delete shown[k]; if(body?.on) tetesPretes(); }
 function jaugesHud(){ const e=$('power').children; mates.forEach((m,i)=>put('jg'+i,Math.round(m.j.jauge*40)/40+'/'+(i===S.carrier)+(m.j.brille?'*':''),()=>{ const o=e[i]; if(!o) return; o.style.setProperty('--k',m.j.jauge); o.classList.toggle('on',pretM(m)); o.classList.toggle('vu',!!m.j.brille); /* étoile creuse : il l'a déjà allumée, elle compte pour le géant */ o.classList.toggle('moi',i===S.carrier); })); put('jgl',mates.map(m=>pretM(m)?m.d.nom:'').filter(Boolean).join(', '),v=>$('power').setAttribute('aria-label',v?`Super tir prêt : ${v}`:'Jauges de super tir')); }
 
 /* Sur le terrain : un anneau qui se remplit sous chacun, une étoile au-dessus de celui qui est prêt */
