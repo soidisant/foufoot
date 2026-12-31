@@ -105,12 +105,12 @@ const sfx={
   // ventre mou : le ballon rebondit comme sur un matelas ; l'oreiller ; les talons qui labourent
   boing(k=1){ vibre('sine',150*k,.42,.30,.42,9,0,1.25); clac(240,.10,.32,.8); },
   // le tube : la pelouse se lève dans un grondement ; dedans, tout sonne creux et loin ; puis il crache son souffle ; à la fin, la vague casse
-  lame(d=1.5){ rafales(d,.55,'lowpass',260,.6); hiss(d,.30,'bandpass',300,1500,.8,0,d*.55); vibre('sine',44,d,.26,.12,3,0,1.5); },
+  lame(d=1.5){ rafales(d,.75,'lowpass',300,.6); hiss(d,.44,'bandpass',300,1500,.8,0,d*.55); vibre('sine',44,d,.26,.12,3,0,1.5); },
   lame2(){ hiss(.8,.42,'bandpass',420,2600,.9,0,.45); tone('sine',62,104,.7,.34); },
-  creux(d=1){ hiss(d,.34,'bandpass',360,300,5,0,.12); hiss(d,.20,'bandpass',760,640,7,0,.15); vibre('sine',88,d,.13,.05,2.4,0,1.08); for(let i=0;i<6;i++) clac(flou(700,.4),.05,.10,2.2,.08+i*d/7); },
-  crache(){ tone('sine',150,34,.55,.62); hiss(1.25,1.0,'highpass',900,2600,.6,0,.02); hiss(.95,.75,'bandpass',620,1900,.8,0,.03); rafales(1.0,.7,'lowpass',420,.6); },
+  creux(d=1){ hiss(d,.85,'bandpass',380,310,4,0,.12); hiss(d,.55,'bandpass',780,640,6,0,.15); vibre('sine',88,d,.20,.05,2.4,0,1.08); for(let i=0;i<6;i++) clac(flou(700,.4),.05,.10,2.2,.08+i*d/7); },
+  crache(){ tone('sine',150,34,.55,.52); hiss(1.25,.84,'highpass',900,2600,.6,0,.02); hiss(.95,.66,'bandpass',620,1900,.8,0,.03); rafales(1.0,.7,'lowpass',420,.6); },
   deferle(){ tone('sine',95,28,.9,.7); hiss(1.5,.95,'lowpass',2600,300,.5,0,.03); hiss(1.2,.55,'bandpass',1500,480,.7,.06,.05); rafales(1.3,.8,'lowpass',240,.6); for(let i=0;i<9;i++) clac(flou(420,.5),.06,.22,1.2,.05+i*.07); },
-  ukulele(){ [[392,0],[523.25,.045],[659.25,.09],[880,.135]].forEach(([f,t])=>{ tone('triangle',f,f*.998,.55,.13,t); clac(f*3,.018,.16,2,t); }); },
+  ukulele(){ [[392,0],[523.25,.045],[659.25,.09],[880,.135]].forEach(([f,t])=>{ tone('triangle',f,f*.998,.55,.24,t); clac(f*3,.018,.24,2,t); }); },
   mou(){ hiss(.30,.75,'lowpass',620,120,.7,0,.012); tone('sine',118,44,.34,.6); vibre('sine',98,1.25,.42,.50,5.6,.03,1.35); vibre('triangle',196,1.0,.10,.50,5.6,.03,1.35); hiss(.45,.20,'bandpass',900,380,1.4,.16,.10); },
   talons(d=.8){ hiss(d,.55,'bandpass',1500,520,1.1); vibre('sawtooth',540,d*.8,.040,.16,21,.02,.62); rafales(d,.45,'lowpass',420,.7); },
   // frérots : deux ballons qui tournent l'un autour de l'autre, une note haute et une basse qui se croisent
