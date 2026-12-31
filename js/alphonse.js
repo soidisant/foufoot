@@ -108,7 +108,7 @@ const alphonse=(()=>{
     patte(i,v){ return v.copy(SOL(i)); }, os(i,v,dx=0,dy=0,dz=0){ return v.set(dx,dy,dz).applyMatrix4(bones[i].matrixWorld); },
     cache(){ G.visible=false; } };
 })();
-if(mates.some(m=>m.j.id==='terence')){ bolide.prepare(); alphonse.prepare(); } // il était déjà titulaire à l'ouverture de la page
+if(mates.some(m=>m.d.id==='terence')){ bolide.prepare(); alphonse.prepare(); } // il était déjà titulaire à l'ouverture de la page
 /* Des cœurs qui montent en se balançant : coeurs.montre(x,y,z,t,n)  t : secondes, n : combien (cinq au plus) ; coeurs.cache() */
 const coeurs=(()=>{ let L=null; const peins=()=>{ const m=new THREE.SpriteMaterial({map:canvasTex(128,128,c=>{ const p=()=>{ c.beginPath(); c.moveTo(64,112); c.bezierCurveTo(-8,62,14,8,64,40); c.bezierCurveTo(114,8,136,62,64,112); }; c.lineJoin='round'; c.lineWidth=12; c.strokeStyle='#150a14'; p(); c.stroke(); c.fillStyle='#e8536a'; p(); c.fill(); c.fillStyle='#ffd3d6'; c.beginPath(); c.ellipse(40,48,10,7,-.6,0,7); c.fill(); }),transparent:true,depthWrite:false}); L=Array.from({length:5},()=>{ const s=new THREE.Sprite(m); s.visible=false; s.renderOrder=6; scene.add(s); return s; }); };
   return { montre(x,y,z,t,n=5){ if(!L) peins(); L.forEach((s,i)=>{ const q=(t*.85+i*.37)%1.25, k=.30*ease(seg(q,0,.22))*(1-ease(seg(q,.85,1.2))); s.visible=i<n&&k>.01&&t>i*.10; s.scale.set(k,k,1); s.position.set(x+(i%2?1:-1)*(.16+.11*i)+.07*sin(q*7+i),y+q*.80,z+.05*i); }); }, cache(){ if(L) for(const s of L) s.visible=false; } }; })();
