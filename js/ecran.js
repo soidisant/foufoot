@@ -24,7 +24,7 @@ function hintText(){ const w=head(), t=touch(); if(S.tab) return S.phase!=='box'
   if(S.phase==='box'&&!S.duel&&S.ball.mode==='feet') return donneHint();
   if(S.phase==='box'&&S.duel){ if(S.stars&&!S.learn.sup) return ['b',t?'Glisse vers le haut : super tir':`${key('↑')} Super tir`]; if(!S.learn.shot||(t&&!S.learn.gli)) return ['b',S.duel.step?`${key('Espace')} La hauteur`:(t?PETITGESTE:`${key('Espace')} Le côté`)]; if(!t&&S.R.wall&&!S.learn.dec&&!S.duel.pen) return ['',`${key('←')} ${key('→')} pour te décaler`]; }
   return null; }
-function bodyHint(w){ if(S.phase==='attack'&&w&&S.ball.mode==='feet'){ const close=w.ttc<S.R.perfect+.1;
+function bodyHint(w){ if(S.appel) return ['or',revient()?'Le géant revient ? Lève les bras !':'Méga-Foufoot ? Lève les bras !']; if(S.phase==='mega') return megaHint(); if(S.phase==='attack'&&w&&S.ball.mode==='feet'){ const close=w.ttc<S.R.perfect+.1;
     if(S.tut<2) return close?['b',body.feet?'Passe du pied vers un coéquipier !':'Tends le bras vers un coéquipier !']:['','Laisse venir le défenseur'];
     if(w.parti) return ['b',w.ttc>S.R.good?'Tacle glissé ! Prépare-toi':closed(w)?'Saute !':'Saute, ou passe !'];
     if(closed(w)) return ['b',w.ttc>S.R.good?'Marqués ! Prépare un lob':!body.feet?'Lève les deux bras !':'Lobe : passe, pied bien haut !']; // à chaque fois : de loin, les croix rouges ne suffisent pas
@@ -38,10 +38,11 @@ function hud(){ if(S.demo) return; put('cine',S.phase==='super'||S.phase==='faut
   put('lives',S.lives,v=>[...$('lives').children].forEach((e,i)=>e.classList.toggle('off',i>=v)));
   jaugesHud();
   put('chain',S.combo>2?S.combo:0,v=>$('chain').innerHTML=v?`<small>à la suite</small>${v} passes`:'');
-  const h=hintText(); if(h&&h[1].startsWith('Croix')&&S.t>4) S.learn.mark=1; put('hint',h?h.join('|'):'',()=>{ const e=$('hint'); e.style.opacity=h?1:0; if(h){ e.className=(h[0]?'big':'')+(body.on?' cam':''); e.innerHTML=h[1]; } });
+  const h=hintText(); if(h&&h[1].startsWith('Croix')&&S.t>4) S.learn.mark=1; put('hint',h?h.join('|'):'',()=>{ const e=$('hint'); e.style.opacity=h?1:0; if(h){ e.className=(h[0]?'big':'')+(h[0]==='or'?' or':'')+(body.on?' cam':''); e.innerHTML=h[1]; } });
   put('chute',!!me().down&&(S.phase==='lost'||S.phase==='faute'),v=>$('hud').classList.toggle('chute',v)); put('remonte',S.phase==='attack'||(S.phase==='box'&&!S.duel),v=>$('feint').classList.toggle('range',!v));
   put('feint',S.feint>0?ceilPct(S.feint/(body.on?1.2:CFG.feintCd)):0,v=>{ $('feint').style.setProperty('--p',100-v+'%'); $('feint').classList.toggle('wait',v>0); });
-  put('sup',(S.phase==='box'&&S.stars>0&&!!S.duel&&!body.on)||loinPret()||megaPret(),v=>{ $('superb').hidden=!v; if(v&&!S.duel&&!megaPret()) S.learn.loins=min(9,(S.learn.loins||0)+1); }); put('supl',!S.duel,v=>$('superb').classList.toggle('loin',v)); put('supm',megaPret(),v=>$('superb').classList.toggle('mega',v)); // plus petit en pleine course
+  put('appel',S.appel?Math.ceil(S.appel.t/S.appel.d*50)*2:0,v=>$('hint').style.setProperty('--a',v+'%'));
+  put('sup',(S.phase==='box'&&S.stars>0&&!!S.duel&&!body.on)||loinPret()||(megaPret()&&!body.on),v=>{ $('superb').hidden=!v; if(v&&!S.duel&&!megaPret()) S.learn.loins=min(9,(S.learn.loins||0)+1); }); put('supl',!S.duel,v=>$('superb').classList.toggle('loin',v)); put('supm',megaPret(),v=>$('superb').classList.toggle('mega',v)); // plus petit en pleine course
   const D=S.duel, n=S.phase==='box'&&D?.body&&D.t>.3&&S.stars?poseFor(S.stars)[2]:0, go=!!D?.ready, P=$('poseb'); put('pose',n+'/'+S.stars+go,()=>{ P.hidden=!n; if(!n) return; P.classList.toggle('go',go); P.style.setProperty('--c',SHOTS[S.stars].glow); P.innerHTML=`${figure(go?0:n)}<span><b>${go?'Frappe !':SHOTS[S.stars].name}</b>${go?'Vise un côté du but, prends ton temps':poseFor(S.stars)[1]}</span>`; });
   if(n) put('posep',Math.round((go?clamp(1-D.aimT/CHARGE.aim):clamp(D.hold/CHARGE.hold))*50)*2,v=>P.style.setProperty('--p',v+'%')); } // la carte se remplit pendant la pose, puis se vide : c'est le temps qui reste pour frapper
 const figure=n=>`<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="50" cy="24" r="9" fill="currentColor" stroke="none"/><path d="M50 40V64M50 64L38 92M50 64L62 92${['','M50 42L72 8M50 42L34 62','M50 42H12M50 42H88','M50 42L26 8M50 42L74 8'][n]}"/></svg>`;

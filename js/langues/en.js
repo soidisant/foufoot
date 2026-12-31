@@ -576,6 +576,16 @@ var TEXTES={
   "Pour l'appeler": "To call him",
   "cinq étoiles à allumer": "light up five stars",
 
+  // le géant à la caméra
+  "Méga-Foufoot ? Lève les bras !": "Mega Foufoot? Arms up!",
+  "Le géant revient ? Lève les bras !": "Giant again? Arms up!",
+  "Tourne sur toi-même : roulette !": "Turn all the way round: roulette!",
+  "Lève les deux bras : séisme !": "Raise both arms: earthquake!",
+  "Frappe : méga-tir !": "Kick: mega shot!",
+  "Au tout début du niveau, quand le jeu te le propose : les cinq joueurs s'assemblent. Débloqué pour une fois quand chacun a allumé son étoile": "Right at the start of the level, when the game offers it: the five players join together. Unlocked for one use once each of them has lit their star",
+  "Méga-tir, face au but": "Mega shot, in front of goal",
+  "Tu peux te rattraper, mais la série repart de zéro": "You can still recover, but the streak starts again from zero",
+
   // Menu L'équipe
   "L'équipe": "The team",
   "Sur le terrain": "On the pitch",

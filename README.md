@@ -39,7 +39,7 @@ Un mode à part, de un à six joueurs sur le même écran. Chacun choisit son pe
 | Feinte | Espace | toucher | un tour sur toi-même |
 | Saut | ↓ | glisser vers le bas | un petit saut sur place |
 | Super tir de loin | X | toucher le bouton rouge | |
-| Méga-Foufoot, une fois débloqué | X, puis ← → ↓ ↑ | toucher le bouton doré, puis glisser | |
+| Méga-Foufoot, une fois débloqué | X, puis ← → ↓ ↑ | toucher le bouton doré, puis glisser | au début du niveau, lever les deux bras ; puis un tour, un saut ou les deux bras levés, et une frappe |
 | Tir | Espace, deux fois : le côté, puis la hauteur | glisser vers le but, lâcher pour tirer | frappe du pied ; avec de l'élan, elle part plus fort |
 | Super tir | ↑ | glisser vers le haut | tenir la pose affichée, puis frapper |
 | Pause | Échap ou P | bouton en bas à droite | les bras en croix |

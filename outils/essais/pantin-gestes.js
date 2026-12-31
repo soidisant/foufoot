@@ -1,0 +1,12 @@
+if(!window.LECON) localStorage.setItem('foufoot.lecon','1');
+window.REST={L:.16,R:.16,Lf:0,Rf:0,legR:0,legL:0,kneeR:-.08,kneeL:-.08,outR:0,outL:0,twist:0,x:0,lean:0,speed:14};
+// scénarios réalistes : [délai ms, pose]
+window.MOVES={ extD:[[0,{outR:.6,legR:.3,kneeR:-.15}],[260,REST]], extG:[[0,{outL:.6,legL:.3,kneeL:-.15}],[260,REST]], croiseDversG:[[0,{legR:-.35,kneeR:-.7,outR:.15}],[130,{outR:-.5,legR:.55,kneeR:-.1,twist:.25}],[380,REST]], croiseGversD:[[0,{legL:-.35,kneeL:-.7,outL:.15}],[130,{outL:-.5,legL:.55,kneeL:-.1,twist:-.25}],[380,REST]], droitD:[[0,{legR:1.0,kneeR:-.05}],[300,REST]], petitExtD:[[0,{outR:.35,legR:.15,kneeR:-.3}],[230,REST]],
+ pasD:[[0,{speed:11,outR:.38,kneeR:-.25,legR:.12}],[90,{x:-.3}],[230,{outR:.1,kneeR:-.08,legR:0,outL:.3,x:-.45}],[380,{...REST,x:-.45}],[1400,REST]], pasG:[[0,{speed:11,outL:.38,kneeL:-.25,legL:.12}],[90,{x:.3}],[230,{outL:.1,kneeL:-.08,legL:0,outR:.3,x:.45}],[380,{...REST,x:.45}],[1400,REST]], foulee:[[0,{legR:.7,kneeR:-1.2}],[330,{legR:0,kneeR:-.08,legL:.7,kneeL:-1.2}],[660,{legL:0,kneeL:-.08,legR:.7,kneeR:-1.2}],[990,REST]], penche:[[0,{lean:.3}],[600,REST]] };
+window.doMove=(n,extra={})=>new Promise(r=>{ const t0=performance.now(); for(const [d,p] of MOVES[n]) setTimeout(()=>Object.assign(puppet,p,extra.hold||{}),d); setTimeout(r,MOVES[n].at(-1)[0]); }); 'ok'
+
+Object.assign(MOVES,{ tirD:[[0,{legR:-.4,kneeR:-.7}],[170,{legR:1,kneeR:-.05,outR:.55}],[470,REST]], tirG:[[0,{legL:-.4,kneeL:-.7}],[170,{legL:1,kneeL:-.05,outL:.55}],[470,REST]] }); 'ok'
+// un tour complet sur soi-même, en ms ; un saut ; les bras au ciel
+puppet.tourne=async(dir=1,ms=750)=>{ const P=puppet, w=t=>new Promise(r=>setTimeout(r,t)); P.speed=30; const t0=performance.now(); let k=0; while((k=(performance.now()-t0)/ms)<1){ const e=k<.5?2*k*k:1-2*(1-k)*(1-k), ph=Math.PI*k*4; Object.assign(P,{twist:dir*2*Math.PI*e,kneeR:-.08-.7*Math.max(0,Math.sin(ph)),kneeL:-.08-.7*Math.max(0,-Math.sin(ph)),legR:.4*Math.max(0,Math.sin(ph)),legL:.4*Math.max(0,-Math.sin(ph)),L:.4,R:.4}); await w(12); } Object.assign(P,{...REST,twist:dir*2*Math.PI}); await w(200); P.twist=0; P.cur.twist=0; P.speed=14; };
+puppet.saute=async()=>{ puppet.saut=performance.now(); await new Promise(r=>setTimeout(r,850)); };
+puppet.brasHaut=async(ms=350)=>{ Object.assign(puppet,{L:2.75,R:2.75}); await new Promise(r=>setTimeout(r,ms)); Object.assign(puppet,{L:.16,R:.16}); await new Promise(r=>setTimeout(r,350)); }; 'ok'

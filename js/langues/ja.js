@@ -576,6 +576,16 @@ var TEXTES={
   "Pour l'appeler": "呼び出すには",
   "cinq étoiles à allumer": "星を5つ灯す",
 
+  // le géant à la caméra
+  "Méga-Foufoot ? Lève les bras !": "メガFouFoot？両手を上げて！",
+  "Le géant revient ? Lève les bras !": "巨人をもう一度？両手を上げて！",
+  "Tourne sur toi-même : roulette !": "その場で一回転、ルーレット！",
+  "Lève les deux bras : séisme !": "両手を上げて大地震！",
+  "Frappe : méga-tir !": "キックでメガシュート！",
+  "Au tout début du niveau, quand le jeu te le propose : les cinq joueurs s'assemblent. Débloqué pour une fois quand chacun a allumé son étoile": "レベルの開始直後、合図が出たときに：5人が合体する。5人それぞれが一度でも星を光らせると、1回分使える",
+  "Méga-tir, face au but": "ゴール前でメガシュート",
+  "Tu peux te rattraper, mais la série repart de zéro": "やり直せるが、連続記録は0に戻る",
+
   // Menu L'équipe
   "L'équipe": "チーム",
   "Sur le terrain": "スタメン",

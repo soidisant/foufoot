@@ -253,11 +253,11 @@ function tick(rt){ if(S.eq&&equipeTick(rt)) return; if(S.bal) return baladeTick(
     if(a==='jump'&&!body.on&&S.clock-t>.25&&S.phase==='attack'&&!vaGlisser(w0)) continue; /* gardé longtemps en vol, il ne vaut que face à un tacle glissé */ if(w0&&a!=='jump') w0.saute=false; /* le dernier geste l'emporte */ if(S.phase==='attack'){ if(a==='left') doPass(-1,v); else if(a==='right') doPass(1,v); else if(a==='act') doFeint(); else if(a==='super') doLob(v); else if(a==='jump') doSaut(); }
     else if(S.phase==='box'){ if(S.faute&&S.duel&&(a!=='act'||S.duel.step)){ if(a!=='left'&&a!=='right') S.faute.arme=1; continue; } /* trop tard : le tacle arrive avant la frappe */ if(a==='left') S.duel?crochet(-1):doPass(-1); else if(a==='right') S.duel?crochet(1):doPass(1); else if(a==='act') shoot(0); else if(a==='kick') kickShot(v); else if(a==='doigt') tirDoigt(v); else if(a==='super'&&!S.duel) doLob(v); else if(a==='super'&&S.stars){ if(v!==undefined&&S.duel) S.aim=v; shoot(S.stars); } } }
 
-  if(S.phase==='intro'){ if(!S.ready&&S.t>.45){ S.ready=true; { const l=lieuDe(S.level); applyTheme(l.heure,l.k); } rivals.forEach(r=>r.f.pal=rivalPal(S.rival,r.i)); keeper.f.pal=keeperPal(RIVALS.indexOf(S.rival)); tourne(S.level); kickoff(R.waves); buildTrack(); } if(S.t>1.55){ setPhase('attack'); if(S.level===2) pop('On tourne !','chacun change de place','#e9b93c'); } }
+  if(S.phase==='intro'){ if(!S.ready&&S.t>.45){ S.ready=true; { const l=lieuDe(S.level); applyTheme(l.heure,l.k); } rivals.forEach(r=>r.f.pal=rivalPal(S.rival,r.i)); keeper.f.pal=keeperPal(RIVALS.indexOf(S.rival)); tourne(S.level); kickoff(R.waves); buildTrack(); appelGeant(); } if(S.t>1.55){ setPhase('attack'); if(S.level===2) pop('On tourne !','chacun change de place','#e9b93c'); } }
   if(S.phase==='attack') attack(dt);
   if(S.phase==='lost'&&S.t>1.35){ if(S.lives<=0) gameOver(); else { const back=S.waves.filter(w=>!w.beaten).length; S.waves.forEach(w=>{ if(!w.beaten) dropRival(w.r); w.blockers.forEach(dropRival); }); S.waves=[]; S.left+=back; S.tail=CFG.reveal-R.gap+.7; S.nextGap=R.gap; S.second=false; S.carrier=clamp(S.carrier+(S.carrier>2?-1:1),0,4); b.mode='fly'; Object.assign(b,{t:0,d:.4,suit:null,fx:b.x,fy:b.y,fz:b.z,to:me(),arc:.8,q:0}); setPhase('attack'); } }
   if(S.phase==='box') box(dt,rt);
-  debloque(); annonce(rt); if(S.phase==='mega') megaTick(dt,rt); else if(S.phase==='goal'&&S.mega) megaEnvol(dt);
+  debloque(); annonce(rt); appelTick(rt); if(S.phase==='mega') megaTick(dt,rt); else if(S.phase==='goal'&&S.mega) megaEnvol(dt);
   if(S.phase==='faute') fauteTick(dt,rt); arbitreTick(dt);
   if(S.phase==='shot'||S.phase==='super') (S.phase==='shot'?shotTick:superTick)(dt,rt);
   if(S.lab) labTick(dt,rt);
@@ -296,7 +296,7 @@ function tick(rt){ if(S.eq&&equipeTick(rt)) return; if(S.bal) return baladeTick(
   bitsTick(dt,dz); eauTick(dt,dz,mouille()); trails.forEach(t=>t.age(dt,dz)); S.shake=max(0,S.shake-rt*1.6); S.jump=damp(S.jump,S.phase==='goal'?1:0,1.6,rt); S.punch=damp(S.punch||0,0,7,rt); shockT+=dt; shock.position.z+=dz;
 }
 
-function attack(dt){ const R=S.R, b=S.ball; let w=head();
+function attack(dt){ const R=S.R, b=S.ball; let w=head(); if(S.appel) return; // le géant est proposé : la défense attend la réponse
   if(w&&w.delay>0&&w.ttc<R.good+.25){ w.delay-=dt; w.hold=true; } else { for(const k of S.waves) k.ttc-=dt; S.tail-=dt; if(w) w.hold=false; }
   if(S.left>0&&S.tail+S.nextGap<=CFG.reveal){ const t=S.tail+S.nextGap; spawnWave(t,S.second); S.tail=t; S.left--; S.second=!S.second&&rnd()<R.pDouble; S.nextGap=S.second?max(.64,1.02-.04*S.level)*(R.pair??1):R.gap*(.93+rnd()*.14); }
   S.waves=S.waves.filter(k=>!k.beaten||(k.r&&!k.r.free&&k.r.leave)); w=head();

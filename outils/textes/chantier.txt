@@ -140,3 +140,12 @@ Fusion¦Fusion¦Fusión¦合体¦合体
 Les cinq du terrain ne font plus qu'un ! Le porteur du ballon fait la tête, les autres les bras et les jambes.¦The five on the pitch become one! Whoever has the ball is the head, the others are the arms and legs.¦¡Los cinco del campo se convierten en uno! Quien lleva el balón es la cabeza; los demás, los brazos y las piernas.¦ピッチの5人がひとつに合体！ボールを持つ選手が頭、残りの4人が腕と脚になる。¦场上五人合为一体！持球的人当头，其余四人当手臂和双腿。
 Pour l'appeler¦To call him¦Para llamarlo¦呼び出すには¦召唤条件
 cinq étoiles à allumer¦light up five stars¦encender cinco estrellas¦星を5つ灯す¦点亮五颗星
+@ le géant à la caméra
+Méga-Foufoot ? Lève les bras !¦Mega Foufoot? Arms up!¦¿Mega-Foufoot? ¡Brazos arriba!¦メガFouFoot？両手を上げて！¦超级FouFoot？举起双臂！
+Le géant revient ? Lève les bras !¦Giant again? Arms up!¦¿Vuelve el gigante? ¡Brazos arriba!¦巨人をもう一度？両手を上げて！¦再召唤巨人？举起双臂！
+Tourne sur toi-même : roulette !¦Turn all the way round: roulette!¦Da una vuelta completa: ¡ruleta!¦その場で一回転、ルーレット！¦原地转一圈：马赛回旋！
+Lève les deux bras : séisme !¦Raise both arms: earthquake!¦Brazos arriba: ¡terremoto!¦両手を上げて大地震！¦举起双臂：地震！
+Frappe : méga-tir !¦Kick: mega shot!¦Chuta: ¡megatiro!¦キックでメガシュート！¦踢出去：终极射门！
+Au tout début du niveau, quand le jeu te le propose : les cinq joueurs s'assemblent. Débloqué pour une fois quand chacun a allumé son étoile¦Right at the start of the level, when the game offers it: the five players join together. Unlocked for one use once each of them has lit their star¦Al empezar el nivel, cuando el juego te lo propone: los cinco jugadores se unen. Se desbloquea para una ocasión cuando cada uno ha encendido su estrella¦レベルの開始直後、合図が出たときに：5人が合体する。5人それぞれが一度でも星を光らせると、1回分使える¦关卡刚开始、游戏提示时：五名球员合体。每人都点亮过自己的星星后即可使用一次
+Méga-tir, face au but¦Mega shot, in front of goal¦Megatiro, frente a la portería¦ゴール前でメガシュート¦面对球门时，终极射门
+Tu peux te rattraper, mais la série repart de zéro¦You can still recover, but the streak starts again from zero¦Puedes corregirte, pero la racha vuelve a cero¦やり直せるが、連続記録は0に戻る¦可以补救，但连击归零

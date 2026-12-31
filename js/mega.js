@@ -10,20 +10,27 @@
    Un geste par danger : côté libre (roulette), bas (saut), haut (séisme). Toucher ou Espace fait la roulette du bon côté, pour moitié moins de points.
    Le geste compte dès qu'on voit le danger : fait tôt, le géant le retient (w.pret, une coche, son armure brille), le temps file, et il l'exécute au bon moment (MEGA.feu). L'attendre rapporte plus, c'est un choix.
    De loin, se tromper ne coûte rien. Une fois le danger tout près (MEGA.fen), un premier mauvais geste casse seulement la série ; le second ne se rattrape pas.
-   Pas à la caméra pour l'instant. */
+   À la caméra : on l'appelle au début du niveau, deux bras au ciel, pendant que la défense attend (APPEL). Ensuite un tour sur soi-même, un saut, ou les deux bras au ciel pour le séisme ; une vraie frappe pour le méga-tir.
+   Un corps va moins vite qu'un doigt : les dangers sont un peu plus espacés, jamais deux fois le même de suite, et se tromper ne coûte que la série (CORPS). */
 const MEGA={ taille:2.6, lent:.5, fen:.72, net:.30, ts:.34, vite:1.7, feu:{ cote:.44, glisse:.50, mur:.66 }, ecart:1.5, vu:2.1, large:3.4, but:33, auto:2.2, mult:4,
   /* la caméra de course, [recul, hauteur, hauteur visée, distance visée, angle] : assez haute pour lire le danger par-dessus lui. Debout, puis couché */ haut:[9.4,9.5,2.4,8.5,57], bas:[8.4,8.7,1.1,9,55] };
 const MEGATIR={ name:'Méga-tir', glow:'#ffd34a', bg:[0xf6e2a0,0x23408f] };
 const BONGESTE={ cote:w=>w.dir<0?'right':'left', glisse:()=>'jump', mur:()=>'super' }, SAIT={ cote:'mgc', glisse:'mgg', mur:'mgm' }; // SAIT : ce que le joueur a déjà appris à faire
-const megaPret=()=>!S.demo&&!S.lab&&!S.tab&&!S.eq&&!S.mega&&!body.on&&S.phase==='attack'&&S.done<S.total*LOIN&&(mates.every(pretM)||(S.deblo||revient())&&mates.some(pretM));
+const APPEL={ t:2.4, neuf:3.5, tient:.22 }, CORPS={ vite:1.2, plus:.5, net:.5, auto:3.4 };
+const aGeant=()=>mates.every(pretM)||(S.deblo||revient())&&mates.some(pretM), megaPret=()=>!S.demo&&!S.lab&&!S.tab&&!S.eq&&!S.mega&&(!body.on||!!S.appel)&&S.phase==='attack'&&S.done<S.total*LOIN&&aGeant();
+// à la caméra : dès que le terrain est en place, la question est posée ; sans réponse, le niveau commence comme d'habitude. Des bras déjà levés (la joie du but) ne comptent pas : il faut les avoir baissés
+const appelGeant=()=>{ const t=S.learn.mega?APPEL.t:APPEL.neuf; S.appel=body.on&&!S.lab&&!S.tab&&aGeant()?{ t, d:t, tenu:0, bas:false }:null; if(S.appel) sfx.star(); };
+function appelTick(rt){ const A=S.appel, g=body.g; if(!A) return; if(!body.on||!g||S.mega||(S.phase!=='intro'&&S.phase!=='attack')){ S.appel=null; return; }
+  const haut=g.arm[0].r>.15&&g.arm[1].r>.15; if(!haut){ A.bas=true; A.tenu=0; } else if(A.bas) A.tenu+=rt;
+  if(S.phase!=='attack') return; if(A.tenu>=APPEL.tient){ note('appel',{niv:S.level,reste:A.t}); return megaLance(); } if(!A.tenu&&(A.t-=rt)<=0) S.appel=null; }
 const oublieEtoiles=()=>joueurs.forEach(j=>j.brille=0);
-function debloque(){ if(S.deblo||S.mega||S.demo||S.lab||S.tab||S.eq||body.on) return; for(const m of mates) if(pretM(m)) m.j.brille=1; if(!mates.every(m=>m.j.brille)) return; S.deblo=1; note('deblo',{niv:S.level}); S.dit=.7; } // l'annonce laisse d'abord lire « Super tir prêt »
-function annonce(rt){ if(!S.dit||S.phase!=='attack'&&S.phase!=='box'||S.duel||(S.dit-=rt)>0) return; S.dit=0; pop('Méga-Foufoot débloqué !',megaPret()?touch()?'Touche le bouton doré':'Touche X':'Il t\'attend au prochain niveau','#ffd34a'); sfx.star(); }
+function debloque(){ if(S.deblo||S.mega||S.demo||S.lab||S.tab||S.eq) return; for(const m of mates) if(pretM(m)) m.j.brille=1; if(!mates.every(m=>m.j.brille)) return; S.deblo=1; note('deblo',{niv:S.level}); S.dit=.7; } // l'annonce laisse d'abord lire « Super tir prêt »
+function annonce(rt){ if(!S.dit||S.phase!=='attack'&&S.phase!=='box'||S.duel||(S.dit-=rt)>0) return; S.dit=0; pop('Méga-Foufoot débloqué !',megaPret()&&!body.on?touch()?'Touche le bouton doré':'Touche X':'Il t\'attend au prochain niveau','#ffd34a'); sfx.star(); }
 const revient=()=>S.retour===S.level; // il a marqué au niveau d'avant
 const enMega=e=>S.phase==='mega'&&S.mega.etape===e, menace=()=>S.mega.file.find(w=>!w.ok);
 
 /* ---- entrer, sortir ---- */
-function megaLance(){ if(!megaPret()||S.ball.mode!=='feet') return; const m=me(), R=S.R; clearWaves(); finFaute(); Object.assign(S,{ bonus:null, feint:0, lock:0, combo:0, last:null, lobs:0 }); m.hop=-1; m.off=0; S.deblo=S.dit=0; oublieEtoiles(); S.learn.mega=(S.learn.mega||0)+1; S.stat.mega=(S.stat.mega||0)+1;
+function megaLance(){ if(!megaPret()||S.ball.mode!=='feet') return; const m=me(), R=S.R; clearWaves(); finFaute(); Object.assign(S,{ bonus:null, feint:0, lock:0, combo:0, last:null, lobs:0 }); m.hop=-1; m.off=0; S.appel=null; S.deblo=S.dit=0; oublieEtoiles(); S.learn.mega=(S.learn.mega||0)+1; S.stat.mega=(S.stat.mega||0)+1;
   S.mega={ etape:'assemble', court:revient(), t:0, c:S.carrier, avant:[S.done,S.total], reste:clamp(Math.round(R.waves*.7*(1-S.done/S.total)),4,11), next:1.1, file:[], chaine:0, belle:0, touches:0, lock:0, k0:'', ...megaCorps(m) }; for(const q of S.mega.membres) if(!pretM(q.o)) armure.pieces[q.p].u.uVie.value=0;
   S.total=S.mega.reste; S.done=0; buildTrack(); S.left=0; note('mega',{niv:S.level,retour:+S.mega.court}); setPhase('mega'); sfx.star(); }
 // le corps du géant : m fait la tête, les quatre autres les membres ; de gauche à droite : bras, jambe, jambe, bras
@@ -60,8 +67,8 @@ function megaEntre(){ const M=S.mega, m=me(); megaTitre(false); mates.forEach(o=
 
 /* ---- les dangers ---- */
 const aApprendre=()=>['cote','glisse','mur'].find(k=>!S.learn[SAIT[k]]); // tant qu'il reste un geste à découvrir, les dangers viennent un par un
-function megaMenace(){ const M=S.mega, m=me(), tuto=aApprendre(), h=rnd(), dir=rnd()<.5?-1:1; let k=tuto??(h<.4?'cote':h<.7?'glisse':'mur'); if(k===M.k0&&!tuto&&rnd()<.6) k={cote:'mur',glisse:'cote',mur:'glisse'}[k]; M.k0=k;
-  const w={ k, dir, ttc:MEGA.vu, ok:false, rs:[] }, n=k==='mur'?3:k==='cote'?2:1; for(let i=0;i<n;i++){ const r=takeRival(m.x,m.z-40); if(r){ r.rang=i; w.rs.push(r); } } M.file.push(w); M.reste--; M.next=max(1.08,MEGA.ecart-.04*S.level)*(.92+rnd()*.16); megaPlace(w,0); }
+function megaMenace(){ const M=S.mega, m=me(), tuto=aApprendre(), h=rnd(), dir=rnd()<.5?-1:1; let k=tuto??(h<.4?'cote':h<.7?'glisse':'mur'); if(k===M.k0&&!tuto&&(rnd()<.6||body.on)) k={cote:'mur',glisse:'cote',mur:'glisse'}[k]; M.k0=k;
+  const w={ k, dir, ttc:MEGA.vu, ok:false, rs:[] }, n=k==='mur'?3:k==='cote'?2:1; for(let i=0;i<n;i++){ const r=takeRival(m.x,m.z-40); if(r){ r.rang=i; w.rs.push(r); } } M.file.push(w); M.reste--; M.next=(max(1.08,MEGA.ecart-.04*S.level)+(body.on?CORPS.plus:0))*(.92+rnd()*.16); megaPlace(w,0); }
 function megaPlace(w,dt){ const m=me(), t=max(0,w.ttc), cl=S.speed+4, L=MEGA.taille; for(const r of w.rs){ if(r.free||r.leave) continue; const f=r.f, i=r.rang; f.rage=1; f.pace=11; let x,z,y=PI;
     if(w.k==='cote'){ const p=camera.aspect<1; x=m.x+w.dir*(L*.34+t*(p?1.9:5.2)+i*1.1); z=m.z-.35-t*cl*(p?.7:.42)-i*.75; /* l'écran debout est étroit : ils arrivent plus de face, pour qu'on les voie venir */ y=PI-w.dir*(t<.4?1.15:.72); if(t<.26&&f.act?.name!=='slide'){ f.play('slide',1.1,{stay:true}); dire(f,.4); } }
     else if(w.k==='glisse'){ x=m.x+w.dir*(.25+t*3.7); z=m.z-.7-t*cl; y=PI-w.dir*.34; if(t<1.35&&f.act?.name!=='slide'){ f.play('slide',1.2,{stay:true}); dire(f,.6); sfx.glisse(); } if(t<1.35&&dt>0) sillage(r); }
@@ -71,10 +78,10 @@ function megaPlace(w,dt){ const m=me(), t=max(0,w.ttc), cl=S.speed+4, L=MEGA.tai
 /* ---- les gestes ---- */
 function megaGeste(a){ const M=S.mega, m=me(), f=m.f, D=1/MEGA.lent; if(M.etape==='tir'){ if(M.tt>1.4) M.fast=true; return; } if(M.etape==='assemble'){ if(M.t>.5&&S.learn.mega>1){ megaEntre(); sfx.verrou(5); S.shake=.8; } return; } if(M.etape==='but'){ if(M.pret&&M.att>.15) megaTir(); return; } if(M.etape!=='course'||a==='loin') return;
   const w0=menace(); if(!w0||w0.faux) return; const w=w0.pret?M.file.find(w=>!w.ok&&!w.pret):w0; if(!w) return; // le premier est réglé : le geste vaut pour le suivant, s'il est déjà en vue
-  const bon=BONGESTE[w.k](w), auto=a==='act', g=auto?(w.k==='cote'?bon:w.dir<0?'right':'left'):a, neuf=!S.learn[SAIT[w.k]];
-  if(g!==bon){ if(w!==w0||M.lock>0||(g===M.der&&M.derT>0)) return; const compte=!auto&&!neuf&&w.ttc<=MEGA.fen; if(compte&&w.rate){ megaBouge(g,w,false); w.faux=true; return; } // un geste répété pour le danger d'avant ne coûte rien
+  const bon=BONGESTE[w.k](w), auto=a==='act', g=auto||a==='tour'?(w.k==='cote'?bon:w.dir<0?'right':'left'):a, neuf=!S.learn[SAIT[w.k]];
+  if(g!==bon){ if(w!==w0||M.lock>0||(g===M.der&&M.derT>0)) return; const compte=!auto&&!neuf&&w.ttc<=MEGA.fen; if(compte&&w.rate&&!body.on){ megaBouge(g,w,false); w.faux=true; return; } // un geste répété pour le danger d'avant ne coûte rien
     if(compte){ w.rate=1; M.chaine=0; } /* de loin, se tromper ne coûte rien */ M.lock=.15; w.aide=true; sfx.early(); pop('Mauvais geste','','#cfd8ff'); return; } // la première fois, ou un glissé trop court : le jeu attend le bon
-  w.pret={ g, auto, neuf, q:auto?1:w.ttc<=MEGA.net?2:1 }; if(w===w0&&w.ttc<=MEGA.feu[w.k]) megaFait(w); else { sfx.verrou(2); M.recu=.35; } }
+  w.pret={ g, auto, neuf, q:auto?1:w.ttc<=(body.on?CORPS.net:MEGA.net)?2:1 }; if(w===w0&&w.ttc<=MEGA.feu[w.k]) megaFait(w); else { sfx.verrou(2); M.recu=.35; } }
 // le geste retenu part : tout de suite s'il est temps, sinon quand le danger est à portée
 function megaFait(w){ const M=S.mega, { g, auto, neuf, q }=w.pret; M.der=g; M.derT=.45; megaBouge(g,w,true);
   w.ok=true; S.learn[SAIT[w.k]]=min(9,(S.learn[SAIT[w.k]]||0)+1); if(neuf) retiens(); S.done++; pip(S.done-1,q); M.chaine++; M.belle=max(M.belle,M.chaine); S.score+=(auto?50:q===2?150:100)*M.chaine; S.lines=.7;
@@ -103,7 +110,7 @@ function megaDisloque(){ const M=S.mega, m=me(), x=m.x, [fait,total]=M.avant, pa
 
 /* ---- un pas ---- */
 const megaVitesse=()=>{ const M=S.mega; return M.etape==='course'?S.R.speed:M.etape==='but'?S.R.speed*.8:M.etape==='disloque'?3:0; };
-function megaTemps(){ const M=S.mega; if(M.etape==='but') return M.pret?.12:1; if(M.etape==='tir') return M.fast?1:M.st===2?.55:M.st===3?.2:M.st===4&&M.k>MT.V.dos?.5:1; if(M.etape!=='course') return 1; const w=menace(); if(w?.pret) return MEGA.vite; if(!w||w.faux||w.ttc>MEGA.fen) return 1; return !S.learn[SAIT[w.k]]&&w.ttc<.12?0:clamp(MEGA.ts+.02*(S.level-5),MEGA.ts,.6); }
+function megaTemps(){ const M=S.mega; if(M.etape==='but') return M.pret?.12:1; if(M.etape==='tir') return M.fast?1:M.st===2?.55:M.st===3?.2:M.st===4&&M.k>MT.V.dos?.5:1; if(M.etape!=='course') return 1; const w=menace(); if(w?.pret) return body.on?CORPS.vite:MEGA.vite; if(!w||w.faux) return 1; if(body.on&&w.ttc<.5&&((body.vu&&performance.now()-body.vu>220)||body.g?.slim>.04||body.g?.bond||body.g?.bt>0)) return .12; /* le geste est commencé, ou la caméra a un trou : le tacle attend */ if(w.ttc>MEGA.fen) return 1; return !S.learn[SAIT[w.k]]&&w.ttc<.12?0:clamp(MEGA.ts+.02*(S.level-5),MEGA.ts,.6); }
 function megaTick(dt,rt){ const M=S.mega, m=me(), b=S.ball, L=MEGA.taille; M.lock=max(0,M.lock-rt); M.derT=max(0,(M.derT||0)-rt);
   if(M.etape==='assemble') return megaAssemble(rt);
   if(M.etape==='tir') return megaTirTick(dt,rt);
@@ -115,7 +122,7 @@ function megaTick(dt,rt){ const M=S.mega, m=me(), b=S.ball, L=MEGA.taille; M.loc
   if(M.etape==='disloque'){ if(m.f.act?.name!=='chute2'&&M.t>.12) m.f.play('chute2',.8,{stay:true}); const e=max(0,M.t-.62); armure.pieces.forEach((q,p)=>{ const [x,y,z]=PART[p], u=q.u; u.uVol.value.set(x*e,y*e-7*e*e,z*e); u.uVie.value=floor(M.t*16)%2?.35:0; if(e>0&&art()<.5) puff(m.x+x*e,1.6+y*e,m.z+z*e,1,{s:.10,k:2,c:p%2?0xffffff:0xe9b93c,v:2,up:1,l:.5}); }); if(e>0&&!M.eclat){ M.eclat=true; m.f.mesh.visible=m.f.ink.visible=false; sfx.boom(); sfx.metal(); S.shake=1.1; FX.uF.value.set(1,1,1,calm?0:.7); puff(m.x,2.2,m.z,20,{s:.34,c:0xfff6dc,v:6,up:2,l:.7}); } if(M.t>1.05) megaDisloque(); return; }
   if(M.etape==='course'){ const p=menace(); if(p?.pret&&p.ttc<=MEGA.feu[p.k]&&(!M.vol||p.ttc<=.42)) megaFait(p); /* il finit d'abord son saut */ if(M.reste>0&&(M.next-=dt)<=0&&!(aApprendre()&&menace())) megaMenace(); const w=menace(); if(w&&w.ttc<=0) return megaTouche(w);
     if(!w&&!M.reste&&!M.choc&&!M.vol&&!M.file.length){ M.etape='but'; M.t=0; S.goalZ=-68; keeper.x=0; keeper.f.act=null; keeper.f.on=true; S.guards=gardes(max(2,S.R.wall)); } }
-  if(M.etape==='but'){ keeper.x=damp(keeper.x,.9*sin(S.clock*2),3,dt); if(!M.pret&&-S.goalZ<=MEGA.but){ M.pret=true; M.att=0; sfx.swoop(); dire(keeper.f,1.2); } if(M.pret&&(M.att+=rt)>MEGA.auto) megaTir(); } }
+  if(M.etape==='but'){ keeper.x=damp(keeper.x,.9*sin(S.clock*2),3,dt); if(!M.pret&&-S.goalZ<=MEGA.but){ M.pret=true; M.att=0; sfx.swoop(); dire(keeper.f,1.2); } if(M.pret&&(M.att+=rt)>(body.on?CORPS.auto:MEGA.auto)) megaTir(); } }
 
 /* ---- les poses du géant ---- */
 ACTS.seisme=(T,k)=>{ const h=ease(clamp(k/.55)), s=ease(clamp((k-.70)/.16)), r=ease(clamp((k-.90)/.10)); mix(T,h*(1-s),{0:1.0,4:-.05,7:.12,10:.1,13:-1.5,14:.7,16:1.5,17:.7,18:.05,20:-.12,22:1.95,24:-1.9,25:-.2}); if(s>0) mix(T,s*(1-r),{0:-1,4:-.12,7:-.46,10:.3,12:.4,13:-1.1,14:.6,15:.4,16:1.1,17:.6,18:-.1,20:-.5,22:.85,24:-.75,25:.1}); };
@@ -125,7 +132,7 @@ ACTS.choc=(T,k,a)=>{ const h=sin(PI*clamp(k)); mix(T,h,{3:-.34*a.dir,7:-.4,8:.4*
 ACTS.chute2=(T,k)=>{ const h=ease(clamp(k*1.6)); T.fill(0); T[0]=lerp(.93,.52,h); mix(T,h,{4:.05,7:-.55,10:.7,12:.5,13:-.35,14:.5,15:.5,16:.35,17:.5,18:-.1,19:-.2,20:-1.5,21:-.6,22:-.1,23:.2,24:-1.5,25:-.6}); T[3]=.05*sin(k*60)*(1-k); };
 
 /* ---- ce qu'on dit au joueur : les deux premières fois, et après chaque tacle reçu, le geste ; ensuite, à lui de lire le danger ---- */
-function megaHint(){ const M=S.mega, t=touch(); if(M.etape==='but') return M.pret?['b',t?'Touche l\'écran : méga-tir !':`${key('Espace')} Méga-tir !`]:null; if(M.etape!=='course') return null; const h=menace(), w=h?.pret?M.file.find(q=>!q.ok&&!q.pret):h; if(!w||w.faux||(!w.aide&&(S.learn[SAIT[w.k]]||0)>=2)) return null;
+function megaHint(){ const M=S.mega, t=touch(), c=body.on; if(M.etape==='but') return M.pret?['b',c?'Frappe : méga-tir !':t?'Touche l\'écran : méga-tir !':`${key('Espace')} Méga-tir !`]:null; if(M.etape!=='course') return null; const h=menace(), w=h?.pret?M.file.find(q=>!q.ok&&!q.pret):h; if(!w||w.faux||(!c&&!w.aide&&(S.learn[SAIT[w.k]]||0)>=2)) return null; if(c) return ['b',{ cote:'Tourne sur toi-même : roulette !', glisse:'Saute !', mur:'Lève les deux bras : séisme !' }[w.k]]; // de loin, le geste s'affiche à chaque fois
   if(w.k==='cote'){ const g=BONGESTE.cote(w)==='left'; return ['b',t?(g?'Glisse à gauche : roulette !':'Glisse à droite : roulette !'):`${key(g?'←':'→')} Roulette !`]; }
   if(w.k==='glisse') return ['b',t?'Glisse vers le bas : saute !':`${key('↓')} Saute !`];
   return ['b',t?'Glisse vers le haut : séisme !':`${key('↑')} Séisme !`]; }
