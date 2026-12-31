@@ -617,6 +617,7 @@ var TEXTES={
   "Tire si haut que les oiseaux changent de route. Le ballon, lui, retrouve toujours le chemin du but.": "シュートが高すぎて、鳥たちが道を変える。それでもボールは必ずゴールへの道を見つける。",
   "Laisse derrière chaque tir une belle trace dans l'herbe. Le jardinier du stade demande une petite pause.": "シュートのたびに、芝生に見事な跡が残る。スタジアムの庭師は、少し休みたいそうだ。",
   "Connaît chaque brin d'herbe du terrain et ne perd jamais le nord. Le gardien, lui, demande encore son chemin.": "ピッチの芝を一本残らず知っていて、決して方角を見失わない。キーパーは、まだ道をたずねている。",
+  "Arrive toujours au stade dans un beau dérapage. Dans le coffre, Alphonse attend son tour, et surtout le ballon.": "いつも華麗なドリフトでスタジアムに登場。トランクでは、アルフォンスが出番を、そして何よりボールを待っている。",
 
   // Les super frappes des joueurs
   "La frappe du python vaudou": "ブードゥーパイソン",

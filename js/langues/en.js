@@ -617,6 +617,7 @@ var TEXTES={
   "Tire si haut que les oiseaux changent de route. Le ballon, lui, retrouve toujours le chemin du but.": "Shoots so high that birds change course. The ball still always finds its way to the goal.",
   "Laisse derrière chaque tir une belle trace dans l'herbe. Le jardinier du stade demande une petite pause.": "Leaves a fine trail in the grass after every shot. The groundskeeper is asking for a little break.",
   "Connaît chaque brin d'herbe du terrain et ne perd jamais le nord. Le gardien, lui, demande encore son chemin.": "Knows every blade of grass on the pitch and never loses his bearings. The keeper is still asking for directions.",
+  "Arrive toujours au stade dans un beau dérapage. Dans le coffre, Alphonse attend son tour, et surtout le ballon.": "Always reaches the stadium in a stylish skid. In the boot, Alphonse is waiting for his turn, and above all for the ball.",
 
   // Les super frappes des joueurs
   "La frappe du python vaudou": "The Voodoo Python",
