@@ -105,7 +105,7 @@ function doPass(dir,voulu){ // voulu : côté demandé, quand la passe est renvo
   else if(S.phase==='box'&&body.on) pop(`Pour ${mates[to].d.nom} !`,'','#ffffff');
 }
 // à la caméra, avant la surface : les mêmes dernières passes qu'au doigt. Le pied de côté donne au voisin de ce côté, le pied bien haut à celui dont le super tir est prêt, même loin
-const passeFinale=()=>S.phase==='box'&&!S.duel&&!S.tab&&S.ball.mode==='feet'&&-S.goalZ>CFG.duel+1.5;
+const passeFinale=()=>S.phase==='box'&&!S.duel&&!S.tab&&S.ball.mode==='feet'&&-S.goalZ>CFG.duel+4;
 const pretProche=()=>mates.filter(m=>m!==me()&&pretM(m)).sort((a,b)=>abs(a.i-S.carrier)-abs(b.i-S.carrier))[0];
 function donneA(m){ const loin=abs(m.i-S.carrier)>1; kickTo(m.i); if(loin){ Object.assign(S.ball,{d:CFG.lob,arc:2.9,lob:true}); sfx.lob(); } S.ball.q=0; S.carrier=m.i; S.last=null; pop(`Pour ${m.d.nom} !`,'super tir prêt','#e9b93c'); }
 function doLob(dir){ // par-dessus la défense : sûr, mais remplit moins les étoiles

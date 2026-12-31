@@ -16,10 +16,10 @@ const MEGA={ taille:2.6, lent:.5, fen:.72, net:.30, ts:.34, vite:1.7, feu:{ cote
   /* la caméra de course, [recul, hauteur, hauteur visée, distance visée, angle] : assez haute pour lire le danger par-dessus lui. Debout, puis couché */ haut:[9.4,9.5,2.4,8.5,57], bas:[8.4,8.7,1.1,9,55] };
 const MEGATIR={ name:'Méga-tir', glow:'#ffd34a', bg:[0xf6e2a0,0x23408f] };
 const BONGESTE={ cote:w=>w.dir<0?'right':'left', glisse:()=>'jump', mur:()=>'super' }, SAIT={ cote:'mgc', glisse:'mgg', mur:'mgm' }; // SAIT : ce que le joueur a déjà appris à faire
-const APPEL={ t:2.4, neuf:3.5, tient:.22 }, CORPS={ vite:1.2, plus:.5, net:.5, auto:3.4 };
+const APPEL={ t:2.4, neuf:3.5, tient:.22, /* après un tir arrêté, pas de présentation du niveau pour se préparer : on la rend */ reprise:1.1 }, CORPS={ vite:1.2, plus:.5, net:.5, auto:3.4 };
 const aGeant=()=>mates.every(pretM)||(S.deblo||revient())&&mates.some(pretM), megaPret=()=>!S.demo&&!S.lab&&!S.tab&&!S.eq&&!S.mega&&(!body.on||!!S.appel)&&S.phase==='attack'&&S.done<S.total*LOIN&&aGeant();
 // à la caméra : dès que le terrain est en place, la question est posée ; sans réponse, le niveau commence comme d'habitude. Des bras déjà levés (la joie du but) ne comptent pas : il faut les avoir baissés
-const appelGeant=()=>{ S.appelT=-9; const t=S.learn.mega?APPEL.t:APPEL.neuf; S.appel=body.on&&!S.lab&&!S.tab&&aGeant()?{ t, d:t, tenu:0, bas:false }:null; if(S.appel) sfx.star(); };
+const appelGeant=()=>{ S.appelT=-9; const t=(S.learn.mega?APPEL.t:APPEL.neuf)+(S.phase==='attack'?APPEL.reprise:0); S.appel=body.on&&!S.lab&&!S.tab&&aGeant()?{ t, d:t, tenu:0, bas:false }:null; if(S.appel) sfx.star(); };
 function appelTick(rt){ const A=S.appel, g=body.g; if(!A) return; if(!body.on||!g||S.mega||(S.phase!=='intro'&&S.phase!=='attack')){ S.appel=null; return; }
   const haut=g.arm[0].r>.15&&g.arm[1].r>.15; if(!haut){ A.bas=true; A.tenu=0; } else if(A.bas) A.tenu+=rt;
   if(S.phase!=='attack') return; if(A.tenu>=APPEL.tient){ if(S.ball.mode!=='feet') return; note('appel',{niv:S.level,reste:A.t}); return megaLance(); } if(!A.tenu&&(A.t-=rt)<=0){ S.appel=null; S.appelT=S.t; } }
