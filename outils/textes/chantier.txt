@@ -52,6 +52,7 @@ Star du match¦Star of the match¦Estrella del partido¦本日のヒーロー¦�
 # belle action¦# great play¦# gran jugada¦#ナイスプレー¦#次精彩表现
 # belles actions¦# great plays¦# grandes jugadas¦#ナイスプレー¦#次精彩表现
 Super tir prêt !¦Super shot ready!¦¡Supertiro listo!¦必殺シュート準備OK！¦超级射门就绪！
+Pied bien haut : ballon pour {} !¦Foot up high: ball to {}!¦Pie bien alto: ¡balón para {}!¦足を高く上げて、{}へパス！¦脚抬高：传给{}！
 Glisse vers le haut : ballon pour {} !¦Swipe up: ball to {}!¦Desliza hacia arriba: ¡balón para {}!¦上にスワイプ：{}へパス！¦向上滑动：传给{}！
 gardien à contre-pied¦keeper wrong-footed¦portero a contrapié¦キーパーの逆をついた¦门将扑错方向
 On tourne !¦All change!¦¡Rotación!¦ポジションチェンジ！¦换位！

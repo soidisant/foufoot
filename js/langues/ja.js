@@ -484,6 +484,7 @@ var TEXTES={
   "# belle action": "#ナイスプレー",
   "# belles actions": "#ナイスプレー",
   "Super tir prêt !": "必殺シュート準備OK！",
+  "Pied bien haut : ballon pour {} !": "足を高く上げて、{}へパス！",
   "Glisse vers le haut : ballon pour {} !": "上にスワイプ：{}へパス！",
   "gardien à contre-pied": "キーパーの逆をついた",
   "On tourne !": "ポジションチェンジ！",

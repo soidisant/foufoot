@@ -484,6 +484,7 @@ var TEXTES={
   "# belle action": "# gran jugada",
   "# belles actions": "# grandes jugadas",
   "Super tir prêt !": "¡Supertiro listo!",
+  "Pied bien haut : ballon pour {} !": "Pie bien alto: ¡balón para {}!",
   "Glisse vers le haut : ballon pour {} !": "Desliza hacia arriba: ¡balón para {}!",
   "gardien à contre-pied": "portero a contrapié",
   "On tourne !": "¡Rotación!",

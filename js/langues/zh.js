@@ -484,6 +484,7 @@ var TEXTES={
   "# belle action": "#次精彩表现",
   "# belles actions": "#次精彩表现",
   "Super tir prêt !": "超级射门就绪！",
+  "Pied bien haut : ballon pour {} !": "脚抬高：传给{}！",
   "Glisse vers le haut : ballon pour {} !": "向上滑动：传给{}！",
   "gardien à contre-pied": "门将扑错方向",
   "On tourne !": "换位！",

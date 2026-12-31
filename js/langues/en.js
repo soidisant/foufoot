@@ -484,6 +484,7 @@ var TEXTES={
   "# belle action": "# great play",
   "# belles actions": "# great plays",
   "Super tir prêt !": "Super shot ready!",
+  "Pied bien haut : ballon pour {} !": "Foot up high: ball to {}!",
   "Glisse vers le haut : ballon pour {} !": "Swipe up: ball to {}!",
   "gardien à contre-pied": "keeper wrong-footed",
   "On tourne !": "All change!",
