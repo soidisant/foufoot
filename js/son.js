@@ -183,7 +183,7 @@ const gen={ a:null, bloque:false, eveil:-9e3, v:0, k:'', tour:0, t:0, panne:fals
 function generique(){ const n=performance.now()/1000, dt=min(.1,n-gen.t); gen.t=n; if(gen.panne) return; const G=S.phase;
   if(!gen.a){ if(!(navigator.userActivation?navigator.userActivation.hasBeenActive:snd.ctx)||!snd.on) return; ouvreMusique(); }
   if(gen.bloque){ gen.v=0; gen.k=''; return; }
-  const entree=G==='goal'&&!S.shot?.mega&&FETES[feteDe(me())]?.solo||.3, final=air().final+(entree>.3?entree-.3:0); // une fête peut commencer par son propre air : la chanson entre alors plus tard, déjà en route, et « FouFoot ! » tombe au même instant
+  const entree=G==='goal'&&S.shot?.n&&FETES[feteDe(me())]?.solo||.3, final=air().final+(entree>.3?entree-.3:0); // après un super tir, une fête peut commencer par son propre air : la chanson entre alors plus tard, déjà en route, et « FouFoot ! » tombe au même instant
   const a=gen.a, coupe=!snd.on||document.hidden||(paused&&!S.demo)||$('disques').open, k=S.lab?'':S.demo?'accueil':G==='intro'&&S.level===1?'envoi':G==='goal'&&S.t>entree?'but':G==='mega'?'mega':G==='over'&&S.t>1.5?'fin':'';
   if(k&&k!==gen.k){ // on n'interrompt pas ce qui joue déjà, sauf pour lancer un refrain
     const joue=!a.paused&&gen.v>.05; if(k==='but') aller(S.shot?.n||S.shot?.top?final:air().refrains[gen.tour++%2]); else if(k==='mega') aller(air().refrains[gen.tour%2]-(S.mega.court?ASM.ciel+ASM.sol-ASM.chute:ASM.titre)+2); /* « FouFoot ! » tombe sur le titre, ou quand il retombe au sol */ else if(k==='fin') aller(air().final); else if(!joue) aller(0); }
