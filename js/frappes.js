@@ -189,7 +189,7 @@ const SHOTS=[
       if(u.stage!==2) return; if(u.t<SUP.sole){ tp.set(-1.75*P,.20,-1.85*P); tl.set(0,1.05,-.15); return {fov:54,roll:-.08,rate:60}; } const k=(u.t-SUP.sole)/(SUP.hit-SUP.sole); tp.set(b.x-(1.05+.08*k)*P,b.y-1.15,b.z-(.95+.08*k)*P); tl.set(b.x+.05,b.y-.14,b.z+.14); return {fov:T>1?66:60,roll:.12,rate:60}; },
     temps(u,k){ return k<.03?.4:1; },
     vole(u,s,b,e,k,rt){ const T=this.T, R=this.R, gz=S.goalZ, m=me(), G=keeper.f, x=s.kx, c=s.c=sign(s.tx-x)||1, n=k<T.haut?1:k<T.ciel?2:k<T.carte?3:k<T.nord?4:k<T.retour?5:6; u.fond=false; BV.k=0;
-      if(n!==u.pl){ u.pl=n; globe.cache(); trails.forEach(t=>t.p.length=0); ballM.scale.setScalar(n===3?2.3:1.3); u.lignes=[0,.6,0,0,0,.8,.5][n]; if(n===1) sfx.chandelle(); if(n===3) sfx.orbite((T.carte-T.ciel)*u.d); if(n===5){ sfx.rase(); m.f.play('pose',9,{stay:true,n:8}); m.f.face=m.d.joie; } if(n===6) sfx.swoop(); }
+      if(n!==u.pl){ u.pl=n; globe.cache(); trails.forEach(t=>t.p.length=0); ballM.scale.setScalar(n===3?2.3:1.3); u.lignes=[0,.6,0,0,0,.8,.5][n]; if(n===1) sfx.chandelle(); if(n===3) sfx.orbite((T.carte-T.ciel)*u.d); if(n===5){ sfx.rase(); m.f.play('pose',9,{stay:true,n:8,net:1}); m.f.face=m.d.joie; } if(n===6) sfx.swoop(); }
       ballM.rotation.x-=rt*(n===3?2:9);
       if(n===1){ const q=k/T.haut; b.x=u.x0*(1-q); b.y=u.y0+38*pow(q,1.25); b.z=lerp(u.z0,-20,q*q); if(art()<.7) puff(b.x+(art()-.5)*.4,b.y-.5,b.z,1,{s:.10+.1*art(),c:0xfff6e0,v:.6,up:-1,l:.5}); }
       else if(n===2){ const q=seg(k,T.haut,T.ciel), w=pow(q,.7); b.x=lerp(x-2.2,x-3.4,w)*1; b.y=lerp(9,46,w); b.z=gz+lerp(4,-58,w); ballG.visible=q<.60; const t=seg(q,.56,1); globe.scintille(b.x,b.y,b.z,7.5*sin(PI*pow(t,.55)),t*1.2); if(q>.56&&!u.ting){ u.ting=true; sfx.loinhaut(); } }
