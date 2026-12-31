@@ -256,7 +256,7 @@ const SHOTS=[
       const xx=k<T.course?lerp(0,x,ease(q(T.ciel,T.course))):x; for(const r of S.guards) if(!r.free){ if(k>T.ciel*.5) r.x=damp(r.x,[-2.3,-3.0,-1.9][S.guards.indexOf(r)],7,rt), r.guard=r.x; if(!r.chien&&z<r.z+2.6&&k>T.ciel){ r.chien=true; r.f.play('leap',.8); } }
       alphonse.attitude(a,t,o); alphonse.montre({ x:xx+(k<T.course?.16*sin(t*5):0), z, cap, y, taille:1.12, vrille:vr });
       if(k>T.ciel&&w('part',T.ciel)) sfx.halete(6); if(w('gemit_',T.assis+.012)) sfx.gemit(); if(w('coeur_',T.yeux+.03)) sfx.coeur(); if(w('ouaf2',T.fond+.10)) sfx.halete(6); if(w('tombe',T.chute)) sfx.chute(); },
-    gardien(u,s,k,rt){ const T=this.T, f=keeper.f, q=(a,c)=>seg(k,a,c); keeper.x=damp(keeper.x,s.kx,9,rt); const c=ease(q(T.fond+.02,T.fond+.075)); S.kz=1.35*ease(q(.1,T.course-.04))+.50*c; f.yaw=PI; f.on=k<T.assis||k>=T.yeux; /* en gros plan sur le chien, la caméra passe à travers lui */
+    gardien(u,s,k,rt){ const T=this.T, f=keeper.f, q=(a,c)=>seg(k,a,c); keeper.x=damp(keeper.x,s.kx,9,rt); const c=ease(q(T.fond+.02,T.fond+.075)); S.kz=1.35*ease(q(.1,T.course-.04))+.50*c; f.yaw=PI; f.on=k<T.assis||k>=T.yeux; this.vide=!f.on; /* en gros plan sur le chien, la caméra passe à travers lui */
       if(k>T.assis+.01&&f.act?.name!=='fond') f.play('fond',99,{stay:true,q:0,c:0}); if(f.act?.name==='fond'){ f.act.q=ease(q(T.yeux+.012,T.yeux+.04)); f.act.c=c; } yeuxRonds.pose(f,1.05*ease(q(T.course,T.course+.015))*(1-ease(q(T.yeux+.02,T.yeux+.035))),0,-.42*q(T.course+.02,T.assis)); if(k>T.yeux+.028&&!u.fondu){ u.fondu=true; f.face=7; rit(f,9); }
       if(k>T.yeux+.03&&k<T.chute) coeurs.montre(keeper.x,2.0-.45*c,keeper.z+.15,(k-T.yeux-.03)*u.d,5); else coeurs.cache(); },
     cam(u,s,b,k,T,tp,tl){ const t=this.T, P=T>1, gz=S.goalZ, x=s.kx, K=keeper.z, d=alphonse.G.position, q=(a,c)=>seg(k,a,c);
@@ -266,10 +266,10 @@ const SHOTS=[
       if(k<t.yeux){ const p=q(t.assis,t.yeux); tp.set(d.x+.16,1.02,d.z-lerp(P?2.15:1.72,P?1.50:1.08,ease(p))); tl.set(d.x,P?1.00:1.03,d.z); return {vue:4,fov:44,roll:0,rate:60}; }
       if(k<t.fond){ const p=q(t.yeux,t.fond); tp.set(x-.22,1.52,K+lerp(P?2.75:2.05,P?2.35:1.70,ease(p))); tl.set(x,P?1.62:1.70,K); return {vue:5,fov:44,roll:calm?0:.04,rate:60}; }
       const p=q(t.fond,t.chute), c=s.tx>x?-1:1, h=ease(q(t.chute-.015,t.chute+.085)), D=lerp((P?4.6:3.0)-.3*p,P?11.5:7.2,h); tp.set(x+c*D,lerp(1.05,1.75,h),K+lerp(P?1.9:1.45,P?3.2:3.4,h)); tl.set(x,lerp(.88,P?2.3:2.35,h),K+lerp(.55,P?.6:1.7,h)); return {vue:6,fov:lerp(P?46:42,P?54:48,h),roll:0,rate:60}; }, // on recule : dans leur dos, le ballon retombe du ciel
-    but(s){ const m=me(); keeper.f.on=true; this.rentre(); bolide.cache(); m.f.on=true; ballG.visible=true; coeurs.cache(); filet.frappe(s.tx,s.ty,1.2); sfx.aboie(2); return true; },
+    but(s){ const m=me(); keeper.f.on=true; this.vide=false; this.rentre(); bolide.cache(); m.f.on=true; ballG.visible=true; coeurs.cache(); filet.frappe(s.tx,s.ty,1.2); sfx.aboie(2); return true; },
     apres(s,dt){ S.kz=1.85; if(S.party===1) return; const m=S.scorer, P=S.party>1; alphonse.regard='vif'; alphonse.attitude('assis',S.t,{gueule:.6,queue:19,leve:P?-.08:.15,oreilles:0,dt}); P?alphonse.montre({ x:m.x+(S.party>2?.30:.62), z:m.z-(S.party>2?.95:.42), cap:0, taille:1.12 }):alphonse.montre({ x:s.kx, z:this.K+2.82, cap:0, taille:1.12 }); }, // il reste avec eux jusqu'au bout de la fête
     rentre(){ const j=joueur('terence'), f=j.f; if(f.act?.name==='volant') f.act=null; f.alt=0; f.yaw=0; for(const m of mates) if(m.j===j&&m.f===f&&S.sup&&S.phase!=='attack'){ m.x=0; m.z=0; } },
-    fin(){ bolide.cache(); alphonse.cache(); coeurs.cache(); garage.cache(); yeuxRonds.cache(); alphonse.noir=0; keeper.f.on=true; const f=joueur('terence').f; if(f.act?.name==='volant') f.act=null; f.alt=0; ballG.visible=true; S.kz=0; keeper.f.yaw=PI; keeper.f.face=2; if(keeper.f.act?.name==='fond') keeper.f.act=null; } },
+    fin(){ bolide.cache(); alphonse.cache(); coeurs.cache(); garage.cache(); yeuxRonds.cache(); alphonse.noir=0; if(this.vide){ this.vide=false; keeper.f.on=true; } const f=joueur('terence').f; if(f.act?.name==='volant') f.act=null; f.alt=0; ballG.visible=true; S.kz=0; keeper.f.yaw=PI; keeper.f.face=2; if(keeper.f.act?.name==='fond') keeper.f.act=null; } },
 ];
 const q2=new THREE.Quaternion(), AXC=new THREE.Vector3();
 const tirDe=id=>max(0,SHOTS.findIndex(s=>s.id===id));
