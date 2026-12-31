@@ -7,7 +7,7 @@
 // kit : liseré d'épaule (1 large, 2 double), bord de manche, motif (1 rayures, 2 cerceaux, 3 bande, 4 écharpe, 5 moitiés, -1 flancs), étoile
 const KIT=(skin,hair)=>Object.assign([skin,0x2452b8,0x2452b8,0xfbfaf4,0x2452b8,0xe2b254,hair,0x1b2140,0xffffff,0xffffff],{kit:[0,1,4,0],with(i,v){ const a=[...this]; a[i]=v; return Object.assign(a,{kit:this.kit}); }});
 const EFFECTIF=[
-  { id:'ben',    nom:'Ben',    num:10, style:'criniere', skin:0xf0be96, hair:0x6b4428, face:11, joie:12, cri:13, chute:14, tir:'freres', frere:'adrien', fete:'freres', mot:'Le ballon lui revient toujours, comme un chien fidèle. Avec son frérot Adrien, une passe se devine avant d\'être faite.' },
+  { id:'ben',    nom:'Ben',    num:10, style:'criniere', skin:0xf0be96, hair:0x6b4428, face:11, joie:12, cri:13, chute:14, tir:'tube', frere:'adrien', fete:'freres', mot:'Le ballon lui revient toujours, comme un chien fidèle. Avec son frérot Adrien, une passe se devine avant d\'être faite.' },
   { id:'adrien', nom:'Adrien', num:7,  style:'boucle',   skin:0xf4c8a4, hair:0x633d24, face:16, joie:17, cri:18, chute:19, tir:'freres', frere:'ben', fete:'freres', mot:'Court après tous les ballons, même ceux du terrain d\'à côté. Son frérot Ben ne regarde plus : il sait que la passe arrive.' },
   { id:'max',    nom:'Max',    num:9,  style:'raie',     skin:0xf6cda8, hair:0x15151d, face:0,  joie:4,  cri:15, chute:20, tir:'chokbar', fete:'chokbar', mot:'Prépare chaque tir comme une surprise d\'anniversaire. Le gardien fait toujours la même tête.' },
   { id:'senou',  nom:'Sénou',  num:5,  style:'degarni',  skin:0xc98a60, hair:0x4b382c, face:24, joie:25, cri:26, chute:27, tir:'python', fete:'python', mot:'Avance en zigzag, même pour aller boire à la mi-temps. Les défenseurs en ont encore le tournis.' },
@@ -25,7 +25,7 @@ const DEPART=['adrien','senou','ben','gaelle','max'];
 const mates=DEPART.map((_,i)=>({ f:null, d:null, j:null, i, x:0, z:-3, off:0, hop:-1, down:0 }));
 const renforts=[]; // un joueur du banc venu le temps d'une frappe : même forme que mates, animé comme eux
 for(const d of EFFECTIF) NOMS.add(d.nom);
-function aligne(ids){ ids.forEach((id,i)=>{ const j=joueur(id); Object.assign(mates[i],{ j, d:j.d, f:j.f }); }); joueurs.forEach(j=>j.f.on=mates.some(m=>m.j===j)); if(ids.includes('matthieu')&&typeof globe!=='undefined') globe.prepare(); }
+function aligne(ids){ ids.forEach((id,i)=>{ const j=joueur(id); Object.assign(mates[i],{ j, d:j.d, f:j.f }); }); joueurs.forEach(j=>j.f.on=mates.some(m=>m.j===j)); if(ids.includes('matthieu')&&typeof globe!=='undefined') globe.prepare(); if(ids.includes('ben')&&typeof vague!=='undefined') vague.prepare(); }
 // à chaque niveau, chacun glisse de deux places : en cinq niveaux, tout le monde passe une fois par chaque couloir, et personne ne garde le centre, où le ballon passe le plus souvent
 function tourne(L){ const l=titulaires(), k=2*(L-1); aligne(l.map((_,i)=>l[(i+k)%5])); jaugesNeuves(); }
 let choix=null; // l'équipe de cette visite, même si le navigateur refuse de la garder

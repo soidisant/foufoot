@@ -626,6 +626,7 @@ var TEXTES={
   "La frappe chokbar": "El tiro chokbar",
   "La frappe des frérots": "El tiro de los hermanitos",
   "L'Alfrappe": "El tiro de Alphonse",
+  "Le tube de l'été": "El tubo del verano",
   "La frappe Globulaire": "El tiro global",
 
   // les lieux, sur le carton du début de niveau

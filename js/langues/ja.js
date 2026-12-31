@@ -626,6 +626,7 @@ var TEXTES={
   "La frappe chokbar": "チョクバールシュート",
   "La frappe des frérots": "兄弟ツインシュート",
   "L'Alfrappe": "アルフォンスシュート",
+  "Le tube de l'été": "グリーンルーム",
   "La frappe Globulaire": "世界一周シュート",
 
   // les lieux, sur le carton du début de niveau

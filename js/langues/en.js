@@ -626,6 +626,7 @@ var TEXTES={
   "La frappe chokbar": "The Chokbar Shot",
   "La frappe des frérots": "The Bros' Blast",
   "L'Alfrappe": "The Alphonse Express",
+  "Le tube de l'été": "The Green Room",
   "La frappe Globulaire": "The Global Shot",
 
   // les lieux, sur le carton du début de niveau

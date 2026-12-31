@@ -22,7 +22,7 @@ const LANGS={fr:'Français',en:'English',es:'Español',ja:'日本語',zh:'简体
 const LOCALE=location.protocol==='file:'||['localhost','127.0.0.1'].includes(location.hostname), TRACE=LOCALE||new URLSearchParams(location.search).has('gestes'); document.documentElement.classList.toggle('trace',TRACE);
 document.documentElement.lang=LANG==='zh'?'zh-Hans':LANG;
 if(location.protocol!=='file:') document.write('<link rel="manifest" href="manifest.json">'); // la fiche d'installation : un fichier ouvert directement ne s'installe pas
-const TRADUCTIONS={en:"js/langues/en.js?v=47378bbd",es:"js/langues/es.js?v=91c5b4b7",ja:"js/langues/ja.js?v=5b8481e9",zh:"js/langues/zh.js?v=6e0696ae"};
+const TRADUCTIONS={en:"js/langues/en.js?v=aa125fad",es:"js/langues/es.js?v=73a00264",ja:"js/langues/ja.js?v=7599115a",zh:"js/langues/zh.js?v=cf6402bb"};
 if(LANG!=='fr'){ document.documentElement.classList.add('attend'); document.write('<script defer src="'+TRADUCTIONS[LANG]+'"><\/script>'); }
 if(LANG==='zh') document.write('<link rel="stylesheet" crossorigin href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@900&display=swap">');
 </script>
@@ -239,20 +239,21 @@ if(LANG==='zh') document.write('<link rel="stylesheet" crossorigin href="https:/
 <!-- la langue passe avant le moteur : la page s'affiche traduite sans attendre son téléchargement -->
 <script defer src="js/langue.js?v=0a23634b"></script>
 <script type="module">import * as THREE from 'three'; window.THREE=THREE;</script>
-<script defer src="js/personnages.js?v=184a4042"></script>
-<script defer src="js/monde.js?v=bdcea880"></script>
+<script defer src="js/personnages.js?v=e38c1557"></script>
+<script defer src="js/monde.js?v=87db7118"></script>
 <script defer src="js/gazon.js?v=716d26ce"></script>
 <script defer src="js/saisons.js?v=8f34b4a0"></script>
 <script defer src="js/stades.js?v=0476d565"></script>
-<script defer src="js/son.js?v=cee20540"></script>
-<script defer src="js/effectif.js?v=4a096012"></script>
+<script defer src="js/son.js?v=1020c9c4"></script>
+<script defer src="js/effectif.js?v=e169012f"></script>
 <script defer src="js/effets.js?v=96bc9e10"></script>
 <script defer src="js/globe.js?v=6d510a19"></script>
 <script defer src="js/bolide.js?v=401a38ae"></script>
 <script defer src="js/alphonse.js?v=cf166728"></script>
+<script defer src="js/vague.js?v=772bc63b"></script>
 <script defer src="js/armure.js?v=02256f02"></script>
-<script defer src="js/frappes.js?v=1ca1f2f9"></script>
-<script defer src="js/jeu.js?v=d38b6959"></script>
+<script defer src="js/frappes.js?v=0b20048d"></script>
+<script defer src="js/jeu.js?v=69329317"></script>
 <script defer src="js/penalty.js?v=71489f4e"></script>
 <script defer src="js/mega.js?v=7b202d3e"></script>
 <script defer src="js/megatir.js?v=6c5b6768"></script>
