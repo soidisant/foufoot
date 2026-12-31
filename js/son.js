@@ -9,7 +9,7 @@ function audioInit(){
     snd.out=c.createGain(); snd.out.gain.value=snd.on?.8:0; const comp=c.createDynamicsCompressor(); if(essai==='doux'){ const h=c.createBiquadFilter(); h.type='highpass'; h.frequency.value=180; snd.out.connect(h); h.connect(comp); } else snd.out.connect(comp); comp.connect(c.destination);
     snd.noise=bruit(c,3);
     const rs=c.createBufferSource(),rf=c.createBiquadFilter(); rs.buffer=snd.noise; rs.loop=true; rf.type='highpass'; rf.frequency.value=2600; snd.rain=c.createGain(); snd.rain.gain.value=0; rs.connect(rf); rf.connect(snd.rain); snd.rain.connect(snd.out); rs.start(0,.7);
-    snd.crowd=c.createGain(); snd.crowd.gain.value=0; snd.crowd.connect(snd.out); snd.pret=tribune();
+    snd.crowd=c.createGain(); snd.crowd.gain.value=0; snd.pub=c.createGain(); snd.pub.connect(snd.out); snd.crowd.connect(snd.pub); snd.pret=tribune();
   }catch{ snd.ctx=null; }
 }
 function bruit(c,d){ const b=c.createBuffer(1,c.sampleRate*d,c.sampleRate), x=b.getChannelData(0); for(let i=0;i<x.length;i++) x[i]=Math.random()*2-1; return b; }
@@ -56,7 +56,14 @@ async function tribune(){ const c=snd.ctx, V=snd.voix, s=c.createBufferSource();
   V.ole=await choeur(1.7,ensemble(6,{v:[[0,'o'],[.2,'e']],retard:.07,d:.68,f:k=>k<.3?1:1.34-.1*k}));
   V.fou=await choeur(1.5,scande,{sec:.55,souffle:.25,fri:[.02,.33]});
   V.oh=await choeur(2.4,ensemble(6,{v:[[0,'o'],[.7,'ou']],retard:.16,d:1.15,rel:.6,att:.09,f:k=>1.32-.5*k})); }
-function foule(k,g,{at=0,d=0,ton=1}={}){ const c=snd.ctx, b=snd.voix[k]; if(!c||!b) return; const t=c.currentTime+at, s=c.createBufferSource(), v=c.createGain(); s.buffer=b; s.playbackRate.value=flou(ton,.03); v.gain.setValueAtTime(g,t); if(d){ v.gain.setValueAtTime(g,t+d*.7); v.gain.linearRampToValueAtTime(0,t+d); } s.connect(v); v.connect(snd.out); s.start(t); if(d) s.stop(t+d+.05); }
+function foule(k,g,{at=0,d=0,ton=1}={}){ const c=snd.ctx, b=snd.voix[k]; if(!c||!b) return; const t=c.currentTime+at, s=c.createBufferSource(), v=c.createGain(); s.buffer=b; s.playbackRate.value=flou(ton,.03); v.gain.setValueAtTime(g,t); if(d){ v.gain.setValueAtTime(g,t+d*.7); v.gain.linearRampToValueAtTime(0,t+d); } s.connect(v); v.connect(snd.pub); s.start(t); if(d) s.stop(t+d+.05); }
+/* Quatre coups de ukulélé qui amènent la chanson : dans son ton (si bémol pour la japonaise, ré pour la française) et sur ses temps. Une corde pincée = un souffle
+   qui tourne dans une boucle longue d'une période et s'y adoucit. Calculé une fois par chanson, en quelques millisecondes. */
+const grattage=(()=>{ const pret={}, SR=32000, COUPS=[[0,.024,.8,[392,293.66,349.23,466.16]],[.35,.012,.8,[466.16,311.13,392,466.16]],[.55,-.012,.72,[440,261.63,349.23,440]],[.75,.020,1,[392,587.33,698.46,932.33]]]; // instant, écart entre les cordes (négatif : vers le haut), force, les quatre notes
+  return c=>{ if(pret[c]) return pret[c]; const n=SR*2.1|0, x=new Float32Array(n), ton=c==='fr'?2**(4/12):1; let g=7; const h=()=>(g=g*16807%2147483647)/1073741823-1;
+    for(let k=0;k<4;k++) COUPS.forEach(([t,e,v,F],i)=>{ const f=F[k]*ton, P=SR/f-.5, N=floor(P-.3), d=P-N, C=(1-d)/(1+d), rho=pow(.001,1/(f*(i===3?1.5:.75))), L=new Float32Array(N), t0=(t+(e<0?3-k:k)*abs(e))*SR|0, t1=i<3?min(n,(COUPS[i+1][0]+(COUPS[i+1][1]<0?3-k:k)*abs(COUPS[i+1][1]))*SR|0):n; let m=0, y=0, a1=0, b1=0; for(let q=0;q<N;q++){ y+=.62*(h()-y); L[q]=y; m+=y; } m/=N; for(let q=0;q<N;q++) L[q]-=m; { const p=N*.22|0, L0=L.slice(); for(let q=0;q<N;q++) L[q]=L0[q]-.8*L0[(q+N-p)%N]; } // pincée près du cinquième de la corde
+      let z=0; for(let q=t0,r=0;q<t1;q++){ const s=L[r], u=rho*.5*(s+z); z=s; const o=C*u+a1-C*b1; a1=u; b1=o; L[r]=o; r=r+1<N?r+1:0; x[q]+=s*v*min(1,(t1-q)/90); } });
+    let m=0; for(const v of x) if(abs(v)>m) m=abs(v); for(let q=0;q<n;q++) x[q]=Math.tanh(x[q]/m*1.25)*1.08*min(1,(n-q)/3200); return pret[c]=x; }; })();
 
 /* ---- les bruitages ---- */
 function tone(type,f0,f1,d,g,at=0){ const c=snd.ctx; if(!c) return; const t=c.currentTime+at,o=c.createOscillator(),v=c.createGain(); o.type=type; o.frequency.setValueAtTime(f0,t); o.frequency.exponentialRampToValueAtTime(max(20,f1),t+d);
@@ -110,7 +117,8 @@ const sfx={
   creux(d=1){ hiss(d,.85,'bandpass',380,310,4,0,.12); hiss(d,.55,'bandpass',780,640,6,0,.15); vibre('sine',88,d,.20,.05,2.4,0,1.08); for(let i=0;i<6;i++) clac(flou(700,.4),.05,.10,2.2,.08+i*d/7); },
   crache(){ tone('sine',150,34,.55,.52); hiss(1.25,.84,'highpass',900,2600,.6,0,.02); hiss(.95,.66,'bandpass',620,1900,.8,0,.03); rafales(1.0,.7,'lowpass',420,.6); },
   deferle(){ tone('sine',95,28,.9,.7); hiss(1.5,.95,'lowpass',2600,300,.5,0,.03); hiss(1.2,.55,'bandpass',1500,480,.7,.06,.05); rafales(1.3,.8,'lowpass',240,.6); for(let i=0;i<9;i++) clac(flou(420,.5),.06,.22,1.2,.05+i*.07); },
-  ukulele(){ [[392,0],[523.25,.045],[659.25,.09],[880,.135]].forEach(([f,t])=>{ tone('triangle',f,f*.998,.55,.24,t); clac(f*3,.018,.24,2,t); }); },
+  ukulele(){ const c=snd.ctx; if(!c) return; const x=grattage(gen.c), t=c.currentTime, s=c.createBufferSource(), b=s.buffer=c.createBuffer(1,x.length,32000), v=c.createGain(); b.getChannelData(0).set(x); v.gain.value=.95; s.connect(v); v.connect(snd.out); s.start(t);
+    const p=snd.pub.gain; p.cancelScheduledValues(t); p.setTargetAtTime(.22,t,.05); p.setTargetAtTime(1,t+.78,.10); }, // le public retient son souffle le temps de l'air, puis repart avec la chanson
   mou(){ hiss(.30,.75,'lowpass',620,120,.7,0,.012); tone('sine',118,44,.34,.6); vibre('sine',98,1.25,.42,.50,5.6,.03,1.35); vibre('triangle',196,1.0,.10,.50,5.6,.03,1.35); hiss(.45,.20,'bandpass',900,380,1.4,.16,.10); },
   talons(d=.8){ hiss(d,.55,'bandpass',1500,520,1.1); vibre('sawtooth',540,d*.8,.040,.16,21,.02,.62); rafales(d,.45,'lowpass',420,.7); },
   // frérots : deux ballons qui tournent l'un autour de l'autre, une note haute et une basse qui se croisent
@@ -175,14 +183,15 @@ const gen={ a:null, bloque:false, eveil:-9e3, v:0, k:'', tour:0, t:0, panne:fals
 function generique(){ const n=performance.now()/1000, dt=min(.1,n-gen.t); gen.t=n; if(gen.panne) return; const G=S.phase;
   if(!gen.a){ if(!(navigator.userActivation?navigator.userActivation.hasBeenActive:snd.ctx)||!snd.on) return; ouvreMusique(); }
   if(gen.bloque){ gen.v=0; gen.k=''; return; }
-  const a=gen.a, coupe=!snd.on||document.hidden||(paused&&!S.demo)||$('disques').open, k=S.lab?'':S.demo?'accueil':G==='intro'&&S.level===1?'envoi':G==='goal'&&S.t>.3?'but':G==='mega'?'mega':G==='over'&&S.t>1.5?'fin':'';
+  const entree=G==='goal'&&!S.shot?.mega&&FETES[feteDe(me())]?.solo||.3, final=air().final+(entree>.3?entree-.3:0); // une fête peut commencer par son propre air : la chanson entre alors plus tard, déjà en route, et « FouFoot ! » tombe au même instant
+  const a=gen.a, coupe=!snd.on||document.hidden||(paused&&!S.demo)||$('disques').open, k=S.lab?'':S.demo?'accueil':G==='intro'&&S.level===1?'envoi':G==='goal'&&S.t>entree?'but':G==='mega'?'mega':G==='over'&&S.t>1.5?'fin':'';
   if(k&&k!==gen.k){ // on n'interrompt pas ce qui joue déjà, sauf pour lancer un refrain
-    const joue=!a.paused&&gen.v>.05; if(k==='but') aller(S.shot?.n||S.shot?.top?air().final:air().refrains[gen.tour++%2]); else if(k==='mega') aller(air().refrains[gen.tour%2]-(S.mega.court?ASM.ciel+ASM.sol-ASM.chute:ASM.titre)+2); /* « FouFoot ! » tombe sur le titre, ou quand il retombe au sol */ else if(k==='fin') aller(air().final); else if(!joue) aller(0); }
+    const joue=!a.paused&&gen.v>.05; if(k==='but') aller(S.shot?.n||S.shot?.top?final:air().refrains[gen.tour++%2]); else if(k==='mega') aller(air().refrains[gen.tour%2]-(S.mega.court?ASM.ciel+ASM.sol-ASM.chute:ASM.titre)+2); /* « FouFoot ! » tombe sur le titre, ou quand il retombe au sol */ else if(k==='fin') aller(air().final); else if(!joue) aller(0); }
   gen.k=k; gen.suite=k==='but'||k==='envoi'||k==='mega'||(gen.suite&&(G==='intro'||G==='attack'));
   const vise=coupe?0:k==='accueil'?($('camd').open?.16:.5):k==='envoi'?.5:k==='but'?.66:k==='mega'?(S.mega.etape==='assemble'?.62:.42):k==='fin'?.5:0, vite=coupe?9:vise>gen.v?(k==='but'?5:1.6):gen.suite?.152:k||G==='intro'?.5:.9, v0=gen.v; gen.v+=clamp(vise-gen.v,-vite*dt*.62,vite*dt*.62);
   if(gen.fixe&&!coupe&&!vise&&v0>.01){ const m=floor((a.currentTime-air().final)/1.6), fini=m!==gen.mes&&(!gen.suite||(G==='attack'&&S.t>1.5)); gen.v=fini?0:max(gen.v,.02); gen.mes=m; } // sans réglage du volume, pas de fondu : on coupe à la fin d'une mesure
   const fort=clamp(gen.v*gen.v*1.5); a.volume=fort; if(fort<.9&&a.volume===1) gen.fixe=true; // l'oreille entend en logarithme
-  if(gen.v>.01){ gen.prep=-1; if(a.paused&&!gen.att){ gen.att=true; a.play().then(()=>gen.att=false,e=>{ gen.att=false; if(e.name==='NotSupportedError') gen.panne=true; else if(e.name==='NotAllowedError') bloque(true); }); } } else if(!a.paused){ if(!gen.att) a.pause(); } else if(G==='attack'&&!S.demo&&!coupe&&gen.prep!==air().refrains[gen.tour%2]) aller(gen.prep=air().refrains[gen.tour%2]); } // en silence, on prépare déjà le refrain du prochain but : une seule demande, car un navigateur qui se cale à peu près la verrait revenir à chaque image
+  if(gen.v>.01){ gen.prep=-1; if(a.paused&&!gen.att){ gen.att=true; a.play().then(()=>gen.att=false,e=>{ gen.att=false; if(e.name==='NotSupportedError') gen.panne=true; else if(e.name==='NotAllowedError') bloque(true); }); } } else if(!a.paused){ if(!gen.att) a.pause(); } else if(entree>.3&&!coupe&&gen.prep!==final) aller(gen.prep=final); else if(G==='attack'&&!S.demo&&!coupe&&gen.prep!==air().refrains[gen.tour%2]) aller(gen.prep=air().refrains[gen.tour%2]); } // en silence, on prépare déjà le refrain du prochain but : une seule demande, car un navigateur qui se cale à peu près la verrait revenir à chaque image
 function bloque(v){ if(gen.bloque&&!v) gen.eveil=performance.now(); gen.bloque=v; document.body.classList.toggle('muette',v); }
 addEventListener('load',()=>setTimeout(()=>{ if(gen.a||!snd.on||document.hidden) return; if(navigator.connection?.saveData) return bloque(true); ouvreMusique(); gen.a.volume=.02; gen.att=true; gen.a.play().then(()=>gen.att=false,e=>{ gen.att=false; if(e.name==='NotAllowedError'&&!gen.libre) bloque(true); }); },400)); // à zéro, certains navigateurs diraient oui puis couperaient
 function ouvreMusique(){ const a=gen.a=new Audio(); a.preload='auto'; a.loop=true; a.onplaying=()=>gen.libre=true; a.onerror=()=>{ gen.panne=true; gen.v=0; }; a.volume=0; a.src=air().src; }
