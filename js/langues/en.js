@@ -616,6 +616,7 @@ var TEXTES={
   "Repère toujours l'endroit où la défense s'endort. Le ballon passe par là, sur la pointe des pieds.": "Always spots where the defence is dozing off. The ball slips through there, on tiptoe.",
   "Tire si haut que les oiseaux changent de route. Le ballon, lui, retrouve toujours le chemin du but.": "Shoots so high that birds change course. The ball still always finds its way to the goal.",
   "Laisse derrière chaque tir une belle trace dans l'herbe. Le jardinier du stade demande une petite pause.": "Leaves a fine trail in the grass after every shot. The groundskeeper is asking for a little break.",
+  "Connaît chaque brin d'herbe du terrain et ne perd jamais le nord. Le gardien, lui, demande encore son chemin.": "Knows every blade of grass on the pitch and never loses his bearings. The keeper is still asking for directions.",
 
   // Les super frappes des joueurs
   "La frappe du python vaudou": "The Voodoo Python",

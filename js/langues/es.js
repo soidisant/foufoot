@@ -616,6 +616,7 @@ var TEXTES={
   "Repère toujours l'endroit où la défense s'endort. Le ballon passe par là, sur la pointe des pieds.": "Siempre ve dónde se duerme la defensa. El balón pasa por ahí, de puntillas.",
   "Tire si haut que les oiseaux changent de route. Le ballon, lui, retrouve toujours le chemin du but.": "Tira tan alto que los pájaros cambian de ruta. El balón siempre encuentra el camino a la portería.",
   "Laisse derrière chaque tir une belle trace dans l'herbe. Le jardinier du stade demande une petite pause.": "Deja una buena marca en el césped con cada tiro. El jardinero del estadio pide un descansito.",
+  "Connaît chaque brin d'herbe du terrain et ne perd jamais le nord. Le gardien, lui, demande encore son chemin.": "Conoce cada brizna de hierba del campo y nunca pierde el norte. El portero todavía está preguntando el camino.",
 
   // Les super frappes des joueurs
   "La frappe du python vaudou": "La pitón vudú",

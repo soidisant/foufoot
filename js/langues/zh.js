@@ -616,6 +616,7 @@ var TEXTES={
   "Repère toujours l'endroit où la défense s'endort. Le ballon passe par là, sur la pointe des pieds.": "总能发现防线打瞌睡的地方。球就从那里踮着脚溜过去。",
   "Tire si haut que les oiseaux changent de route. Le ballon, lui, retrouve toujours le chemin du but.": "射得太高，连鸟儿都要改道。球却总能找到回球门的路。",
   "Laisse derrière chaque tir une belle trace dans l'herbe. Le jardinier du stade demande une petite pause.": "每次射门都在草皮上留下一道漂亮的痕迹。球场园丁请求休息一下。",
+  "Connaît chaque brin d'herbe du terrain et ne perd jamais le nord. Le gardien, lui, demande encore son chemin.": "熟悉球场上的每一根草，从不迷失方向。守门员却还在问路。",
 
   // Les super frappes des joueurs
   "La frappe du python vaudou": "巫毒巨蟒",

@@ -616,6 +616,7 @@ var TEXTES={
   "Repère toujours l'endroit où la défense s'endort. Le ballon passe par là, sur la pointe des pieds.": "守備が居眠りしている場所を必ず見つける。ボールはそこを、つま先立ちで通りぬける。",
   "Tire si haut que les oiseaux changent de route. Le ballon, lui, retrouve toujours le chemin du but.": "シュートが高すぎて、鳥たちが道を変える。それでもボールは必ずゴールへの道を見つける。",
   "Laisse derrière chaque tir une belle trace dans l'herbe. Le jardinier du stade demande une petite pause.": "シュートのたびに、芝生に見事な跡が残る。スタジアムの庭師は、少し休みたいそうだ。",
+  "Connaît chaque brin d'herbe du terrain et ne perd jamais le nord. Le gardien, lui, demande encore son chemin.": "ピッチの芝を一本残らず知っていて、決して方角を見失わない。キーパーは、まだ道をたずねている。",
 
   // Les super frappes des joueurs
   "La frappe du python vaudou": "ブードゥーパイソン",
