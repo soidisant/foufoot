@@ -624,6 +624,7 @@ var TEXTES={
   "La frappe Cubik": "The Cubik Shot",
   "La frappe chokbar": "The Chokbar Shot",
   "La frappe des frérots": "The Bros' Blast",
+  "La frappe Globulaire": "The Round-the-World Shot",
 
   // les lieux, sur le carton du début de niveau
   "Au terrain du collège": "At the school ground",

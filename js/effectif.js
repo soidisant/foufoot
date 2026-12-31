@@ -13,7 +13,7 @@ const EFFECTIF=[
   { id:'senou',  nom:'Sénou',  num:5,  style:'degarni',  skin:0xc98a60, hair:0x4b382c, face:24, joie:25, cri:26, chute:27, tir:'python', fete:'python', mot:'Avance en zigzag, même pour aller boire à la mi-temps. Les défenseurs en ont encore le tournis.' },
   { id:'gaelle', nom:'Gaëlle', num:6,  style:'carre',    skin:0xf0bc90, hair:0x30201a, face:29, joie:30, cri:31, chute:32, tir:'ventre', fete:'ventre', mot:'Repère toujours l\'endroit où la défense s\'endort. Le ballon passe par là, sur la pointe des pieds.' },
   { id:'favi',   nom:'Favi',   num:3,  style:'frise',    skin:0xdca274, hair:0x472a1c, face:34, joie:35, cri:36, chute:37, tir:'cubik',   fete:'cubik', taille:.96, mot:'Regarde le terrain comme un casse-tête, et trouve toujours la bonne combinaison. Le gardien, lui, cherche encore.' },
-  { id:'matthieu', nom:'Matthieu', num:4, style:'epis',   skin:0xf0bf9a, hair:0x68503c, face:39, joie:40, cri:41, chute:42, tir:'feuille', fete:'bond', mot:'Connaît chaque brin d\'herbe du terrain et ne perd jamais le nord. Le gardien, lui, demande encore son chemin.' },
+  { id:'matthieu', nom:'Matthieu', num:4, style:'epis',   skin:0xf0bf9a, hair:0x68503c, face:39, joie:40, cri:41, chute:42, tir:'globe',   fete:'globe', mot:'Connaît chaque brin d\'herbe du terrain et ne perd jamais le nord. Le gardien, lui, demande encore son chemin.' },
   { id:'zephyr', nom:'Zéphyr', num:11, style:'vent',     skin:0xe8b088, hair:0x8a4b1f, face:3,  joie:5,  cri:6,  chute:10, tir:'feuille', effort:1, fete:'glissade', mot:'Tire si haut que les oiseaux changent de route. Le ballon, lui, retrouve toujours le chemin du but.' },
   { id:'sirius', nom:'Sirius', num:8,  style:'ras',      skin:0x8a5636, hair:0x14121a, face:8,  joie:7,  cri:1,  chute:10, tir:'comete', fete:'etoile', mot:'Laisse derrière chaque tir une belle trace dans l\'herbe. Le jardinier du stade demande une petite pause.' },
 ];
@@ -24,7 +24,7 @@ const DEPART=['adrien','senou','ben','gaelle','max'];
 const mates=DEPART.map((_,i)=>({ f:null, d:null, j:null, i, x:0, z:-3, off:0, hop:-1, down:0 }));
 const renforts=[]; // un joueur du banc venu le temps d'une frappe : même forme que mates, animé comme eux
 for(const d of EFFECTIF) NOMS.add(d.nom);
-function aligne(ids){ ids.forEach((id,i)=>{ const j=joueur(id); Object.assign(mates[i],{ j, d:j.d, f:j.f }); }); joueurs.forEach(j=>j.f.on=mates.some(m=>m.j===j)); }
+function aligne(ids){ ids.forEach((id,i)=>{ const j=joueur(id); Object.assign(mates[i],{ j, d:j.d, f:j.f }); }); joueurs.forEach(j=>j.f.on=mates.some(m=>m.j===j)); if(ids.includes('matthieu')&&typeof globe!=='undefined') globe.prepare(); }
 // à chaque niveau, chacun glisse de deux places : en cinq niveaux, tout le monde passe une fois par chaque couloir, et personne ne garde le centre, où le ballon passe le plus souvent
 function tourne(L){ const l=titulaires(), k=2*(L-1); aligne(l.map((_,i)=>l[(i+k)%5])); jaugesNeuves(); }
 let choix=null; // l'équipe de cette visite, même si le navigateur refuse de la garder

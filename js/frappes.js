@@ -15,7 +15,7 @@
    Facultatif, après — but(s) => true s'il s'occupe lui-même du filet ; apres(s,dt) à chaque pas une fois le but marqué (S.t : secondes, S.party : la fête) ; camBut(s,t,T,tp,tl) => {fov,roll} cadre derrière le filet ;
                  fin() range tout ce qui a été sorti : appelée au niveau suivant, à l'accueil, à un nouveau match, même en pleine action, et même si la frappe n'a pas servi
    Dans u : fond = true, fond de manga pendant le vol ; choc = secondes depuis un choc (images en noir et blanc) ; eteint = true, plus de flamme ni de traînée ; lignes = traits de vitesse du moment.
-   Dans effets.js : motChoc et motMou (les onomatopées), yeuxRonds, ventreMou (un corps qui s'enfonce), python, jumeau (le second ballon), cubik (le casse-tête), motClic. Dans monde.js : charpente.plie (le but tordu). */
+   Dans effets.js : motChoc et motMou (les onomatopées), yeuxRonds, ventreMou (un corps qui s'enfonce), python, jumeau (le second ballon), cubik (le casse-tête), motClic. Dans globe.js : globe (la mappemonde et le satellite), rosace (la rose des vents). Dans monde.js : charpente.plie (le but tordu). */
 const SHOTS=[
   { id:'tir', name:'Tir', mult:1 },
   { id:'feuille', name:'Feuille morte', mult:3, pose:'deux', glow:'#8fe3ff', bg:[0xd2e6de,0x1f3f80], fire:[0xfbf6e6,0xa4d2da,0x356fa6], aura:.7, haut:true, duree:1.45, souffle:false, coup:4, motif:4, semelle:false,
@@ -177,6 +177,45 @@ const SHOTS=[
     apres(s,dt){ if(S.party){ if(S.fe?.nom!=='cubik') cubik.cache(); S.kz=.9; return; } S.kz=.9; const t=S.t, g=9.8, A=keeper.f.act; if(A?.name==='perdu'){ A.v=0; A.b=0; A.h=1; }
       cubik.montre({x:s.tx,y:s.ty,z:S.goalZ-.55,t:.50,p:cubik.N*2,rx:-7,ry:3,bouge:(i,P,Q_,H,E)=>{ const r=((i*37)%27)/27, h=((i*11)%27)/27, a=i*2.4, vx=cos(a)*(.7+1.5*r), vz=.5+1.5*h+.5*sin(a), vy=1.2+3.2*((i*5)%27)/27, so=.085, y0=P.y, t1=(vy+sqrt(vy*vy+2*g*(y0-so)))/g, v2=(g*t1-vy)*.36, t2=2*v2/g; let y,d; if(t<t1){ y=y0+vy*t-g*t*t/2; d=t; } else if(t<t1+t2){ const w=t-t1; y=so+v2*w-g*w*w/2; d=t1+w*.6; } else { y=so; d=t1+t2*.6; } P.x=clamp(P.x+vx*d,-GOAL.w+.15,GOAL.w-.15); P.z+=vz*d; P.y=y; const w=min(t,t1+t2); q2.setFromAxisAngle(AXC.set(cos(a),.2,sin(a)).normalize(),(6+5*h)*(1-exp(-w*1.4))); if(t<t1+t2) Q_.premultiply(q2); else Q_.setFromAxisAngle(AXC.set(0,1,0),a); }}); },
     fin(){ cubik.cache(); motClic.cache(); yeuxRonds.cache(); ballM.visible=true; S.kz=0; keeper.f.yaw=PI; keeper.f.face=2; if(keeper.f.act?.name==='perdu') keeper.f.act=null; } },
+  /* Un relevé complet : une chandelle jusqu'aux étoiles (haut, ciel) ; en orbite, le ballon déplie ses panneaux et dessine la carte du monde en un tour (carte) ; en bas, le gardien s'affole comme une aiguille de boussole (nord) ;
+     et le ballon, qui a fait le tour de la Terre, revient par derrière le tireur (retour) pour finir dans le but, dans le dos du gardien qui le guette ailleurs */
+  { id:'globe', name:'La frappe Globulaire', mult:3, pose:'un', geste:7, muet:true, glow:'#8fd8ff', bg:[0xe6efcf,0x1d5c86], fire:[0xfffbe6,0x8fd8ff,0x2f74b0], aura:0, lignes:.6, coup:8, motif:8, semelle:false, duree:5.0, vent:.5, T:{ haut:.10, ciel:.165, carte:.565, nord:.745, retour:.845 }, C:[0,90,-20], R:2.3, D:.507,
+    vise(v,kx){ return [clamp(v,-2.7,2.7),.7+rnd()*.9]; },
+    pret(){ globe.prepare(true); },
+    garde(r){ r.f.play('leap',.75); dire(r.f,.5); },
+    elan(u,b,m,k){ if(k<=1&&k>.03) m.f.face=m.d.face; const q=seg(k,.56,1.9); if(k>.56&&!u.leve){ u.leve=true; sfx.rebond(); } b.x=.12*(1-q); b.y=CFG.ball*1.3+(k>.56?1.25*sin(PI*.62*q):0); b.z=lerp(-.75,-.62,q); if(k>1) ballG.visible=true; ballM.rotation.x-=.12*(k>.56?1:0); },
+    contact(u,b,p,q){ const k=(1-q)*2.6; me().f.face=cri(me().d); b.x=p.x; b.y=p.y+.17; b.z=p.z-.05; ballM.scale.set(1.3*(1+.16*k),1.3*(1-.34*k),1.3*(1+.16*k)); },
+    camElan(u,b,T,tp,tl){ const P=T>1?1.6:1; if(u.stage===1){ const k=u.t/(SUP.run+.5); if(k<.50){ tp.set(.62*P,1.34,-1.62*P); tl.set(.02,1.44,0); return {fov:46,roll:.05,rate:20}; } if(!u.vl){ u.vl=true; S.cam.cut=true; } tp.set(-1.75*P,.20,-1.85*P); tl.set(0,1.0,-.15); return {fov:54,roll:-.08,rate:30}; }
+      if(u.stage!==2) return; if(u.t<SUP.sole){ tp.set(-1.75*P,.20,-1.85*P); tl.set(0,1.05,-.15); return {fov:54,roll:-.08,rate:60}; } const k=(u.t-SUP.sole)/(SUP.hit-SUP.sole); tp.set(b.x-(1.05+.08*k)*P,b.y-1.15,b.z-(.95+.08*k)*P); tl.set(b.x+.05,b.y-.14,b.z+.14); return {fov:T>1?66:60,roll:.12,rate:60}; },
+    temps(u,k){ return k<.03?.4:1; },
+    vole(u,s,b,e,k,rt){ const T=this.T, R=this.R, gz=S.goalZ, m=me(), G=keeper.f, x=s.kx, c=s.c=sign(s.tx-x)||1, n=k<T.haut?1:k<T.ciel?2:k<T.carte?3:k<T.nord?4:k<T.retour?5:6; u.fond=false; BV.k=0;
+      if(n!==u.pl){ u.pl=n; globe.cache(); trails.forEach(t=>t.p.length=0); ballM.scale.setScalar(n===3?2.3:1.3); u.lignes=[0,.6,0,0,0,.8,.5][n]; if(n===1) sfx.chandelle(); if(n===3) sfx.orbite((T.carte-T.ciel)*u.d); if(n===5){ sfx.rase(); m.f.play('pose',9,{stay:true,n:8}); m.f.face=m.d.joie; } if(n===6) sfx.swoop(); }
+      ballM.rotation.x-=rt*(n===3?2:9);
+      if(n===1){ const q=k/T.haut; b.x=u.x0*(1-q); b.y=u.y0+38*pow(q,1.25); b.z=lerp(u.z0,-20,q*q); if(art()<.7) puff(b.x+(art()-.5)*.4,b.y-.5,b.z,1,{s:.10+.1*art(),c:0xfff6e0,v:.6,up:-1,l:.5}); }
+      else if(n===2){ const q=seg(k,T.haut,T.ciel), w=pow(q,.7); b.x=lerp(x-2.2,x-3.4,w)*1; b.y=lerp(9,46,w); b.z=gz+lerp(4,-58,w); ballG.visible=q<.60; const t=seg(q,.56,1); globe.scintille(b.x,b.y,b.z,7.5*sin(PI*pow(t,.55)),t*1.2); if(q>.56&&!u.ting){ u.ting=true; sfx.loinhaut(); } }
+      else if(n===3){ const q=seg(k,T.ciel,T.carte), w=seg(q,.07,.93), p=lerp(w,ease(w),.45), lat=22+25*cos(2*PI*p), r=R*(1+.34*ease(seg(q,.0,.11))*(1-ease(seg(q,.93,1)))+.02), qb=this.D+p, fini=seg(q,.93,1); u.q=qb; ballG.visible=true;
+        globe.montre({ x:this.C[0], y:this.C[1], z:this.C[2], r:R, d:this.D, p:p>=1?1:p, lueur:q>.93?.75*exp(-fini*5):0 }); globe.sur(qb,lat,r,V3); b.x=V3.x; b.y=V3.y; b.z=V3.z; globe.espace(true); globe.satellite(b,qb,lat,ease(seg(q,.05,.12))*(1-ease(seg(q,.90,.95))),seg(q,.08,.13)*(1-seg(q,.91,.94))*(calm?1:.85+.15*sin(u.t*40)));
+        const i=floor(p*36); if(i>(u.ca??0)&&p<1){ u.ca=i; if(i%2) sfx.releve(i); } if(p>=1&&!u.fini){ u.fini=true; sfx.carteFinie(); } }
+      else if(n===4){ b.y=60; ballG.visible=false; }
+      else if(n===5){ const q=seg(k,T.nord,T.retour), w=pow(q,1.7); ballG.visible=true; b.x=lerp(-5.5,.58,w); b.y=lerp(15,1.86,w)+1.2*sin(PI*w); b.z=lerp(52,-3.6,w); globe.scintille(b.x,b.y,b.z,4.2*(1-seg(q,.05,.45)),q*2); if(q>.86&&!u.vent_){ u.vent_=true; S.shake=calm?0:.7; for(let i=0;i<8;i++) puff(.4+(art()-.5)*.8,1.5+art()*.6,-.6,1,{s:.10,c:0xfff6e0,v:1.6,vz:-4,l:.4}); } }
+      else { const q=seg(k,T.retour,1); ballG.visible=true; b.z=lerp(gz+26,gz-.9,pow(q,1.1)); b.x=lerp(lerp(x+c*8,x+c*1.15,ease(seg(q,0,.8))),s.tx,ease(seg(q,.80,1))); b.y=lerp(lerp(3.2,1.55,ease(seg(q,0,.75))),s.ty,ease(seg(q,.70,1))); }
+      // le gardien : le nez en l'air, puis l'aiguille, puis la main en visière, du mauvais côté
+      if(k>.04&&G.act?.name!=='boussole') G.play('boussole',9,{stay:true,h:1,u:1}); const A=G.act; if(A?.name!=='boussole') return;
+      const w=seg(k,T.carte-.02,T.nord-.03), d_=1-pow(1-w,2), cap=(PI*2*3+PI)*d_+.55*sin(w*30)*pow(w,3)*(1-w)*4; // trois tours et demi, puis il oscille et se fige, dos au terrain
+      G.yaw=PI+cap; A.h=k<T.ciel+.02?1:ease(seg(k,T.nord-.02,T.nord+.02)); A.u=k<T.ciel+.02?1:0; G.face=k<T.nord?1:2;
+      const cr=floor(cap/(PI/4)); if(n===4){ if(cr!==u.cr){ u.cr=cr; sfx.aiguille(lerp(.6,1,w)); } } rosace.montre(x,keeper.z,1.95*ease(seg(k,T.ciel+.02,T.ciel+.05))*(1+.12*exp(-seg(k,T.carte,T.nord)*12)*(n===4?1:0)),G.yaw);
+      const o=u.t*13; yeuxRonds.pose(G,1.15*seg(k,T.carte-.02,T.carte)*(1-seg(k,T.nord+.01,T.nord+.03)),.55*cos(o),.55*sin(o)); },
+    gardien(u,s,k,rt){ keeper.x=damp(keeper.x,s.kx,9,rt); S.kz=1.5*ease(seg(k,.02,.10)); },
+    cam(u,s,b,k,T,tp,tl){ const t=this.T, c=s.c||1, x=s.kx, gz=S.goalZ, z=gz+.55+1.5, P=T>1;
+      if(k<t.haut){ const q=k/t.haut, w=ease(seg(q,.16,.62)); tp.set(P?-1.9:-1.65,.18,P?-3.8:-2.8); tl.set(lerp(0,b.x,w),lerp(1.65,b.y,w),lerp(-.1,b.z,w)); return {vue:1,fov:P?66:60,roll:.10}; }
+      if(k<t.ciel){ const q=seg(k,t.haut,t.ciel); tp.set(x+(P?.9:1.3),.42,z+(P?3.3:2.5)); tl.set(x-(P?.25:.55),P?2.35:2.15,z-.5); return {vue:2,fov:P?68:60,roll:-.06-.03*q}; }
+      if(k<t.carte){ const q=seg(k,t.ciel,t.carte), v=(u.q??this.D)-lerp(.02,.085,ease(seg(q,0,.25)))*(1-.7*ease(seg(q,.80,1))), D=(P?13.6:7.3)*(1+.55*pow(1-seg(q,0,.22),2)-.05*q); globe.sur(v,17+9*sin(q*5),D,tp); tl.set(this.C[0],this.C[1]+(P?0:.20)*(b.y-this.C[1])*seg(q,.02,.12),this.C[2]); return {vue:3,fov:P?48:46,roll:calm?0:lerp(-.16,.10,q)}; }
+      if(k<t.nord){ const q=seg(k,t.carte,t.nord), w=ease(q); tp.set(x+lerp(1.5,.9,w),lerp(P?6.6:4.7,P?5.2:3.3,w),z+lerp(P?5.2:3.0,P?6.2:3.9,w)); tl.set(x,lerp(P?.30:.45,P?.55:.70,w),z-.1); return {vue:4,fov:P?46:50,roll:lerp(.10,-.04,w)}; }
+      if(k<t.retour){ const q=seg(k,t.nord,t.retour); tp.set(P?-.30:-.62,1.42,(P?-3.7:-2.7)+.25*q); tl.set(P?.05:.18,P?1.62:1.52,0); return {vue:5,fov:P?56:50,roll:.05}; }
+      const q=seg(k,t.retour,1), h=ease(seg(q,.55,1)); tp.set(lerp(x,s.tx,.35)-c*(P?.25:.55),lerp(1.12,1.2,q),gz-GOAL.d+.12); tl.set(lerp(x+c*(P?.30:.45),b.x,h*.6),lerp(1.48,b.y,h*.6),gz+2.0); return {vue:6,fov:P?76:62,roll:c*.05,rate:40}; }, // depuis le filet : il guette l'horizon, et le ballon arrive dans son dos
+    but(s){ globe.cache(); yeuxRonds.cache(); ballG.visible=true; filet.frappe(s.tx,s.ty,1.35); for(let i=0;i<24;i++) puff(s.tx,s.ty,S.goalZ-.7,1,{s:.06,k:2,c:[0x5d9142,0x2f74b0,0xf6f4ea,0xe2bd6a][i%4],v:3.4,up:1.5,vz:1.2,l:.8,g:.5}); return true; },
+    apres(s){ S.kz=1.5; if(S.party){ rosace.cache(); if(S.fe?.nom!=='globe') globe.cache(); } },
+    fin(){ globe.cache(); rosace.cache(); yeuxRonds.cache(); ballG.visible=true; S.kz=0; keeper.f.yaw=PI; keeper.f.face=2; if(keeper.f.act?.name==='boussole') keeper.f.act=null; } },
 ];
 const q2=new THREE.Quaternion(), AXC=new THREE.Vector3();
 const tirDe=id=>max(0,SHOTS.findIndex(s=>s.id===id));

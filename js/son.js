@@ -116,6 +116,14 @@ const sfx={
   // Cubik : l'éclair sur les lunettes ; le ballon devient cube ; une tranche qui tourne, plastique contre plastique ; les vingt-sept morceaux qui passent ; le dernier clic
   lunettes(){ tone('sine',2350,3100,.42,.13); tone('sine',4700,6200,.30,.05,.015); hiss(.18,.10,'highpass',6500,9000,.8); },
   cube(){ clac(1500,.05,.7,.9); clac(620,.09,.7,.9,.03); tone('triangle',420,840,.14,.16); },
+  chandelle(){ siffle(.75,1.5,520,3600,5200,3.2); rafales(.7,.6,'lowpass',280,.6); },
+  loinhaut(){ tone('sine',3136,3150,.9,.09); tone('sine',4704,4720,.6,.05,.03); hiss(.30,.07,'highpass',7000,9500,.8); }, // le ballon n'est plus qu'une étoile
+  orbite(d=2){ for(const [f,g] of [[98,.13],[196,.09],[293.7,.07],[440,.045]]) vibre('sine',f,d*1.15,g,.012,1.3); siffle(d,.35,420,1500,420,2.2); }, // là-haut, presque le silence
+  releve(i=0){ clac(1500+130*(i*3%7),.022,.20,1.7); clac(3100,.014,.10,2,.018); },
+  carteFinie(){ clac(2100,.03,.7,1.2); for(const [i,f] of [392,523.25,659.25,784].entries()) tone('triangle',f,f*1.002,.7,.10,.02+i*.05); hiss(.5,.10,'highpass',6000,9000,.8,.05); },
+  aiguille(g=1){ clac(2600,.022,.46*g,1.8); clac(820,.03,.34*g,1.1,.008); }, // l'aiguille passe un cran, comme une roue de loterie
+  rase(){ siffle(.55,1.7,700,5200,620,3.4); rafales(.6,.8,'lowpass',320,.6); },
+  tourne(){ hiss(.55,.16,'bandpass',900,2600,1.6); clac(900,.03,.3,1.2); }, bisou(){ clac(1250,.05,.55,.7); clac(2300,.03,.35,1.2,.035); hiss(.06,.12,'bandpass',2400,900,1.4,.01); },
   cran(i=0,g=1){ clac(1250+170*(i%4),.035,.55*g,1.1); clac(2900+210*(i%3),.022,.34*g,1.6,.028); clac(430+30*(i%4),.05,.42*g,.9,.034); },
   cascade(){ for(let i=0;i<20;i++) clac(900+((i*7)%11)*190,.03,.26+.10*((i*5)%3),1.3,.02+i*.036+((i*13)%7)*.006); hiss(.9,.34,'bandpass',700,2600,1.2,0,.3); },
   clic(){ clac(2100,.03,1,1.2); clac(760,.07,.95,.9,.004); clac(3400,.03,.5,1.6,.012); for(const [i,f] of [523.25,659.25,783.99,1046.5].entries()) tone('triangle',f,f*1.002,.55,.10,.05+i*.045); },

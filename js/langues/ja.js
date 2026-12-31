@@ -624,6 +624,7 @@ var TEXTES={
   "La frappe Cubik": "キュービックシュート",
   "La frappe chokbar": "チョクバールシュート",
   "La frappe des frérots": "兄弟ツインシュート",
+  "La frappe Globulaire": "世界一周シュート",
 
   // les lieux, sur le carton du début de niveau
   "Au terrain du collège": "学校のグラウンド",
