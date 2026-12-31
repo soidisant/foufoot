@@ -587,6 +587,7 @@ var TEXTES={
   "Au tout début du niveau, quand le jeu te le propose : les cinq joueurs s'assemblent. Débloqué pour une fois quand chacun a allumé son étoile": "Right at the start of the level, when the game offers it: the five players join together. Unlocked for one use once each of them has lit their star",
   "Méga-tir, face au but": "Mega shot, in front of goal",
   "Tu peux te rattraper, mais la série repart de zéro": "You can still recover, but the streak starts again from zero",
+  "Glisser vers le haut, en biais pour choisir le côté": "Swipe up, at an angle to choose the side",
 
   // Menu L'équipe
   "L'équipe": "The team",

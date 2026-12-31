@@ -587,6 +587,7 @@ var TEXTES={
   "Au tout début du niveau, quand le jeu te le propose : les cinq joueurs s'assemblent. Débloqué pour une fois quand chacun a allumé son étoile": "レベルの開始直後、合図が出たときに：5人が合体する。5人それぞれが一度でも星を光らせると、1回分使える",
   "Méga-tir, face au but": "ゴール前でメガシュート",
   "Tu peux te rattraper, mais la série repart de zéro": "やり直せるが、連続記録は0に戻る",
+  "Glisser vers le haut, en biais pour choisir le côté": "上にスワイプ（斜めで方向を選ぶ）",
 
   // Menu L'équipe
   "L'équipe": "チーム",

@@ -587,6 +587,7 @@ var TEXTES={
   "Au tout début du niveau, quand le jeu te le propose : les cinq joueurs s'assemblent. Débloqué pour une fois quand chacun a allumé son étoile": "Al empezar el nivel, cuando el juego te lo propone: los cinco jugadores se unen. Se desbloquea para una ocasión cuando cada uno ha encendido su estrella",
   "Méga-tir, face au but": "Megatiro, frente a la portería",
   "Tu peux te rattraper, mais la série repart de zéro": "Puedes corregirte, pero la racha vuelve a cero",
+  "Glisser vers le haut, en biais pour choisir le côté": "Deslizar hacia arriba, en diagonal para elegir el lado",
 
   // Menu L'équipe
   "L'équipe": "El equipo",

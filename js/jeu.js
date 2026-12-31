@@ -28,8 +28,9 @@ const EARLY=.35; // un geste fait un peu trop tôt attend le bon moment
 const POSES={deux:['deux','les deux bras levés',3],croix:['croix','les bras en croix',2],un:['un','un bras vers le ciel',1]}, CHARGE={ hold:.45, look:3.5, free:4, aim:6 }, poseFor=n=>POSES[body.feet?SHOTS[n].pose:'deux'], posee=n=>{ const p=body.g?.ps; return !!p&&(p[poseFor(n)[0]]||p.deux); }; // les deux bras levés marchent pour tout le monde
 const rulesFor=L=>body.on?bodyRules(L):levelRules(L), sk=k=>S.bodyGame?k+(k==='learn'?'Pied':'Cam'):k; // records et conseils séparés
 const laneX=i=>(i-2)*S.gapX, me=()=>mates[S.carrier], head=()=>S.waves.find(w=>!w.beaten), sides=()=>[S.carrier-1,S.carrier+1].filter(i=>i>=0&&i<5), closed=w=>!sides().some(i=>!w.marks.has(i));
-// cible du lob : deux couloirs plus loin ; depuis le centre, du côté opposé au défenseur
-function lobTo(dir){ const w=head(), c=S.carrier, d=dir||-(w?.dir??1); return [c+2*d,c-2*d].find(i=>i>=0&&i<5&&!w?.marks.has(i)); }
+// cible du lob : deux couloirs plus loin ; depuis le centre, du côté demandé (glissé en biais, pied), sinon du côté opposé au défenseur.
+// S'il n'y a que le voisin de ce côté, c'est lui, sauf quand la défense attend le lob (repli) : le geste ne part jamais à l'opposé tant que quelqu'un y est libre
+function lobTo(dir){ const w=head(), c=S.carrier, d=dir||-(w?.dir??1), loin=c+2*d, bord=dir&&!mates[loin]&&!w?.recul?c+d:-1; return [loin,bord,c-2*d].find(i=>i>=0&&i<5&&!w?.marks.has(i)); }
 const learnt=()=>{ try{ return JSON.parse(store.get(sk('learn'),'{}'))||{}; }catch{ return {}; } };
 const debute=()=>S.level===1&&S.tut<9&&!S.learn.shot; // n'a encore jamais marqué
 const setPhase=p=>{ S.phase=p; S.t=0; S.q.length=0; };
@@ -106,10 +107,10 @@ function doPass(dir,voulu){ // voulu : côté demandé, quand la passe est renvo
 }
 // à la caméra, avant la surface : les mêmes dernières passes qu'au doigt. Le pied de côté donne au voisin de ce côté, le pied bien haut à celui dont le super tir est prêt, même loin
 const passeFinale=()=>S.phase==='box'&&!S.duel&&!S.tab&&S.ball.mode==='feet'&&-S.goalZ>CFG.duel+4;
-const pretProche=()=>mates.filter(m=>m!==me()&&pretM(m)).sort((a,b)=>abs(a.i-S.carrier)-abs(b.i-S.carrier))[0];
+const pretProche=d=>mates.filter(m=>m!==me()&&pretM(m)&&(!d||(m.i-S.carrier)*d>0)).sort((a,b)=>abs(a.i-S.carrier)-abs(b.i-S.carrier))[0];
 function donneA(m){ const loin=abs(m.i-S.carrier)>1; kickTo(m.i); if(loin){ Object.assign(S.ball,{d:CFG.lob,arc:2.9,lob:true}); sfx.lob(); } S.ball.q=0; S.carrier=m.i; S.last=null; pop(`Pour ${m.d.nom} !`,'super tir prêt','#e9b93c'); }
-function doLob(dir){ // par-dessus la défense : sûr, mais remplit moins les étoiles
-  { const p=!dir&&S.phase==='box'&&!head()&&!pretM(me())&&pretProche(); if(p) return donneA(p); } // avant la surface : au coéquipier dont le super tir est prêt
+function doLob(v){ const dir=v?.cote??v; // par-dessus la défense : sûr, mais remplit moins les étoiles. v : le côté, donné par le pied (nombre) ou par un glissé en biais ({cote})
+  { const p=S.phase==='box'&&!head()&&!pretM(me())&&(pretProche(dir)||(!mates[S.carrier+dir]&&pretProche())); if(p) return donneA(p); } // avant la surface : au coéquipier dont le super tir est prêt, du côté montré s'il y en a un
   const from0=S.carrier, to=lobTo(dir), w=head(), R=S.R, m=me(); if(to===undefined){ sfx.early(); pop('Marqué !','personne au loin','#cfd8ff'); return; }
   const q=!w?0:w.ttc<=R.perfect?2:w.ttc<=R.good?1:0; if(q){ if(closed(w)) S.learn.out=1; m.hop=max(0,w.ttc-.24); beat(w,q); S.lobs=(S.lobs||0)+1; }
   kickTo(to); Object.assign(S.ball,{q,d:CFG.lob,arc:2.9,lob:true}); S.carrier=to; S.last=null; sfx.lob(); labFire(sign(to-from0),true);
@@ -252,7 +253,7 @@ function tick(rt){ if(S.eq&&equipeTick(rt)) return; if(S.bal) return baladeTick(
     if(S.phase==='mega'){ megaGeste(a); continue; } if(a==='loin'&&megaPret()){ megaLance(); continue; }
     if(a==='loin'){ if(loinPret()){ superLoin(); continue; } if(S.phase==='attack'&&pretM(me())&&!body.on){ pop('Trop loin','attends la moitié du terrain','#cfd8ff'); continue; } a='super'; } // ailleurs, la touche X fait comme la flèche du haut
     if(a==='jump'&&!body.on&&S.clock-t>.25&&S.phase==='attack'&&!vaGlisser(w0)) continue; /* gardé longtemps en vol, il ne vaut que face à un tacle glissé */ if(w0&&a!=='jump') w0.saute=false; /* le dernier geste l'emporte */ if(S.phase==='attack'){ if(a==='left') doPass(-1,v); else if(a==='right') doPass(1,v); else if(a==='act') doFeint(); else if(a==='super') doLob(v); else if(a==='jump') doSaut(); }
-    else if(S.phase==='box'){ if(S.faute&&S.duel&&(a!=='act'||S.duel.step)){ if(a!=='left'&&a!=='right') S.faute.arme=1; continue; } /* trop tard : le tacle arrive avant la frappe */ if(a==='left') S.duel?crochet(-1):doPass(-1); else if(a==='right') S.duel?crochet(1):doPass(1); else if(a==='act') shoot(0); else if(a==='kick') kickShot(v); else if(a==='doigt') tirDoigt(v); else if(a==='super'&&!S.duel) doLob(v); else if(a==='super'&&S.stars){ if(v!==undefined&&S.duel) S.aim=v; shoot(S.stars); } } }
+    else if(S.phase==='box'){ if(S.faute&&S.duel&&(a!=='act'||S.duel.step)){ if(a!=='left'&&a!=='right') S.faute.arme=1; continue; } /* trop tard : le tacle arrive avant la frappe */ if(a==='left') S.duel?crochet(-1):doPass(-1); else if(a==='right') S.duel?crochet(1):doPass(1); else if(a==='act') shoot(0); else if(a==='kick') kickShot(v); else if(a==='doigt') tirDoigt(v); else if(a==='super'&&!S.duel) doLob(v); else if(a==='super'&&S.stars){ if(+v===v&&S.duel) S.aim=v; shoot(S.stars); } } }
 
   if(S.phase==='intro'){ if(!S.ready&&S.t>.45){ S.ready=true; { const l=lieuDe(S.level); applyTheme(l.heure,l.k); } rivals.forEach(r=>r.f.pal=rivalPal(S.rival,r.i)); keeper.f.pal=keeperPal(RIVALS.indexOf(S.rival)); tourne(S.level); kickoff(R.waves); buildTrack(); appelGeant(); } if(S.t>1.55){ setPhase('attack'); if(S.level===2) pop('On tourne !','chacun change de place','#e9b93c'); } }
   if(S.phase==='attack') attack(dt);

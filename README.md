@@ -35,7 +35,7 @@ Un mode à part, de un à six joueurs sur le même écran. Chacun choisit son pe
 | Action | Clavier | Tactile | Caméra |
 |---|---|---|---|
 | Passe | ← → | glisser sur le côté | passe du pied sur le côté |
-| Lob | ↑ | glisser vers le haut | une passe, le pied bien haut |
+| Lob | ↑ | glisser vers le haut, en biais pour choisir le côté | une passe, le pied bien haut |
 | Feinte | Espace | toucher | un tour sur toi-même |
 | Saut | ↓ | glisser vers le bas | un petit saut sur place |
 | Super tir de loin | X | toucher le bouton rouge | |

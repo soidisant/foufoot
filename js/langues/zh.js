@@ -587,6 +587,7 @@ var TEXTES={
   "Au tout début du niveau, quand le jeu te le propose : les cinq joueurs s'assemblent. Débloqué pour une fois quand chacun a allumé son étoile": "关卡刚开始、游戏提示时：五名球员合体。每人都点亮过自己的星星后即可使用一次",
   "Méga-tir, face au but": "面对球门时，终极射门",
   "Tu peux te rattraper, mais la série repart de zéro": "可以补救，但连击归零",
+  "Glisser vers le haut, en biais pour choisir le côté": "上滑，斜滑可选择方向",
 
   // Menu L'équipe
   "L'équipe": "球队",
