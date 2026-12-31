@@ -624,7 +624,7 @@ var TEXTES={
   "La frappe Cubik": "El tiro Cubik",
   "La frappe chokbar": "El tiro chokbar",
   "La frappe des frérots": "El tiro de los hermanitos",
-  "La frappe Globulaire": "El tiro vuelta al mundo",
+  "La frappe Globulaire": "El tiro global",
 
   // les lieux, sur le carton du début de niveau
   "Au terrain du collège": "En el campo del colegio",
