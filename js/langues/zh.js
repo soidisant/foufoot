@@ -625,6 +625,7 @@ var TEXTES={
   "La frappe Cubik": "魔方射门",
   "La frappe chokbar": "乔克巴尔射门",
   "La frappe des frérots": "兄弟双响射门",
+  "L'Alfrappe": "阿尔方斯射门",
   "La frappe Globulaire": "环球射门",
 
   // les lieux, sur le carton du début de niveau

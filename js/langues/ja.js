@@ -625,6 +625,7 @@ var TEXTES={
   "La frappe Cubik": "キュービックシュート",
   "La frappe chokbar": "チョクバールシュート",
   "La frappe des frérots": "兄弟ツインシュート",
+  "L'Alfrappe": "アルフォンスシュート",
   "La frappe Globulaire": "世界一周シュート",
 
   // les lieux, sur le carton du début de niveau

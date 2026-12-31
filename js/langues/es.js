@@ -625,6 +625,7 @@ var TEXTES={
   "La frappe Cubik": "El tiro Cubik",
   "La frappe chokbar": "El tiro chokbar",
   "La frappe des frérots": "El tiro de los hermanitos",
+  "L'Alfrappe": "El tiro de Alphonse",
   "La frappe Globulaire": "El tiro global",
 
   // les lieux, sur le carton du début de niveau

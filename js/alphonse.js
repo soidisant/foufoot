@@ -1,8 +1,8 @@
 'use strict';
 /* ============ 8 sexies. Alphonse : le chien du n° 2 ============
    alphonse.montre({x,z,cap,y,taille, bascule,vrille})  le pose dans le monde. cap : comme yaw, 0 le museau vers le but (-z) ; bascule : il tourne autour de son ventre (saut périlleux) ; vrille : il se penche
-   alphonse.attitude(nom,t,o)   'debout', 'assis', 'galop' (t : secondes), 'boule' (en l'air, ramassé), 'ruade' (o.k de 0 à 1 : les pattes arrière se détendent) ; o.net : tout de suite, sans fondu
-   o.tete, o.penche, o.leve (radians) : il tourne, penche, lève la tête ; o.gueule 0 à 1 ; o.queue : vitesse à laquelle elle bat ; o.oreilles : -1 couchées, 0 droites ; alphonse.regard = 'vif', 'dur', 'doux', 'clos'
+   alphonse.attitude(nom,t,o)   'debout', 'assis', 'couche', 'galop' (t : secondes), 'boule' (en l'air, ramassé), 'ruade' (o.k de 0 à 1 : les pattes arrière se détendent) ; o.net : tout de suite, sans fondu
+   o.tete, o.penche, o.leve (radians) : il tourne, penche, lève la tête ; o.gueule 0 à 1 ; o.queue : vitesse à laquelle elle bat ; o.oreilles : -1 couchées, 0 droites ; alphonse.regard = 'vif', 'dur', 'doux', 'clos' ; alphonse.noir : 1, on ne voit que ses yeux
    alphonse.patte(i,v)  le bout d'une patte dans le monde : 0 et 1 devant, 2 et 3 derrière (gauche, droite) ; alphonse.cache() ; alphonse.prepare()
    Une seule peau sur vingt-trois os. Robe bringée, masque noir, une tache rose sur la truffe, un collier noir et son étiquette bleue. */
 const alphonse=(()=>{
@@ -11,7 +11,7 @@ const alphonse=(()=>{
   const OS=[[0,.60,.28],[0,.605,.03],[0,.60,-.18],[0,.68,-.27],[0,.875,-.335],[0,.862,-.40],[-.062,.985,-.325],[.062,.985,-.325],[0,.655,.405],[0,.655,.545],[0,.675,.68],
     [-.082,.52,-.205],[-.088,.335,-.165],[-.088,.125,-.195],[.082,.52,-.205],[.088,.335,-.165],[.088,.125,-.195],[-.080,.555,.275],[-.092,.355,.215],[-.088,.185,.350],[.080,.555,.275],[.092,.355,.215],[.088,.185,.350]], PAR=[-1,0,1,2,3,4,4,4,0,8,9,2,11,12,2,14,15,0,17,18,0,20,21], BOUT=[[-.088,.02,-.245],[.088,.02,-.245],[-.088,.02,.295],[.088,.02,.295]];
   const O={ bassin:0,dos:1,poitrail:2,cou:3,tete:4,gueule:5,orG:6,orD:7,q1:8,q2:9,q3:10,avG:11,avD:14,arG:17,arD:20 };
-  let bones=null, corps=null, encre=null, yeux=[], truffe=null, pret=false;
+  let bones=null, corps=null, encre=null, yeux=[], truffe=null, rose=null, pret=false, lance=false;
   /* ---- la robe ---- */
   const FAUVE='#b08f60', CLAIR='#cbb083', NOIR='#231c1d', BRUN='#66503a', CREME='#dbc69d', ROSE='#c08a80';
   const peinsRobe=()=>canvasTex(1024,1024,c=>{ const r=mulberry(77); c.lineCap=c.lineJoin='round';
@@ -39,7 +39,7 @@ const alphonse=(()=>{
   const uniUV=i=>[(256+(i%4)*64+32)/1024,1-(896+floor(i/4)*64+32)/1024];
   // les yeux : une planche de quatre regards, plaquée sur la tête
   const REGARDS=['vif','dur','doux','clos'], peinsYeux=()=>canvasTex(512,128,c=>{ REGARDS.forEach((n,i)=>{ c.save(); c.translate(i*128+64,64); c.lineCap=c.lineJoin='round'; // l'œil gauche de l'image regarde vers le museau (x > 0)
-      if(n==='clos'){ c.fillStyle='#050407'; c.beginPath(); c.ellipse(0,0,50,42,0,0,7); c.fill(); c.fillStyle='#cbb083'; c.beginPath(); c.ellipse(0,-2,43,35,0,0,7); c.fill(); c.strokeStyle='#050407'; c.lineWidth=11; c.beginPath(); c.moveTo(-40,16); c.quadraticCurveTo(0,-34,40,12); c.stroke(); c.restore(); return; }
+      if(n==='clos'){ c.strokeStyle='#050407'; c.lineWidth=11; c.beginPath(); c.moveTo(-40,16); c.quadraticCurveTo(0,-34,40,12); c.stroke(); c.restore(); return; }
       const R=n==='doux'?46:n==='dur'?34:38, h=n==='dur'?.72:1; c.fillStyle='#050407'; c.beginPath(); c.ellipse(0,0,R+11,(R+10)*h,0,0,7); c.fill(); c.save(); c.beginPath(); c.ellipse(0,0,R,R*h,0,0,7); c.clip(); c.fillStyle='#8a4a14'; c.fillRect(-64,-64,128,128); c.fillStyle='#d98a24'; c.beginPath(); c.ellipse(0,R*.42,R*.96,R*.80,0,0,7); c.fill(); c.fillStyle='#f4c25a'; c.beginPath(); c.ellipse(0,R*.72,R*.62,R*.40,0,0,7); c.fill(); c.fillStyle='#07050a'; c.beginPath(); c.arc(2,-2,R*(n==='doux'?.66:n==='dur'?.40:.52),0,7); c.fill(); { c.fillStyle=n==='dur'?'#07050a':'#3a2c24'; const d=n==='dur'?[-26,8]:n==='doux'?[-20,-44]:[-24,-24]; c.beginPath(); c.moveTo(-64,-64); c.lineTo(64,-64); c.lineTo(64,d[1]); c.quadraticCurveTo(0,Math.min(...d)-(n==='dur'?0:12),-64,d[0]); c.fill(); }
       c.fillStyle='#fff'; c.beginPath(); c.arc(-R*.30,-R*.34*h,R*(n==='doux'?.30:.22),0,7); c.fill(); c.beginPath(); c.arc(R*.34,R*.30*h,R*(n==='doux'?.17:.10),0,7); c.fill(); c.restore(); if(n==='doux'){ c.strokeStyle='#e8dcc4'; c.lineWidth=4; c.beginPath(); c.arc(0,4,R+2,PI*.25,PI*.75); c.stroke(); } c.restore(); }); });
   /* ---- la peau : des anneaux posés le long des membres, chacun suivi par un ou deux os ---- */
@@ -70,14 +70,15 @@ const alphonse=(()=>{
     const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(p,3)); g.setAttribute('uv',new THREE.Float32BufferAttribute(q,2)); g.setAttribute('skinIndex',new THREE.Uint16BufferAttribute(si,4)); g.setAttribute('skinWeight',new THREE.Float32BufferAttribute(sw,4)); g.setIndex(ix); g.computeVertexNormals();
     return g; };
   const cle=(m,k)=>{ m.customProgramCacheKey=()=>k; return m; };
+  const uNoir={ value:0 };
   const etapes=[()=>{ const robe=peinsRobe(), re=peinsYeux(); robe.anisotropy=4; renderer.initTexture(robe); renderer.initTexture(re);
-    const m=cle(curved(new THREE.MeshToonMaterial({gradientMap:ramp,map:robe,side:THREE.DoubleSide}),s=>{ Object.assign(s.uniforms,LIT,{uTint:{value:new THREE.Color(.50,.40,.50)}}); s.fragmentShader='uniform vec3 uTint;\n'+s.fragmentShader.replace('#include <shadowmap_pars_fragment>',CELPARS).replace(OUTLIGHT,celMain('diffuseColor.rgb','diffuseColor.rgb*uTint')); }),'alphonse'), e=cle(flat(INK,{side:THREE.BackSide},inkOn('objectNormal.xyz')),'alphonseEncre');
+    const m=cle(curved(new THREE.MeshToonMaterial({gradientMap:ramp,map:robe,side:THREE.DoubleSide}),s=>{ Object.assign(s.uniforms,LIT,{uTint:{value:new THREE.Color(.50,.40,.50)},uNoir}); s.fragmentShader='uniform vec3 uTint;uniform float uNoir;\n'+s.fragmentShader.replace('#include <shadowmap_pars_fragment>',CELPARS).replace(OUTLIGHT,celMain('diffuseColor.rgb','diffuseColor.rgb*uTint')+'\n  outgoingLight=mix(outgoingLight,vec3(.0045,.004,.008),uNoir);'); }),'alphonse'), e=cle(flat(INK,{side:THREE.BackSide},inkOn('objectNormal.xyz')),'alphonseEncre');
     bones=OS.map(()=>new THREE.Bone()); OS.forEach((o,i)=>{ const a=PAR[i], b=a<0?[0,0,0]:OS[a]; bones[i].position.set(o[0]-b[0],o[1]-b[1],o[2]-b[2]); if(a>=0) bones[a].add(bones[i]); });
     const g=construit(); corps=new THREE.SkinnedMesh(g,m); encre=new THREE.SkinnedMesh(g,e); corps.add(bones[0]); corps.castShadow=true; corps.frustumCulled=encre.frustumCulled=false; pivot.add(corps,encre); G.updateMatrixWorld(true); const sk=new THREE.Skeleton(bones); corps.bind(sk); encre.bind(sk,corps.bindMatrix);
     // yeux et truffe, portés par la tête
     const T=bones[4], oT=OS[4], mY=flat(0xffffff,{map:re,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-4,polygonOffsetUnits:-30});
     for(const s of [-1,1]){ const w=new THREE.PlaneGeometry(.086,.086,6,6), P=w.attributes.position; for(let i=0;i<P.count;i++) P.setZ(i,-(P.getX(i)**2+P.getY(i)**2)*4.2); const y=new THREE.Mesh(w,mY); y.position.set(s*.0785-oT[0],.9385-oT[1],-.4315-oT[2]); y.rotation.order='YXZ'; y.rotation.set(-.32,PI-s*.80,0); y.scale.x=s; y.material=mY; y.frustumCulled=false; y.renderOrder=1; T.add(y); yeux.push(y); }
-    mY.side=THREE.DoubleSide; truffe=new THREE.Mesh(new THREE.SphereGeometry(1,16,12),flat(0xffffff,{map:canvasTex(64,64,c=>{ c.fillStyle='#0d0a0e'; c.fillRect(0,0,64,64); c.fillStyle='#8d8494'; c.beginPath(); c.ellipse(38,20,6,3,0,0,7); c.fill(); })})); truffe.scale.set(.034,.027,.026); truffe.position.set(-oT[0],.889-oT[1],-.578-oT[2]); truffe.frustumCulled=false; T.add(truffe); { const r_=new THREE.Mesh(truffe.geometry,flat(0xdb938e)); r_.scale.set(.0135,.0085,.012); r_.position.set(.014-oT[0],.9115-oT[1],-.576-oT[2]); r_.frustumCulled=false; T.add(r_); } // la petite tache rose, sur sa droite
+    mY.side=THREE.DoubleSide; truffe=new THREE.Mesh(new THREE.SphereGeometry(1,16,12),flat(0xffffff,{map:canvasTex(64,64,c=>{ c.fillStyle='#0d0a0e'; c.fillRect(0,0,64,64); c.fillStyle='#8d8494'; c.beginPath(); c.ellipse(38,20,6,3,0,0,7); c.fill(); })})); truffe.scale.set(.034,.027,.026); truffe.position.set(-oT[0],.889-oT[1],-.578-oT[2]); truffe.frustumCulled=false; T.add(truffe); { const r_=rose=new THREE.Mesh(truffe.geometry,flat(0xdb938e)); r_.scale.set(.0135,.0085,.012); r_.position.set(.014-oT[0],.9115-oT[1],-.576-oT[2]); r_.frustumCulled=false; T.add(r_); } // la petite tache rose, sur sa droite
     const mC=flat(0xffffff,{map:canvasTex(128,128,c=>{ c.fillStyle='#b3a08a'; c.beginPath(); c.ellipse(64,64,56,63,0,0,7); c.fill(); for(const [k,e] of [['#17111a',4],['#c98680',-3]]){ c.fillStyle=k; c.beginPath(); c.ellipse(64,86,27+e,19+e,0,0,7); c.fill(); for(const [x,y,t] of [[24,56,-.3],[48,33,-.1],[80,33,.1],[104,56,.3]]){ c.beginPath(); c.ellipse(x,y,10+e,14+e,t,0,7); c.fill(); } } }),transparent:true,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:-3,polygonOffsetUnits:-8});
     [13,16,19,22].forEach((o,i)=>{ const P=BOUT[i], c=new THREE.Mesh(new THREE.PlaneGeometry(.076,.118).rotateX(PI/2),mC); c.position.set(P[0]-OS[o][0],.001-OS[o][1],P[2]+(i<2?.020:-.018)-OS[o][2]); c.frustumCulled=false; bones[o].add(c); });
     G.traverse(o=>{ if(o.isMesh&&o.material.side!==THREE.BackSide){ o.layers.enable(1); if(o.castShadow) o.layers.enable(2); } }); pret=true; },
@@ -89,11 +90,13 @@ const alphonse=(()=>{
   const applique=(k)=>{ for(let i=0;i<R.length;i++) R[i]=lerp(R[i],B[i],k); bones.forEach((b,i)=>b.rotation.set(R[i*3],R[i*3+1],R[i*3+2])); };
   let av_=0;
   return { G, O, etapes, get pret(){ return pret; }, get bones(){ return bones; },
-    prepare(vite){ if(vite) while(etapes.length) etapes.shift()(); },
+    prepare(vite){ if(vite){ while(etapes.length) etapes.shift()(); return; } if(lance) return; lance=true; const suite=()=>{ if(!etapes.length) return; etapes.shift()(); requestAnimationFrame(suite); }; requestAnimationFrame(suite); },
+    set noir(v){ uNoir.value=v; if(rose) rose.visible=v<.5; },
     set regard(n){ this.vue=n; for(const y of yeux){ const i=REGARDS.indexOf(n), u=y.geometry.attributes.uv; if(y.userData.i===i) continue; y.userData.i=i; for(let k=0;k<u.count;k++) u.setX(k,(i+(k%7)/6)/4); u.needsUpdate=true; } },
     attitude(nom,t=0,o={}){ if(!pret) this.prepare(true); B.fill(0); base=nom; const w=sin(t*(o.queue??0)), {av,ar}=REPOS; let P=0, h=null;
       if(nom==='debout'){ for(const [i,s] of [[11,0],[14,.05]]) patte(i,av,0,av[0]+s,av[1]+s,av[2]); for(const [i,s] of [[17,0],[20,-.06]]) patte(i,ar,0,ar[0]+s,ar[1]+s,ar[2]); B[24]=.5; B[9]=.02*sin(t*3); }
       else if(nom==='assis'){ P=.86; B[0]=P; B[3]=-.10; B[6]=-.10; B[9]=-.36; B[12]=-.26; for(const i of [11,14]) patte(i,av,P-.20,-.12,.05,.42,i===11?-.02:.02); for(const i of [17,20]) patte(i,ar,P,1.22,-1.02,1.46,i===17?-.20:.20); B[24]=-1.10; B[27]=.35; B[30]=.30; }
+      else if(nom==='couche'){ B[9]=-.05; B[12]=.10; for(const [i,d] of [[11,0],[14,.10]]) patte(i,av,0,-.42+d,1.42+d*.4,1.50); for(const i of [17,20]) patte(i,ar,0,1.30,-1.36,1.50,i===17?-.16:.16); B[24]=.6; }
       else if(nom==='galop'){ const f=o.f??2.6, p=t*f*2*PI, e=o.ample??1, s=sin(p), c=cos(p); P=.13*s*e; B[0]=P; B[3]=-.24*s*e; B[6]=.10*s*e; B[9]=-.10-.10*s; B[12]=.05+.14*s; // le dos s'arrondit puis s'étire : quatre pattes jointes, puis deux et deux
         const av2=(i,d)=>{ const q=p+d, a=.05+.95*sin(q)*e, pli=max(0,cos(q))*1.45*e; patte(i,av,B[0]+B[3]+B[6],a+pli*.30,a-pli,a-pli*1.15+.2); }, ar2=(i,d)=>{ const q=p+d, a=.18+.92*sin(q)*e, pli=max(0,cos(q))*1.05*e; patte(i,ar,P,a+.30+pli*.35,a-.55-pli*.70,a+.10-pli*.3); }; av2(11,0); av2(14,.45); ar2(17,PI+.25); ar2(20,PI+.70); B[24]=.75+.25*s; B[27]=.15-.3*c; B[30]=.2-.3*c; h=.045+.075*max(0,-c); }
       else if(nom==='boule'){ B[0]=-.35; B[3]=-.38; B[6]=-.38; B[9]=-.30; B[12]=-.35; for(const i of [11,14]) patte(i,av,-1.1,1.0,-.75,-.60); for(const i of [17,20]) patte(i,ar,-.35,1.20,-.85,.9); B[24]=-1.2; h=0; }
@@ -105,3 +108,7 @@ const alphonse=(()=>{
     patte(i,v){ return v.copy(SOL(i)); }, os(i,v,dx=0,dy=0,dz=0){ return v.set(dx,dy,dz).applyMatrix4(bones[i].matrixWorld); },
     cache(){ G.visible=false; } };
 })();
+if(mates.some(m=>m.j.id==='terence')){ bolide.prepare(); alphonse.prepare(); } // il était déjà titulaire à l'ouverture de la page
+/* Des cœurs qui montent en se balançant : coeurs.montre(x,y,z,t,n)  t : secondes, n : combien (cinq au plus) ; coeurs.cache() */
+const coeurs=(()=>{ let L=null; const peins=()=>{ const m=new THREE.SpriteMaterial({map:canvasTex(128,128,c=>{ const p=()=>{ c.beginPath(); c.moveTo(64,112); c.bezierCurveTo(-8,62,14,8,64,40); c.bezierCurveTo(114,8,136,62,64,112); }; c.lineJoin='round'; c.lineWidth=12; c.strokeStyle='#150a14'; p(); c.stroke(); c.fillStyle='#e8536a'; p(); c.fill(); c.fillStyle='#ffd3d6'; c.beginPath(); c.ellipse(40,48,10,7,-.6,0,7); c.fill(); }),transparent:true,depthWrite:false}); L=Array.from({length:5},()=>{ const s=new THREE.Sprite(m); s.visible=false; s.renderOrder=6; scene.add(s); return s; }); };
+  return { montre(x,y,z,t,n=5){ if(!L) peins(); L.forEach((s,i)=>{ const q=(t*.85+i*.37)%1.25, k=.30*ease(seg(q,0,.22))*(1-ease(seg(q,.85,1.2))); s.visible=i<n&&k>.01&&t>i*.10; s.scale.set(k,k,1); s.position.set(x+(i%2?1:-1)*(.16+.11*i)+.07*sin(q*7+i),y+q*.80,z+.05*i); }); }, cache(){ if(L) for(const s of L) s.visible=false; } }; })();
