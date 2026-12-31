@@ -289,8 +289,8 @@ const SHOTS=[
       if(t>=o.souffle) souffle.montre({ x:.25, y:1.28, z:4.9, k:(t-o.souffle)/.70, t }); else souffle.cache();
       if(t>o.souffle&&t<o.saut+.1&&art()<.9){ embruns.jette(.3,1.3,4.4,5,{ v:5, vy:1.5, vz:-14, s:.08, l:.8, g:4, c:[0x6b9646,0x9cc065], r:1.6 }); }
       if(w('saut_',o.saut)) sfx.swoop(); },
-    vole2(u,b,k){ const f=me().f; if(!u.enlair){ u.enlair=true; vague.sansOmbre(); vague.G.visible=false; souffle.cache(); embruns.cache(); f.alt=0; f.yaw=0; me().x=0; me().z=0; } planche.montre({ x:-.30, y:.10+.25*k, z:.75, cap:-.55, tangue:-.62, roulis:.85+.5*k, taille:1.06 }); }, // la planche reste derrière lui et part en vrille
-    contact(u,b,p,q){ const k=(1-q)/.35; planche.montre({ x:-.42, y:.42+.10*k, z:.85, cap:-.55, tangue:-.62, roulis:1.35+.25*k, taille:1.06 }); },
+    vole2(u,b,k){ const f=me().f; if(!u.enlair){ u.enlair=true; vague.sansOmbre(); vague.G.visible=false; souffle.cache(); embruns.cache(); f.alt=0; f.yaw=0; me().x=0; me().z=0; } planche.montre({ x:-.34-.06*k, y:.62+.06*k, z:.80, cap:-.55, tangue:-.46-.10*k, roulis:.55+.45*k, taille:1.06 }); }, // la planche reste derrière lui et part en vrille
+    contact(u,b,p,q){ const k=(1-q)/.35; planche.montre({ x:-.40, y:.68+.08*k, z:.85, cap:-.55, tangue:-.56, roulis:1.00+.25*k, taille:1.06 }); },
     camElan(u,b,T,tp,tl){ if(u.stage!==1) return; const E=this.E, P=T>1, t=u.t, z=this.ou(t), v=t<E.mur?1:t<E.tube?2:t<E.noir?3:4; if(v!==u.vueE){ u.vueE=v; S.cam.cut=true; }
       if(v===1){ const k=ease(seg(t,0,E.mur)); tp.set((P?4.4:3.5)-.4*k,.50+.20*k,z-(P?4.9:3.5)); tl.set(P?-.20:-.45,(P?1.45:1.15)+.35*k,z+1.0); return {fov:P?62:58,roll:calm?0:.08,rate:300}; }
       if(v===2){ const k=seg(t,E.mur,E.tube); tp.set(lerp(1.35,.95,k),lerp(.62,.80,k),z-lerp(P?4.7:3.5,P?3.6:2.65,ease(k))); tl.set(lerp(.05,.22,k),P?1.02:.96,z+.4); return {fov:P?58:56,roll:calm?0:lerp(-.12,.06,k),rate:300}; }
