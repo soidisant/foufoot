@@ -79,6 +79,7 @@ const sfx={
   perfect(n){ clac(3000+n*170,.07,.42,1.1,.004); foule('mains',.2+.03*n,{at:.05}); if(n>1) foule('he',.16+.045*n,{at:.07,ton:.96+.022*n}); }, // passe parfaite : claquement net, et la tribune répond de plus en plus fort
   early(){ clac(190,.12,.5,.9); hiss(.16,.1,'bandpass',900,420,.8,.02); },                          // trop tôt : le pied racle, son sourd
   lob(){ cuir(.55,.72); siffle(.6,.55,620,1900,760,2.6,.05); },
+  monte(){ siffle(.5,.5,620,1900,760,2.6); }, // la passe déjà partie s'élève : on a déjà entendu la frappe
   lock(){ clac(2400,.05,.34,1.4); clac(3300,.07,.4,1.4,.075); },
   swoop(){ hiss(.4,.4,'bandpass',260,3200,1.3); tone('sine',90,46,.5,.5); },
   post(){ clac(1700,.05,.5,1); for(const [f,g,d] of [[523,.2,.5],[1187,.26,.42],[1764,.13,.3],[2893,.08,.2]]) tone('sine',f,f*.995,d,g); },

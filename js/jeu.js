@@ -107,6 +107,9 @@ function doPass(dir,voulu){ // voulu : côté demandé, quand la passe est renvo
 }
 // à la caméra, avant la surface : les mêmes dernières passes qu'au doigt. Le pied de côté donne au voisin de ce côté, le pied bien haut à celui dont le super tir est prêt, même loin
 const passeFinale=()=>S.phase==='box'&&!S.duel&&!S.tab&&S.ball.mode==='feet'&&-S.goalZ>CFG.duel+4;
+/* Le ballon change de destination en plein vol (à la caméra, la passe part avant que le pied ait fini de monter) : il garde sa vitesse du moment et s'infléchit, au lieu de rebondir dans le vide */
+const INFLEX=.13;
+function devie(to,d,arc,o){ const b=S.ball, k=clamp(b.t/b.d), a=b.to, vx=(a.x+.1-b.fx)/b.d, vy=(CFG.ball-b.fy)/b.d+PI*b.arc/b.d*cos(PI*k), vz=(a.z-.6-b.fz)/b.d; Object.assign(b,{t:0,d,fx:b.x,fy:b.y,fz:b.z,to,arc,...o}); b.el={fx:b.fx,to,x:vx-(to.x+.1-b.x)/d,y:vy-(CFG.ball-b.y)/d-PI*arc/d,z:vz-(to.z-.6-b.z)/d}; }
 const pretProche=d=>mates.filter(m=>m!==me()&&pretM(m)&&(!d||(m.i-S.carrier)*d>0)).sort((a,b)=>abs(a.i-S.carrier)-abs(b.i-S.carrier))[0];
 function donneA(m){ const loin=abs(m.i-S.carrier)>1; kickTo(m.i); if(loin){ Object.assign(S.ball,{d:CFG.lob,arc:2.9,lob:true}); sfx.lob(); } S.ball.q=0; S.carrier=m.i; S.last=null; pop(`Pour ${m.d.nom} !`,'super tir prêt','#e9b93c'); }
 function doLob(v){ const dir=v?.cote??v; // par-dessus la défense : sûr, mais remplit moins les étoiles. v : le côté, donné par le pied (nombre) ou par un glissé en biais ({cote})
@@ -333,7 +336,7 @@ function enMain(dt){ const f=keeper.f, b=S.ball, s=S.shot; f.group.updateMatrixW
 
 function ballTick(dt,dz){ const b=S.ball, m=me();
   if(b.mode==='feet'){ const c=sin(m.f.ph); b.x=damp(b.x,m.x+.13,26,dt); b.z=damp(b.z,m.z-.66-.16*c,26,dt); b.y=CFG.ball+(m.f.act?.name==='spin'?.05:0); ballM.rotation.x-=S.speed*dt/CFG.ball*.6; }
-  else if(b.mode==='fly'){ b.t+=dt; const k=clamp(b.t/b.d), t=b.to, avec=b.suit===t&&t; if(!avec) b.fz+=dz; b.x=lerp(b.fx,t.x+.1,k); b.z=avec?lerp(b.fz,t.z-.66,k)-.34*sin(PI*k):lerp(b.fz,t.z-.6,k); /* saut avec le ballon : il avance avec le joueur, toujours devant ses jambes */ b.y=lerp(b.fy,CFG.ball,k)+sin(PI*k)*b.arc; ballM.rotation.x-=dt*26; trails[0].col.set(b.q===2?0xe9b93c:0xffffff); trails[0].w=b.q===2?.17:.1; if(S.t>.45) trails[0].add(b.x,b.y,b.z);
+  else if(b.mode==='fly'){ b.t+=dt; const k=clamp(b.t/b.d), t=b.to, avec=b.suit===t&&t; if(!avec) b.fz+=dz; b.x=lerp(b.fx,t.x+.1,k); b.z=avec?lerp(b.fz,t.z-.66,k)-.34*sin(PI*k):lerp(b.fz,t.z-.6,k); /* saut avec le ballon : il avance avec le joueur, toujours devant ses jambes */ b.y=lerp(b.fy,CFG.ball,k)+sin(PI*k)*b.arc; if(b.el?.fx===b.fx&&b.el.to===t){ const e=b.t*exp(-b.t/INFLEX)*(1-k); b.x+=b.el.x*e; b.y+=b.el.y*e; b.z+=b.el.z*e; } ballM.rotation.x-=dt*26; trails[0].col.set(b.q===2?0xe9b93c:0xffffff); trails[0].w=b.q===2?.17:.1; if(S.t>.45) trails[0].add(b.x,b.y,b.z);
     if(k>=1){ if(S.phase==='lost'){ b.mode='stolen'; } else { b.mode='feet'; b.suit=null; trails[0].p.length=min(trails[0].p.length,5); puff(b.x,.05,b.z,3,{s:.055,k:2,c:0x6b9646,v:1.8}); } } }
   else if(b.mode==='stolen'){ const t=b.to; b.x=damp(b.x,t.x,18,dt); b.z=damp(b.z,t.z+.5,18,dt); }
   else if(b.mode==='loose'){ b.vy-=14*dt; b.x+=b.vx*dt; b.y+=b.vy*dt; b.z+=b.vz*dt+dz*.4; if(b.y<CFG.ball){ b.y=CFG.ball; b.vy*=-.5; } b.vx*=1-dt; ballM.rotation.x-=dt*12; }
