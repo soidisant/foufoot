@@ -17,14 +17,14 @@ const MEGA={ taille:2.6, lent:.5, fen:.72, net:.30, ts:.34, vite:1.7, feu:{ cote
 const MEGATIR={ name:'Méga-tir', glow:'#ffd34a', bg:[0xf6e2a0,0x23408f] };
 const BONGESTE={ cote:w=>w.dir<0?'right':'left', glisse:()=>'jump', mur:()=>'super' }, SAIT={ cote:'mgc', glisse:'mgg', mur:'mgm' }; // SAIT : ce que le joueur a déjà appris à faire
 const APPEL={ t:2.4, neuf:3.5, tient:.22, /* après un tir arrêté, pas de présentation du niveau pour se préparer : on la rend */ reprise:1.1 }, CORPS={ vite:1.2, plus:.5, net:.5, auto:3.4 };
-const aGeant=()=>mates.every(pretM)||(S.deblo||revient())&&mates.some(pretM), megaPret=()=>!S.demo&&!S.lab&&!S.tab&&!S.eq&&!S.mega&&(!body.on||!!S.appel)&&S.phase==='attack'&&S.done<S.total*LOIN&&aGeant();
+const aGeant=()=>mates.length===5&&(mates.every(pretM)||(S.deblo||revient())&&mates.some(pretM)), megaPret=()=>!S.demo&&!S.lab&&!S.tab&&!S.eq&&!S.mega&&(!body.on||!!S.appel)&&S.phase==='attack'&&S.done<S.total*LOIN&&aGeant();
 // à la caméra : dès que le terrain est en place, la question est posée ; sans réponse, le niveau commence comme d'habitude. Des bras déjà levés (la joie du but) ne comptent pas : il faut les avoir baissés
 const appelGeant=()=>{ S.appelT=-9; const t=(S.learn.mega?APPEL.t:APPEL.neuf)+(S.phase==='attack'?APPEL.reprise:0); S.appel=body.on&&!S.lab&&!S.tab&&aGeant()?{ t, d:t, tenu:0, bas:false }:null; if(S.appel) sfx.star(); };
 function appelTick(rt){ const A=S.appel, g=body.g; if(!A) return; if(!body.on||!g||S.mega||(S.phase!=='intro'&&S.phase!=='attack')){ S.appel=null; return; }
   const haut=g.arm[0].r>.15&&g.arm[1].r>.15; if(!haut){ A.bas=true; A.tenu=0; } else if(A.bas) A.tenu+=rt;
   if(S.phase!=='attack') return; if(A.tenu>=APPEL.tient){ if(S.ball.mode!=='feet') return; note('appel',{niv:S.level,reste:A.t}); return megaLance(); } if(!A.tenu&&(A.t-=rt)<=0){ S.appel=null; S.appelT=S.t; } }
 const oublieEtoiles=()=>joueurs.forEach(j=>j.brille=0);
-function debloque(){ if(S.deblo||S.mega||S.demo||S.lab||S.tab||S.eq) return; for(const m of mates) if(pretM(m)) m.j.brille=1; if(!mates.every(m=>m.j.brille)) return; S.deblo=1; note('deblo',{niv:S.level}); S.dit=.7; } // l'annonce laisse d'abord lire « Super tir prêt »
+function debloque(){ if(S.deblo||S.mega||S.demo||S.lab||S.tab||S.eq||mates.length<5) return; for(const m of mates) if(pretM(m)) m.j.brille=1; if(!mates.every(m=>m.j.brille)) return; S.deblo=1; note('deblo',{niv:S.level}); S.dit=.7; } // l'annonce laisse d'abord lire « Super tir prêt »
 function annonce(rt){ if(!S.dit||S.phase!=='attack'&&S.phase!=='box'||S.duel||(S.dit-=rt)>0) return; S.dit=0; pop('Méga-Foufoot débloqué !',megaPret()&&!body.on?touch()?'Touche le bouton doré':'Touche X':'Il t\'attend au prochain niveau','#ffd34a'); sfx.star(); }
 const revient=()=>S.retour===S.level; // il a marqué au niveau d'avant
 const enMega=e=>S.phase==='mega'&&S.mega.etape===e, menace=()=>S.mega.file.find(w=>!w.ok);
