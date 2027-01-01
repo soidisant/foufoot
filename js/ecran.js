@@ -22,7 +22,7 @@ function hintText(){ const w=head(), t=touch(); if(S.tab) return S.phase!=='box'
     if(!S.learn.loin&&(S.learn.loins||0)<4&&loinPret()&&w.ttc>S.R.good) return ['b',t?'Bouton rouge : super tir de loin !':`${key('X')} Super tir de loin`];
     if(w.marks.size&&!S.learn.mark) return ['','Croix rouge : ce coéquipier est marqué']; }
   if(S.phase==='box'&&!S.duel&&S.ball.mode==='feet') return donneHint();
-  if(soloFace()&&S.duel?.age<.8) return null; /* par ses yeux, « Face au but ! » passe d'abord : les deux tiennent au même endroit */
+  if(soloFace()&&!(S.duel?.age>=.8)) return null; /* par ses yeux, « Face au but ! » passe d'abord : les deux tiennent au même endroit */
   if(S.phase==='box'&&S.duel){ if(S.stars&&!S.learn.sup) return ['b',t?'Glisse vers le haut : super tir':`${key('↑')} Super tir`]; if(!S.learn.shot||(t&&!S.learn.gli)) return ['b',S.duel.step?`${key('Espace')} La hauteur`:(t?PETITGESTE:`${key('Espace')} Le côté`)]; if(!t&&S.R.wall&&!S.learn.dec&&!S.duel.pen) return ['',`${key('←')} ${key('→')} pour te décaler`]; }
   return null; }
 function bodyHint(w){ if(S.appel) return ['or',revient()?'Le géant revient ? Lève les bras !':'Méga-Foufoot ? Lève les bras !']; if(S.phase==='mega') return megaHint(); if(S.phase==='attack'&&w&&S.ball.mode==='feet'){ const close=w.ttc<S.R.perfect+.1;

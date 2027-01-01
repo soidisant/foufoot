@@ -37,7 +37,7 @@ const survNoms=l=>l.length>1?`${l[0].d.nom} et ${l[1].d.nom} reviennent !`:`${l[
    Une première erreur de loin se rattrape, une fois par danger ; de près, ou la seconde, non.
    On le vit par les yeux du joueur. La première fois d'un match, les flèches apprennent à lire les défenseurs ; dès la deuxième (nu), plus de flèches : c'est leur attitude qui dit le geste,
    et une seule erreur est pardonnée pour toute la course : le temps ralentit, et la flèche de ce danger se montre (aide). Celui qui arrive de côté : roulette de l'autre côté ; celui qui glisse : saut ; les deux qui barrent la route : sombrero. [au début, à la fin d'une montée de haut niveau], en secondes. */
-const SOLO={ vu:[1.75,.9], ecart:[1.4,.74], min:6, max:14, pres:.55, entree:1.7, feu:{ cote:.34, glisse:.42, mur:.46 }, net:.36, vite:.25, neuf:{ cote:'srg', glisse:'srs', mur:'srm' }, nu:2, pov:!calm, but:[{ y:1.85, recul:1.6, fov:63, course:11.5, bas:10.5 },{ y:1.85, recul:2.7, fov:45, course:15, bas:6.5 }] };
+const SOLO={ vu:[1.75,.9], ecart:[1.4,.74], min:6, max:14, pres:.55, entree:1.7, feu:{ cote:.34, glisse:.42, mur:.46 }, net:.36, vite:.25, neuf:{ cote:'srg', glisse:'srs', mur:'srm' }, nu:2, pov:!calm, but:[{ y:2.1, recul:1.7, fov:63, course:11.5, bas:11.5 },{ y:2.1, recul:3, fov:45, course:15, bas:7.5 }] };
 const soloDur=()=>{ const V=S.solo; return clamp(.55*V.fait/max(1,V.total-1)+.45*clamp((S.level-1)/14)); }, soloVitesse=()=>S.solo.etape==='entree'?S.R.speed*.5:S.R.speed*(1+SOLO.vite*soloDur());
 const soloDanger=()=>S.solo.file.find(w=>!w.ok), soloNeuf=w=>!S.learn[SOLO.neuf[w.k]];
 function soloEntre(){ const m=me(), n=clamp(S.total-S.done,SOLO.min,SOLO.max); clearWaves(); S.q.length=0; S.lock=0; S.combo=0; S.left=0; m.hop=-1; m.off=0; S.total=n; S.done=0; buildTrack(); S.surv.solos=(S.surv.solos||0)+1; const nu=S.surv.solos>=SOLO.nu&&Object.values(SOLO.neuf).every(k=>S.learn[k]); S.solo={ nu, pardon:1, etape:'entree', t:0, total:n, fait:0, reste:n, next:.4, file:[], chaine:0, derT:0 }; S.stat.solo=(S.stat.solo||0)+1; note('solo',{j:m.d.id,niv:S.level,n,nu:+nu}); setPhase('solo'); cutin({ name:'Seul contre tous !', glow:'#ff6a3a', bg:[0xf2b48a,0x5a1e2c] }); sfx.cutin(); if(nu) pop('Plus de flèches','lis leurs gestes','#ffb27a',true); }
@@ -70,8 +70,9 @@ const soloHint=()=>{ const w=soloDanger(); return w&&!w.pret&&soloNeuf(w)?['b',t
    il penche et se tourne pour la roulette, monte pour le saut, suit le ballon en l'air pour le sombrero. Le champ s'ouvre avec la vitesse, et les bords de l'image s'assombrissent (tunnel). */
 const soloYeux=()=>SOLO.pov&&S.phase==='solo'&&S.solo?.etape==='course'; let yeuxF=null;
 /* Et jusqu'au tir : l'approche, le face-à-face et le vol du ballon se voient encore par ses yeux. S.surv.face garde la vitesse atteinte à la fin de la course.
-   Le regard se fixe sur le but : le champ se resserre, mais les deux poteaux restent toujours à l'image. Le geste de tir, le gardien et le mur ne changent pas. */
-const soloFace=()=>SOLO.pov&&!S.demo&&S.surv?.face!=null&&mates.length===1&&(S.phase==='box'||S.phase==='shot'), parYeux=()=>soloYeux()||soloFace();
+   Le regard se fixe sur le but : le champ se resserre, mais les deux poteaux restent toujours à l'image. Le geste de tir, le gardien et le mur ne changent pas.
+   Il se dresse un peu (SOLO.but.y) pour voir par-dessus le mur : à 1,85 m, le gardien était caché un quart du temps. */
+const soloFace=()=>SOLO.pov&&!S.demo&&!S.lab&&!S.tab&&S.surv?.face!=null&&mates.length===1&&(S.phase==='box'||S.phase==='shot'), parYeux=()=>soloYeux()||soloFace();
 function soloBut(m,T,tp,tl){ const D=S.duel, B=SOLO.but[T>1?0:1], q=S.surv.face, p=S.scroll*1.05, v=S.phase==='box'&&!D?1:.35, a=D?1:clamp(S.t/1.4), k=D?ease(clamp((D.age||0)/.8)):0, z=S.goalZ;
   tp.set(m.x+.045*v*sin(p),lerp(1.52,B.y,k)+.05*v*abs(cos(p)),m.z+lerp(.5,B.recul,k)); const d=tp.z-z, cadre=2*Math.atan((POST+.5+abs(tp.x)*.2)/d/camera.aspect)*180/PI;
   tl.set(lerp(m.x,0,.85*ease(a)),tp.y-Math.tan(lerp(B.course,B.bas,k)*PI/180)*d-dip(0,z)*.5,z); if(S.phase==='shot') tl.x=lerp(tl.x,S.ball.x,.3);
