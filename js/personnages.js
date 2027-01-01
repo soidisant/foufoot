@@ -145,8 +145,14 @@ const inkOn=(n)=>s=>{ s.uniforms.uTrait=TRAIT; s.vertexShader='uniform float uTr
 const inkBody=flat(INK,{side:THREE.BackSide}); { const e=inkOn('objectNormal'); inkBody.onBeforeCompile=s=>{ s.uniforms.uCurve=K; s.uniforms.uDroit=DROIT; s.vertexShader='uniform float uDroit;\n'+curveGLSL+s.vertexShader.replace('#include <project_vertex>',CURVED+REDRESSE+'\nif(aSlot>5.5&&aSlot<6.2||aSlot>.5&&aSlot<1.5&&abs(position.x)>.10&&position.y>1.18){ vec4 vv=viewMatrix*wp; vec4 qq=projectionMatrix*vec4(vv.xyz*(1.+.055/length(vv.xyz)),1.); gl_Position.z=qq.z/qq.w*gl_Position.w; }'); e(s); }; inkBody.customProgramCacheKey=()=>'inkBody'; }
 const inkProp=flat(INK,{side:THREE.BackSide}); { const e=inkOn('normal'); inkProp.onBeforeCompile=s=>{ s.uniforms.uCurve=K; s.vertexShader=curveGLSL+s.vertexShader.replace('#include <project_vertex>',CURVED); e(s); }; inkProp.customProgramCacheKey=()=>'inkProp'; }
 const inked=m=>{ const o=new THREE.Mesh(m.geometry,inkProp); o.frustumCulled=false; m.add(o); return m; };
-function canvasTex(w,h,draw){ const c=document.createElement('canvas'); c.width=w; c.height=h; draw(c.getContext('2d'),w,h);
-  const t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; t.anisotropy=4; return t; }
+function canvasTex(w,h,draw){ const c=document.createElement('canvas'), x=c.getContext('2d'); c.width=w; c.height=h; draw(x,w,h);
+  const t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; t.anisotropy=4; redessine(t,()=>{ c.width=w; draw(x,w,h); }); return t; }
+/* Le téléphone peut reprendre la mémoire graphique (appli laissée ouverte, autre jeu à côté). Three.js renvoie alors toutes les images, mais les dessins faits une seule fois sont devenus vides : le jeu repartait, et les joueurs n'avaient plus de visage.
+   Chaque dessin sait donc se refaire. Rien n'est refait tant que rien n'est perdu. */
+const DESSINS=new Set();
+function redessine(t,fait){ const d={ t:new WeakRef(t), fait, quand:-9999 }; DESSINS.add(d); t.image.addEventListener('contextrestored',()=>refait(d)); }
+function refait(d){ const t=d.t.deref(); if(!t){ DESSINS.delete(d); return; } d.quand=performance.now(); d.fait(); t.needsUpdate=true; }
+view.addEventListener('webglcontextrestored',()=>{ for(const d of DESSINS) if(performance.now()-d.quand>4000) refait(d); }); // pour les navigateurs qui ne préviennent pas dessin par dessin
 
 /* ============ 4. Personnages : un seul maillage souple par joueur ============ */
 const B={ hips:0,spine:1,head:2,hair:3,armL:4,foreL:5,armR:6,foreR:7,thighL:8,shinL:9,footL:10,thighR:11,shinR:12,footR:13, fistL:14,openL:15,fistR:16,openR:17, epL:18,epR:19 };
@@ -723,11 +729,11 @@ function drawCut(c,w,h,d,glow){ const hex=v=>'#'+v.toString(16).padStart(6,'0'),
   if(!['long','raie','criniere','degarni','carre','frise','epis','net'].includes(V.hs)) for(const m of [-1,1]) for(let i=0;i<3;i++){ const x=w*.5+m*w*(.455-i*.028), l=h*((V.hs==='ras'?.62:.98)-i*.22); c.beginPath(); c.moveTo(x-34,-10); c.quadraticCurveTo(x-20,l*.6,x-m*26,l); c.quadraticCurveTo(x+30,l*.5,x+34,-10); ink(hr,NV,7); } }
 const atlasC=document.createElement('canvas'); atlasC.width=AW; atlasC.height=AH; const atlasX=atlasC.getContext('2d'); drawAtlas(atlasX);
 // Bandes d'yeux, à mi-taille : paupière mi-close, fermée, œil qui rit, regard d'un côté ou de l'autre. Le shader les pose à la place des yeux du visage en cours
-const BANDES={}, yeuxC=document.createElement('canvas'); { const E=[]; VISAGES.forEach((o,i)=>{ E.push([i,'mi',{lid:.5}],[i,'clos',{lid:1}]); if([4,5,7,12,17,25,30,35,40,45].includes(i)) E.push([i,'rit',{lid:2}]); if([0,3,4,5,7,8,11,12,16,17,24,25,29,30,34,35,39,40,44,45].includes(i)) E.push([i,'g',{look:-15}],[i,'d',{look:15}]); if([1,6,13,15,18,26,31,36,41,46].includes(i)) E.push([i,'vif',{open:o.open*1.2,up:34,iris:.86,brow:o.brow*1.12}]); }); // vif : le cri d'un super tir, yeux grands ouverts et sourcils cassés
+const BANDES={}, yeuxC=document.createElement('canvas'), dessineYeux=()=>{ const E=[]; VISAGES.forEach((o,i)=>{ E.push([i,'mi',{lid:.5}],[i,'clos',{lid:1}]); if([4,5,7,12,17,25,30,35,40,45].includes(i)) E.push([i,'rit',{lid:2}]); if([0,3,4,5,7,8,11,12,16,17,24,25,29,30,34,35,39,40,44,45].includes(i)) E.push([i,'g',{look:-15}],[i,'d',{look:15}]); if([1,6,13,15,18,26,31,36,41,46].includes(i)) E.push([i,'vif',{open:o.open*1.2,up:34,iris:.86,brow:o.brow*1.12}]); }); // vif : le cri d'un super tir, yeux grands ouverts et sourcils cassés
   yeuxC.width=2048; yeuxC.height=Math.ceil(E.length/8)*96; const c=yeuxC.getContext('2d'); c.lineCap=c.lineJoin='round'; E.forEach(([i,n,v],k)=>{ const o={...VISAGES[i],...v}, X=(k%8)*256, Y=floor(k/8)*96; c.save(); c.beginPath(); c.rect(X,Y,256,96); c.clip(); c.translate(X,Y); c.scale(.5,.5); c.translate(0,-126); drawEye(c,168,246,1,1.17,o); if(!o.clos) drawEye(c,344,246,-1,1.17,o); else { brush(c,[[300,262],[346,236],[392,240]],12,'#0b0a12',.4,.3); brush(c,[[304,262],[340,262],[382,274]],8,'#0b0a12',.4,.1); brush(c,[[286,222],[330,196],[404,190]],o.brow,o.hair,.7,.2); }
-    if(o.eclat){ brush(c,[[160,305],[182,312],[204,309]],8,'#ffecdccc',.1,.1); brush(c,[[346,300],[364,304],[382,297]],8,'#ffecdccc',.1,.1); } c.restore(); (BANDES[i]??={})[n]=new THREE.Vector4(X/2048,1-(Y+96)/yeuxC.height,1/8,96/yeuxC.height); }); }
-const yeux=new THREE.CanvasTexture(yeuxC); yeux.colorSpace=THREE.NoColorSpace; yeux.anisotropy=4;
-const atlas=new THREE.CanvasTexture(atlasC); atlas.colorSpace=THREE.NoColorSpace; atlas.anisotropy=8;
+    if(o.eclat){ brush(c,[[160,305],[182,312],[204,309]],8,'#ffecdccc',.1,.1); brush(c,[[346,300],[364,304],[382,297]],8,'#ffecdccc',.1,.1); } c.restore(); (BANDES[i]??={})[n]=new THREE.Vector4(X/2048,1-(Y+96)/yeuxC.height,1/8,96/yeuxC.height); }); }; dessineYeux();
+const yeux=new THREE.CanvasTexture(yeuxC); yeux.colorSpace=THREE.NoColorSpace; yeux.anisotropy=4; redessine(yeux,dessineYeux);
+const atlas=new THREE.CanvasTexture(atlasC); atlas.colorSpace=THREE.NoColorSpace; atlas.anisotropy=8; redessine(atlas,()=>{ atlasC.width=AW; drawAtlas(atlasX); });
 document.fonts?.load('400 100px "Dela Gothic One"','0123456789').then(()=>{ drawAtlas(atlasX); atlas.needsUpdate=true; }).catch(()=>{});
 const numRect=n=>new THREE.Vector4(((n-1)%8)*256/AW,1-(1280+floor((n-1)/8)*256)/AH,256/AW,256/AH), faceRect=i=>new THREE.Vector4(casier(i)[0]*512/AW,1-(casier(i)[1]+1)*512/AH,512/AW,512/AH);
 

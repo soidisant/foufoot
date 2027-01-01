@@ -236,6 +236,7 @@ const PANNEAUX=[['FOUFOOT','#f6f8fa','#2c5a9c'],['UNE-DEUX','#bf3b2d','#ffffff']
 
 /* ---------- L'écran du stade : le niveau, puis le buteur ---------- */
 const ecranT=(()=>{ const c=document.createElement('canvas'); c.width=640; c.height=320; const t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; return t; })(), tetes={};
+redessine(ecranT,()=>{ clearTimeout(ecranT.attente); ecranT.attente=setTimeout(repeintTout,100); }); // une fois que toutes les toiles sont rendues
 const ecranU={ map:{value:ecranT}, uT:crowdU.uT, uVif:{value:.93}, uGrain:{value:1}, ...BG };
 const ecranMat=new THREE.ShaderMaterial({ side:THREE.DoubleSide, depthWrite:false, transparent:true, uniforms:ecranU, vertexShader:'varying vec2 vU;void main(){vU=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
   fragmentShader:'varying vec2 vU;uniform sampler2D map;uniform float uT,uVif,uGrain;'+BGGLSL+'void main(){ vec2 q=vU*vec2(160.,80.), f=abs(fract(q)-.5), w=fwidth(q); float g=mix(1.,.80+.34*(1.-smoothstep(.30,.46,max(f.x,f.y))),1.-smoothstep(.35,.8,max(w.x,w.y))); vec3 c=texture2D(map,vU).rgb*g*uVif; c*=.97+.03*sin(vU.y*20.-uT*3.); gl_FragColor=vec4(bgp(c),1.);\n#include <colorspace_fragment>\n}' });
@@ -321,5 +322,7 @@ for(const k in LIEUX) far.add(LIEUX[k].g), LIEUX[k].g.visible=false;
 // à chaque image : on peint un peu du prochain lieu, l'écran du stade suit le match
 let lettres=false; function stadesTick(){ const q=S.bal, A=atelierLieux; if(q&&!q.veut&&A.qui===q.k&&A.cle!==cleLieu(q.k)) prepare(q.k); else if(lettres&&!(q&&!q.veut&&A.qui===q.k)) prepare(!q&&LIEUX[A.k]?.pret==='?'?A.k:suivant()); /* langue changée en plein match : le lieu à l'écran d'abord */ peintUnPeu(S.bal?.veut?9:S.demo?5:3); ecranTick(); }
 // les lettres peintes attendent leur police ; si la langue change en pause, le lieu est repeint sans quitter l'image
+// mémoire graphique perdue puis rendue (redessine, dans personnages.js) : le lieu à l'écran est repeint d'un coup, les autres quand on en aura besoin
+function repeintTout(){ const A=atelierLieux, k=A.k, at=A.attend; A.gens=0; A.en=null; A.qui=''; ecranT.k=''; for(const n in LIEUX) if(LIEUX[n].pret) LIEUX[n].pret='?'; if(!LIEUX[k]?.peindre) return; A.attend=false; prepare(k); while(A.en&&A.qui===k) peintUnPeu(1e4); A.attend=at; }
 const repeins=()=>{ for(const k in LIEUX) if(LIEUX[k].pret) LIEUX[k].pret='?'; ecranT.k=''; if(LIEUX[atelierLieux.k]) atelierLieux.en=null, atelierLieux.qui='', prepare(atelierLieux.k); };
 const lettresLieux=()=>{ const f=()=>{ lettres=true; repeins(); }; (document.fonts?.load(GROS(60),PANNEAUX.map(p=>tr(p[0])).join('')+tr('But !')+tr('ALLEZ FOUFOOT !')+tr('ONZE ÉTOILES')+tr('TOUS DERRIÈRE')+tr('PASSE ET VA')+'NIVEAU0123456789')||Promise.resolve()).then(f,f); }; lettresLieux(); auChangement.push(()=>{ repeins(); lettresLieux(); });

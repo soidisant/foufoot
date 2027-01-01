@@ -58,7 +58,8 @@ const armure=(()=>{
   /* ---- la planche des médaillons : quatre portraits, le numéro, l'étoile ---- */
   const cv=document.createElement('canvas'); cv.width=1536; cv.height=256; const x=cv.getContext('2d'), tex=new THREE.CanvasTexture(cv); tex.colorSpace=THREE.SRGBColorSpace; tex.anisotropy=4;
   const fond=(i,col)=>{ x.fillStyle=col; x.fillRect(i*256,0,256,256); };
-  function planche_(eq,num){ armure.reste=eq.length; eq.forEach((j,i)=>{ fond(i,'#7fb0c8'); const im=new Image(); im.onload=()=>{ if(armure.eq!==eq) return; armure.reste--; fond(i,'#7fb0c8'); x.drawImage(im,i*256+8,4,240,240); tex.needsUpdate=true; }; im.src=portrait(j); });
+  redessine(tex,()=>armure.eq&&planche_(armure.eq,armure.num));
+  function planche_(eq,num){ armure.num=num; armure.reste=eq.length; eq.forEach((j,i)=>{ fond(i,'#7fb0c8'); const im=new Image(); im.onload=()=>{ if(armure.eq!==eq) return; armure.reste--; fond(i,'#7fb0c8'); x.drawImage(im,i*256+8,4,240,240); tex.needsUpdate=true; }; im.src=portrait(j); });
     fond(4,'#20284e'); x.font='900 150px "Arial Black",Arial,sans-serif'; x.textAlign='center'; x.textBaseline='middle'; x.lineJoin='round'; x.lineWidth=20; x.strokeStyle='#0d1226'; x.strokeText(num,4.5*256,134); x.fillStyle='#f0bf3a'; x.fillText(num,4.5*256,134);
     fond(5,'#b5402c'); x.save(); x.translate(5*256+18,14); x.scale(5.5,5.5); const s=new Path2D(STAR); x.lineJoin='round'; x.lineWidth=5; x.strokeStyle='#3a120c'; x.stroke(s); x.fillStyle='#f0bf3a'; x.fill(s); x.restore(); tex.needsUpdate=true; }
 
