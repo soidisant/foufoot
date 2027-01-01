@@ -2,7 +2,7 @@
 /* accueil : le bouton se met à côté de « Coup d'envoi », pour ne pas ajouter de ligne */
 #title>div.ink{display:grid;grid-template-columns:auto auto auto auto 1fr;align-items:center;gap:12px;width:100%}#title>div.ink>*{grid-column:1/-1;justify-self:start;margin:0}
 #title>div.ink>.go-line{grid-column:1;grid-row:3}#title>div.ink>.keys{grid-row:1}#title>div.ink>.arms{grid-row:2}#title>div.ink>.more{grid-row:5;margin-top:4px}#title>div.ink>.big{grid-row:6}#title .go-line{white-space:nowrap}
-#title>div.ink>#survb{grid-column:2;grid-row:3}#title>div.ink>#equipeb{grid-column:3;grid-row:3}#title>div.ink>#tirb{grid-column:4;grid-row:3}#title>div.ink>:is(#survb,#equipeb,#tirb){font:400 clamp(18px,2.4vw,26px)/1.1 var(--big);padding:.62em .85em .68em;border-width:4px;background:var(--sun);color:var(--navy);text-shadow:none}:is(#equipeb,#tirb):hover{background:#f3cd63}#title>div.ink>#survb{background:#6d2340;color:#ffe9c4;white-space:nowrap}#title>div.ink>#survb:hover{background:#8a2f52}.cam #title>div.ink>#survb{display:none}
+#title>div.ink>#survb{grid-column:2;grid-row:3}#title>div.ink>#equipeb{grid-column:3;grid-row:3}#title>div.ink>#tirb{grid-column:4;grid-row:3}#title>div.ink>:is(#survb,#equipeb,#tirb){font:400 clamp(18px,2.4vw,26px)/1.1 var(--big);padding:.62em .85em .68em;border-width:4px;background:var(--sun);color:var(--navy);text-shadow:none}:is(#equipeb,#tirb):hover{background:#f3cd63}#title>div.ink>#survb{background:#6d2340;color:#ffe9c4;white-space:nowrap}#title>div.ink>#survb:hover{background:#8a2f52}.cam #title>div.ink>#survb{display:none}.cam #title>div.ink>#equipeb{grid-column:2}.cam #title>div.ink>#tirb{grid-column:3}
 
 #equipe{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;border:0;padding:var(--top) var(--side) var(--bot);background:none;color:var(--paper);overflow:hidden;touch-action:none;outline:none}
 #equipe::backdrop{background:none}
@@ -91,4 +91,4 @@
 /* sur grand écran, le nom de la frappe passe sous le bandeau des yeux, sur le papier */
 @media(min-aspect-ratio:1/1) and (min-height:481px){#eqfiche .tir{margin-bottom:.95em}#eqs{bottom:-.62em}}
 /* quatre gros boutons de front, téléphone couché */
-@media(max-height:480px) and (min-aspect-ratio:1/1) and (max-width:760px){#title>div.ink{gap:9px}#title .go-line{font-size:16.5px;padding-inline:.7em}#title>div.ink>:is(#survb,#equipeb,#tirb){font-size:15.5px;padding-inline:.62em}}
+@media(max-height:480px) and (min-aspect-ratio:1/1) and (max-width:760px){body:not(.cam) #title>div.ink{gap:9px}body:not(.cam) #title .go-line{font-size:16.5px;padding-inline:.7em}body:not(.cam) #title>div.ink>:is(#survb,#equipeb,#tirb){font-size:15.5px;padding-inline:.62em}}

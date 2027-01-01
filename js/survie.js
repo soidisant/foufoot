@@ -6,32 +6,37 @@
    Un but fait revenir le premier sorti ; la cible bonus, un deuxième. Un joueur qui a son étoile la perd au lieu de sortir. Un tir raté ne fait sortir personne : on refait le niveau, et personne ne revient.
    Seul sur le terrain : phase 'solo', un geste par danger, de plus en plus vite, jusqu'au but. À la première faute, le match est fini.
    Pas de caméra ni de tacle assassin dans ce mode ; le géant seulement à cinq. */
-const survCle=()=>S.surv?'survie':sk('best'), survNeuf=()=>{ joueurs.forEach(j=>j.sorti=false); if(S.surv) S.surv={ sortis:[], part:null }; };
+const survCle=()=>S.surv?'survie':sk('best'), survNeuf=()=>{ joueurs.forEach(j=>{ j.sorti=false; survTenue(j,0); }); if(S.surv) S.surv={ sortis:[], part:null }; };
 function survLance(){ if(!S.demo||S.eq||S.bal||S.tab||S.lab||body.on) return; S.surv={}; newGame(); }
 $('survb').addEventListener('click',e=>{ if(e.pointerType) mode(e.pointerType==='touch'); audioInit(); view.focus({preventScroll:true}); survLance(); });
-/* Moins on est, plus chaque défenseur pèse : la défense s'allège un peu à trois, davantage à deux. Réglé par des parties simulées (outils/essais/survie.js) */
+/* Moins on est, plus chaque défenseur pèse : la défense s'allège un peu à trois, davantage à deux. Premier réglage, à l'estime */
 const ALLEGE={ 3:{ gap:1.10, double:.55, mur:.6, marque:.85 }, 2:{ gap:1.22, double:.25, mur:.35, marque:.7 } };
 /* Un but fait revenir un joueur : à vitesse plafonnée, l'équipe resterait au complet pour toujours. Ici la difficulté monte plus vite, puis ce sont les terrains qui s'allongent :
-   plus de défenseurs entre deux retours, donc plus de chances de perdre quelqu'un. Réglé avec des parties simulées, pour durer à peu près autant qu'un match normal. */
+   plus de défenseurs entre deux retours, donc plus de chances de perdre quelqu'un. Premier réglage, choisi sur quelques dizaines de parties simulées (outils/essais/survieparties.js). */
 const SURV={ pente:1.6, vagues:2, long:36 };
-const survRegles=R0=>{ if(!S.surv) return R0; const L=S.level, a=ALLEGE[mates.length], R={ ...levelRules(1+(L-1)*SURV.pente), waves:min(SURV.long,Math.round(6+(L-1)*SURV.vagues)) }; return a?{ ...R, gap:R.gap*a.gap, pDouble:R.pDouble*a.double, pWall:R.pWall*a.mur, pBlock:R.pBlock*a.marque }:R; };
+const survRegles=R0=>{ if(!S.surv) return R0; const L=S.level, v=1+(L-1)*SURV.pente, a=ALLEGE[mates.length]; let l=Math.round(v); while(PLUIE(l)!==PLUIE(L)) l++; /* il pleut aux mêmes niveaux que dans le match normal */ const R={ ...levelRules(v), ...glisse(l,1), waves:min(SURV.long,Math.round(6+(L-1)*SURV.vagues)) }; return a?{ ...R, gap:R.gap*a.gap, pDouble:R.pDouble*a.double, pWall:R.pWall*a.mur, pBlock:R.pBlock*a.marque }:R; };
 // à trois ou à deux, le lob n'a parfois personne au loin : on ne ferme tout que si un geste reste possible
 const gesteLibre=w=>w.gl||(me().geste||0)<=max(0,w.ttc-S.R.good);
 
 /* ---- sortir, revenir ---- */
+// au bord du terrain, une tenue d'échauffement grise : on ne les prend pas pour quelqu'un à qui passer le ballon
+const SURVETEMENT={ 1:0x8f97a5, 2:0x8f97a5, 3:0x59616f, 4:0x59616f, 5:0xbcc2cc };
+const survTenue=(j,bord)=>{ if(!j.bord===!bord) return; j.bord=bord?1:0; j.f.pal=bord?Object.assign([...KIT(j.d.skin,j.d.hair)].map((c,i)=>SURVETEMENT[i]??c),{kit:[0,0,0,0]}):KIT(j.d.skin,j.d.hair); };
+// début de niveau : ceux qui viennent de rentrer arrivent en courant depuis la touche
+function survEntree(){ S.R=survRegles(rulesFor(S.level)); for(const j of S.surv.la||[]){ const m=mates.find(m=>m.j===j); if(m&&m.i!==S.carrier){ m.x+=(m.x<0?-1:1)*(camera.aspect<1?3.5:7); m.z-=1.5; } } S.surv.la=null; }
 // intercepté : il n'est pas à terre, il s'en va vers la touche pendant que le jeu le dépasse
 function survDepit(m){ m.depit=m.x<0?-1:1; m.f.face=m.d.chute; m.f.act=null; }
 function survMarche(m,dt){ m.z+=S.speed*dt; m.x+=m.depit*2.6*dt; m.f.yaw=damp(m.f.yaw,-m.depit*1.5,6,dt); m.f.pace=3; m.f.base='run'; }
 function survSort(){ const V=S.surv, m=V.part, c=mates.indexOf(m), mil=milieu(); V.part=null; if(c<0||mates.length<2) return; m.j.sorti=true; V.sortis.push(m.j); m.down=m.depit=0; m.f.act=null; m.f.yaw=0; m.f.on=false; mates.splice(c,1); PLACES.splice(PLACES.indexOf(m),1); PLACES.push(m); mates.forEach((o,i)=>o.i=i);
   S.carrier=clamp(c>mil?c-1:c,0,mates.length-1); S.last=null; S.R=survRegles(rulesFor(S.level)); jaugesNeuves(); note('sorti',{j:m.d.id,reste:mates.length,niv:S.level}); S.stat.sortis=(S.stat.sortis||0)+1; }
 // ceux qui reviennent après un but ; s'il joue déjà le renfort d'une frappe, il reprendra sa place au niveau suivant
-function survRentre(n){ const V=S.surv, l=V.sortis.splice(0,n); for(const j of l){ j.sorti=false; j.bord=0; if(renforts.some(r=>r.j===j)) continue; const i=mates.length, m=PLACES[i]; Object.assign(m,{ j, d:j.d, f:j.f, i, x:0, z:9, off:0, hop:-1, down:0, depit:0, geste:0 }); mates.push(m); } if(l.length){ jaugesNeuves(); S.stat.rentres=(S.stat.rentres||0)+l.length; } return l; }
+function survRentre(n){ const V=S.surv, l=V.sortis.splice(0,n); for(const j of l){ j.sorti=false; survTenue(j,0); if(renforts.some(r=>r.j===j)) continue; const i=mates.length, m=PLACES[i]; Object.assign(m,{ j, d:j.d, f:j.f, i, x:0, z:9, off:0, hop:-1, down:0, depit:0, geste:0 }); mates.push(m); } if(l.length){ jaugesNeuves(); S.stat.rentres=(S.stat.rentres||0)+l.length; } return l; }
 const survNoms=l=>l.length>1?`${l[0].d.nom} et ${l[1].d.nom} reviennent !`:`${l[0].d.nom} revient !`;
 
 /* ---- au bord du terrain ----
    Ceux qui sont sortis ne disparaissent pas : ils suivent l'action en courant le long de la touche, un de chaque côté, tournés vers le ballon. Ils s'effacent devant le but, les super tirs et la fête. */
-function survBord(dt){ const V=S.surv, la=S.phase==='attack'||S.phase==='solo'&&S.solo?.etape==='course'||S.phase==='lost'||S.phase==='box'&&!S.duel, p=camera.aspect<1; V.sortis.forEach((j,i)=>{ const f=j.f; if(renforts.some(r=>r.j===j)){ j.bord=0; return; } if(!la){ if(j.bord) f.on=false; j.bord=0; return; }
-    const c=i%2?-1:1, z=-(p?15:10)-(i>>1)*(p?2.6:3.2), hw=(camera.position.z-z)*Math.tan(camera.fov*PI/360)*camera.aspect, x=c*min(11.5,hw*(p&&mates.length>1?.6:.84)); /* debout, un coéquipier cacherait celui du bord */ if(!j.bord){ j.bord=1; j.bx=x+c*3; f.act=null; f.lean=0; f.big[0]=1; f.face=j.d.cri?cri(j.d):j.d.face; } j.bx=damp(j.bx,x,2.5,dt);
+function survBord(dt){ const V=S.surv, la=S.phase==='attack'||S.phase==='solo'&&S.solo?.etape==='course'||S.phase==='lost'||S.phase==='box'&&!S.duel, p=camera.aspect<1; V.sortis.forEach((j,i)=>{ const f=j.f; if(renforts.some(r=>r.j===j)){ survTenue(j,0); return; } if(!la){ if(j.bord) f.on=false; survTenue(j,0); return; }
+    const c=i%2?-1:1, z=-(p?15:10)-(i>>1)*(p?2.6:3.2), hw=(camera.position.z-z)*Math.tan(camera.fov*PI/360)*camera.aspect, x=c*min(11.5,hw*(p&&mates.length>1?.6:.84)); /* debout, un coéquipier cacherait celui du bord */ if(!j.bord){ survTenue(j,1); j.bx=x+c*3; f.act=null; f.lean=0; f.big[0]=1; f.face=j.d.cri?cri(j.d):j.d.face; } j.bx=damp(j.bx,x,2.5,dt);
     f.on=true; f.base=S.speed<1.2?'idle':'run'; f.pace=S.speed; f.yaw=damp(f.yaw,c*.55,5,dt); f.group.position.set(j.bx,0,z+.25*sin(S.clock*.8+i*2)); if(art()<dt*.35) dire(f,.9); f.tick(dt); }); }
 
 /* ---- seul contre tous ----

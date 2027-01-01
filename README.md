@@ -39,7 +39,7 @@ Même terrain, mêmes gestes, mais plus de vies. Celui qui perd le ballon quitte
 - **Un tir raté** ne fait sortir personne, mais on reprend le niveau, et personne ne revient.
 - **Seul contre tous.** Quand il n'en reste qu'un, il file vers le but : une flèche au-dessus de chaque défenseur donne le geste à faire, de plus en plus vite. S'il marque, un coéquipier revient et le match continue. À la première faute, c'est fini.
 
-La difficulté y monte plus vite que dans le match normal, et le record est à part. Ce mode se joue au doigt ou au clavier, pas à la caméra.
+La difficulté y monte plus vite que dans le match normal, les terrains s'allongent, et le record est à part. Ce mode se joue au doigt ou au clavier, pas à la caméra.
 
 ## Les commandes
 
