@@ -150,8 +150,8 @@ function canvasTex(w,h,draw){ const c=document.createElement('canvas'), x=c.getC
 /* Le téléphone peut reprendre la mémoire graphique (appli laissée ouverte, autre jeu à côté). Three.js renvoie alors toutes les images, mais les dessins faits une seule fois sont devenus vides : le jeu repartait, et les joueurs n'avaient plus de visage.
    Chaque dessin sait donc se refaire. Rien n'est refait tant que rien n'est perdu. */
 const DESSINS=new Set();
-function redessine(t,fait){ const d={ t:new WeakRef(t), fait, quand:-9999 }; DESSINS.add(d); t.image.addEventListener('contextrestored',()=>refait(d)); }
-function refait(d){ const t=d.t.deref(); if(!t){ DESSINS.delete(d); return; } d.quand=performance.now(); d.fait(); t.needsUpdate=true; }
+function redessine(t,fait){ t.refaire=fait; const d={ t:new WeakRef(t), quand:-9999 }; for(const v of DESSINS) if(!v.t.deref()) DESSINS.delete(v); DESSINS.add(d); t.image.addEventListener('contextrestored',()=>refait(d)); } // la liste ne retient aucun dessin : un dessin jeté (les arbres de la saison passée) s'en va avec sa toile
+function refait(d){ const t=d.t.deref(); if(!t){ DESSINS.delete(d); return; } d.quand=performance.now(); t.refaire(); t.needsUpdate=true; }
 view.addEventListener('webglcontextrestored',()=>{ for(const d of DESSINS) if(performance.now()-d.quand>4000) refait(d); }); // pour les navigateurs qui ne préviennent pas dessin par dessin
 
 /* ============ 4. Personnages : un seul maillage souple par joueur ============ */
