@@ -212,6 +212,8 @@ var TEXTES={
   "Son : activé": "サウンド：オン",
   "Son : coupé": "サウンド：オフ",
   "Herbe en relief : activée": "立体の芝：オン",
+  "Mode gaucher : activé": "左利きモード：オン",
+  "Mode gaucher : coupé": "左利きモード：オフ",
   "Herbe en relief : coupée": "立体の芝：オフ",
   "Passes : gestes francs": "パス：大きな動きだけ",
   "Passes : tous les gestes": "パス：小さな動きもOK",

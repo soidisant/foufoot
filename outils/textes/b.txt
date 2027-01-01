@@ -13,6 +13,8 @@ Montre un bouton avec la main, ou garde les deux bras levés pour reprendre¦Poi
 Son : activé¦Sound: on¦Sonido: activado¦サウンド：オン¦声音：开
 Son : coupé¦Sound: off¦Sonido: desactivado¦サウンド：オフ¦声音：关
 Herbe en relief : activée¦3D grass: on¦Hierba 3D: activada¦立体の芝：オン¦立体草地：开
+Mode gaucher : activé¦Left-handed mode: on¦Modo zurdo: activado¦左利きモード：オン¦左手模式：开
+Mode gaucher : coupé¦Left-handed mode: off¦Modo zurdo: desactivado¦左利きモード：オフ¦左手模式：关
 Herbe en relief : coupée¦3D grass: off¦Hierba 3D: desactivada¦立体の芝：オフ¦立体草地：关
 Passes : gestes francs¦Passes: clear moves only¦Pases: solo gestos claros¦パス：大きな動きだけ¦传球：仅限明显动作
 Passes : tous les gestes¦Passes: any move¦Pases: cualquier gesto¦パス：小さな動きもOK¦传球：小动作也算

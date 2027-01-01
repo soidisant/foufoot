@@ -212,6 +212,8 @@ var TEXTES={
   "Son : activé": "声音：开",
   "Son : coupé": "声音：关",
   "Herbe en relief : activée": "立体草地：开",
+  "Mode gaucher : activé": "左手模式：开",
+  "Mode gaucher : coupé": "左手模式：关",
   "Herbe en relief : coupée": "立体草地：关",
   "Passes : gestes francs": "传球：仅限明显动作",
   "Passes : tous les gestes": "传球：小动作也算",

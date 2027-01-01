@@ -53,10 +53,12 @@ La difficulté y monte plus vite que dans le match normal, les terrains s'allong
 | Méga-Foufoot, une fois débloqué | X, puis ← → ↓ ↑ | toucher le bouton doré, puis glisser | au début du niveau, lever les deux bras ; puis un tour, un saut ou les deux bras levés, et une frappe |
 | Tir | Espace, deux fois : le côté, puis la hauteur | glisser vers le but, lâcher pour tirer | frappe du pied ; avec de l'élan, elle part plus fort |
 | Super tir | ↑ | glisser vers le haut | tenir la pose affichée, puis frapper |
-| Pause | Échap ou P | bouton en bas à droite | les bras en croix |
+| Pause | Échap ou P | bouton en bas à droite (à gauche en mode gaucher) | les bras en croix |
 | Plein écran | F | bouton à l'accueil | – |
 
 Pour s'exercer à tirer, l'« Atelier de tir » de l'accueil donne douze frappes à placer, sans gardien. Au doigt, un dessin montre à la fin où chaque ballon est arrivé. Avec la caméra, il suit ton pied.
+
+**Gaucher ?** Le menu pause et « Toutes les commandes » ont un mode gaucher : les boutons du jeu passent à gauche de l'écran, sous le pouce. Le choix est retenu.
 
 ## Sur un appareil plus ancien
 

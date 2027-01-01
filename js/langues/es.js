@@ -212,6 +212,8 @@ var TEXTES={
   "Son : activé": "Sonido: activado",
   "Son : coupé": "Sonido: desactivado",
   "Herbe en relief : activée": "Hierba 3D: activada",
+  "Mode gaucher : activé": "Modo zurdo: activado",
+  "Mode gaucher : coupé": "Modo zurdo: desactivado",
   "Herbe en relief : coupée": "Hierba 3D: desactivada",
   "Passes : gestes francs": "Pases: solo gestos claros",
   "Passes : tous les gestes": "Pases: cualquier gesto",

@@ -272,3 +272,5 @@ kbd{border-radius:3px 5px 3px 4px;box-shadow:none}h1::after{-webkit-text-stroke-
 @media(min-aspect-ratio:1/1) and (min-height:481px){#title .more{padding-right:60px}.cam #title .more{padding-right:0}}
 /* le solo par les yeux du joueur : rien au milieu de l'image, les rares messages tiennent sous la barre de progression */
 #pop.yeux{top:calc(var(--top) + 46px);font-size:clamp(17px,2.2vw,26px);display:flex;gap:.5em;align-items:baseline;justify-content:center}#pop.yeux small{font-size:.86em;margin:0}@media(max-width:620px){#pop.yeux{top:calc(var(--top) + 92px);flex-direction:column;align-items:center;gap:.15em}}
+/* mode gaucher : tout ce qui se touche du pouce, et ce qui est posé à côté, change de bord */
+.gaucher #superb,.gaucher #pauseb{right:auto;left:var(--side)}.gaucher #power{right:auto;left:calc(var(--side) + 56px)}.gaucher #feint{left:auto;right:var(--side);flex-direction:row-reverse}.gaucher #chain{left:auto;right:var(--side);text-align:right;transform-origin:100% 100%}
