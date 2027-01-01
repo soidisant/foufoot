@@ -9,7 +9,7 @@
 const survCle=()=>S.surv?'survie':sk('best'), survNeuf=()=>{ joueurs.forEach(j=>j.sorti=false); if(S.surv) S.surv={ sortis:[], part:null }; };
 function survLance(){ if(!S.demo||S.eq||S.bal||S.tab||S.lab||body.on) return; S.surv={}; newGame(); }
 $('survb').addEventListener('click',e=>{ if(e.pointerType) mode(e.pointerType==='touch'); audioInit(); view.focus({preventScroll:true}); survLance(); });
-/* Un but fait revenir un joueur : si la difficulté plafonnait comme dans le match normal, une bonne équipe resterait au complet pour toujours. Elle monte donc plus vite, et ne s'arrête pas :
+/* Un but fait revenir un joueur : si la difficulté plafonnait comme dans le match normal, une bonne équipe resterait au complet pour toujours. Elle monte donc plus vite, et plafonne bien plus tard (vers le niveau 28) :
    pente, les niveaux comptent double ou presque ; vagues et long, des terrains plus longs ; après le niveau apres, à chaque niveau, les défenseurs se resserrent (serre), courent plus vite (vite) et laissent moins de marge (marge), jusqu'aux limites [plancher]. */
 const SURV={ pente:1.6, vagues:2, long:30, apres:8, serre:[.022,.66], vite:[.35,31], marge:[.012,.8] };
 /* En infériorité numérique, il y a moins de choix, donc moins à réfléchir : la défense en profite, elle se resserre et ferme plus souvent les passes, ce qui oblige à feinter */
@@ -61,7 +61,7 @@ function soloTouche(w){ const V=S.solo, m=me(); w.ok=true; V.chaine=0;
   for(const k of V.file) if(k!==w) k.rs.forEach(dropRival); S.lives=0; lose('Taclé !',{ r:w.rs[0], dir:w.dir, gl:w.k==='glisse', parti:w.k==='glisse' }); pop('Taclé !','plus personne sur le terrain','#ff3b30'); if(w.rs[1]) w.rs[1].leave=true; }
 // la toute première fois de chaque geste, le temps s'arrête et attend ; ensuite, il ne ralentit qu'un peu dans les premiers niveaux
 function soloTemps(){ const V=S.solo; if(V.etape==='entree') return V.t<.5?.35:.8; const w=soloDanger(); if(!w||w.pret||w.faux) return 1; if(soloNeuf(w)) return w.ttc<.14?0:w.ttc<.7?.4:1; return w.ttc<.5?lerp(.72,1,soloDur()):1; }
-function soloTick(dt,rt){ const V=S.solo, b=S.ball; V.t+=rt; V.derT=max(0,V.derT-rt); if(V.etape==='entree'){ if(V.t>=SOLO.entree){ V.etape='course'; V.t=0; } return; }
+function soloTick(dt,rt){ const V=S.solo, b=S.ball; V.t+=rt; V.derT=max(0,V.derT-rt); if(V.etape==='entree'){ if(V.t>=SOLO.entree){ V.etape='course'; V.t=0; S.cam.cut=true; } return; }
   for(const w of V.file) if(!w.ok){ w.ttc-=dt; soloPlace(w,dt); } const p=soloDanger(); if(p?.pret&&p.ttc<=SOLO.feu[p.k]&&b.mode==='feet') soloFait(p); else if(p&&p.ttc<=0&&!(p.pret&&p.ttc>-.12)) return soloTouche(p); V.file=V.file.filter(w=>!w.ok);
   if(V.reste>0&&(V.next-=dt)<=0&&!(soloDanger()&&soloNeuf(soloDanger()))) soloMenace(); if(!V.reste&&!V.file.length&&b.mode==='feet'){ S.solo=null; openBox(); } }
 function survTick(dt,rt){ if(S.phase==='attack'&&mates.length===1&&S.ball.mode==='feet') soloEntre(); if(S.phase==='solo') soloTick(dt,rt); }
