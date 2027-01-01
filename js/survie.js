@@ -8,6 +8,7 @@
    Pas de caméra ni de tacle assassin dans ce mode ; le géant seulement à cinq. */
 const survCle=()=>S.surv?'survie':sk('best'), survNeuf=()=>{ joueurs.forEach(j=>j.sorti=false); if(S.surv) S.surv={ sortis:[], part:null }; };
 function survLance(){ if(!S.demo||S.eq||S.bal||S.tab||S.lab||body.on) return; S.surv={}; newGame(); }
+$('survb').addEventListener('click',e=>{ if(e.pointerType) mode(e.pointerType==='touch'); audioInit(); view.focus({preventScroll:true}); survLance(); });
 /* Moins on est, plus chaque défenseur pèse : la défense s'allège un peu à trois, davantage à deux. Réglé par des parties simulées (outils/essais/survie.js) */
 const ALLEGE={ 3:{ gap:1.10, double:.55, mur:.6, marque:.85 }, 2:{ gap:1.22, double:.25, mur:.35, marque:.7 } };
 const survRegles=R=>{ const a=S.surv&&ALLEGE[mates.length]; return a?{ ...R, gap:R.gap*a.gap, pDouble:R.pDouble*a.double, pWall:R.pWall*a.mur, pBlock:R.pBlock*a.marque }:R; };
@@ -57,7 +58,7 @@ function soloTick(dt,rt){ const V=S.solo, b=S.ball; V.t+=rt; V.derT=max(0,V.derT
   if(V.reste>0&&(V.next-=dt)<=0&&!(soloDanger()&&soloNeuf(soloDanger()))) soloMenace(); if(!V.reste&&!V.file.length&&b.mode==='feet'){ S.solo=null; openBox(); } }
 function survTick(dt,rt){ if(S.phase==='attack'&&mates.length===1&&S.ball.mode==='feet') soloEntre(); if(S.phase==='solo') soloTick(dt,rt); }
 const soloHint=()=>{ const w=soloDanger(); return w&&!w.pret&&soloNeuf(w)?['b',touch()?'Glisse dans le sens de la flèche !':`${key({left:'←',right:'→',jump:'↓',super:'↑'}[BONGESTE[w.k](w)])} Suis la flèche !`]:null; };
-function soloCadre(m,T,tp,tl){ if(S.solo.etape==='entree'){ const k=clamp(S.solo.t/SOLO.entree); tp.set(m.x-1.2+.5*k,.9,m.z-(3.6-.5*k)*T); tl.set(m.x,1.25,m.z); if(k>.86){ S.cam.cut=true; } else return { fov:46, roll:-.06, rate:60 }; } tp.set(m.x*.9,2.5,m.z+cam.D+.4); tl.set(m.x*.9,1.25,m.z-9); return { fov:cam.base, roll:0, rate:6 }; }
+function soloCadre(m,T,tp,tl){ if(S.solo.etape==='entree'){ const k=clamp(S.solo.t/SOLO.entree); tp.set(m.x-1.2+.5*k,.9,m.z-(3.6-.5*k)*T); tl.set(m.x,1.25,m.z); if(k>.86){ S.cam.cut=true; } else return { fov:46, roll:-.06, rate:60 }; } tp.set(m.x*.9,T>1?2.5:2.3,m.z+cam.D*(T>1?.74:.95)); tl.set(m.x*.9,T>1?1.5:1.3,m.z-9); return { fov:cam.base, roll:0, rate:6 }; }
 
 /* les flèches : le danger du moment en grand, le suivant en petit ; une coche quand le geste est retenu */
 const soloTex=(a,col)=>canvasTex(160,160,c=>{ c.translate(80,80); c.lineJoin=c.lineCap='round'; c.beginPath(); c.arc(0,0,68,0,7); c.fillStyle=col; c.fill(); c.lineWidth=18; c.strokeStyle='#0b1230'; c.stroke(); c.lineWidth=8; c.strokeStyle='#fff'; c.stroke(); if(a===null){ c.beginPath(); c.moveTo(-32,2); c.lineTo(-8,28); c.lineTo(34,-24); c.lineWidth=26; c.strokeStyle='#0b1230'; c.stroke(); c.lineWidth=15; c.strokeStyle='#fff'; c.stroke(); return; } c.rotate(a); const p=new Path2D('M0 -46L40 -4H17V42H-17V-4H-40Z'); c.lineWidth=14; c.strokeStyle='#0b1230'; c.stroke(p); c.fillStyle='#fff'; c.fill(p); });

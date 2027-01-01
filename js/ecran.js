@@ -35,6 +35,7 @@ function bodyHint(w){ if(S.appel) return ['or',revient()?'Le géant revient ? L�
 const ceilPct=v=>Math.ceil(v*20)*5;
 function hud(){ if(S.demo) return; put('cine',S.phase==='super'||S.phase==='faute'||(S.phase==='mega'&&S.mega.etape!=='course'&&S.mega.etape!=='but')||(S.phase==='goal'&&!!S.mega&&S.t>.95)||(S.phase==='goal'&&S.party)||(S.phase==='intro'&&!S.ready&&S.level>1),v=>$('hud').classList.toggle('cine',v));
   put('lvl',S.level,v=>$('lvl').textContent=`Niveau ${v}`); put('riv',S.rival.n,v=>$('riv').textContent=v); put('score',S.score,v=>$('score').textContent=fmt(v));
+  put('surv',!!S.surv,v=>$('hud').classList.toggle('surv',v));
   put('lives',S.lives,v=>[...$('lives').children].forEach((e,i)=>e.classList.toggle('off',i>=v)));
   jaugesHud();
   put('chain',S.combo>2?S.combo:0,v=>$('chain').innerHTML=v?`<small>à la suite</small>${v} passes`:'');

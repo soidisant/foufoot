@@ -1,8 +1,8 @@
 /* L'équipe : le joueur choisi est dans la vraie scène, derrière cette fenêtre transparente ; les panneaux laissent la place libre à #eqvide, que la caméra vise */
 /* accueil : le bouton se met à côté de « Coup d'envoi », pour ne pas ajouter de ligne */
-#title>div.ink{display:grid;grid-template-columns:auto auto auto 1fr;align-items:center;gap:12px;width:100%}#title>div.ink>*{grid-column:1/-1;justify-self:start;margin:0}
+#title>div.ink{display:grid;grid-template-columns:auto auto auto auto 1fr;align-items:center;gap:12px;width:100%}#title>div.ink>*{grid-column:1/-1;justify-self:start;margin:0}
 #title>div.ink>.go-line{grid-column:1;grid-row:3}#title>div.ink>.keys{grid-row:1}#title>div.ink>.arms{grid-row:2}#title>div.ink>.more{grid-row:5;margin-top:4px}#title>div.ink>.big{grid-row:6}#title .go-line{white-space:nowrap}
-#title>div.ink>#equipeb{grid-column:2;grid-row:3}#title>div.ink>#tirb{grid-column:3;grid-row:3}#title>div.ink>:is(#equipeb,#tirb){font:400 clamp(18px,2.4vw,26px)/1.1 var(--big);padding:.62em .85em .68em;border-width:4px;background:var(--sun);color:var(--navy);text-shadow:none}:is(#equipeb,#tirb):hover{background:#f3cd63}
+#title>div.ink>#survb{grid-column:2;grid-row:3}#title>div.ink>#equipeb{grid-column:3;grid-row:3}#title>div.ink>#tirb{grid-column:4;grid-row:3}#title>div.ink>:is(#survb,#equipeb,#tirb){font:400 clamp(18px,2.4vw,26px)/1.1 var(--big);padding:.62em .85em .68em;border-width:4px;background:var(--sun);color:var(--navy);text-shadow:none}:is(#equipeb,#tirb):hover{background:#f3cd63}#title>div.ink>#survb{background:#6d2340;color:#ffe9c4;white-space:nowrap}#title>div.ink>#survb:hover{background:#8a2f52}.cam #title>div.ink>#survb{display:none}
 
 #equipe{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;border:0;padding:var(--top) var(--side) var(--bot);background:none;color:var(--paper);overflow:hidden;touch-action:none;outline:none}
 #equipe::backdrop{background:none}
@@ -50,7 +50,7 @@
 #eqi{grid-area:vide;align-self:end;margin-bottom:12px;justify-self:center;z-index:2;pointer-events:none;padding:.35em .8em .42em;background:var(--paper);color:var(--navy);border:4px solid var(--ink);border-radius:var(--cut);font:400 clamp(17px,2vw,28px)/1.15 var(--big);text-align:center;text-wrap:balance;transform:rotate(-1.5deg)}#eqi:empty{display:none}#eqi.neuf{animation:eqdit 3.4s both}.prend #eqi{animation:eqdit0 .25s both;background:var(--sun)}
 @keyframes eqdit{0%{opacity:0;transform:rotate(-6deg) scale(.6)}7%,88%{opacity:1;transform:rotate(-1.5deg)}100%{opacity:0;transform:rotate(-1.5deg) translateY(8px)}}@keyframes eqdit0{from{opacity:0;transform:rotate(-6deg) scale(.6)}to{transform:rotate(-1.5deg)}}
 
-@media(max-width:400px){#title>div.ink{gap:10px}#title .go-line{font-size:18px}#title>div.ink>:is(#equipeb,#tirb){font-size:16.5px}}
+@media(max-width:400px){#title>div.ink{gap:10px}#title .go-line{font-size:18px}#title>div.ink>:is(#survb,#equipeb,#tirb){font-size:16.5px}}
 
 /* pendant la frappe, tout s'efface ; un seul bouton, et tout l'écran répond au doigt */
 #eqr{position:fixed;right:var(--side);bottom:var(--bot);display:none!important}#equipe[data-voir] #eqr{display:flex!important}
@@ -60,8 +60,8 @@
 /* debout : le joueur en haut, sa fiche, puis le terrain et le banc l'un sous l'autre */
 @media(max-aspect-ratio:1/1){
   /* deux colonnes de même largeur : jouer, puis l'équipe et les tirs, puis le reste */
-  #title>div.ink{--w:min(100%,430px);grid-template-columns:1fr 1fr;width:var(--w);margin-inline:auto;gap:9px}#title>div.ink>*{justify-self:center}#title>div.ink>:is(.go-line,#equipeb,#tirb,.more){justify-self:stretch;box-sizing:border-box;text-align:center;max-width:none}
-  #title>div.ink>.go-line{grid-column:1/-1}#title>div.ink>#equipeb{grid-column:1;grid-row:4}#title>div.ink>#tirb{grid-column:2;grid-row:4}#title>div.ink>:is(#equipeb,#tirb){padding:.5em .3em .56em}
+  #title>div.ink{--w:min(100%,430px);grid-template-columns:1fr 1fr;width:var(--w);margin-inline:auto;gap:9px}#title>div.ink>*{justify-self:center}#title>div.ink>:is(.go-line,#survb,#equipeb,#tirb,.more){justify-self:stretch;box-sizing:border-box;text-align:center;max-width:none}
+  #title>div.ink>.go-line{grid-column:1;align-self:stretch;padding-inline:.2em;display:grid;place-content:center}#title>div.ink>#survb{grid-column:2;align-self:stretch}#title>div.ink>#equipeb{grid-column:1;grid-row:4}#title>div.ink>#tirb{grid-column:2;grid-row:4}#title>div.ink>:is(#survb,#equipeb,#tirb){padding:.5em .3em .56em}
   #title .more{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:auto}#title .more button{padding:.5em .3em;min-height:46px;font-size:clamp(14px,3.9vw,17px);line-height:1.15}#title .more #camb,.cam #title .more #fsb:last-child{grid-column:1/-1}
   #equipe[open]{--v:clamp(40px,min((100vw - var(--side)*2 - 34px)/max(5,var(--banc,2) + var(--plus,1.6))*.9,8.2vh),108px);grid-template:"tete" auto "vide" minmax(0,1fr) "fiche" auto "liste" auto / minmax(0,1fr)}
   #equipe .tete{justify-content:space-between}
@@ -90,3 +90,5 @@
 @media(max-aspect-ratio:1/1) and (max-height:700px){#title .big{display:none}#title p.ink{display:none}body:not(.cam) #title .more #fsb{margin-right:58px}#title>div.ink>.keys{margin:0;padding:.4em .7em;font-size:14px}}
 /* sur grand écran, le nom de la frappe passe sous le bandeau des yeux, sur le papier */
 @media(min-aspect-ratio:1/1) and (min-height:481px){#eqfiche .tir{margin-bottom:.95em}#eqs{bottom:-.62em}}
+/* quatre gros boutons de front, téléphone couché */
+@media(max-height:480px) and (min-aspect-ratio:1/1) and (max-width:760px){#title>div.ink{gap:9px}#title .go-line{font-size:16.5px;padding-inline:.7em}#title>div.ink>:is(#survb,#equipeb,#tirb){font-size:15.5px;padding-inline:.62em}}

@@ -11,9 +11,9 @@
 <meta name="apple-mobile-web-app-title" content="FouFoot"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" crossorigin href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=M+PLUS+Rounded+1c:wght@800&display=swap">
-<link rel="stylesheet" href="css/foufoot.css?v=b28310d6">
+<link rel="stylesheet" href="css/foufoot.css?v=4aa896bf">
 <link rel="stylesheet" href="css/tirs.css?v=47975ed5">
-<link rel="stylesheet" href="css/equipe.css?v=0469b36f">
+<link rel="stylesheet" href="css/equipe.css?v=dced45c9">
 <link rel="stylesheet" href="css/balade.css?v=9b6a238f">
 <script>
 // La langue : ?lang=… dans l'adresse, sinon le dernier choix, sinon celle du navigateur, sinon l'anglais. Seul son tableau de textes est chargé.
@@ -58,7 +58,7 @@ if(LANG==='zh') document.write('<link rel="stylesheet" crossorigin href="https:/
   <div><h1 aria-label="FouFoot"><b>FouFoot</b></h1><p class="ink">Remonte le terrain de passe en passe, puis fais trembler les filets.</p></div>
   <div class="ink"><div class="keys"><span class="k"><kbd>←</kbd> <kbd>→</kbd> passer</span><span class="k"><kbd>↑</kbd> lober, super tir</span><span class="k"><kbd>↓</kbd> sauter</span><span class="k"><kbd>Espace</kbd> feinter, tirer</span><span class="f">Glisse sur le côté pour passer, vers le haut pour lober, vers le bas pour sauter</span><span class="f">Touche pour feinter, glisse vers le but pour tirer</span></div><div class="arms b">Montre un bouton, ou garde les deux bras levés pour jouer</div>
     <button class="soft" id="equipeb">L'équipe</button> <button class="soft" id="tirb">Tirs au but</button>
-    <button type="button" class="go-line">Coup d'envoi</button><p class="more"><button class="soft" id="camb">Jouer avec la caméra</button> <button class="soft" id="lecb">Leçon caméra</button> <button class="soft" id="labb">Atelier de tir</button> <button class="soft" id="stadb">Les stades</button> <button class="soft" id="aideb">Toutes les commandes</button> <button class="soft fs" id="fsb">Plein écran</button> <button class="soft" id="instb" hidden>Installer l'appli</button> <button class="soft b" id="camx">Arrêter la caméra</button></p><p class="big ink">La caméra se joue mieux sur un ordinateur ou une tablette</p></div>
+    <button type="button" class="go-line">Coup d'envoi</button><button type="button" class="soft" id="survb">Survivant</button><p class="more"><button class="soft" id="camb">Jouer avec la caméra</button> <button class="soft" id="lecb">Leçon caméra</button> <button class="soft" id="labb">Atelier de tir</button> <button class="soft" id="stadb">Les stades</button> <button class="soft" id="aideb">Toutes les commandes</button> <button class="soft fs" id="fsb">Plein écran</button> <button class="soft" id="instb" hidden>Installer l'appli</button> <button class="soft b" id="camx">Arrêter la caméra</button></p><p class="big ink">La caméra se joue mieux sur un ordinateur ou une tablette</p></div>
   <div id="coin"><button class="soft" id="musb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg><span class="ouvre">Musique</span><span class="lance">Lancer la musique</span></button><label class="soft" id="langb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3.2 3 3.2 15 0 18M12 3c-3.2 3-3.2 15 0 18"/></svg><select id="langue"></select></label></div>
 </div>
 <div id="over" class="layer" hidden><h2 class="ink">Coup de sifflet final</h2><p id="sum"></p><div id="mvp" hidden><img alt=""><p><small>Star du match</small><b id="mvpn"></b><span id="mvpb"></span> <span id="mvpa"></span></p></div><p id="why"></p><div><button type="button" class="go-line">Rejouer</button></div><div class="b"><span class="arms" style="display:inline-block">Montre un bouton avec la main, ou garde les deux bras levés pour rejouer</span></div><div><button class="soft b tr" id="garde" style="background:#ffffff26">Enregistrer mes gestes</button> <button class="soft" id="homeb" style="background:#ffffff26">Retour à l'accueil</button></div></div>
@@ -110,6 +110,13 @@ if(LANG==='zh') document.write('<link rel="stylesheet" crossorigin href="https:/
       <dt>Se tromper</dt><dd class="nb">La première fois, tu peux te rattraper, mais la série repart de zéro</dd><dd class="b">Tu peux te rattraper, mais la série repart de zéro</dd>
       <dt>Se faire tacler</dt><dd>Éteint une étoile, jamais une vie, et laisse la moitié de la jauge. Le méga-tir en coûte une aussi, les autres te restent</dd>
       <dt>Niveau suivant</dt><dd>Le géant peut revenir tant qu'il reste une étoile. Sinon, garde-les pour tes super tirs</dd>
+    </dl>
+    <h3 class="nb">Le mode Survivant</h3>
+    <dl class="nb">
+      <dt>Perdre le ballon</dt><dd>Pas de vies ici : celui qui le perd quitte le terrain, et les autres continuent sans lui. S'il a son étoile, il la perd à la place</dd>
+      <dt>Marquer</dt><dd>Fait revenir le premier sorti. Dans la cible, un deuxième revient avec lui</dd>
+      <dt>Rater son tir</dt><dd>Personne ne sort, mais on reprend le niveau, et personne ne revient</dd>
+      <dt>Seul sur le terrain</dt><dd>Suis les flèches, de plus en plus vite, jusqu'au but. À la première faute, le match est fini</dd>
     </dl>
     <h3>Face au but</h3>
     <dl>
@@ -254,11 +261,11 @@ if(LANG==='zh') document.write('<link rel="stylesheet" crossorigin href="https:/
 <script defer src="js/armure.js?v=02256f02"></script>
 <script defer src="js/frappes.js?v=93814567"></script>
 <script defer src="js/jeu.js?v=96a4ad5f"></script>
-<script defer src="js/survie.js?v=d312da34"></script>
+<script defer src="js/survie.js?v=47c767c9"></script>
 <script defer src="js/penalty.js?v=9b7bd7dc"></script>
 <script defer src="js/mega.js?v=e317cb64"></script>
 <script defer src="js/megatir.js?v=6c5b6768"></script>
-<script defer src="js/ecran.js?v=a94daa0f"></script>
+<script defer src="js/ecran.js?v=598bbfc6"></script>
 <script defer src="js/jauges.js?v=7280c2be"></script>
 <script defer src="js/tirs.js?v=1e14f65e"></script>
 <script defer src="js/disques.js?v=ce23b037"></script>
