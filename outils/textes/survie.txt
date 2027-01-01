@@ -1,0 +1,22 @@
+@ Le mode Survivant
+Survivant¦Survivor¦Superviviente¦サバイバー¦生存模式
+Le mode Survivant¦Survivor mode¦El modo Superviviente¦サバイバーモード¦生存模式玩法
+Pas de vies ici : celui qui le perd quitte le terrain, et les autres continuent sans lui. S'il a son étoile, il la perd à la place¦No lives here: whoever loses it leaves the pitch, and the others play on without them. A player with a star loses the star instead¦Aquí no hay vidas: quien lo pierde deja el campo y los demás siguen sin él. Si tiene su estrella, pierde la estrella en su lugar¦ライフはなし。失った選手はピッチを去り、残りのメンバーで続ける。星があれば、代わりに星を失うだけ¦这里没有生命：丢球的球员离场，其他人继续比赛。如果他有星星，就只失去星星
+Fait revenir le premier sorti. Dans la cible, un deuxième revient avec lui¦Brings back the first player who left. Hit the target and a second one returns too¦Hace volver al primero que salió. En la diana, un segundo vuelve con él¦最初に去った選手が戻る。的に当てれば、もう一人戻る¦最先离场的球员回来。射中靶心，还会再回来一名
+Personne ne sort, mais on reprend le niveau, et personne ne revient¦Nobody leaves, but the level starts over, and nobody returns¦Nadie sale, pero se repite el nivel, y nadie vuelve¦誰も去らないが、レベルはやり直し。誰も戻らない¦没有人离场，但本关重来，也没有人回来
+Seul sur le terrain¦Alone on the pitch¦Solo en el campo¦ひとりになったら¦场上只剩一人
+Suis les flèches, de plus en plus vite, jusqu'au but. À la première faute, le match est fini¦Follow the arrows, faster and faster, all the way to goal. One mistake and the match is over¦Sigue las flechas, cada vez más rápido, hasta la portería. Al primer fallo, se acaba el partido¦矢印に従い、どんどん速くゴールへ。一度でもミスすれば試合終了¦跟着箭头，越来越快，直到球门。一旦失误，比赛结束
+{} quitte le terrain¦{} leaves the pitch¦{} deja el campo¦{}がピッチを去る¦{}离场
+{} perd son étoile, mais reste¦{} loses the star, but stays¦{} pierde su estrella, pero se queda¦{}は星を失ったが、残る¦{}失去星星，但留在场上
+plus personne sur le terrain¦nobody left on the pitch¦no queda nadie en el campo¦ピッチには誰もいない¦场上已无人
+{} et {} reviennent !¦{} and {} are back!¦¡Vuelven {} y {}!¦{}と{}が戻ってきた！¦{}和{}回来了！
+{} revient !¦{} is back!¦¡Vuelve {}!¦{}が戻ってきた！¦{}回来了！
+# sur le terrain¦# on the pitch¦# en el campo¦ピッチに#人¦场上#人
+deux joueurs reviennent¦two players return¦vuelven dos jugadores¦二人戻ってくる¦两名球员回来
+Cible : un deuxième retour, mais sans super tir¦Target: a second return, but no super shot¦Diana: vuelve un segundo, pero sin supertiro¦的：もう一人戻る。ただしスーパーシュートは不可¦靶心：再回来一名，但不能用超级射门
+Vise la cible : un deuxième joueur reviendra¦Aim for the target: a second player will return¦Apunta a la diana: volverá un segundo jugador¦的を狙え：もう一人戻ってくる¦瞄准靶心：第二名球员会回来
+Seul contre tous !¦One against all!¦¡Solo contra todos!¦ひとり対全員！¦以一敌众！
+Sombrero !¦Sombrero!¦¡Sombrero!¦シャペウ！¦挑球过人！
+suis la flèche¦follow the arrow¦sigue la flecha¦矢印の方向へ¦跟着箭头
+Suis la flèche !¦Follow the arrow!¦¡Sigue la flecha!¦矢印の方向へ！¦跟着箭头！
+Glisse dans le sens de la flèche !¦Swipe the way the arrow points!¦¡Desliza hacia donde apunta la flecha!¦矢印の方向へスワイプ！¦朝箭头方向滑动！

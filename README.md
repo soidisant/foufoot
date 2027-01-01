@@ -30,6 +30,17 @@ Cinq titulaires sur le terrain, des remplaçants sur le banc, et un super tir di
 
 Un mode à part, de un à six joueurs sur le même écran. Chacun choisit son personnage et s'avance à son tour face au gardien : cinq tirs, puis mort subite. Tout seul, tiens le plus longtemps possible avant trois ratés. Avec la caméra, chaque joueur vient frapper avec son vrai pied.
 
+## Le mode Survivant
+
+Même terrain, mêmes gestes, mais plus de vies. Celui qui perd le ballon quitte le terrain, et les autres continuent sans lui.
+
+- **Un but fait revenir un joueur**, le premier sorti. Dans la cible bonus, un deuxième revient avec lui.
+- **Une étoile protège** : le joueur la perd au lieu de sortir.
+- **Un tir raté** ne fait sortir personne, mais on reprend le niveau, et personne ne revient.
+- **Seul contre tous.** Quand il n'en reste qu'un, il file vers le but : une flèche au-dessus de chaque défenseur donne le geste à faire, de plus en plus vite. S'il marque, un coéquipier revient et le match continue. À la première faute, c'est fini.
+
+La difficulté y monte plus vite que dans le match normal, et le record est à part. Ce mode se joue au doigt ou au clavier, pas à la caméra.
+
 ## Les commandes
 
 | Action | Clavier | Tactile | Caméra |

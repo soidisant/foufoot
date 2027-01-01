@@ -49,7 +49,7 @@ const SHOTS=[
       if(k<.80){ tp.set(x+(P?.2:.5),1.95,gz+1.45-(P?3.2:2.3)); tl.set(x,1.12,gz+6); return {vue:4,fov:P?77:58,roll:.04}; }
       tp.set(lerp(x,s.tx,.25),1.25,gz+(P?14.6:7.8)); tl.set(lerp(x,s.tx,P?.32:.3),1.25,gz); return {vue:5,fov:P?54:50,roll:s.dir*.03}; },
     but(s){ const p=S.sup.pal; jumeau.cache(); filet.frappe(s.tx,s.ty,1.55,true); me().x=0; if(p) p.f.group.scale.x=abs(p.f.group.scale.x); keeper.f.yaw=PI; return true; },
-    apres(s){ S.kz=1.45; const p=S.sup.pal, m=me(); if(p?.i!==-1||!S.party) return; const o=u=>mates.filter(o=>o!==m).sort((a,b)=>abs(a.x-m.x)-abs(b.x-m.x))[0], r=o(); // venu du banc : à la fête, il prend la place du voisin de son frère
+    apres(s){ S.kz=1.45; const p=S.sup.pal, m=me(); if(p?.i!==-1||!S.party) return; const o=u=>mates.filter(o=>o!==m).sort((a,b)=>abs(a.x-m.x)-abs(b.x-m.x))[0], r=o()||{ x:m.x+1.15, z:m.z+.5, f:{ yaw:.1, on:true } }; // venu du banc : à la fête, il prend la place du voisin de son frère
       p.x=r.x; p.z=r.z; p.f.yaw=r.f.yaw; if(r.f.on){ r.f.on=false; p.f.on=true; p.f.play('joy',9,{stay:true,n:r.f.act?.n??1}); p.f.face=cri(p.d); dire(p.f,2.2); } },
     fin(){ jumeau.cache(); joueurs.forEach(j=>{ const g=j.f.group.scale; g.x=abs(g.x); }); S.kz=0; if(keeper.f.act?.name==='blown'){ keeper.f.act=null; } keeper.f.yaw=PI; } },
   /* Le python naît du ballon (nait), l'attrape et ondule entre les défenseurs, s'enroule autour du gardien (tour), se dresse (leve), le regarde dans les yeux (face), puis plonge dans le but (mord) */
