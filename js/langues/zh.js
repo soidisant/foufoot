@@ -675,4 +675,5 @@ var TEXTES={
   "Glisse dans le sens de la flèche !": "朝箭头方向滑动！",
   "Plus de flèches": "不再有箭头",
   "lis leurs gestes": "看清他们的动作",
+  "dernière chance": "最后一次机会",
 };

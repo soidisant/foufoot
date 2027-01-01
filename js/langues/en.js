@@ -675,4 +675,5 @@ var TEXTES={
   "Glisse dans le sens de la flèche !": "Swipe the way the arrow points!",
   "Plus de flèches": "No more arrows",
   "lis leurs gestes": "read their moves",
+  "dernière chance": "last chance",
 };

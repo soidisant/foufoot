@@ -675,4 +675,5 @@ var TEXTES={
   "Glisse dans le sens de la flèche !": "矢印の方向へスワイプ！",
   "Plus de flèches": "もう矢印はない",
   "lis leurs gestes": "相手の動きを読め",
+  "dernière chance": "最後のチャンス",
 };

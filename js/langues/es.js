@@ -675,4 +675,5 @@ var TEXTES={
   "Glisse dans le sens de la flèche !": "¡Desliza hacia donde apunta la flecha!",
   "Plus de flèches": "Ya no hay flechas",
   "lis leurs gestes": "lee sus gestos",
+  "dernière chance": "última oportunidad",
 };

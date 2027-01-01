@@ -22,3 +22,4 @@ Suis la flèche !¦Follow the arrow!¦¡Sigue la flecha!¦矢印の方向へ！�
 Glisse dans le sens de la flèche !¦Swipe the way the arrow points!¦¡Desliza hacia donde apunta la flecha!¦矢印の方向へスワイプ！¦朝箭头方向滑动！
 Plus de flèches¦No more arrows¦Ya no hay flechas¦もう矢印はない¦不再有箭头
 lis leurs gestes¦read their moves¦lee sus gestos¦相手の動きを読め¦看清他们的动作
+dernière chance¦last chance¦última oportunidad¦最後のチャンス¦最后一次机会
