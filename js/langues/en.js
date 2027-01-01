@@ -658,7 +658,7 @@ var TEXTES={
   "Fait revenir le premier sorti. Dans la cible, un deuxième revient avec lui": "Brings back the first player who left. Hit the target and a second one returns too",
   "Personne ne sort, mais on reprend le niveau, et personne ne revient": "Nobody leaves, but the level starts over, and nobody returns",
   "Seul sur le terrain": "Alone on the pitch",
-  "Suis les flèches, de plus en plus vite, jusqu'au but. À la première faute, le match est fini": "Follow the arrows, faster and faster, all the way to goal. One mistake and the match is over",
+  "Tu vois par ses yeux, de plus en plus vite, jusqu'au but. La première fois, suis les flèches ; ensuite, lis leur attitude : de côté, roulette ; glissé, saut ; à deux, sombrero. À la première faute, le match est fini": "You see through their eyes, faster and faster, all the way to goal. The first time, follow the arrows; after that, read the defenders: from the side, spin; sliding, jump; two together, sombrero. One mistake and the match is over",
   "{} quitte le terrain": "{} leaves the pitch",
   "{} perd son étoile, mais reste": "{} loses the star, but stays",
   "plus personne sur le terrain": "nobody left on the pitch",
@@ -673,4 +673,6 @@ var TEXTES={
   "suis la flèche": "follow the arrow",
   "Suis la flèche !": "Follow the arrow!",
   "Glisse dans le sens de la flèche !": "Swipe the way the arrow points!",
+  "Plus de flèches": "No more arrows",
+  "lis leurs gestes": "read their moves",
 };

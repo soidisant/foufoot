@@ -5,7 +5,7 @@ Pas de vies ici : celui qui le perd quitte le terrain, et les autres continuent 
 Fait revenir le premier sorti. Dans la cible, un deuxième revient avec lui¦Brings back the first player who left. Hit the target and a second one returns too¦Hace volver al primero que salió. En la diana, un segundo vuelve con él¦最初に去った選手が戻る。的に当てれば、もう一人戻る¦最先离场的球员回来。射中靶心，还会再回来一名
 Personne ne sort, mais on reprend le niveau, et personne ne revient¦Nobody leaves, but the level starts over, and nobody returns¦Nadie sale, pero se repite el nivel, y nadie vuelve¦誰も去らないが、レベルはやり直し。誰も戻らない¦没有人离场，但本关重来，也没有人回来
 Seul sur le terrain¦Alone on the pitch¦Solo en el campo¦ひとりになったら¦场上只剩一人
-Suis les flèches, de plus en plus vite, jusqu'au but. À la première faute, le match est fini¦Follow the arrows, faster and faster, all the way to goal. One mistake and the match is over¦Sigue las flechas, cada vez más rápido, hasta la portería. Al primer fallo, se acaba el partido¦矢印に従い、どんどん速くゴールへ。一度でもミスすれば試合終了¦跟着箭头，越来越快，直到球门。一旦失误，比赛结束
+Tu vois par ses yeux, de plus en plus vite, jusqu'au but. La première fois, suis les flèches ; ensuite, lis leur attitude : de côté, roulette ; glissé, saut ; à deux, sombrero. À la première faute, le match est fini¦You see through their eyes, faster and faster, all the way to goal. The first time, follow the arrows; after that, read the defenders: from the side, spin; sliding, jump; two together, sombrero. One mistake and the match is over¦Ves por sus ojos, cada vez más rápido, hasta la portería. La primera vez, sigue las flechas; después, lee su actitud: de lado, ruleta; en plancha, salto; de dos en dos, sombrero. Al primer fallo, se acaba el partido¦選手の目線で、どんどん速くゴールへ。最初は矢印に従い、二度目からは相手の動きを読む：横から来たらルーレット、スライディングならジャンプ、二人並んだらシャペウ。一度でもミスすれば試合終了¦以球员的视角，越来越快，直到球门。第一次跟着箭头；之后要看对手的动作：从侧面来用马赛回旋，铲球就跳，两人并排就挑球过人。一旦失误，比赛结束
 {} quitte le terrain¦{} leaves the pitch¦{} deja el campo¦{}がピッチを去る¦{}离场
 {} perd son étoile, mais reste¦{} loses the star, but stays¦{} pierde su estrella, pero se queda¦{}は星を失ったが、残る¦{}失去星星，但留在场上
 plus personne sur le terrain¦nobody left on the pitch¦no queda nadie en el campo¦ピッチには誰もいない¦场上已无人
@@ -20,3 +20,5 @@ Sombrero !¦Sombrero!¦¡Sombrero!¦シャペウ！¦挑球过人！
 suis la flèche¦follow the arrow¦sigue la flecha¦矢印の方向へ¦跟着箭头
 Suis la flèche !¦Follow the arrow!¦¡Sigue la flecha!¦矢印の方向へ！¦跟着箭头！
 Glisse dans le sens de la flèche !¦Swipe the way the arrow points!¦¡Desliza hacia donde apunta la flecha!¦矢印の方向へスワイプ！¦朝箭头方向滑动！
+Plus de flèches¦No more arrows¦Ya no hay flechas¦もう矢印はない¦不再有箭头
+lis leurs gestes¦read their moves¦lee sus gestos¦相手の動きを読め¦看清他们的动作

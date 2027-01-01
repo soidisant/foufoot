@@ -37,7 +37,7 @@ Même terrain, mêmes gestes, mais plus de vies. Celui qui perd le ballon quitte
 - **Un but fait revenir un joueur**, le premier sorti. Dans la cible bonus, un deuxième revient avec lui.
 - **Une étoile protège** : le joueur la perd au lieu de sortir.
 - **Un tir raté** ne fait sortir personne, mais on reprend le niveau, et personne ne revient.
-- **Seul contre tous.** Quand il n'en reste qu'un, il file vers le but : une flèche au-dessus de chaque défenseur donne le geste à faire, de plus en plus vite. S'il marque, un coéquipier revient et le match continue. À la première faute, c'est fini.
+- **Seul contre tous.** Quand il n'en reste qu'un, il file vers le but : on voit par ses yeux, de plus en plus vite. La première fois d'un match, une flèche au-dessus de chaque défenseur donne le geste à faire. Ensuite, plus de flèches, il faut lire leur attitude : celui qui arrive de côté s'évite d'une roulette, celui qui glisse d'un saut, et les deux qui barrent la route d'un sombrero. S'il marque, un coéquipier revient et le match continue. À la première faute, c'est fini.
 
 La difficulté y monte plus vite que dans le match normal, les terrains s'allongent, et le record est à part. Ce mode se joue au doigt ou au clavier, pas à la caméra.
 

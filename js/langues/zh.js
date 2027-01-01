@@ -658,7 +658,7 @@ var TEXTES={
   "Fait revenir le premier sorti. Dans la cible, un deuxième revient avec lui": "最先离场的球员回来。射中靶心，还会再回来一名",
   "Personne ne sort, mais on reprend le niveau, et personne ne revient": "没有人离场，但本关重来，也没有人回来",
   "Seul sur le terrain": "场上只剩一人",
-  "Suis les flèches, de plus en plus vite, jusqu'au but. À la première faute, le match est fini": "跟着箭头，越来越快，直到球门。一旦失误，比赛结束",
+  "Tu vois par ses yeux, de plus en plus vite, jusqu'au but. La première fois, suis les flèches ; ensuite, lis leur attitude : de côté, roulette ; glissé, saut ; à deux, sombrero. À la première faute, le match est fini": "以球员的视角，越来越快，直到球门。第一次跟着箭头；之后要看对手的动作：从侧面来用马赛回旋，铲球就跳，两人并排就挑球过人。一旦失误，比赛结束",
   "{} quitte le terrain": "{}离场",
   "{} perd son étoile, mais reste": "{}失去星星，但留在场上",
   "plus personne sur le terrain": "场上已无人",
@@ -673,4 +673,6 @@ var TEXTES={
   "suis la flèche": "跟着箭头",
   "Suis la flèche !": "跟着箭头！",
   "Glisse dans le sens de la flèche !": "朝箭头方向滑动！",
+  "Plus de flèches": "不再有箭头",
+  "lis leurs gestes": "看清他们的动作",
 };

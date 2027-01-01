@@ -556,11 +556,12 @@ const pluie=(()=>{ const N=560, S_=150, g=new THREE.InstancedBufferGeometry(), a
   m.frustumCulled=false; m.renderOrder=18; m.visible=false; scene.add(m); return m; })();
 
 /* Plein écran : lignes de vitesse, éclairs d'impact */
-const FX={ uL:{value:0}, uC:{value:new THREE.Vector2(.5,.5)}, uT:{value:0}, uA:{value:1}, uI:{value:0}, uF:{value:new THREE.Vector4(1,1,1,0)} };
+const FX={ uL:{value:0}, uC:{value:new THREE.Vector2(.5,.5)}, uT:{value:0}, uA:{value:1}, uI:{value:0}, uF:{value:new THREE.Vector4(1,1,1,0)}, uV:{value:0} /* tunnel : les bords s'assombrissent, seulement dans le solo du mode Survivant */ };
 const fx=new THREE.Mesh(new THREE.PlaneGeometry(2,2),new THREE.ShaderMaterial({ uniforms:FX, transparent:true, depthTest:false, depthWrite:false,
   vertexShader:'varying vec2 vU;void main(){vU=uv;gl_Position=vec4(position.xy,0.,1.);}',
-  fragmentShader:`varying vec2 vU;uniform float uL,uT,uA,uI;uniform vec2 uC;uniform vec4 uF;float h(float n){return fract(sin(n*127.1)*43758.5453);}
+  fragmentShader:`varying vec2 vU;uniform float uL,uT,uA,uI,uV;uniform vec2 uC;uniform vec4 uF;float h(float n){return fract(sin(n*127.1)*43758.5453);}
   void main(){vec2 p=(vU-uC)*vec2(uA,1.);float r=length(p),a=atan(p.y,p.x)*44.,t=floor(uT*16.),i=floor(a),f=abs(fract(a)-.5)*2.,s=h(i+t*17.);
-  float r0=mix(.74,.36,clamp(uL*1.15,0.,1.))+h(i+t)*.34,wd=clamp((r-r0)*1.7,0.,.92),da=88.*fwidth(p.y)/max(r,.05);float l=step(1.-uL*.5,s)*(1.-smoothstep(wd-da,wd+da,f))*step(r0,r)*max(step(.5,uL),step(.08,p.y));vec4 c=vec4(1.,1.,1.,l*.9);
+  float r0=(mix(.74,.36,clamp(uL*1.15,0.,1.))+h(i+t)*.34)*(uV>0.&&uA<1.?.62:1.),wd=clamp((r-r0)*1.7,0.,.92),da=88.*fwidth(p.y)/max(r,.05);float l=step(1.-uL*.5,s)*(1.-smoothstep(wd-da,wd+da,f))*step(r0,r)*max(step(.5,uL),step(.08,p.y));vec4 c=vec4(1.,1.,1.,l*.9);
   if(uI>.5){float k=step(.52,h(floor(a*1.08)+t*3.))*smoothstep(.1,.2,r+h(i)*.12);float v=uI>1.5?1.-k:k;c=vec4(vec3(v),1.);}
+  if(uV>0.){vec2 q=(vU-uC)*2.;float v=smoothstep(.5,1.25,length(q)+.10*h(i+t*5.)*step(.35,r))*uV;float o=max(c.a,v);c=vec4(mix(vec3(.015,.02,.07),c.rgb,c.a/max(o,.001)),o);}
   c=mix(c,vec4(uF.rgb,1.),uF.a);gl_FragColor=c;}` })); fx.frustumCulled=false; fx.renderOrder=99; scene.add(fx);

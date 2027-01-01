@@ -658,7 +658,7 @@ var TEXTES={
   "Fait revenir le premier sorti. Dans la cible, un deuxième revient avec lui": "Hace volver al primero que salió. En la diana, un segundo vuelve con él",
   "Personne ne sort, mais on reprend le niveau, et personne ne revient": "Nadie sale, pero se repite el nivel, y nadie vuelve",
   "Seul sur le terrain": "Solo en el campo",
-  "Suis les flèches, de plus en plus vite, jusqu'au but. À la première faute, le match est fini": "Sigue las flechas, cada vez más rápido, hasta la portería. Al primer fallo, se acaba el partido",
+  "Tu vois par ses yeux, de plus en plus vite, jusqu'au but. La première fois, suis les flèches ; ensuite, lis leur attitude : de côté, roulette ; glissé, saut ; à deux, sombrero. À la première faute, le match est fini": "Ves por sus ojos, cada vez más rápido, hasta la portería. La primera vez, sigue las flechas; después, lee su actitud: de lado, ruleta; en plancha, salto; de dos en dos, sombrero. Al primer fallo, se acaba el partido",
   "{} quitte le terrain": "{} deja el campo",
   "{} perd son étoile, mais reste": "{} pierde su estrella, pero se queda",
   "plus personne sur le terrain": "no queda nadie en el campo",
@@ -673,4 +673,6 @@ var TEXTES={
   "suis la flèche": "sigue la flecha",
   "Suis la flèche !": "¡Sigue la flecha!",
   "Glisse dans le sens de la flèche !": "¡Desliza hacia donde apunta la flecha!",
+  "Plus de flèches": "Ya no hay flechas",
+  "lis leurs gestes": "lee sus gestos",
 };

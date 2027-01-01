@@ -658,7 +658,7 @@ var TEXTES={
   "Fait revenir le premier sorti. Dans la cible, un deuxième revient avec lui": "最初に去った選手が戻る。的に当てれば、もう一人戻る",
   "Personne ne sort, mais on reprend le niveau, et personne ne revient": "誰も去らないが、レベルはやり直し。誰も戻らない",
   "Seul sur le terrain": "ひとりになったら",
-  "Suis les flèches, de plus en plus vite, jusqu'au but. À la première faute, le match est fini": "矢印に従い、どんどん速くゴールへ。一度でもミスすれば試合終了",
+  "Tu vois par ses yeux, de plus en plus vite, jusqu'au but. La première fois, suis les flèches ; ensuite, lis leur attitude : de côté, roulette ; glissé, saut ; à deux, sombrero. À la première faute, le match est fini": "選手の目線で、どんどん速くゴールへ。最初は矢印に従い、二度目からは相手の動きを読む：横から来たらルーレット、スライディングならジャンプ、二人並んだらシャペウ。一度でもミスすれば試合終了",
   "{} quitte le terrain": "{}がピッチを去る",
   "{} perd son étoile, mais reste": "{}は星を失ったが、残る",
   "plus personne sur le terrain": "ピッチには誰もいない",
@@ -673,4 +673,6 @@ var TEXTES={
   "suis la flèche": "矢印の方向へ",
   "Suis la flèche !": "矢印の方向へ！",
   "Glisse dans le sens de la flèche !": "矢印の方向へスワイプ！",
+  "Plus de flèches": "もう矢印はない",
+  "lis leurs gestes": "相手の動きを読め",
 };
