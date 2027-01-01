@@ -9,7 +9,7 @@ const keeper={ f:new Fighter({style:'gardien',pal:keeperPal(0),num:1,face:2,size
 ventreMou.equipe(keeper.f); keeper.f.gants=true; keeper.f.base='keep'; keeper.f.yaw=PI;
 
 const S={ phase:'attack', demo:true, why:{}, passes:{}, t:0, level:1, lives:3, score:0, best:+store.get('best',0)||0, combo:0, carrier:2, waves:[], left:99, done:0, total:99, tail:0, nextGap:2.2, second:false,
-  feint:0, lock:0, scroll:0, speed:9, cz:0, gapX:3.8, goalZ:null, mid:-30, q:[], ts:1, slowT:0, slowK:1, shake:0, fade:0, fadeTo:0, lines:0, jump:0, tut:0, learn:{}, marks:[], R:levelRules(1), rival:RIVALS[0], seed:1, theme:0, aim:0, aimT:0,
+  lock:0, scroll:0, speed:9, cz:0, gapX:3.8, goalZ:null, mid:-30, q:[], ts:1, slowT:0, slowK:1, shake:0, fade:0, fadeTo:0, lines:0, jump:0, tut:0, learn:{}, marks:[], R:levelRules(1), rival:RIVALS[0], seed:1, theme:0, aim:0, aimT:0,
   duel:null, aimY:0, sig:.06, ball:{ mode:'feet', x:0, y:CFG.ball, z:0, t:0 }, cam:{cut:true}, stat:{ noExit:0, minNotice:9, waves:0 } };
 let rnd=mulberry(1);
 /* Une jauge par joueur (j.jauge, de 0 à 1) : elle monte quand il REÇOIT une passe réussie, et reste d'un niveau à l'autre. Pleine, elle ouvre SA frappe, une fois.
@@ -19,6 +19,10 @@ let rnd=mulberry(1);
 const JAUGE={ taille:.95, oubli:.25, meneur:0, tacle:.5, premier:2.2, but:.2, sauve:1, rendu:.5, arret:1 }; // but : ce que gagne le buteur ; sauve : ballon perdu, l'étoile paie à la place de la vie (1 : celle du porteur, 2 : n'importe laquelle, 0 : jamais) ; rendu : ce qui reste dans la jauge quand l'étoile est perdue ; arret : 1, un tir raté fait reprendre le niveau au lieu de coûter une vie
 const pretM=m=>m.j.jauge>=1, enTete=()=>mates.filter(m=>!pretM(m)).sort((a,b)=>b.j.jauge-a.j.jauge||a.i-b.i)[0], videJauges=()=>joueurs.forEach(j=>j.jauge=0);
 Object.defineProperty(S,'stars',{ enumerable:true, get:()=>pretM(me())?tirDe(me().d.tir):0, set:v=>{ me().j.jauge=v?1:0; } });
+/* Le délai entre deux gestes (roulette, saut d'un défenseur debout) appartient au joueur qui vient d'en faire un : après une passe, le coéquipier peut enchaîner le sien.
+   À la caméra il reste commun, mais court. S.feint se lit comme avant : ce qu'il reste à attendre au porteur du ballon. */
+const gestesPrets=()=>{ S.geste=0; mates.forEach(m=>m.geste=0); };
+Object.defineProperty(S,'feint',{ enumerable:true, get:()=>body.on?S.geste||0:me().geste||0, set:v=>{ body.on?S.geste=v:me().geste=v; } });
 /* Avec la caméra : un geste est plus lent qu'une touche. La difficulté monte moins vite, une nouveauté à la fois, et les fenêtres comptent le retard mesuré. */
 const body={ act:0, on:false, live:false, foot:null, passT:-9, lastG:0, lag:.15, feet:true, seen:0, g:null };
 const bodyRules=L=>{ const E=levelRules(1+(L-1)*.6), soft=max(0,.18-.03*L); return { ...E, waves:min(4+L,14), speed:E.speed*.88, gap:E.gap*1.32, pair:1.9, apresLob:1.75, perfect:E.perfect+.17+body.lag+soft, good:E.good+.25+body.lag+soft,
@@ -59,7 +63,7 @@ const ESSAI=LOCALE&&new URLSearchParams(location.search).has('geant')?clamp(+new
 function newGame(){ tidy(); S.demo=false; S.bodyGame=body.on; S.best=+store.get(sk('best'),0)||0; S.level=0; S.lives=3; S.score=0; S.combo=0; videJauges(); if(ESSAI) joueurs.forEach(j=>j.jauge=1); joueurs.forEach(j=>j.buts=j.belles=0); S.fauteNiv=0; S.deblo=S.dit=0; oublieEtoiles(); S.why={}; S.passes={}; S.learn=learnt(); S.tut=S.learn.pass?2:0; S.an=S.seed; /* le voyage de cette partie : tiré d'avance, le premier lieu est déjà peint */ S.seed=(Math.random()*1e9)|0; rnd=mulberry(S.seed); $('title').style.opacity=0; $('title').inert=true; $('over').hidden=true; clearTimeout(titleT); titleT=setTimeout(()=>$('title').hidden=true,260); $('hud').hidden=false; sfx.whistle(2); startLevel(ESSAI||1); if(body.on&&!mains()) attendre(.8); }
 function startLevel(L){ S.level=L; S.R=rulesFor(L); finFaute(); S.rival=RIVALS[(L-1)%RIVALS.length]; S.done=S.lobs=0; if(L>1){ const tete=max(0,...joueurs.map(j=>j.jauge<1?j.jauge:0)); for(const j of joueurs) if(j.jauge<1) j.jauge*=1-(j.jauge===tete?JAUGE.meneur:JAUGE.oubli); } S.avant={j:joueurs.map(j=>j.jauge),b:joueurs.map(j=>j.brille),score:S.score}; S.total=S.left=S.R.waves; S.ready=false; setPhase('intro'); { const l=lieuDe(L); card(`Niveau ${L}`,S.rival,S.R.pluie,LIEUX[l.k]?.nom,l.s); } }
 function kickoff(waves){ // remet tout le monde en jeu
-  finMega(); finSuper(); clearWaves(); S.party=0; S.fe=null; astre.visible=false; S.carrier=2; S.goalZ=null; S.duel=null; S.bonus=null; S.mid=-34; S.left=waves; S.tail=CFG.reveal-S.R.gap+.35; S.nextGap=S.R.gap; S.second=false; S.feint=0; S.last=null; keeper.f.on=false; lineUp(); S.ball.mode='feet'; aura.forEach(a=>a.visible=false); trails.forEach(t=>t.p.length=0); S.cam.cut=true; S.cz=0; }
+  finMega(); finSuper(); clearWaves(); S.party=0; S.fe=null; astre.visible=false; S.carrier=2; S.goalZ=null; S.duel=null; S.bonus=null; S.mid=-34; S.left=waves; S.tail=CFG.reveal-S.R.gap+.35; S.nextGap=S.R.gap; S.second=false; gestesPrets(); S.last=null; keeper.f.on=false; lineUp(); S.ball.mode='feet'; aura.forEach(a=>a.visible=false); trails.forEach(t=>t.p.length=0); S.cam.cut=true; S.cz=0; }
 
 /* ---- vagues ---- */
 function spawnWave(ttc,second){ const m=me(), dir=S.demo?(art()<.78?1:-1):rnd()<.5?-1:1, r=takeRival(m.x+dir*min(ttc,2.4)*1.9, S.cz-(S.speed+4)*ttc); S.waves.push({ ttc, second, dir, r, beaten:false, set:false, marks:new Set(), blockers:[], delay:!second&&rnd()<S.R.pDelay?.35:0 }); const w=S.waves.at(-1); if(!S.demo&&!second&&!w.delay&&S.R.pGl&&(rnd()<S.R.pGl||(!S.learn.saut&&S.left<S.total-1))) w.gl=true; /* le tout premier vient à coup sûr, et le jeu l'attend */ S.stat.waves++; }
@@ -128,7 +132,7 @@ function doSaut(){ const w=head(), R=S.R, b=S.ball, m=me(), gl=w?.parti; if(vaGl
   m.f.play('saut',d,{h:.98}); Object.assign(b,{mode:'fly',lob:false,suit:m,t:0,d:d*.94,q,fx:b.x,fy:b.y,fz:b.z,to:m,arc:.98}); beat(w,q); if(r){ r.px=m.x+w.dir*.22; r.v=max(4.5,loin/tc-S.speed); r.file=tc; }
   sfx.saut(); puff(m.x,.04,m.z,4,{s:.15,c:0xf6f3e0,v:1.5,l:.5}); puff(m.x,.05,m.z,9,{s:.07,k:2,c:0x5d8a3c,v:2.8,up:1.8}); S.last=null; S.stat.sauts=(S.stat.sauts||0)+1; if(gl){ S.learn.saut=3; S.learn.sauts=(S.learn.sauts||0)+1; } if(closed(w)) S.learn.out=1;
   gain(q,gl?q:q-1,q===2?'Saut parfait !':'Saut !'); if(q===2) slow(.32,.34); }
-function doFeint(){ const w=head(), R=S.R; if(S.lock>0) return; if(w?.parti&&w.ttc<=R.good){ S.lock=.25; sfx.early(); pop('Il glisse !','saute, ou passe le ballon','#cfd8ff'); return; } if(S.feint>0) return; if(!w||w.ttc>R.good){ S.lock=.25; if(w){ sfx.early(); pop('Trop tôt','','#cfd8ff'); } return; }
+function doFeint(){ const w=head(), R=S.R; if(S.lock>0) return; if(w?.parti&&w.ttc<=R.good){ S.lock=.25; sfx.early(); pop('Il glisse !','saute, ou passe le ballon','#cfd8ff'); return; } if(S.feint>0){ if(!body.on&&w&&w.ttc<=R.good){ S.lock=.25; sfx.early(); pop('Pas encore','fais une passe','#cfd8ff'); } return; } if(!w||w.ttc>R.good){ S.lock=.25; if(w){ sfx.early(); pop('Trop tôt','','#cfd8ff'); } return; }
   const q=w.ttc<=R.perfect?2:1, m=me(); S.feint=body.on?1.2:CFG.feintCd; m.f.play('spin',.5); m.off=(w.dir>0?-1:1)*1.15; beat(w,q); if(w.r) w.r.px=m.x+w.dir*.5; sfx.feint(); S.last=null; if(closed(w)) S.learn.out=1; gain(q,q-1,q===2?'Feinte parfaite !':'Feinte !'); }
 // un tour commence souvent par un pas : si une passe vient de partir à cause de lui, le ballon revient et c'est une roulette
 function takeBack({from,w},geste='act'){ note('reprise',{from,geste}); const b=S.ball; S.carrier=from; S.last=null; suitDon(me()); Object.assign(b,{mode:'fly',lob:false,suit:null,t:0,d:.16,fx:b.x,fy:b.y,fz:b.z,to:mates[from],arc:.12}); if(w&&!w.beaten){ S.feint=S.lock=0; press(geste); return; } S.feint=1.2; me().f.play('spin',.5); sfx.feint(); pop('Roulette !','','#e9b93c'); }
@@ -248,7 +252,7 @@ function tick(rt){ if(S.eq&&equipeTick(rt)) return; if(S.bal) return baladeTick(
   // vitesse du monde
   let v=R.speed; if(S.demo) v=9.5; if(S.phase==='box') v=S.duel?surgi()?elanFaute():S.duel.wait||S.duel.pen?0:(CFG.duel-CFG.shootTo)*2/R.duel:R.speed; if(S.phase==='lost') v=S.t<.75?2.5:R.speed*.8; if(S.lab) v=0; if(['shot','saved','goal'].includes(S.phase)) v=S.phase==='shot'?3:0; if(S.phase==='faute') v=S.t<.75?2.5:0; if(S.phase==='over'||S.phase==='tour'||S.phase==='bilan') v=0; if(S.phase==='super') v=S.sup.stage<2?3.5:0; if(S.phase==='mega') v=megaVitesse();
   S.speed=S.phase==='super'?v:damp(S.speed,v,S.phase==='goal'||S.phase==='saved'||S.duel?9:3.4,dt);
-  S.feint=max(0,S.feint-dt); S.lock=max(0,S.lock-(ts<.2?rt:dt)); /* quand le jeu attend la bonne touche, le temps est arrêté : le verrou, lui, continue */
+  S.geste=max(0,(S.geste||0)-dt); for(const m of mates) m.geste=max(0,(m.geste||0)-dt); S.lock=max(0,S.lock-(ts<.2?rt:dt)); /* quand le jeu attend la bonne touche, le temps est arrêté : le verrou, lui, continue */
 
   // actions : une touche pressée pendant une passe attend l'arrivée du ballon
   while(S.q.length){ const {t,v}=S.q[0]; let {a}=S.q[0]; if(b.mode==='fly'&&(S.phase==='attack'||S.phase==='box')){ if(S.clock-t<(body.on?.8:a==='loin'&&pretM(me())?1:a==='jump'&&!b.suit?SAUT.vol:.22)) break; S.q.shift(); continue; }
