@@ -23,7 +23,7 @@ const joueurs=EFFECTIF.map(d=>({ d, f:new Fighter({style:d.style,pal:KIT(d.skin,
 // Les cinq titulaires, de gauche à droite : mates[i] garde la place sur le terrain, on y change le joueur. Les autres sont sur le banc
 const DEPART=['adrien','senou','ben','gaelle','max'];
 const mates=DEPART.map((_,i)=>({ f:null, d:null, j:null, i, x:0, z:-3, off:0, hop:-1, down:0 }));
-const PLACES=[...mates]; // mates ne contient que ceux qui sont sur le terrain : cinq, sauf en mode Survivant où il rétrécit (survie.js)
+const PLACES=[...mates]; // mates ne contient que ceux qui sont sur le terrain : cinq, sauf dans « Un pour tous » où il rétrécit (survie.js)
 const rangs=n=>{ mates.length=0; for(let i=0;i<n;i++){ PLACES[i].i=i; mates.push(PLACES[i]); } };
 const renforts=[]; // un joueur du banc venu le temps d'une frappe : même forme que mates, animé comme eux
 for(const d of EFFECTIF) NOMS.add(d.nom);

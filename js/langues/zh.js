@@ -653,9 +653,13 @@ var TEXTES={
   "Arrêter le temps": "让时间停下",
   "Laisser passer le temps": "让时间流逝",
 
-  // Le mode Survivant
-  "Survivant": "生存模式",
-  "Le mode Survivant": "生存模式玩法",
+  // Le mode « Un pour tous », et le choix du match
+  "Choisis ton match": "选择比赛",
+  "À la vie, à la mort": "生死与共",
+  "Trois vies. Un ballon perdu en coûte une.": "三条命，丢球就少一条。",
+  "Un pour tous": "我为人人",
+  "Pas de vies. Qui perd le ballon quitte le terrain, un but fait revenir un joueur.": "没有命数。丢球的人离场，进一球就有一人回来。",
+  "Le mode « Un pour tous »": "“我为人人”模式",
   "Pas de vies ici : celui qui le perd quitte le terrain, et les autres continuent sans lui. S'il a son étoile, il la perd à la place": "这里没有生命：丢球的球员离场，其他人继续比赛。如果他有星星，就只失去星星",
   "Fait revenir le premier sorti. Dans la cible, un deuxième revient avec lui": "最先离场的球员回来。射中靶心，还会再回来一名",
   "Personne ne sort, mais on reprend le niveau, et personne ne revient": "没有人离场，但本关重来，也没有人回来",

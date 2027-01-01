@@ -653,9 +653,13 @@ var TEXTES={
   "Arrêter le temps": "Stop time",
   "Laisser passer le temps": "Let time pass",
 
-  // Le mode Survivant
-  "Survivant": "Survivor",
-  "Le mode Survivant": "Survivor mode",
+  // Le mode « Un pour tous », et le choix du match
+  "Choisis ton match": "Choose your match",
+  "À la vie, à la mort": "Do or die",
+  "Trois vies. Un ballon perdu en coûte une.": "Three lives. A lost ball costs one.",
+  "Un pour tous": "One for all",
+  "Pas de vies. Qui perd le ballon quitte le terrain, un but fait revenir un joueur.": "No lives. Lose the ball and you leave the pitch; a goal brings a player back.",
+  "Le mode « Un pour tous »": "“One for all” mode",
   "Pas de vies ici : celui qui le perd quitte le terrain, et les autres continuent sans lui. S'il a son étoile, il la perd à la place": "No lives here: whoever loses it leaves the pitch, and the others play on without them. A player with a star loses the star instead",
   "Fait revenir le premier sorti. Dans la cible, un deuxième revient avec lui": "Brings back the first player who left. Hit the target and a second one returns too",
   "Personne ne sort, mais on reprend le niveau, et personne ne revient": "Nobody leaves, but the level starts over, and nobody returns",

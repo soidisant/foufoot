@@ -556,7 +556,7 @@ const pluie=(()=>{ const N=560, S_=150, g=new THREE.InstancedBufferGeometry(), a
   m.frustumCulled=false; m.renderOrder=18; m.visible=false; scene.add(m); return m; })();
 
 /* Plein écran : lignes de vitesse, éclairs d'impact */
-const FX={ uL:{value:0}, uC:{value:new THREE.Vector2(.5,.5)}, uT:{value:0}, uA:{value:1}, uI:{value:0}, uF:{value:new THREE.Vector4(1,1,1,0)}, uV:{value:0} /* tunnel : les bords s'assombrissent, seulement dans le solo du mode Survivant */ };
+const FX={ uL:{value:0}, uC:{value:new THREE.Vector2(.5,.5)}, uT:{value:0}, uA:{value:1}, uI:{value:0}, uF:{value:new THREE.Vector4(1,1,1,0)}, uV:{value:0} /* tunnel : les bords s'assombrissent, seulement dans la course en solo */ };
 const fx=new THREE.Mesh(new THREE.PlaneGeometry(2,2),new THREE.ShaderMaterial({ uniforms:FX, transparent:true, depthTest:false, depthWrite:false,
   vertexShader:'varying vec2 vU;void main(){vU=uv;gl_Position=vec4(position.xy,0.,1.);}',
   fragmentShader:`varying vec2 vU;uniform float uL,uT,uA,uI,uV;uniform vec2 uC;uniform vec4 uF;float h(float n){return fract(sin(n*127.1)*43758.5453);}

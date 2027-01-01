@@ -653,9 +653,13 @@ var TEXTES={
   "Arrêter le temps": "時間を止める",
   "Laisser passer le temps": "時間を進める",
 
-  // Le mode Survivant
-  "Survivant": "サバイバー",
-  "Le mode Survivant": "サバイバーモード",
+  // Le mode « Un pour tous », et le choix du match
+  "Choisis ton match": "試合をえらぼう",
+  "À la vie, à la mort": "生死を共に",
+  "Trois vies. Un ballon perdu en coûte une.": "ライフは三つ。ボールを失うと一つ減る。",
+  "Un pour tous": "ひとりはみんなのために",
+  "Pas de vies. Qui perd le ballon quitte le terrain, un but fait revenir un joueur.": "ライフなし。ボールを失った選手は去り、ゴールで一人戻る。",
+  "Le mode « Un pour tous »": "「ひとりはみんなのために」モード",
   "Pas de vies ici : celui qui le perd quitte le terrain, et les autres continuent sans lui. S'il a son étoile, il la perd à la place": "ライフはなし。失った選手はピッチを去り、残りのメンバーで続ける。星があれば、代わりに星を失うだけ",
   "Fait revenir le premier sorti. Dans la cible, un deuxième revient avec lui": "最初に去った選手が戻る。的に当てれば、もう一人戻る",
   "Personne ne sort, mais on reprend le niveau, et personne ne revient": "誰も去らないが、レベルはやり直し。誰も戻らない",

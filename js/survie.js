@@ -1,5 +1,5 @@
 'use strict';
-/* ============ 10 quater. Le mode Survivant ============
+/* ============ 10 quater. Le mode « Un pour tous » (d'abord appelé Survivant, d'où les noms en surv) ============
    Plus de vies : un ballon perdu, et celui qui l'a perdu quitte le terrain. Les autres resserrent les rangs et le niveau continue.
    S.surv existe seulement dans ce mode : sortis, les joueurs dehors dans l'ordre de leur sortie ; part, celui qui est en train de sortir.
    mates ne contient que ceux qui jouent (rangs() dans effectif.js). Avec cinq joueurs, tout se calcule comme dans le match normal.
@@ -8,7 +8,6 @@
    Pas de caméra ni de tacle assassin dans ce mode ; le géant seulement à cinq. */
 const survCle=()=>S.surv?'survie':sk('best'), survNeuf=()=>{ joueurs.forEach(j=>j.sorti=false); if(S.surv) S.surv={ sortis:[], part:null }; };
 function survLance(){ if(!S.demo||S.eq||S.bal||S.tab||S.lab||body.on) return; S.surv={}; newGame(); }
-$('survb').addEventListener('click',e=>{ if(e.pointerType) mode(e.pointerType==='touch'); audioInit(); view.focus({preventScroll:true}); survLance(); });
 /* Un but fait revenir un joueur : si la difficulté plafonnait comme dans le match normal, une bonne équipe resterait au complet pour toujours. Elle monte donc plus vite, et plafonne bien plus tard (vers le niveau 28) :
    pente, les niveaux comptent double ou presque ; vagues et long, des terrains plus longs ; après le niveau apres, à chaque niveau, les défenseurs se resserrent (serre), courent plus vite (vite) et laissent moins de marge (marge), jusqu'aux limites [plancher]. */
 const SURV={ pente:1.6, vagues:2, long:30, apres:8, serre:[.022,.66], vite:[.35,31], marge:[.012,.8] };

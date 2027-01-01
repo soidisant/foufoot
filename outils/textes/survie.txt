@@ -1,6 +1,10 @@
-@ Le mode Survivant
-Survivant¦Survivor¦Superviviente¦サバイバー¦生存模式
-Le mode Survivant¦Survivor mode¦El modo Superviviente¦サバイバーモード¦生存模式玩法
+@ Le mode « Un pour tous », et le choix du match
+Choisis ton match¦Choose your match¦Elige tu partido¦試合をえらぼう¦选择比赛
+À la vie, à la mort¦Do or die¦A vida o muerte¦生死を共に¦生死与共
+Trois vies. Un ballon perdu en coûte une.¦Three lives. A lost ball costs one.¦Tres vidas. Un balón perdido cuesta una.¦ライフは三つ。ボールを失うと一つ減る。¦三条命，丢球就少一条。
+Un pour tous¦One for all¦Uno para todos¦ひとりはみんなのために¦我为人人
+Pas de vies. Qui perd le ballon quitte le terrain, un but fait revenir un joueur.¦No lives. Lose the ball and you leave the pitch; a goal brings a player back.¦Sin vidas. Quien pierde el balón deja el campo; un gol hace volver a un jugador.¦ライフなし。ボールを失った選手は去り、ゴールで一人戻る。¦没有命数。丢球的人离场，进一球就有一人回来。
+Le mode « Un pour tous »¦“One for all” mode¦El modo «Uno para todos»¦「ひとりはみんなのために」モード¦“我为人人”模式
 Pas de vies ici : celui qui le perd quitte le terrain, et les autres continuent sans lui. S'il a son étoile, il la perd à la place¦No lives here: whoever loses it leaves the pitch, and the others play on without them. A player with a star loses the star instead¦Aquí no hay vidas: quien lo pierde deja el campo y los demás siguen sin él. Si tiene su estrella, pierde la estrella en su lugar¦ライフはなし。失った選手はピッチを去り、残りのメンバーで続ける。星があれば、代わりに星を失うだけ¦这里没有生命：丢球的球员离场，其他人继续比赛。如果他有星星，就只失去星星
 Fait revenir le premier sorti. Dans la cible, un deuxième revient avec lui¦Brings back the first player who left. Hit the target and a second one returns too¦Hace volver al primero que salió. En la diana, un segundo vuelve con él¦最初に去った選手が戻る。的に当てれば、もう一人戻る¦最先离场的球员回来。射中靶心，还会再回来一名
 Personne ne sort, mais on reprend le niveau, et personne ne revient¦Nobody leaves, but the level starts over, and nobody returns¦Nadie sale, pero se repite el nivel, y nadie vuelve¦誰も去らないが、レベルはやり直し。誰も戻らない¦没有人离场，但本关重来，也没有人回来

@@ -30,9 +30,9 @@ Cinq titulaires sur le terrain, des remplaçants sur le banc, et un super tir di
 
 Un mode à part, de un à six joueurs sur le même écran. Chacun choisit son personnage et s'avance à son tour face au gardien : cinq tirs, puis mort subite. Tout seul, tiens le plus longtemps possible avant trois ratés. Avec la caméra, chaque joueur vient frapper avec son vrai pied.
 
-## Le mode Survivant
+## Le mode « Un pour tous »
 
-Même terrain, mêmes gestes, mais plus de vies. Celui qui perd le ballon quitte le terrain, et les autres continuent sans lui.
+« Coup d'envoi » propose deux matchs : « À la vie, à la mort », avec trois vies, et « Un pour tous ». Ici, même terrain, mêmes gestes, mais plus de vies. Celui qui perd le ballon quitte le terrain, et les autres continuent sans lui.
 
 - **Un but fait revenir un joueur**, le premier sorti. Dans la cible bonus, un deuxième revient avec lui.
 - **Une étoile protège** : le joueur la perd au lieu de sortir.

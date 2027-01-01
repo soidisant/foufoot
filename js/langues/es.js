@@ -653,9 +653,13 @@ var TEXTES={
   "Arrêter le temps": "Parar el tiempo",
   "Laisser passer le temps": "Dejar pasar el tiempo",
 
-  // Le mode Survivant
-  "Survivant": "Superviviente",
-  "Le mode Survivant": "El modo Superviviente",
+  // Le mode « Un pour tous », et le choix du match
+  "Choisis ton match": "Elige tu partido",
+  "À la vie, à la mort": "A vida o muerte",
+  "Trois vies. Un ballon perdu en coûte une.": "Tres vidas. Un balón perdido cuesta una.",
+  "Un pour tous": "Uno para todos",
+  "Pas de vies. Qui perd le ballon quitte le terrain, un but fait revenir un joueur.": "Sin vidas. Quien pierde el balón deja el campo; un gol hace volver a un jugador.",
+  "Le mode « Un pour tous »": "El modo «Uno para todos»",
   "Pas de vies ici : celui qui le perd quitte le terrain, et les autres continuent sans lui. S'il a son étoile, il la perd à la place": "Aquí no hay vidas: quien lo pierde deja el campo y los demás siguen sin él. Si tiene su estrella, pierde la estrella en su lugar",
   "Fait revenir le premier sorti. Dans la cible, un deuxième revient avec lui": "Hace volver al primero que salió. En la diana, un segundo vuelve con él",
   "Personne ne sort, mais on reprend le niveau, et personne ne revient": "Nadie sale, pero se repite el nivel, y nadie vuelve",
