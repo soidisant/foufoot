@@ -70,7 +70,6 @@ var TEXTES={
   "Super tir": "超级射门",
   "La hauteur": "高度",
   "Le côté": "方向",
-  "Glisse sur le côté pour te décaler": "左右滑动调整站位",
   "pour te décaler": "调整站位",
   "Passe du pied vers un coéquipier !": "用脚传给队友！",
   "Tends le bras vers un coéquipier !": "向队友方向伸手！",
@@ -88,7 +87,6 @@ var TEXTES={
   "un bras vers le ciel": "单臂指天",
 
   // Messages en match
-  "Super tir au maximum": "超级射门已蓄满",
   "Parfait !": "完美！",
   "Bien": "不错",
   "score ×#": "得分×#",
@@ -682,7 +680,6 @@ var TEXTES={
   "Plus de flèches": "不再有箭头",
   "lis leurs gestes": "看清他们的动作",
   "dernière chance": "最后一次机会",
-  "# le gardien sort à sa rencontre": "门将出击#人",
   "Le gardien sort !": "门将出击！",
   "tire vite, ou élimine-le": "快射，或过掉他",
   "Tire tout de suite !": "马上射门！",

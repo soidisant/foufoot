@@ -6,7 +6,7 @@
    Rien ne l'annonce avant le face-à-face : même mur, même cible. Le super tir reste possible. SORTIE.chance=[0,0] retire tout cela.
    chance : après une sortie, après un face-à-face ordinaire. T : secondes entre le départ et le contact, du début à la fin. large : largeur couverte, de tout près et sur sa ligne (en part de R.reach). reste : secondes pour pousser le ballon dans le but vide. */
 const SORTIE={ chance:[.4,.7], T:[2.15,1.5], geste:.42, plonge:.72, passe:.86, contact:16.5, reste:2, large:[1.15,.8], lecon:2 };
-const sort_=()=>S.duel?.sortie, sortDevant=()=>sort_()?.etape==='vient', sortNeuf=()=>(S.learn.sort||0)<1;
+const sort_=()=>S.duel?.sortie, sortNeuf=()=>(S.learn.sort||0)<1;
 function sortieTire(){ const V=S.surv; if(!soloFace()||S.duel?.pen) return false; const h=mulberry(S.seed+S.level*977+(V.solos||0)*131+5)(), oui=V.force??h<SORTIE.chance[V.sortie===false?1:0]; V.sortie=oui; return oui; }
 function sortieDebut(){ if(!S.surv||!sortieTire()) return; const D=S.duel, q=S.surv.face, h=mulberry(S.seed+S.level*31+3)(); D.sortie={ etape:'vient', t:0, p:0, v:0, T:lerp(...SORTIE.T,q)*(sortNeuf()?1.2:1), dir:h<.5?-1:1, pret:null, vue:0, arret:false }; D.cam=0; for(const r of S.guards){ r.block=false; r.guard=(r.x<0?-1:1)*(4.6+abs(r.ph%1.4)); } // le mur s'écarte pour le laisser passer
   note('sortie',{niv:S.level}); S.stat.sorties=(S.stat.sorties||0)+1; keeper.f.base='run'; dire(keeper.f,1.4); pop('Le gardien sort !',S.stars||!sortNeuf()?'':'tire vite, ou élimine-le','#ffb27a',sortNeuf()); sfx.swoop(); }

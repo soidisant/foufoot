@@ -40,7 +40,7 @@ function labGot(ok,g,why=''){ const L=S.lab; if(L.got) return; L.got={ok,g}; L.r
 const labBusy=()=>!!S.lab&&(S.lab.done||S.lab.i<0||S.lab.quiet>0||!!S.lab.got||!!S.lab.tb);
 // de combien le ballon part avant ou après le bout du geste
 function labGap(tb){ let b=null; for(const f of trace.F) if(f.k?.hit&&f.t>tb-.7&&f.t<tb+.5&&(!b||f.k.hit>b.k.hit)) b=f; if(!b) return ''; const d=tb-b.t; return abs(d)<.05?'Ballon parti pile au bout de ton geste':`Ballon parti ${abs(d).toFixed(2).replace('.',LANG==='fr'||LANG==='es'?',':'.')} s ${d<0?'avant':'après'} le bout de ton geste`; }
-function labTick(dt,rt){ const L=S.lab, now=performance.now()/1000, main=L.mode==='doigt'; if(main&&S.duel&&S.duel.vu!==L.i){ S.duel.vu=L.i; S.duel.cam=max(0,L.i)%3; S.duel.side=L.i%2?-1:1; S.cam.cut=true; } /* les cadrages du match, tour à tour */ keeper.x=99; keeper.f.on=false; if(S.phase==='goal') S.net+=dt; if(L.done) return;
+function labTick(dt,rt){ const L=S.lab, now=performance.now()/1000, main=L.mode==='doigt'; if(main&&S.duel&&S.duel.vu!==L.i){ S.duel.vu=L.i; S.duel.cam=max(0,L.i)%3; S.duel.side=L.i%2?-1:1; S.cam.cut=true; } /* les cadrages du match, tour à tour */ keeper.x=99; keeper.f.on=false; if(L.done) return;
   if(L.i<0&&main){ if((L.ok+=rt)>2.4) labNext(); return; }
   if(L.i<0){ L.ok=enPlace(L.pl,true)?L.ok+rt:0; put('labplace',body.feet&&body.g.mal?'Recule : ta tête sort de l\'image':body.feet?'Je t\'attends, prends ton temps':'Je dois voir tes pieds',v=>labSay(v)); if(L.ok>.4) labNext(); return; } L.quiet=max(0,L.quiet-rt);
   if(L.tb&&!L.got){ // le geste a été pris : on attend que le ballon arrive

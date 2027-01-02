@@ -1,7 +1,7 @@
 (async()=>{ // la frappe Globulaire, seule : interrompue à chaque moment, accélérée, enchaînée, et rien ne traîne ensuite
 const g=__game,S=g.S,d=g.debug,out=[]; d.manual(true); const dit=(n,ok,v='')=>out.push((ok?'ok  ':'NON ')+n+(v===''?'':' : '+v)), EQ=['adrien','senou','matthieu','gaelle','max'];
 const fini=a=>Array.from(a).every(Number.isFinite), espion={}; for(const [o,k] of [[globe,'globe'],[rosace,'rosace']]){ const m=o.montre, c=o.cache; espion[k]=false; o.montre=function(...a){ espion[k]=true; return m.apply(this,a); }; o.cache=function(...a){ espion[k]=false; return c.apply(this,a); }; }
-const vus=()=>{ const l=[]; scene.traverseVisible(o=>{ const u=o.material?.uniforms; if(u?.uC&&u?.uV) l.push('globe'); if(o===rosace.g) l.push('rose'); }); return l; };
+const vus=()=>{ const l=[]; scene.traverseVisible(o=>{ const u=o.material?.uniforms; if(u?.uC&&u?.uV&&u?.uD) l.push('globe'); if(o===rosace.g) l.push('rose'); }); return l; };
 const reste=()=>[...vus(),...(ballM.visible&&ballG.visible?[]:['ballon caché']),...(keeper.f.act?.name==='boussole'?['gardien']:[]),...(S.kz?['kz']:[]),...(Math.abs(ballM.scale.x-1)>.4?['taille '+ballM.scale.x]:[]),...(keeper.f.bones[2].children.some(o=>o.visible&&o.children.length===2&&o.children[0].userData.c)?['yeux']:[])], net=()=>!reste().length;
 const pret=(sd=5,L=3)=>{ d.home(); S.demo=false; g.setSeed(sd); d.level(L); S.tut=9; g.sim(200); S.lives=3; S.fauteNiv=99; d.box(); aligne(EQ); mates.forEach(m=>m.f.on=true); S.carrier=2; joueurs.forEach(j=>j.jauge=0); me().j.jauge=1; let n=0; while(!S.duel&&n++<900) g.sim(1); g.step(20); if(S.duel) S.duel.t=1; shoot(S.stars); return S.phase==='super'; };
 dit('le super tir part, et c’est le sien',pret()&&SHOTS[S.sup.n].id==='globe',SHOTS[S.sup.n].name);

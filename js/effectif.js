@@ -27,7 +27,7 @@ const PLACES=[...mates]; // mates ne contient que ceux qui sont sur le terrain :
 const rangs=n=>{ mates.length=0; for(let i=0;i<n;i++){ PLACES[i].i=i; mates.push(PLACES[i]); } };
 const renforts=[]; // un joueur du banc venu le temps d'une frappe : même forme que mates, animé comme eux
 for(const d of EFFECTIF) NOMS.add(d.nom);
-function aligne(ids){ rangs(ids.length); ids.forEach((id,i)=>{ const j=joueur(id); Object.assign(mates[i],{ j, d:j.d, f:j.f }); }); joueurs.forEach(j=>j.f.on=mates.some(m=>m.j===j)); if(ids.includes('matthieu')&&typeof globe!=='undefined') globe.prepare(); if(ids.includes('ben')&&typeof vague!=='undefined') vague.prepare(); }
+function aligne(ids){ rangs(ids.length); ids.forEach((id,i)=>{ const j=joueur(id); Object.assign(mates[i],{ j, d:j.d, f:j.f }); }); joueurs.forEach(j=>j.f.on=mates.some(m=>m.j===j)); if(ids.includes('matthieu')&&typeof globe!=='undefined') globe.prepare(); if(ids.includes('ben')&&typeof vague!=='undefined') vague.prepare(); if(ids.includes('terence')&&typeof alphonse!=='undefined'){ bolide.prepare(); alphonse.prepare(); } }
 // à chaque niveau, chacun glisse de deux places : en cinq niveaux, tout le monde passe une fois par chaque couloir, et personne ne garde le centre, où le ballon passe le plus souvent
 function tourne(L){ const l=titulaires(), k=2*(L-1); aligne(l.map((_,i)=>l[(i+k)%5]).filter(id=>!joueur(id).sorti)); jaugesNeuves(); }
 let choix=null; // l'équipe de cette visite, même si le navigateur refuse de la garder

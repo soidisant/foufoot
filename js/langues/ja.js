@@ -70,7 +70,6 @@ var TEXTES={
   "Super tir": "必殺シュート",
   "La hauteur": "高さ",
   "Le côté": "左右",
-  "Glisse sur le côté pour te décaler": "横スワイプで位置をずらす",
   "pour te décaler": "で位置をずらす",
   "Passe du pied vers un coéquipier !": "足で味方へパス！",
   "Tends le bras vers un coéquipier !": "味方のほうへ腕を伸ばせ！",
@@ -88,7 +87,6 @@ var TEXTES={
   "un bras vers le ciel": "片手を空へ",
 
   // Messages en match
-  "Super tir au maximum": "必殺シュートMAX",
   "Parfait !": "完璧！",
   "Bien": "いいね",
   "score ×#": "スコア×#",
@@ -682,7 +680,6 @@ var TEXTES={
   "Plus de flèches": "もう矢印はない",
   "lis leurs gestes": "相手の動きを読め",
   "dernière chance": "最後のチャンス",
-  "# le gardien sort à sa rencontre": "GKが飛び出す#人",
   "Le gardien sort !": "キーパーが飛び出した！",
   "tire vite, ou élimine-le": "すばやく撃つか、かわせ",
   "Tire tout de suite !": "今すぐ撃て！",

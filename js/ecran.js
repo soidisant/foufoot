@@ -13,7 +13,7 @@ const shown={}; const put=(k,v,f)=>{ if(shown[k]!==v){ shown[k]=v; f(v); } };
 const key=k=>`<kbd>${k}</kbd>`;
 const twice=w=>w&&closed(w)&&!S.learn.out;
 // avant la surface : à qui donner le ballon
-function donneHint(){ if(body.on&&!S.stars&&!passeFinale()) return null; if(S.stars) return ['b','Garde le ballon : super tir prêt !']; const m=mates.filter(pretM).sort((a,b)=>abs(a.i-S.carrier)-abs(b.i-S.carrier))[0]; return mates.length<2?null:m?['b',(body.on||touch()?'':key('↑')+' ')+(body.on&&body.feet?`Pied bien haut : ballon pour ${m.d.nom} !`:touch()&&!body.on?`Glisse vers le haut : ballon pour ${m.d.nom} !`:`Donne le ballon à ${m.d.nom} : super tir prêt !`)]:['','Choisis ton tireur']; }
+function donneHint(){ if(body.on&&!S.stars&&!passeFinale()) return null; if(S.stars) return ['b','Garde le ballon : super tir prêt !']; const m=buteur(); return mates.length<2?null:m?['b',(body.on||touch()?'':key('↑')+' ')+(body.on&&body.feet?`Pied bien haut : ballon pour ${m.d.nom} !`:touch()&&!body.on?`Glisse vers le haut : ballon pour ${m.d.nom} !`:`Donne le ballon à ${m.d.nom} : super tir prêt !`)]:['','Choisis ton tireur']; }
 function hintText(){ const w=head(), t=touch(); if(S.tab) return S.phase!=='box'||!S.duel||(S.tab.J[S.tab.i].t.length>1&&(body.on||!t||S.learn.gli!==0))?null:body.on?['b','Frappe vers un côté du but, loin du gardien']:['b',S.duel.step?`${key('Espace')} La hauteur`:(t?PETITGESTE:`${key('Espace')} Le côté`)]; if(body.on) return bodyHint(w); if(S.phase==='mega') return megaHint(); if(S.phase==='solo') return soloHint(); if(megaPret()&&S.done<2) return revient()?['b',t?'Bouton doré : le géant revient !':`${key('X')} Le géant revient !`]:['b',t?'Bouton doré : Méga-Foufoot !':`${key('X')} Méga-Foufoot !`]; if(S.phase==='attack'&&w&&S.ball.mode==='feet'){ const close=w.ttc<S.R.perfect+.1;
     if(S.tut<2||(debute()&&!closed(w))) return close?['b',t?'Glisse vers un coéquipier':`${key('←')} ${key('→')} Passe !`]:['','Laisse venir le défenseur'];
     if(w.parti&&S.learn.saut<4&&(S.learn.sauts||0)<3) return w.ttc<=S.R.good?['b',t?'Glisse vers le bas : saute !':`${key('↓')} Saute !`]:['b','Tacle glissé ! Prépare-toi à sauter'];
@@ -43,7 +43,7 @@ function hud(){ if(S.demo) return; put('cine',S.phase==='super'||S.phase==='faut
   put('chain',S.combo>2?S.combo:0,v=>$('chain').innerHTML=v?`<small>à la suite</small>${v} passes`:'');
   const h=hintText(); if(h&&h[1].startsWith('Croix')&&S.t>4) S.learn.mark=1; put('hint',h?h.join('|'):'',()=>{ const e=$('hint'); e.style.opacity=h?1:0; if(h){ e.className=(h[0]?'big':'')+(h[0]==='or'?' or':'')+(body.on?' cam':''); e.innerHTML=h[1]; } });
   put('chute',!!me().down&&(S.phase==='lost'||S.phase==='faute'),v=>$('hud').classList.toggle('chute',v)); put('remonte',S.phase==='attack'||(S.phase==='box'&&!S.duel&&!soloFace()),v=>$('feint').classList.toggle('range',!v));
-  put('feint',S.feint>0?ceilPct(S.feint/(body.on?1.2:CFG.feintCd)):0,v=>{ $('feint').style.setProperty('--p',100-v+'%'); $('feint').classList.toggle('wait',v>0); });
+  put('feint',S.feint>0?ceilPct(S.feint/feintDelai()):0,v=>{ $('feint').style.setProperty('--p',100-v+'%'); $('feint').classList.toggle('wait',v>0); });
   put('appel',S.appel?Math.ceil(S.appel.t/S.appel.d*50)*2:0,v=>$('hint').style.setProperty('--a',v+'%'));
   put('sup',(S.phase==='box'&&S.stars>0&&!!S.duel&&!body.on)||loinPret()||(megaPret()&&!body.on),v=>{ $('superb').hidden=!v; if(v&&!S.duel&&!megaPret()) S.learn.loins=min(9,(S.learn.loins||0)+1); }); put('supl',!S.duel,v=>$('superb').classList.toggle('loin',v)); put('supm',megaPret(),v=>$('superb').classList.toggle('mega',v)); // plus petit en pleine course
   const D=S.duel, n=S.phase==='box'&&D?.body&&D.t>.3&&S.stars?poseFor(S.stars)[2]:0, go=!!D?.ready, P=$('poseb'); put('pose',n+'/'+S.stars+go,()=>{ P.hidden=!n; if(!n) return; P.classList.toggle('go',go); P.style.setProperty('--c',SHOTS[S.stars].glow); P.innerHTML=`${figure(go?0:n)}<span><b>${go?'Frappe !':SHOTS[S.stars].name}</b>${go?'Vise un côté du but, prends ton temps':poseFor(S.stars)[1]}</span>`; });
@@ -74,7 +74,7 @@ const REFLET={ on:true, force:1, loin:27, rt:new THREE.WebGLRenderTarget(4,4,{co
 REFLET.voit=()=>REFLET.on&&film.on&&!!S.eau&&(!S.demo||!!S.bal)&&ground.visible&&BG.uBg.value.x<.9;
 REFLET.peint=c=>{ const M=REFLET, corps=f=>{ if(!f) return; const g=f.group, oui=g.visible&&abs(g.position.z-c.position.z)<M.loin; for(const o of g.children) if(o.isMesh&&!o.userData.silhouette){ if(oui&&o.material.side!==THREE.BackSide) o.layers.enable(1); else o.layers.disable(1); } };
   if(!M.pret){ M.pret=true; G.uMir.value=M.rt.texture; sun.layers.enable(1); amb.layers.enable(1); ballG.traverse(o=>{ if(o!==ballInk) o.layers.enable(1); }); for(const b of barres) b.layers.enable(1); }
-  for(const j of joueurs) corps(j.f); for(const r of rivals) corps(r.f); for(const r of renforts) corps(r.f); corps(keeper.f); corps(arbitre.f); corps(S.mega?.f);
+  for(const f of tous) corps(f);
   renderer.getClearColor(M.c); const a=renderer.getClearAlpha(); renderer.setClearColor(0x000000,0); K.value=-K.value; c.layers.set(1); renderer.setRenderTarget(M.rt); film.raw(scene,c); K.value=-K.value; c.layers.set(0); renderer.setClearColor(M.c,a); renderer.setRenderTarget(null); };
 /* ---- les ombres : chaque corps est redessiné à plat sur la pelouse, couché dans le sens de la lumière, dans une petite image à part, vue par la même caméra. Le sol et l'herbe la relisent au même point de l'écran.
    Une couleur par lumière : rouge le soleil, vert et bleu les projecteurs. OMBRE.on=false : les ovales d'avant (pas). ---- */
@@ -98,7 +98,7 @@ OMBRE.peint=c=>{ const M=OMBRE; let neuf=0; // un seul corps allégé par image 
   const corps=f=>{ if(!f) return; const g=f.group, oui=g.visible&&abs(g.position.z-c.position.z)<M.loin; for(const o of [...g.children]) if(o.isSkinnedMesh&&o.material.side!==THREE.BackSide&&!o.userData.silhouette){ let q=o.userData.omb; if(oui&&o.visible&&(!q||q.userData.src!==o.geometry)&&!neuf++){ if(q){ q.geometry.dispose(); q.geometry=M.allege(o.geometry); } else { q=o.userData.omb=new THREE.SkinnedMesh(M.allege(o.geometry),M.mat); q.userData.silhouette=true; q.frustumCulled=false; q.layers.set(2); q.bind(o.skeleton,o.bindMatrix); g.add(q); q.updateMatrixWorld(true); } q.userData.src=o.geometry; } const pret=!!q&&q.userData.src===o.geometry; if(q) q.visible=oui&&o.visible&&pret; if(oui&&!pret) o.layers.enable(2); else o.layers.disable(2); } };
   if(!M.pret){ M.pret=true; G.uOmb.value=M.rt.texture; sun.layers.enable(2); amb.layers.enable(2); // mêmes lumières dans toutes les passes : rien à recalculer entre deux
     scene.traverse(o=>{ if(o.castShadow&&o.isMesh&&!o.isSkinnedMesh) o.layers.enable(2); }); }
-  for(const j of joueurs) corps(j.f); for(const r of rivals) corps(r.f); for(const r of renforts) corps(r.f); corps(keeper.f); corps(arbitre.f); corps(S.mega?.f); for(const q of armure.pieces) if(q.u.uVol.value.lengthSq()>1e-4){ q.mesh.layers.disable(2); if(q.mesh.userData.omb) q.mesh.userData.omb.visible=false; } // une pièce encore en vol n'a pas d'ombre à sa place
+  for(const f of tous) corps(f); for(const q of armure.pieces) if(q.u.uVol.value.lengthSq()>1e-4){ q.mesh.layers.disable(2); if(q.mesh.userData.omb) q.mesh.userData.omb.visible=false; } // une pièce encore en vol n'a pas d'ombre à sa place
   renderer.getClearColor(M.c); const a=renderer.getClearAlpha(), ac=renderer.autoClear; renderer.setClearColor(0x000000,0); scene.overrideMaterial=M.mat; c.layers.set(2); renderer.setRenderTarget(M.rt); renderer.clear(); renderer.autoClear=false;
   M.L.forEach((l,i)=>{ if(l[2]<.02) return; M.u.uDir.value.set(l[0],l[1]); M.u.uCoul.value.set(+(i===0),+(i===1),+(i===2)); film.raw(scene,c); });
   renderer.autoClear=ac; scene.overrideMaterial=null; c.layers.set(0); renderer.setClearColor(M.c,a); renderer.setRenderTarget(null); };
@@ -150,6 +150,7 @@ function aimCamera(rt){ const m=me(), b=S.ball, u=S.sup, T=cam.tall; let rate=6,
 const dip=(x,z)=>CFG.curve*((x-camera.position.x)**2+(z-camera.position.z)**2);
 
 /* ============ 13. Rendu d'une image ============ */
+// tous : chaque corps du jeu, géants compris (mega.js les ajoute) ; les reflets et les ombres s'y fient
 const BV={x:0,y:0,z:0,k:0}, AY=new THREE.Vector3(0,1,0), tous=[...joueurs,...rivals,keeper,arbitre].map(o=>o.f);
 function stretch(rt){ const p=ballG.position, fast=['fly','shot','super'].includes(S.ball.mode); const dx=p.x-BV.x,dy=p.y-BV.y,dz=p.z-BV.z,l=hypot(dx,dy,dz),v=rt>0?l/rt:0; BV.x=p.x;BV.y=p.y;BV.z=p.z; BV.k=damp(BV.k,fast&&l<3?clamp((v-5)/22):0,16,rt); if(BV.k>.02&&l>1e-4) ballG.quaternion.setFromUnitVectors(V3.set(0,0,1),S3.set(dx/l,dy/l,dz/l)); const k=BV.k; ballG.scale.set(1-.16*k,1-.16*k,1+.55*k); }
 let flashWas=0;

@@ -64,7 +64,6 @@ Glisse vers le haut : super tir¦Swipe up: super shot¦Desliza arriba: supertiro
 Super tir¦Super shot¦Supertiro¦必殺シュート¦超级射门
 La hauteur¦Height¦La altura¦高さ¦高度
 Le côté¦Side¦El lado¦左右¦方向
-Glisse sur le côté pour te décaler¦Swipe sideways to shift¦Desliza a un lado para moverte¦横スワイプで位置をずらす¦左右滑动调整站位
 pour te décaler¦to shift sideways¦para moverte¦で位置をずらす¦调整站位
 Passe du pied vers un coéquipier !¦Pass to a teammate with your foot!¦¡Pasa con el pie a un compañero!¦足で味方へパス！¦用脚传给队友！
 Tends le bras vers un coéquipier !¦Reach your arm towards a teammate!¦¡Extiende el brazo hacia un compañero!¦味方のほうへ腕を伸ばせ！¦向队友方向伸手！
@@ -81,7 +80,6 @@ les deux bras levés¦both arms up¦los dos brazos arriba¦両手を上げる¦�
 les bras en croix¦arms out wide¦los brazos en cruz¦両腕を横に広げる¦双臂平举
 un bras vers le ciel¦one arm to the sky¦un brazo hacia el cielo¦片手を空へ¦单臂指天
 @ Messages en match
-Super tir au maximum¦Super shot maxed out¦Supertiro al máximo¦必殺シュートMAX¦超级射门已蓄满
 Parfait !¦Perfect!¦¡Perfecto!¦完璧！¦完美！
 Bien¦Good¦Bien¦いいね¦不错
 score ×#¦score ×#¦puntos ×#¦スコア×#¦得分×#

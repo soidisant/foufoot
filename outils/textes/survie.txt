@@ -27,7 +27,6 @@ Glisse dans le sens de la flèche !¦Swipe the way the arrow points!¦¡Desliza 
 Plus de flèches¦No more arrows¦Ya no hay flechas¦もう矢印はない¦不再有箭头
 lis leurs gestes¦read their moves¦lee sus gestos¦相手の動きを読め¦看清他们的动作
 dernière chance¦last chance¦última oportunidad¦最後のチャンス¦最后一次机会
-# le gardien sort à sa rencontre¦# the keeper rushes out¦# sale el portero¦GKが飛び出す#人¦门将出击#人
 Le gardien sort !¦The keeper rushes out!¦¡Sale el portero!¦キーパーが飛び出した！¦门将出击！
 tire vite, ou élimine-le¦shoot fast, or get past him¦tira rápido o regatéalo¦すばやく撃つか、かわせ¦快射，或过掉他
 Tire tout de suite !¦Shoot right now!¦¡Tira ya!¦今すぐ撃て！¦马上射门！

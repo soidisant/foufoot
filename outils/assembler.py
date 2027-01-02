@@ -7,7 +7,7 @@ def marque(m):
     f = m.group(2); L.append(f); return m.group(1)+f+'?v='+hashlib.sha1((R/f).read_bytes()).hexdigest()[:8]+'"'
 h = re.sub(r'((?:src=|href=|[a-z]{2}:)")((?:js|css)/[a-z/-]+\.(?:js|css))(?:\?v=[0-9a-f]+)?"', marque, h)
 js = [str(R/f) for f in L if f.endswith('.js') and 'langues/' not in f]+[str(R/'js/langues/ja.js')]
-oublis = sorted(str(p.relative_to(R)) for d in ('js', 'css') for p in (R/d).rglob('*.*') if p.suffix in ('.js', '.css') and str(p.relative_to(R)) not in L and p.name not in ('app.js', 'style.css') and 'vendor' not in p.parts)
+oublis = sorted(str(p.relative_to(R)) for d in ('js', 'css') for p in (R/d).rglob('*.*') if p.suffix in ('.js', '.css') and str(p.relative_to(R)) not in L and 'vendor' not in p.parts)
 if oublis: print('Pas appelés par index.html :', ', '.join(oublis))
 r = subprocess.run(['node', str(R/'outils/doublons.mjs'), *js], capture_output=True, text=True); print(r.stdout.strip() or r.stderr[:600])
 if r.returncode: sys.exit(1)

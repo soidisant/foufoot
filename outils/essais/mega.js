@@ -7,7 +7,7 @@ const danger=k=>{ let t=0; while(t++<60){ if(!av(()=>menace()&&!menace().faux,90
 const reste=()=>{ let i=0; while(S.mega?.etape==='course'&&i++<6000){ const w=menace(); if(w&&!w.faux&&w.ttc<.28&&!S.mega.lock) press(BONGESTE[w.k](w)); g.sim(1); } };
 // quand on peut le lancer
 niveau(6,[1,1,1,1,.9]); ok('quatre étoiles : pas de méga',!megaPret()); press('loin'); g.sim(5); ok('quatre étoiles : la phase ne change pas',S.phase==='attack');
-niveau(); ok('cinq étoiles : prêt',megaPret()); S.done=Math.ceil(S.total*.5); ok('après la moitié : plus de méga',!megaPret()); press('loin'); g.sim(4); ok('après la moitié : super tir de loin',S.phase==='super'||S.loin>0||!S.mega,S.phase);
+niveau(); ok('cinq étoiles : prêt',megaPret()); S.done=Math.ceil(S.total*.5); ok('après la moitié : plus de méga',!megaPret()); press('loin'); g.sim(4); ok('après la moitié : super tir de loin',S.phase==='super'&&!S.mega,S.phase);
 niveau(); press('loin'); g.sim(2); ok('X lance',S.phase==='mega'&&S.mega.etape==='assemble');
 g.sim(10); press('act'); g.sim(2); ok('trop tôt pour passer la scène',S.mega.etape==='assemble'); g.sim(25); press('act'); g.sim(2); ok('un toucher passe la scène',S.mega.etape==='course');
 niveau(6,undefined,{mega:0}); press('loin'); g.sim(60); press('act'); g.sim(2); ok('la première fois, la scène se regarde',S.mega.etape==='assemble'); ok('la scène finit seule',av(()=>S.mega.etape==='course',500));

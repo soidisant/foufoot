@@ -91,8 +91,8 @@ Des fichiers simples, sans installation ni compilation :
 - `index.html` : la page et les menus ;
 - `css/` : le style ;
 - `manifest.json`, `sw.js` et `icones/` : l'appli du téléphone (fiche d'installation, copie hors connexion, icônes dessinées par `python3 outils/icone.py`) ;
-- `js/` : le jeu, un fichier par sujet (langues, effectif, personnages, frappes et leurs effets, monde, son, règles, jauges, penalty, tirs au but, équipe, visite des stades, saisons, écran, musique, caméra, leçon, atelier) ;
-- `outils/` : les textes en cinq langues, et de quoi rassembler et essayer le jeu ;
+- `js/` : le jeu, un fichier par sujet (langues, effectif, personnages, frappes et leurs effets, monde, son, règles, jauges, « Un pour tous », Méga-Foufoot, penalty, tirs au but, équipe, visite des stades, saisons, écran, musique, caméra, leçon, atelier, appli du téléphone) ;
+- `outils/` : les textes en cinq langues, et de quoi rassembler et essayer le jeu (`zsh outils/essais/tout.sh` lance tous les contrôles) ;
 - `musique/` : les deux versions du générique ; seule celle qui va servir est téléchargée.
 
 Télécharge le dossier entier et ouvre `index.html` d'un double-clic pour y jouer chez toi.

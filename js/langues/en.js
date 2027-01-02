@@ -70,7 +70,6 @@ var TEXTES={
   "Super tir": "Super shot",
   "La hauteur": "Height",
   "Le côté": "Side",
-  "Glisse sur le côté pour te décaler": "Swipe sideways to shift",
   "pour te décaler": "to shift sideways",
   "Passe du pied vers un coéquipier !": "Pass to a teammate with your foot!",
   "Tends le bras vers un coéquipier !": "Reach your arm towards a teammate!",
@@ -88,7 +87,6 @@ var TEXTES={
   "un bras vers le ciel": "one arm to the sky",
 
   // Messages en match
-  "Super tir au maximum": "Super shot maxed out",
   "Parfait !": "Perfect!",
   "Bien": "Good",
   "score ×#": "score ×#",
@@ -682,7 +680,6 @@ var TEXTES={
   "Plus de flèches": "No more arrows",
   "lis leurs gestes": "read their moves",
   "dernière chance": "last chance",
-  "# le gardien sort à sa rencontre": "# the keeper rushes out",
   "Le gardien sort !": "The keeper rushes out!",
   "tire vite, ou élimine-le": "shoot fast, or get past him",
   "Tire tout de suite !": "Shoot right now!",

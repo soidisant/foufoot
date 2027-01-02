@@ -105,7 +105,7 @@ const alphonse=(()=>{
       applique(o.net?1:1-exp(-(o.vite??18)*(o.dt??1/60))); hy=h; },
     // au sol, la patte la plus basse touche ; en l'air (bascule, boule, ruade), c'est y qui commande
     montre({x=0,z=0,cap=0,y=null,taille=1.12,bascule=0,vrille=0,saut=0}){ if(!pret) this.prepare(true); G.visible=true; G.position.set(x,0,z); G.rotation.y=cap; G.scale.setScalar(taille); pivot.position.set(0,.6,0); pivot.rotation.set(bascule,0,vrille); corps.position.set(0,-.6,0); encre.position.set(0,-.6,0); if(y===null){ G.updateMatrixWorld(true); let b=9; for(let i=0;i<4;i++) b=min(b,SOL(i).y); G.position.y=-b+.02*taille+(hy||0)*taille+saut; } else G.position.y=y-.6*taille; G.updateMatrixWorld(true); },
-    patte(i,v){ return v.copy(SOL(i)); }, os(i,v,dx=0,dy=0,dz=0){ return v.set(dx,dy,dz).applyMatrix4(bones[i].matrixWorld); },
+    patte(i,v){ return v.copy(SOL(i)); },
     cache(){ G.visible=false; } };
 })();
 if(mates.some(m=>m.d.id==='terence')){ bolide.prepare(); alphonse.prepare(); } // il était déjà titulaire à l'ouverture de la page

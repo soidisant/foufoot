@@ -1,6 +1,6 @@
 (async()=>{ // changer de langue en pause : tout se traduit, le match ne bouge pas. Page ouverte en français
 const g=__game,S=g.S,out=[]; let n=0,bien=0; const ok=(t,v,q='')=>{ n++; if(v) bien++; else out.push('RATÉ '+t+' '+q); }, dors=ms=>new Promise(r=>setTimeout(r,ms));
-const textes=()=>{ const L=[], w=document.createTreeWalker(document.body,4); while(w.nextNode()){ const p=w.currentNode.parentElement; if(p&&!p.closest('script,style,option,#langs')&&/\p{L}/u.test(w.currentNode.data)) L.push(w.currentNode); } return L; }, etat=()=>JSON.stringify([S.phase,S.level,S.score,S.lives,S.t,S.z,mates.map(m=>[m.x,m.z,m.jauge])]);
+const textes=()=>{ const L=[], w=document.createTreeWalker(document.body,4); while(w.nextNode()){ const p=w.currentNode.parentElement; if(p&&!p.closest('script,style,option,#langs')&&/\p{L}/u.test(w.currentNode.data)) L.push(w.currentNode); } return L; }, etat=()=>JSON.stringify([S.phase,S.level,S.score,S.lives,S.t,S.scroll,mates.map(m=>[m.x,m.z,m.jauge])]);
 const choisit=async k=>{ $('langs').querySelector(`[data-langue=${k}]`).click(); await dors(700); };
 g.debug.manual(true); g.start?.(); g.debug.level(4); g.step(200); openMenu('pause'); await dors(200); const fr=textes().map(x=>x.data), a=etat(), nav=performance.timeOrigin; let panneau=crowdC.version;
 ok('cinq langues visibles',[...$('langs').querySelectorAll('button')].filter(b=>b.offsetParent).length===5);

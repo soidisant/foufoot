@@ -70,7 +70,6 @@ var TEXTES={
   "Super tir": "Supertiro",
   "La hauteur": "La altura",
   "Le côté": "El lado",
-  "Glisse sur le côté pour te décaler": "Desliza a un lado para moverte",
   "pour te décaler": "para moverte",
   "Passe du pied vers un coéquipier !": "¡Pasa con el pie a un compañero!",
   "Tends le bras vers un coéquipier !": "¡Extiende el brazo hacia un compañero!",
@@ -88,7 +87,6 @@ var TEXTES={
   "un bras vers le ciel": "un brazo hacia el cielo",
 
   // Messages en match
-  "Super tir au maximum": "Supertiro al máximo",
   "Parfait !": "¡Perfecto!",
   "Bien": "Bien",
   "score ×#": "puntos ×#",
@@ -682,7 +680,6 @@ var TEXTES={
   "Plus de flèches": "Ya no hay flechas",
   "lis leurs gestes": "lee sus gestos",
   "dernière chance": "última oportunidad",
-  "# le gardien sort à sa rencontre": "# sale el portero",
   "Le gardien sort !": "¡Sale el portero!",
   "tire vite, ou élimine-le": "tira rápido o regatéalo",
   "Tire tout de suite !": "¡Tira ya!",
