@@ -682,4 +682,13 @@ var TEXTES={
   "Plus de flèches": "不再有箭头",
   "lis leurs gestes": "看清他们的动作",
   "dernière chance": "最后一次机会",
+  "# le gardien sort à sa rencontre": "门将出击#人",
+  "Le gardien sort !": "门将出击！",
+  "tire vite, ou élimine-le": "快射，或过掉他",
+  "Tire tout de suite !": "马上射门！",
+  "Glisse sur le côté : élimine-le !": "向侧面滑动：过掉他！",
+  "Élimine-le !": "过掉他！",
+  "But vide !": "空门！",
+  "But vide : glisse vers le but !": "空门：向球门滑动！",
+  "Pris dans les pieds !": "脚下被没收！",
 };

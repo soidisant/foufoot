@@ -682,4 +682,13 @@ var TEXTES={
   "Plus de flèches": "Ya no hay flechas",
   "lis leurs gestes": "lee sus gestos",
   "dernière chance": "última oportunidad",
+  "# le gardien sort à sa rencontre": "# sale el portero",
+  "Le gardien sort !": "¡Sale el portero!",
+  "tire vite, ou élimine-le": "tira rápido o regatéalo",
+  "Tire tout de suite !": "¡Tira ya!",
+  "Glisse sur le côté : élimine-le !": "Desliza hacia un lado: ¡regatéalo!",
+  "Élimine-le !": "¡Regatéalo!",
+  "But vide !": "¡Portería vacía!",
+  "But vide : glisse vers le but !": "Portería vacía: ¡desliza hacia ella!",
+  "Pris dans les pieds !": "¡Te la quita de los pies!",
 };

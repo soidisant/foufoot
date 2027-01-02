@@ -682,4 +682,13 @@ var TEXTES={
   "Plus de flèches": "もう矢印はない",
   "lis leurs gestes": "相手の動きを読め",
   "dernière chance": "最後のチャンス",
+  "# le gardien sort à sa rencontre": "GKが飛び出す#人",
+  "Le gardien sort !": "キーパーが飛び出した！",
+  "tire vite, ou élimine-le": "すばやく撃つか、かわせ",
+  "Tire tout de suite !": "今すぐ撃て！",
+  "Glisse sur le côté : élimine-le !": "横にスワイプ：かわせ！",
+  "Élimine-le !": "かわせ！",
+  "But vide !": "ゴールはがら空き！",
+  "But vide : glisse vers le but !": "ゴールはがら空き：ゴールへスワイプ！",
+  "Pris dans les pieds !": "足もとで奪われた！",
 };

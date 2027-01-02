@@ -682,4 +682,13 @@ var TEXTES={
   "Plus de flèches": "No more arrows",
   "lis leurs gestes": "read their moves",
   "dernière chance": "last chance",
+  "# le gardien sort à sa rencontre": "# the keeper rushes out",
+  "Le gardien sort !": "The keeper rushes out!",
+  "tire vite, ou élimine-le": "shoot fast, or get past him",
+  "Tire tout de suite !": "Shoot right now!",
+  "Glisse sur le côté : élimine-le !": "Swipe sideways: get past him!",
+  "Élimine-le !": "Get past him!",
+  "But vide !": "Empty goal!",
+  "But vide : glisse vers le but !": "Empty goal: swipe at it!",
+  "Pris dans les pieds !": "Taken off your feet!",
 };
