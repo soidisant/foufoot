@@ -182,7 +182,7 @@ ground.material.onBeforeCompile=s=>{ Object.assign(s.uniforms,G,LIT,BG,{uCurve:K
   float bd=abs(fract((g.y+(ns(vec2(g.x*.9,g.y*.6))-.5)*.9)/24.)-.5)*2.; vec3 c=mix(uG1,uG2,smoothstep(.485,.515,bd)); float terre=0.;
   if(uTonte>.5) c=tonte(g,bd,dist,terre);
   // coups de brosse : larges à-plats horizontaux, clairs et sombres
-  float wv=(ns(vec2(g.x*.5,g.y*.4))-.5)*.8, b1=ns(vec2(g.x*.085+7.,g.y*1.15+wv)), b2=ns(vec2(g.x*.12+31.,g.y*1.9+wv)), b3=ns(vec2(g.x*.55,g.y*6.));
+  float wv=(ns(vec2(g.x*.5,g.y*.4))-.5)*.8, b1=ns(vec2(g.x*.085+7.,g.y*1.15+wv)), b2=ns(vec2(g.x*.12+31.,g.y*1.9+wv)), b3=0.; if(nn>0.) b3=ns(vec2(g.x*.55,g.y*6.));
   c=mix(c,c*vec3(.82,.90,.86),smoothstep(.62,.66,b1)*near); c=mix(c,mix(c,uG3,.2),smoothstep(.68,.72,b2)*near); c=mix(c,mix(c,uG3,.3),smoothstep(.78,.81,b3)*nn);
   c=mix(c,uG3,smoothstep(9.,46.,dist)*.55); if(terre>0.) c=mix(c,mix(uBordA,uBordB,step(.5,ns(g*vec2(.8,3.))))*mix(vec3(.70),uG3,.22),terre*.66);
   if(uVent>0.&&dist<46.){ float ra=rafale(vG)+(ns(vec2(g.x*1.6,g.y*2.4))-.5)*.10; c=mix(c,mix(c,uG3,.34),smoothstep(.585,.61,ra)*min(1.,uVent)*(1.-smoothstep(22.,46.,dist))*(1.-terre)); }
@@ -205,8 +205,8 @@ ground.material.onBeforeCompile=s=>{ Object.assign(s.uniforms,G,LIT,BG,{uCurve:K
     if(uTraceOn>0.&&dist<34.){ float aw=max(fwidth(tr_.b),.02)*.8, pr=1.-smoothstep(14.,25.,dist), pi=smoothstep(.5-aw,.5+aw,tr_.b), lv=smoothstep(.5-aw,.5+aw,traces(g+vec2(.035,.045)).b)*(1.-pi), og=smoothstep(.40,.48,traces(g+vec2(.05,.09)).g)*(1.-smoothstep(.40,.48,tr_.g)); // l'ombre dans le pas, le bord éclairé, et l'ombre au pied des tas
       nc=mix(nc,uNeigeC*1.08,max(lv*pr,smoothstep(.40,.48,tas_)*.9)); nc=mix(nc,uNeigeC*vec3(.56,.69,.87),max(pi*pr*.9,og*.6)); }
     c=mix(c,nc,ne_); }
-  c=mix(c,vec3(.86,.89,.80),L*(1.-.35*step(.80,ns(g*vec2(5.,7.)))*near)); eau_*=1.-.75*L;
-  float out_=max(smoothstep(30.,30.1,x),1.-smoothstep(-6.1,-6.,e)); vec3 tr=mix(vec3(.66,.19,.09),vec3(.52,.13,.08),step(.55,ns(g*vec2(.5,1.6)))); if(uTonte>.5) tr=mix(uBordA,uBordB,step(.55,ns(g*vec2(.5,1.6)))); tr=mix(tr,vec3(.93),ln(fract((x-30.)/1.3)-.5,.03)*step(30.1,x)*uCouloirs); c=mix(c,tr,out_*(1.-ne_));
+  if(L>0.) c=mix(c,vec3(.86,.89,.80),L*(1.-.35*step(.80,ns(g*vec2(5.,7.)))*near)); eau_*=1.-.75*L;
+  float out_=max(smoothstep(30.,30.1,x),1.-smoothstep(-6.1,-6.,e)), cl_=ln(fract((x-30.)/1.3)-.5,.03); if(out_>0.){ vec3 tr=mix(vec3(.66,.19,.09),vec3(.52,.13,.08),step(.55,ns(g*vec2(.5,1.6)))); if(uTonte>.5) tr=mix(uBordA,uBordB,step(.55,ns(g*vec2(.5,1.6)))); tr=mix(tr,vec3(.93),cl_*step(30.1,x)*uCouloirs); c=mix(c,tr,out_*(1.-ne_)); }
   diffuseColor.rgb=c;`).replace(OUTLIGHT,`vec3 outgoingLight; { float sm=1.; if(uOmbF.x+uOmbF.y+uOmbF.z>0.){ vec3 b_=1.-uOmbF*smoothstep(.22,.78,texture2D(uOmb,gl_FragCoord.xy/uRes).rgb); sm=b_.x*b_.y*b_.z; } vec3 o_=mix(diffuseColor.rgb*mix(vec3(.22,.34,.36),vec3(.56,.69,.84),ne_)*uFill,diffuseColor.rgb*uKey,sm);
   if(uWet>0.){ vec2 v_=vG-cameraPosition.xz; float h_=cameraPosition.y/length(vec2(dist,cameraPosition.y)), rid=ns(vec2(vG.x*.9+uRt*.25,vG.y*5.+uRt*.9)), hh_=h_+(rid-.5)*.03;
     // la flaque renvoie le ciel qui est au-dessus d'elle : les mêmes couleurs, un nuage peint en deux tons, un liseré clair au bord
@@ -216,7 +216,7 @@ ground.material.onBeforeCompile=s=>{ Object.assign(s.uniforms,G,LIT,BG,{uCurve:K
       vec4 r=(texture2D(uMir,u)*2.+texture2D(uMir,u+vec2(.012*m1,0.))+texture2D(uMir,u-vec2(.012*m1,0.)))*.25; float trait=1.-.55*smoothstep(.70,.73,ns(vec2(vG.x*.7+9.-uRt*.2,vG.y*6.-uRt*1.1)));
       vec3 q=r.rgb/max(r.a,.001); q=mix(mix(vec3(dot(q,vec3(.2126,.7152,.0722))),q,.86),ciel_,.14); o_=mix(o_,q,r.a*eau_*.94*trait*loin*uRef); } } }
   outgoingLight=bgp(o_); }`); };
-ground.receiveShadow=true; ground.frustumCulled=false; scene.add(ground);
+ground.receiveShadow=true; ground.frustumCulled=false; ground.renderOrder=1; scene.add(ground); // après les joueurs et l'herbe : son long calcul s'épargne ce qu'ils cachent
 
 const skyU={ uTop:{value:new THREE.Color()}, uMidC:{value:new THREE.Color()}, uLow:{value:new THREE.Color()}, uSunC:{value:new THREE.Color()}, uSunP:{value:new THREE.Vector3()}, uStars:{value:0}, uT:{value:0}, uDer:{value:0}, ...BG };
 const sky=new THREE.Mesh(new THREE.SphereGeometry(480,32,24), new THREE.ShaderMaterial({ side:THREE.BackSide, depthWrite:false, uniforms:skyU,
@@ -227,8 +227,8 @@ const sky=new THREE.Mesh(new THREE.SphereGeometry(480,32,24), new THREE.ShaderMa
   vec3 c=mix(uLow,uMidC,smoothstep(.02,.24,k)); c=mix(c,uTop,smoothstep(.20,.62,k));
   float az_=az+uDer, st=ns(vec2(az_*2.2+9.,y*34.+az_*2.))*.7+ns(vec2(az_*14.,y*110.))*.3; c=mix(c,mix(c,uLow,.55),smoothstep(.60,.76,st)*smoothstep(.10,.2,y)*(1.-uStars*.8)); // cirrus
   vec2 s=vec2(sz-uSunP.x,(d.y-uSunP.y)); float sr=length(s)+(n2-.5)*.004; if(uSunP.z>0.){ float bigs=step(.07,uSunP.z); c=mix(c,mix(c,uSunC,.35),(1.-smoothstep(uSunP.z*1.7,uSunP.z*3.1,sr))*bigs); c=mix(c,mix(c,uSunC,.5),(1.-smoothstep(uSunP.z*1.05,uSunP.z*2.0,sr))*bigs); c+=uSunC*.55*exp(-sr*sr/(uSunP.z*uSunP.z*5.))*(1.-bigs); c=mix(c,uSunC,1.-smoothstep(uSunP.z*.98,uSunP.z*1.02,sr)); }
-  vec2 a=vec2(az*28.,d.y*44.),i=floor(a),f=fract(a)-.5; float q=h2(i+40.); vec2 o=f-vec2(h2(i+3.)-.5,h2(i+7.)-.5)*.5; float star=max(smoothstep(.13,.03,length(o)),smoothstep(.035,.0,min(abs(o.x),abs(o.y)))*smoothstep(.34,.05,length(o))*step(.965,q));
-  c+=uStars*step(.88,q)*star*(.65+.35*sin(uT*3.+q*90.)); gl_FragColor=vec4(bgp(c),1.);
+  if(uStars>0.){ vec2 a=vec2(az*28.,d.y*44.),i=floor(a),f=fract(a)-.5; float q=h2(i+40.); vec2 o=f-vec2(h2(i+3.)-.5,h2(i+7.)-.5)*.5; float star=max(smoothstep(.13,.03,length(o)),smoothstep(.035,.0,min(abs(o.x),abs(o.y)))*smoothstep(.34,.05,length(o))*step(.965,q));
+  c+=uStars*step(.88,q)*star*(.65+.35*sin(uT*3.+q*90.)); } gl_FragColor=vec4(bgp(c),1.);
   #include <colorspace_fragment>
   }` })); sky.renderOrder=-10; far.add(sky);
 
@@ -238,7 +238,7 @@ const cloudTex=[0,1,2].map(v=>canvasTex(400,200,(c,w,h)=>{ const n=vnoise(31+v),
   for(let i=0;i<N;i++){ const k=(i+.5)/N, e=sin(PI*k); L.push([.13+.74*k+(r()-.5)*.05,.66-.05*r(),.07+.09*e*(.7+r()*.5)]); if(e>.5) L.push([.13+.74*k+(r()-.5)*.09,.64-.17*e-.06*r(),.07+.06*r()]); if(e>.85) L.push([.24+.52*k+(r()-.5)*.08,.40-.07*r(),.06+.05*r()]); }
   for(let i=0,n0=L.length;i<34;i++){ const [a,b,s]=L[floor(r()*n0)], q=-PI*(.08+.84*r()), t=s*(.34+.3*r()); L.push([a+cos(q)*s*1.02,b+sin(q)*s*1.9,t*.62]); }
   const im=c.createImageData(w,h), D=im.data; for(let y=0;y<h;y++) for(let x=0;x<w;x++){ const X=x*1.6,Y=y*1.6, a1=X*.83+Y*.56,b1=Y*.83-X*.56,a2=X*.45-Y*.89,b2=Y*.45+X*.89, nx=n(a1/34,b1/30)*.6+n(a2/15+9,b2/14)*.4,nf=n(a2/7,b2/6), ns_=n(X/46,Y/5), u=x/w+(nx-.5)*.04, q=y/h+(nx-.5)*.075+(nf-.5)*.018; let W=0,lx=0,ly=0;
-    for(const [a,b,s] of L){ const dx=(u-a)/s,dy=(q-b)/s*.5, m=1-hypot(dx,dy); if(m<-.35) continue; const e=Math.exp(m*13); W+=e; lx+=dx*e; ly+=dy*e; } // lobes fondus, aucune arête
+    for(const [a,b,s] of L){ const dx=(u-a)/s,dy=(q-b)/s*.5, d2=dx*dx+dy*dy; if(d2>1.8225) continue; const m=1-Math.sqrt(d2), e=Math.exp(m*13); W+=e; lx+=dx*e; ly+=dy*e; } // lobes fondus, aucune arête
     const best=W>0?Math.log(W)/13:-1; if(W>0){ lx/=W; ly/=W; } const al=clamp(best*4.2+.12+(nf-.5)*.35)*(1-clamp((y/h-.69-(ns_-.5)*.12)*7)), t=clamp(.60-lx*.34-ly*.78+(.50-q)*1.25+(nx-.5)*.34+(nf-.5)*.10-clamp(best-.45)*.25); const k=(y*w+x)*4; D[k]=D[k+1]=D[k+2]=t*255; D[k+3]=al*255; }
   c.putImageData(im,0,0); }));
 cloudTex.forEach(t=>t.colorSpace=THREE.NoColorSpace);

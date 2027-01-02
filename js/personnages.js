@@ -190,7 +190,7 @@ function bodyOf(style){
     const P=i=>[pos[i*3],pos[i*3+1],pos[i*3+2]]; let vol=0;
     for(let i=i0;i<idx.length;i+=3){ const a=P(idx[i]),b=P(idx[i+1]),c=P(idx[i+2]); if(out){ const n=cross(sub(b,a),sub(c,a)); vol+=dot(n,sub(a,out)); } else vol+=dot(a,cross(b,c)); }
     if(vol<0) for(let i=i0;i<idx.length;i+=3){ const t=idx[i]; idx[i]=idx[i+1]; idx[i+1]=t; }
-    const acc=new Map(), key=p=>p.map(v=>Math.round(v*2e4)).join();
+    const acc=new Map(), qk=v=>Math.round(v*2e4)+65536, key=p=>(qk(p[0])*131072+qk(p[1]))*131072+qk(p[2]); // un nombre par point, au vingtième de millimètre : un texte coûtait un tiers de l'ouverture du jeu
     for(let i=i0;i<idx.length;i+=3){ const a=P(idx[i]),b=P(idx[i+1]),c=P(idx[i+2]),n=cross(sub(b,a),sub(c,a)); for(const q of [a,b,c]){ const k=key(q),v=acc.get(k)||[0,0,0]; v[0]+=n[0];v[1]+=n[1];v[2]+=n[2]; acc.set(k,v); } }
     for(let i=v0;i<slot.length;i++){ const v=acc.get(key(P(i)))||[0,1,0], l=hypot(...v)||1; nrm[i*3]=v[0]/l;nrm[i*3+1]=v[1]/l;nrm[i*3+2]=v[2]/l; } };
   // anneaux reliés ; u fait le tour (0 = +x, .25 = dos), v = position le long du membre ; la couture est doublée pour que le dessin se referme
@@ -842,6 +842,8 @@ const KITGLSL=`
 `;
 const TETE=.95, TETES={net:[.785,1.02,.85]}; // la tête d'un joueur peut être plus fine que les autres : largeur, hauteur, profondeur
 const SANSCORPS='\nif(uMega>.5&&(vSlot<5.5||vSlot>6.5&&vSlot<10.5)&&vRest.y<1.47) discard;\n'; // le Méga-Foufoot ne garde que la tête, les cheveux et le cou : le reste est en armure
+// une image se dessine en plusieurs passes (reflets, ombres, scène) : les os ne sont calculés et envoyés qu'à la première. PASSE.n : l'image en cours, 0 en dehors (voir la fin du rendu, ecran.js)
+const PASSE={ n:0, c:0 }; function majOs(){ if(PASSE.n&&this.vu===PASSE.n) return; this.vu=PASSE.n; THREE.Skeleton.prototype.update.call(this); }
 class Fighter {
   constructor({style='pics',pal,num=9,face=0,size=1}){
     this.group=new THREE.Group(); this.group.visible=false; this.u={ uPal:{value:null}, uShd:{value:null}, uKit:{value:new THREE.Vector4(0,0,0,0)}, uShine:{value:new THREE.Color()}, uNumO:{value:new THREE.Color()}, uAtlas:{value:atlas}, uPlis:{value:plis}, uNum:{value:numRect(num)}, uFace:{value:faceRect(face)}, uBou:{value:new THREE.Vector4(0,0,0,1)}, uSale:{value:0}, uPau:{value:new THREE.Vector4()}, uFringe:{value:['ras','gardien','brosse','criniere','raie','boucle','degarni','carre','frise','epis','net'].includes(style)?style==='gardien'?2:0:1}, uMega:{value:0}, uBarbe:{value:style==='criniere'?1:style==='boucle'?.5:style==='raie'||style==='degarni'||style==='carre'||style==='frise'||style==='epis'||style==='net'?.25:0}, uQui:{value:{carre:1,degarni:2,epis:3,net:4}[style]||0} }; /* uQui : le n° 6 (brassard), le n° 5, le n° 4 et le n° 2 (leurs barbes) */ this.pal=pal;
@@ -853,7 +855,7 @@ class Fighter {
     const geo=bodyOf(style), lg=style==='criniere', elle=style==='carre', flot=FLOTTE[style], {R:R_,P:P_}=squelette(style); this.bones=R_.map(()=>new THREE.Bone()); this.orteils=this.bones.slice(-2); this.plis_=[0,0];
     R_.forEach((r,i)=>{ const p=P_[i]; const o=p<0?[0,0,0]:R_[p]; this.bones[i].position.set(r[0]-o[0],r[1]-o[1],r[2]-o[2]); if(p>=0) this.bones[p].add(this.bones[i]); });
     this.mesh=new THREE.SkinnedMesh(geo,m); this.ink=new THREE.SkinnedMesh(geo,inkBody); this.mesh.add(this.bones[0]); this.mesh.castShadow=true;
-    this.group.add(this.mesh,this.ink); const sk=new THREE.Skeleton(this.bones); this.mesh.bind(sk); this.ink.bind(sk,this.mesh.bindMatrix);
+    this.group.add(this.mesh,this.ink); const sk=new THREE.Skeleton(this.bones); sk.update=majOs; this.mesh.bind(sk); this.ink.bind(sk,this.mesh.bindMatrix);
     this.mesh.frustumCulled=this.ink.frustumCulled=false; this.group.scale.setScalar(size*(elle?.97:1)); scene.add(this.group);
     this.monture=style==='net'?this.bones[20]:null; this.lunettes(false); this.signe=lg?this.bones[24]:null; this.signe?.scale.setScalar(1e-4); this.sg=0;
     if(lg) this.tresses=[20,21,22,23].map((i,n)=>{ const a=TRESSE[n], z=n%2?TBOUT[n>>1]:TRESSE[n+1], d=new THREE.Vector3(z[0]-a[0],z[1]-a[1],z[2]-a[2]), l=d.length(); return {b:this.bones[i],par:this.bones[P_[i]],l,d:d.normalize(),av:n<2,bout:n%2,p:new THREE.Vector3(),v:new THREE.Vector3(),on:false}; }); if(lg) this.meche={ p:this.bones[20].position.clone(), a:0, v:0, h:0 };
