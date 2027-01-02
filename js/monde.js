@@ -19,6 +19,8 @@ function appuis(f,T,dt,bas=1){ const g=f.group.position, w=f.lx==null||dt<=0?0:(
   T[0]=-1-.035*a*abs(cos(p))-.012*(1-a)*abs(s); T[3]-=.05*clamp(v,-1.6,1.6); T[6]+=.05*(1-a)*s+.05*a*d*(o-.5); T[8]+=.12*(1-a)*s;
   T[18]=.55*bas+.5*L; T[19]=-e; T[20]=-1.0*bas-1.0*L; T[21]=.42*bas-.35*L; T[22]=.55*bas+.5*R; T[23]=e; T[24]=-1.0*bas-1.0*R; T[25]=.42*bas-.35*R; return o*a; }
 const mix=(T,k,o)=>{ for(const i in o) T[i]=lerp(T[i],o[i],k); };
+/* Un corps couché sur le flanc, du côté d : bras et jambe du dessous, puis du dessus. Bras : levée, écart, coude ; jambe : cuisse, écart, genou, cheville */
+const flanc=(d,bB,bH,jB,jH)=>{ const L=d>0?[bB,jB]:[bH,jH], R=d>0?[bH,jH]:[bB,jB]; return {12:L[0][0],13:-L[0][1],14:L[0][2],15:R[0][0],16:R[0][1],17:R[0][2],18:L[1][0],19:-L[1][1],20:L[1][2],21:L[1][3],22:R[1][0],23:R[1][1],24:R[1][2],25:R[1][3]}; };
 const ACTS={
   pass:(T,k,a)=>{ const r=a.side>0, w=k<.28?ease(k/.28):0, h=k>=.28?ease(clamp((k-.28)/.22))*(1-ease(clamp((k-.6)/.4))):0;
     mix(T,w,r?{22:-.75,24:-1.2,7:-.05}:{18:-.75,20:-1.2,7:-.05}); mix(T,h,r?{22:1.15,23:.35,24:-.1,25:-.3,8:.5,16:1.1,13:-.9}:{18:1.15,19:-.35,20:-.1,21:-.3,8:-.5,13:-1.1,16:.9}); },
@@ -33,10 +35,14 @@ const ACTS={
   strike:(T,k)=>{ const h=ease(clamp(k*5)); T.fill(0); T[0]=.95+.22*(1-k); mix(T,1,{4:.1,7:.3,8:-.6,12:.5,13:-1.2,14:.3,15:-1,16:.8,17:.6,18:.15,20:-.35,21:0,22:-1.1,24:-1.6}); mix(T,h,{4:.2,7:-.55,8:.55,10:.25,12:-1.1,13:-.7,15:.9,16:.7,18:-.3,20:-.25,22:1.75,23:-.15,24:-.03,25:-.6}); },
   dive:(T,k,a)=>{ // détente, vol, chute libre, réception sur le flanc, puis il se redresse à genoux, battu
     const h=ease(clamp(k*2.4)), haut=a.low?.45:1.15, t0=a.d*.42, y=max(.17,lerp(.93,haut,h)-4.9*up(a.t-t0)**2), sol=a.sol=t0+sqrt(max(0,haut-.17)/4.9), c=a.t-sol; T.fill(0); T[0]=y+(c>0?.05*sin(PI*clamp(c/.22)):0); T[3]=a.dir*1.42*h;
-    mix(T,h,{12:2.95,15:2.95,13:-.15,16:.15,14:.12,17:.12,18:.1,20:-.2,22:.85,24:-1.5,10:.35});
-    if(c>0){ const q=ease(clamp(c/.3)); mix(T,q,{3:a.dir*1.50,9:a.dir*-.16,12:2.45,15:2.2,14:.5,17:.7,18:.20,20:-.45,22:1.25,24:-1.75,23:.12,10:-.05,21:-.5,25:-.3}); } // amorti : bras et genoux se plient
+    mix(T,h,{...flanc(a.dir,[2.95,.15,.12],[2.95,.15,.12],[.1,0,-.2,-.35],[.85,.10,-1.5,-.35]),10:.35});
+    if(c>0){ const q=ease(clamp(c/.2)); mix(T,q,{...flanc(a.dir,[2.45,.10,.5],[2.2,.22,.7],[.20,0,-.45,-.5],[1.05,.14,-1.45,-.4]),3:a.dir*1.50,9:a.dir*-.16,10:-.05}); } // amorti : bras et genoux se plient
     if(a.prise){ a.p=min(1,(a.p||0)+.12); mix(T,a.p,{13:.10,16:-.10,14:.42,17:.42}); const q=ease(clamp((c-.10)/.30)); mix(T,q,{4:-.30,7:-.30,10:.62,12:1.12,13:.30,14:1.05,15:1.05,16:-.25,17:1.15,18:.95,20:-1.35,22:1.25,24:-1.6}); T[7]+=.02*sin(a.t*4)*q; } // le ballon est à lui : il se roule autour
-    else if(a.stay&&c>.62){ const q=ease(clamp((c-.62)/.62)), s=sin(PI*q); mix(T,q,{0:.50,3:0,4:-.30,5:0,7:-.62,8:0,9:0,10:-.42,12:.92,13:-.16,14:.14,15:.92,16:.16,17:.14,18:.42,19:-.16,20:-1.86,21:-.7,22:.42,23:.16,24:-1.86,25:-.7}); T[0]+=.05*s; T[7]+=.02*sin(a.t*3.2)*q; } },
+    else if(a.stay&&c>.10){ // battu : l'élan le roule sur le ventre et le traîne un peu ; il se redresse sur les coudes, cherche le ballon au fond du filet, et laisse retomber la tête
+      const d=a.dir, v=ease(clamp((c-.10)/.32)), e=ease(clamp((c-.26)/.30)), g=ease(clamp((c-.34)/.20)), b=a.vain?0:ease(clamp((c-.84)/.26)), f=sin(a.t*2.6)*.018; a.gl=d*.55*(1-exp(-4.5*(c-.10)));
+      mix(T,v,{...flanc(d,[2.15,.35,.9],[2.0,.45,.9],[-.02,.10,-.12,-.9],[-.02,.16,-.62*(1-e)-.10,-.8]),0:.155,3:d*1.53,4:-1.38,5:0,7:.05,8:0,9:0,10:.10,11:0});
+      mix(T,e*(1-.72*b),{7:.62,10:.34,12:1.42,14:1.50,15:1.42,17:1.50}); T[13]=lerp(T[13],-.30,e); T[16]=lerp(T[16],.30,e);
+      T[8]+=d*.30*g*(1-b); T[11]+=d*.95*g*(1-b); T[10]-=.55*b; T[7]+=f*v; } },
   hold:(T,k)=>{ T.fill(0); T[0]=-1; mix(T,1,{4:-.2,7:-.25,12:1.45,13:.25,14:.25,15:1.45,16:-.25,17:.25,18:.75,19:-.3,20:-1.1,21:.35,22:.35,23:.35,24:-.9,25:.4,10:.15}); },
   joy:(T,k,a)=>{ const n=a.n||0, q=k*a.d*3.927+(n===2?0:n*1.3)+.2, /* un saut toutes les 0,8 s : deux temps du générique */ b=abs(sin(q)), s=sin(q); T.fill(0);
     if(n===0){ T[0]=.93+b*.5; T[3]=-.1; mix(T,1,{5:-.25,7:.12,8:.35,10:.04,12:.5,13:-.55,14:2.0,15:0,16:2.95,17:-.05,18:.25+b*.95,20:-.2-b*1.7,22:-.1,24:-.25-b*.9,25:-.4}); } // bond, poing au ciel
