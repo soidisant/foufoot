@@ -3,7 +3,7 @@
 // 0 y | 1-3 racine xyz | 4-6 bassin | 7-9 buste | 10-11 tête | 12-14 bras G (x,z,coude) | 15-17 bras D | 18-21 jambe G (x,z,genou,pied) | 22-25 jambe D | 26-27 bras G et D tournés sur eux-mêmes | y<0 = posé au sol tout seul
 const up=v=>max(0,v);
 /* La foulée d'une jambe, en phases : pose du pied, appui, poussée, talon qui monte, genou qui passe, genou haut, jambe qui s'ouvre. Colonnes : instant, cuisse, genou, cheville, écart vers l'axe */
-const FOULEE=[[0,.52,-.30,-.04,.05],[.10,.07,-.42,.44,.08],[.21,-.44,-.12,.22,.06],[.36,-.50,-1.05,-.30,.02],[.53,.12,-1.86,-.22,.01],[.70,1.08,-1.70,.12,.0],[.85,1.12,-.92,.10,.01]];
+const FOULEE=[[0,.52,-.30,.02,.05],[.10,.07,-.42,.44,.08],[.21,-.44,-.16,.04,.06],[.36,-.50,-1.05,-.66,.02],[.53,.12,-1.86,-.46,.01],[.70,1.08,-1.70,.0,.0],[.85,1.12,-.92,.14,.01]];
 function foulee(u,c){ const F=FOULEE,n=F.length; u-=floor(u); let i=n-1; while(F[i][0]>u) i--; const at=k=>F[(k+n)%n][c], tm=k=>F[(k+n)%n][0]+floor(k/n), t0=tm(i),t1=tm(i+1),d=t1-t0, m0=(at(i+1)-at(i-1))/(t1-tm(i-1))*d, m1=(at(i+2)-at(i))/(tm(i+2)-t0)*d, x=(u-t0)/d,y=x*x,z=y*x; return (2*z-3*y+1)*at(i)+(z-2*y+x)*m0+(3*y-2*z)*at(i+1)+(z-y)*m1; }
 function runPose(T,p,a=1){ // renvoie la hauteur de vol du bassin et son balancement vers la jambe d'appui
   const u=(p-PI/2)/(2*PI)+.80, s=sin(p), c=-cos(2*PI*(u-.10));
@@ -140,6 +140,7 @@ function pose(f,dt){
   for(const [m,i,h] of [[-1,12,4],[1,15,6]]){ const l=ease(clamp((.35-cos(J[i])*cos(J[i+1]))/1.25)), x=m*(.152-.016*l), y=.365+.046*l+(f.act?.hausse||0); b[h].position.x=b[m<0?18:19].position.x=x; b[h].position.y=b[m<0?18:19].position.y=y; } // la clavicule accompagne le bras
   f.plie=damp(f.plie||0,f.act?.name==='slide'?1:0,16,dt); b[18].rotation.set(J[12]*.5,J[26]*.5,J[13]*.5); b[19].rotation.set(J[15]*.5,J[27]*.5,J[16]*.5); b[4].rotation.set(J[12],J[26],J[13]); b[5].rotation.x=J[14]; b[6].rotation.set(J[15],J[27],J[16]); b[7].rotation.x=J[17];
   f.axe=damp(f.axe||0,f.base==='run'&&!f.act?-J[5]*.85:0,20,dt); b[8].rotation.set(J[18],f.axe,J[19]); b[9].rotation.x=J[20]; b[10].rotation.x=J[21]; b[11].rotation.set(J[22],f.axe+f.plie*1.30,J[23]); b[12].rotation.x=J[24]; b[13].rotation.x=J[25];
+  for(let i=0;i<2;i++){ const o=18+i*4, s=J[1]+J[4]+J[o]+J[o+2]+J[o+3], pose_=seg(foot(J[o],J[o+2],J[o+3]),ground-.10,ground-.03)*seg(.12-(f.hy-ground),0,.07); f.plis_[i]=damp(f.plis_[i],lerp(J[o+3]<-.35?-.10:.10,clamp(-s,0,.80),pose_),net?1e5:34,dt); f.orteils[i].rotation.x=f.plis_[i]; } // le talon se lève, les orteils restent à plat dans l'herbe
   f.hairV+=((-.12*min(1,f.pace/12)-(f.hy-(f.hy0??f.hy))*9)-f.hairA)*dt*190-f.hairV*dt*13; f.hy0=f.hy; f.hairA=clamp(f.hairA+f.hairV*dt,-.5,.5); b[3].rotation.x=-f.hairA*.9;
   { const n=f.act?.name, o=f.act?.ouv??(OUVERTE[n]||f.act?.n===4&&n==='pose'?1:0); f.main=damp(f.main,o,18,dt); const H=f.big[1], p=max(.001,(1-f.main)*H), q=max(.001,f.main*H); b[14].scale.setScalar(p); b[16].scale.setScalar(p); b[15].scale.setScalar(f.gants?H:q); b[17].scale.setScalar(f.gants?H:q); if(f.signe){ f.sg=net&&f.act?.shaka?1:damp(f.sg,f.act?.shaka?1:0,20,dt); f.signe.scale.setScalar(max(1e-4,f.sg)); if(f.sg>.5) b[16].scale.setScalar(1e-4), b[17].scale.setScalar(1e-4); } b[13].scale.setScalar(f.big[0]); } // poing ou main ouverte
   visage(f,dt); f.group.rotation.y=f.yaw; if(f.tresses&&dt>0) cheveux(f,min(dt,1/30));
