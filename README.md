@@ -19,7 +19,7 @@ Un jeu de foot en 3D dans le navigateur, dessiné comme un dessin animé japonai
 - **Regagne tes vies.** Quand il t'en manque une, une cible apparaît dans un coin du but. La toucher rend une vie, mais le gardien la protège et un super tir ne compte pas.
 - **Monte de niveau.** Les équipes adverses sont de plus en plus rapides et nombreuses.
 - **Change de stade.** On commence au terrain du collège. Ensuite, tous les deux niveaux, le lieu et l'heure sont tirés au sort : le stade du port, le grand stade, l'arène ou de nouveau le collège.
-- **Traverse les saisons.** La saison aussi est tirée au sort : pétales au printemps, feuilles mortes en automne et, plus rarement, terrain enneigé et ballon orange en hiver, avec la trace de chaque pas et de chaque tacle dans la neige. Aucune partie ne ressemble à la précédente.
+- **Traverse les saisons.** La saison aussi est tirée au sort : pétales au printemps, feuilles mortes en automne et, plus rarement, terrain enneigé et ballon orange en hiver, avec la trace de chaque pas dans la neige. Partout, les tacles glissés arrachent l'herbe. Aucune partie ne ressemble à la précédente.
 - **Visite les stades.** Le menu « Les stades » de l'accueil sert à se promener dans les quatre lieux, sans adversaire : on choisit l'heure, la saison, la pluie ou la neige, et on tourne autour des joueurs avec le doigt, la souris ou les flèches. Toucher l'image cache les réglages.
 
 ## L'équipe
@@ -38,6 +38,7 @@ Un mode à part, de un à six joueurs sur le même écran. Chacun choisit son pe
 - **Une étoile protège** : le joueur la perd au lieu de sortir.
 - **Un tir raté** ne fait sortir personne, mais on reprend le niveau, et personne ne revient.
 - **Seul contre tous.** Quand il n'en reste qu'un, il file vers le but : on voit par ses yeux, de plus en plus vite, jusqu'au tir. La première fois d'un match, une flèche au-dessus de chaque défenseur donne le geste à faire. Ensuite, plus de flèches, il faut lire leur attitude : celui qui arrive de côté s'évite d'une roulette, celui qui glisse d'un saut, et les deux qui barrent la route d'un sombrero. S'il marque, un coéquipier revient et le match continue. À la première faute, c'est fini.
+- **Le gardien sort.** Une fois sur deux environ, quand on arrive seul devant le but, le gardien se précipite. Il faut tirer tout de suite, du côté qu'il laisse libre, ou l'éliminer d'une roulette ou d'un saut au moment où il plonge. Le but est alors vide. S'il prend le ballon, on reprend le niveau.
 
 La difficulté y monte plus vite que dans le match normal, les terrains s'allongent, et le record est à part. Ce mode se joue au doigt ou au clavier, pas à la caméra.
 
