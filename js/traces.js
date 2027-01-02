@@ -48,7 +48,7 @@ function vieillesTraces(y1,y0){ const T=TRACES, r=T.alea, D=.5; for(let y=y1;y>y
       if(p.v&&p.l<=0) marqueSol(p.x+ux*.5,y+uy*.3,ux,uy,.30,.60,3); }
     T.pistes=T.pistes.filter(p=>p.l>0); } }
 // à la fin de chaque image : effacer ce qui entre au loin, poser les marques. Une image sur trois suffit
-function tracesPeint(){ const T=TRACES, on=T.actif(); G.uTraceOn.value=on?1:0; if(!on){ T.n=0; T.neuf=true; return; }
+function tracesPeint(){ const T=TRACES, on=T.actif(); G.uTraceOn.value=on?1:0; G.uTraceS.value=S.scroll; /* au-delà de l'image, l'image se répéterait */ if(!on){ T.n=0; T.neuf=true; return; }
   if(!T.rt){ T.rt=new THREE.WebGLRenderTarget(T.px,T.px*T.h/T.l,{depthBuffer:false,generateMipmaps:false,wrapT:THREE.RepeatWrapping,colorSpace:THREE.NoColorSpace}); G.uTrace.value=T.rt.texture; }
   const d=(S.scroll-T.scroll+1200)%1200, tout=T.neuf||d>T.h-T.devant; if(!tout&&(++T.k<3||(!T.n&&d<1))) return; T.k=0; // la bande effacée garde un mètre d'avance
   const H=T.h, b=T.bande.value, av=-S.scroll-T.devant; let de=T.de??av; if(tout){ b.set(0,H,0,0); T.pistes.length=0; de=av+H-2; } else { const y1=-T.scroll-T.devant+.5, y0=-S.scroll-T.devant-1, v=((y0%H)+H)%H; b.set(v-H,v-H+(y1-y0),0,0); } T.scroll=S.scroll; T.neuf=false; if(de<av-600) de+=1200; /* le terrain vient de boucler */ if(de-av>H) de=av+H-2; while(de>av+1.8){ vieillesTraces(de,de-.5); de-=.5; } T.de=de;
