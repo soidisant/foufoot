@@ -21,7 +21,7 @@ const herbe=(()=>{ const r=mulberry(31), {cote,touffes,brins,fleurs}=GAZON, pos=
         float terre=0., bd=abs(fract((g.y+(ns(vec2(g.x*.9,g.y*.6))-.5)*.9)/24.)-.5)*2.; vec3 c=mix(uG1,uG2,smoothstep(.485,.515,bd)); if(uTonte>.5) c=tonte(g,bd,d,terre); h*=1.-.92*smoothstep(.2,.6,terre);
         c=mix(c,uG3,smoothstep(9.,46.,d)*.55); if(e>0.&&e<16.5&&x<20.15) c*=mix(vec3(.83,.915,.864),vec3(1.05,1.04,.98),step(0.,sin(w.x*PI/3.36)));
         if(uWet>0.){ c*=mix(vec3(1.),vec3(.78,.86,.88),uWet); h*=1.-smoothstep(-.016,-.002,flaque(g)-uFla.y)*uWet; h*=1.-.25*uWet; }
-        if(uNeige>0.){ float ne=uNeige*smoothstep(-.02,.02,manteau(g))*smoothstep(.22,.4,l); h*=.75-.40*ne; c=mix(c,uNeigeC*vec3(.74,.82,.86),ne*.62); }
+        if(uNeige>0.){ vec4 tr_=traces(g); h*=1.-.8*max(smoothstep(.3,.5,tr_.r),smoothstep(.3,.5,tr_.b)); float ne=uNeige*smoothstep(-.02,.02,manteau(g)+tr_.g*(1.-tr_.r)*.48-tr_.r*.75)*smoothstep(.22,.4,l); h*=.75-.40*ne; c=mix(c,uNeigeC*vec3(.74,.82,.86),ne*.62); }
         for(int i=0;i<12;i++){ vec3 p=uPied[i]; if(p.z>0.) h*=mix(.28,1.,smoothstep(p.z*.55,p.z*1.25,distance(w,p.xy))); }
         for(int i=0;i<2;i++){ vec4 a=uCercle[i]; if(a.z>0.) h*=mix(.1,1.,smoothstep(.06,.34,abs(distance(w,a.xy)-a.z))); } // les cercles de passe couchent l'herbe, pour rester nets
         if(e>0.&&e<7.&&x<4.8) h*=mix(.35,1.,smoothstep(.55,1.,length(vec2(x/4.8,(e-1.2)/5.4)))); // devant le but, l'herbe est usée
