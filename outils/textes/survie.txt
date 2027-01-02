@@ -37,3 +37,6 @@ But vide : glisse vers le but !¦Empty goal: swipe at it!¦Portería vacía: ¡d
 Pris dans les pieds !¦Taken off your feet!¦¡Te la quita de los pies!¦足もとで奪われた！¦脚下被没收！
 Voisins marqués, personne au loin : garde le ballon¦Teammates marked, no one further out: keep the ball¦Compañeros marcados y nadie más lejos: conserva el balón¦味方はマーク、遠くにもいない：ボールをキープ！¦队友被盯防，远处也没人：自己控球
 Touche l'écran : roulette !¦Tap the screen: roulette!¦Toca la pantalla: ¡ruleta!¦画面タップでルーレット！¦点击屏幕：马赛回旋！
+Lober sans personne au loin¦Lobbing with nobody far away¦Globo sin nadie lejos¦遠くに味方がいないときのロブ¦远处没有队友时挑传
+Devient un sombrero, par-dessus le défenseur. Il se recharge comme la roulette, et ne passe pas un tacle glissé¦Becomes a sombrero over the defender. It recharges like the spin, and cannot beat a sliding tackle¦Se convierte en un sombrero por encima del defensor. Se recarga como la ruleta, y no supera una entrada en plancha¦ディフェンダーの頭上を越すシャペウになる。回復はルーレットと同じ。スライディングには使えない¦变成越过防守球员头顶的挑球过人。恢复时间与马赛回旋相同，但过不了铲球
+Sombrero parfait !¦Perfect sombrero!¦¡Sombrero perfecto!¦完璧なシャペウ！¦完美挑球过人！

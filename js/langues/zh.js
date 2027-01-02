@@ -690,4 +690,7 @@ var TEXTES={
   "Pris dans les pieds !": "脚下被没收！",
   "Voisins marqués, personne au loin : garde le ballon": "队友被盯防，远处也没人：自己控球",
   "Touche l'écran : roulette !": "点击屏幕：马赛回旋！",
+  "Lober sans personne au loin": "远处没有队友时挑传",
+  "Devient un sombrero, par-dessus le défenseur. Il se recharge comme la roulette, et ne passe pas un tacle glissé": "变成越过防守球员头顶的挑球过人。恢复时间与马赛回旋相同，但过不了铲球",
+  "Sombrero parfait !": "完美挑球过人！",
 };

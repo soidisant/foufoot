@@ -690,4 +690,7 @@ var TEXTES={
   "Pris dans les pieds !": "Taken off your feet!",
   "Voisins marqués, personne au loin : garde le ballon": "Teammates marked, no one further out: keep the ball",
   "Touche l'écran : roulette !": "Tap the screen: roulette!",
+  "Lober sans personne au loin": "Lobbing with nobody far away",
+  "Devient un sombrero, par-dessus le défenseur. Il se recharge comme la roulette, et ne passe pas un tacle glissé": "Becomes a sombrero over the defender. It recharges like the spin, and cannot beat a sliding tackle",
+  "Sombrero parfait !": "Perfect sombrero!",
 };

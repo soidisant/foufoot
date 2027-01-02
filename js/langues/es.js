@@ -690,4 +690,7 @@ var TEXTES={
   "Pris dans les pieds !": "¡Te la quita de los pies!",
   "Voisins marqués, personne au loin : garde le ballon": "Compañeros marcados y nadie más lejos: conserva el balón",
   "Touche l'écran : roulette !": "Toca la pantalla: ¡ruleta!",
+  "Lober sans personne au loin": "Globo sin nadie lejos",
+  "Devient un sombrero, par-dessus le défenseur. Il se recharge comme la roulette, et ne passe pas un tacle glissé": "Se convierte en un sombrero por encima del defensor. Se recarga como la ruleta, y no supera una entrada en plancha",
+  "Sombrero parfait !": "¡Sombrero perfecto!",
 };

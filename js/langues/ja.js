@@ -690,4 +690,7 @@ var TEXTES={
   "Pris dans les pieds !": "足もとで奪われた！",
   "Voisins marqués, personne au loin : garde le ballon": "味方はマーク、遠くにもいない：ボールをキープ！",
   "Touche l'écran : roulette !": "画面タップでルーレット！",
+  "Lober sans personne au loin": "遠くに味方がいないときのロブ",
+  "Devient un sombrero, par-dessus le défenseur. Il se recharge comme la roulette, et ne passe pas un tacle glissé": "ディフェンダーの頭上を越すシャペウになる。回復はルーレットと同じ。スライディングには使えない",
+  "Sombrero parfait !": "完璧なシャペウ！",
 };
