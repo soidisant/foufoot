@@ -38,7 +38,7 @@ Un mode à part, de un à six joueurs sur le même écran. Chacun choisit son pe
 - **Une étoile protège** : le joueur la perd au lieu de sortir.
 - **Un tir raté** ne fait sortir personne, mais on reprend le niveau, et personne ne revient.
 - **Seul contre tous.** Quand il n'en reste qu'un, il file vers le but : on voit par ses yeux, de plus en plus vite, jusqu'au tir. La première fois d'un match, une flèche au-dessus de chaque défenseur donne le geste à faire. Ensuite, plus de flèches, il faut lire leur attitude : celui qui arrive de côté s'évite d'une roulette, celui qui glisse d'un saut, et les deux qui barrent la route d'un sombrero. S'il marque, un coéquipier revient et le match continue. À la première faute, c'est fini.
-- **Le gardien sort.** Une fois sur deux environ, quand on arrive seul devant le but, le gardien se précipite. Il faut tirer tout de suite, du côté qu'il laisse libre, ou l'éliminer d'une roulette ou d'un saut au moment où il plonge. Le but est alors vide. S'il prend le ballon, on reprend le niveau.
+- **Le gardien sort.** Une fois sur deux environ, quand on arrive seul devant le but, le gardien se précipite. Glisser vers le but, c'est tirer : tôt et du côté qu'il laisse libre, ou par-dessus lui quand il plonge. Glisser sur le côté, c'est l'éliminer d'une roulette ; vers le bas, d'un saut. Le but est alors vide, et c'est à toi de finir. S'il prend le ballon, on reprend le niveau.
 
 La difficulté y monte plus vite que dans le match normal, les terrains s'allongent, et le record est à part. Ce mode se joue au doigt ou au clavier, pas à la caméra.
 
