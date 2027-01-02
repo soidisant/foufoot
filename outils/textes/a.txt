@@ -31,8 +31,8 @@ Record : #¦Best: #¦Récord: #¦最高記録：#¦最高纪录：#
 Ballons perdus : {}.¦Balls lost: {}.¦Balones perdidos: {}.¦ボールロスト：{}。¦丢失球权：{}。
 # tacle sans geste vu¦# tackle, no move seen¦# entrada, gesto no detectado¦動きが見えず奪われた#回¦#次被铲（未识别到动作）
 # tacles sans geste vu¦# tackles, no move seen¦# entradas, gesto no detectado¦動きが見えず奪われた#回¦#次被铲（未识别到动作）
-# tacle, geste trop tard¦# tackle, move too late¦# entrada, gesto tardío¦動きが遅れて奪われた#回¦#次被铲（动作太晚）
-# tacles, geste trop tard¦# tackles, move too late¦# entradas, gesto tardío¦動きが遅れて奪われた#回¦#次被铲（动作太晚）
+# tacle au geste trop tardif¦# tackle, move too late¦# entrada, gesto tardío¦動きが遅れて奪われた#回¦#次被铲（动作太晚）
+# tacles au geste trop tardif¦# tackles, move too late¦# entradas, gesto tardío¦動きが遅れて奪われた#回¦#次被铲（动作太晚）
 # passe interceptée¦# pass intercepted¦# pase interceptado¦パスをカットされた#回¦#次传球被断
 # passes interceptées¦# passes intercepted¦# pases interceptados¦パスをカットされた#回¦#次传球被断
 # tir manqué¦# shot missed¦# tiro fallado¦シュート失敗#回¦#次射门未进

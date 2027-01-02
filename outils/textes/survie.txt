@@ -36,3 +36,5 @@ Glisse sur le côté : élimine-le !¦Swipe sideways: get past him!¦Desliza hac
 But vide !¦Empty goal!¦¡Portería vacía!¦ゴールはがら空き！¦空门！
 But vide : glisse vers le but !¦Empty goal: swipe at it!¦Portería vacía: ¡desliza hacia ella!¦ゴールはがら空き：ゴールへスワイプ！¦空门：向球门滑动！
 Pris dans les pieds !¦Taken off your feet!¦¡Te la quita de los pies!¦足もとで奪われた！¦脚下被没收！
+Voisins marqués, personne au loin : garde le ballon¦Teammates marked, no one further out: keep the ball¦Compañeros marcados y nadie más lejos: conserva el balón¦味方はマーク、遠くにもいない：ボールをキープ！¦队友被盯防，远处也没人：自己控球
+Touche l'écran : roulette !¦Tap the screen: roulette!¦Toca la pantalla: ¡ruleta!¦画面タップでルーレット！¦点击屏幕：马赛回旋！

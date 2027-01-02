@@ -36,8 +36,8 @@ var TEXTES={
   "Ballons perdus : {}.": "丢失球权：{}。",
   "# tacle sans geste vu": "#次被铲（未识别到动作）",
   "# tacles sans geste vu": "#次被铲（未识别到动作）",
-  "# tacle, geste trop tard": "#次被铲（动作太晚）",
-  "# tacles, geste trop tard": "#次被铲（动作太晚）",
+  "# tacle au geste trop tardif": "#次被铲（动作太晚）",
+  "# tacles au geste trop tardif": "#次被铲（动作太晚）",
   "# passe interceptée": "#次传球被断",
   "# passes interceptées": "#次传球被断",
   "# tir manqué": "#次射门未进",
@@ -691,4 +691,6 @@ var TEXTES={
   "But vide !": "空门！",
   "But vide : glisse vers le but !": "空门：向球门滑动！",
   "Pris dans les pieds !": "脚下被没收！",
+  "Voisins marqués, personne au loin : garde le ballon": "队友被盯防，远处也没人：自己控球",
+  "Touche l'écran : roulette !": "点击屏幕：马赛回旋！",
 };

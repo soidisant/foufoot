@@ -36,8 +36,8 @@ var TEXTES={
   "Ballons perdus : {}.": "ボールロスト：{}。",
   "# tacle sans geste vu": "動きが見えず奪われた#回",
   "# tacles sans geste vu": "動きが見えず奪われた#回",
-  "# tacle, geste trop tard": "動きが遅れて奪われた#回",
-  "# tacles, geste trop tard": "動きが遅れて奪われた#回",
+  "# tacle au geste trop tardif": "動きが遅れて奪われた#回",
+  "# tacles au geste trop tardif": "動きが遅れて奪われた#回",
   "# passe interceptée": "パスをカットされた#回",
   "# passes interceptées": "パスをカットされた#回",
   "# tir manqué": "シュート失敗#回",
@@ -691,4 +691,6 @@ var TEXTES={
   "But vide !": "ゴールはがら空き！",
   "But vide : glisse vers le but !": "ゴールはがら空き：ゴールへスワイプ！",
   "Pris dans les pieds !": "足もとで奪われた！",
+  "Voisins marqués, personne au loin : garde le ballon": "味方はマーク、遠くにもいない：ボールをキープ！",
+  "Touche l'écran : roulette !": "画面タップでルーレット！",
 };

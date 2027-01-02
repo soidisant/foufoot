@@ -195,6 +195,8 @@ function generique(){ const n=performance.now()/1000, dt=min(.1,n-gen.t); gen.t=
 function bloque(v){ if(gen.bloque&&!v) gen.eveil=performance.now(); gen.bloque=v; document.body.classList.toggle('muette',v); }
 addEventListener('load',()=>setTimeout(()=>{ if(gen.a||!snd.on||document.hidden) return; if(navigator.connection?.saveData) return bloque(true); ouvreMusique(); gen.a.volume=.02; gen.att=true; gen.a.play().then(()=>gen.att=false,e=>{ gen.att=false; if(e.name==='NotAllowedError'&&!gen.libre) bloque(true); }); },400)); // à zéro, certains navigateurs diraient oui puis couperaient
 function ouvreMusique(){ const a=gen.a=new Audio(); a.preload='auto'; a.loop=true; a.onplaying=()=>gen.libre=true; a.onerror=()=>{ gen.panne=true; gen.v=0; }; a.volume=0; a.src=air().src; }
+// le réseau revient : la chanson aussi
+addEventListener('online',()=>{ if(!gen.panne||!gen.a) return; gen.panne=gen.att=false; gen.k=''; gen.prep=-1; gen.a.load(); });
 // changer de version : on part d'un refrain, sinon l'introduction sans paroles ne dirait pas laquelle joue
 function chanson(c){ gen.c=c; store.set('chanson',c); const a=gen.a; if(!a){ gen.panne=false; return; } gen.panne=false; gen.att=false; gen.prep=-1; a.src=air().src; aller(air().refrains[0]); if(gen.v>.01) a.play().catch(()=>{}); }
 for(const e of ['click','touchend','keydown']) addEventListener(e,x=>{ if(x.key==='Escape') return; bloque(false); if(gen.libre||gen.panne||!snd.on||$('disques').open) return; if(!gen.a) ouvreMusique(); gen.a.play().catch(()=>{}); }); // certains navigateurs n'acceptent la musique que lancée dans le geste lui-même

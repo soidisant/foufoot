@@ -36,8 +36,8 @@ var TEXTES={
   "Ballons perdus : {}.": "Balls lost: {}.",
   "# tacle sans geste vu": "# tackle, no move seen",
   "# tacles sans geste vu": "# tackles, no move seen",
-  "# tacle, geste trop tard": "# tackle, move too late",
-  "# tacles, geste trop tard": "# tackles, move too late",
+  "# tacle au geste trop tardif": "# tackle, move too late",
+  "# tacles au geste trop tardif": "# tackles, move too late",
   "# passe interceptée": "# pass intercepted",
   "# passes interceptées": "# passes intercepted",
   "# tir manqué": "# shot missed",
@@ -691,4 +691,6 @@ var TEXTES={
   "But vide !": "Empty goal!",
   "But vide : glisse vers le but !": "Empty goal: swipe at it!",
   "Pris dans les pieds !": "Taken off your feet!",
+  "Voisins marqués, personne au loin : garde le ballon": "Teammates marked, no one further out: keep the ball",
+  "Touche l'écran : roulette !": "Tap the screen: roulette!",
 };

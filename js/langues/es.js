@@ -36,8 +36,8 @@ var TEXTES={
   "Ballons perdus : {}.": "Balones perdidos: {}.",
   "# tacle sans geste vu": "# entrada, gesto no detectado",
   "# tacles sans geste vu": "# entradas, gesto no detectado",
-  "# tacle, geste trop tard": "# entrada, gesto tardío",
-  "# tacles, geste trop tard": "# entradas, gesto tardío",
+  "# tacle au geste trop tardif": "# entrada, gesto tardío",
+  "# tacles au geste trop tardif": "# entradas, gesto tardío",
   "# passe interceptée": "# pase interceptado",
   "# passes interceptées": "# pases interceptados",
   "# tir manqué": "# tiro fallado",
@@ -691,4 +691,6 @@ var TEXTES={
   "But vide !": "¡Portería vacía!",
   "But vide : glisse vers le but !": "Portería vacía: ¡desliza hacia ella!",
   "Pris dans les pieds !": "¡Te la quita de los pies!",
+  "Voisins marqués, personne au loin : garde le ballon": "Compañeros marcados y nadie más lejos: conserva el balón",
+  "Touche l'écran : roulette !": "Toca la pantalla: ¡ruleta!",
 };
