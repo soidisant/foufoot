@@ -15,8 +15,8 @@ const SURV={ pente:1.6, vagues:2, long:30, apres:8, serre:[.022,.66], vite:[.35,
 const SURNOMBRE={ 4:{ gap:.94, double:1.05, mur:1.3 }, 3:{ gap:.86, double:1.1, mur:1.9 }, 2:{ gap:.78, double:1.1, mur:2.6 } };
 const survRegles=R0=>{ if(!S.surv) return R0; const L=S.level, v=1+(L-1)*SURV.pente, x=max(0,L-SURV.apres), a=SURNOMBRE[mates.length]||{ gap:1, double:1, mur:1 }; let l=Math.round(v); while(PLUIE(l)!==PLUIE(L)) l++; /* il pleut aux mêmes niveaux que dans le match normal */
   const R={ ...levelRules(v), ...glisse(l,1), waves:min(SURV.long,Math.round(6+(L-1)*SURV.vagues)) }, k=max(SURV.marge[1],1-SURV.marge[0]*x); return { ...R, gap:R.gap*max(SURV.serre[1],1-SURV.serre[0]*x)*a.gap, speed:min(R.speed+SURV.vite[0]*x,SURV.vite[1]), good:R.good*k, perfect:R.perfect*k, pDouble:R.pDouble*a.double, pWall:R.pWall*a.mur }; };
-// à trois ou à deux, le lob n'a parfois personne au loin : on ne ferme tout que si un geste reste possible
-const gesteLibre=w=>{ const b=S.ball, vol=b.mode==='feet'?0:max(0,(b.d||0)-(b.t||0)); return w.gl&&w.ttc-vol>=S.R.good+.25||(me().geste||0)<=max(0,w.ttc-S.R.good); }; // un glissé n'offre le saut que si le ballon arrive à temps : trop tard, le défenseur y renonce
+// à trois ou à deux, le lob n'a parfois personne au loin : on ne ferme tout que si une roulette reste possible. Jamais juste après un geste du même joueur, saut compris : il retombe, le suivant est déjà là, et il compte sur sa passe (« un geste, puis une passe »)
+const gesteLibre=w=>S.enchaine!==me()&&(me().geste||0)<=max(0,w.ttc-S.R.good);
 
 /* ---- sortir, revenir ---- */
 // début de niveau : ceux qui viennent de rentrer arrivent en courant depuis la touche
