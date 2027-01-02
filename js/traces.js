@@ -15,7 +15,7 @@ const TRACES={ on:true, l:24, h:48, devant:37, px:1024, max:280, foulee:1.15, pi
     void main(){ float k=vK.x, f=vK.y, x=abs(vQ.x), n=ns(vM*7.)-.5; vec3 c=vec3(0.);
       if(k<.5){ float a=length((vQ-vec2(0.,.30))/vec2(.98,.70)), t=length((vQ-vec2(0.,-.60))/vec2(.74,.40)); c.b=1.-smoothstep(.55,1.05,min(a,t)); }
       else if(k<1.5){ float m=x+n*.16; c.r=(1.-smoothstep(.44,.66,m))*min(1.,f*1.6); float o=ns(vM*3.1+9.); c.g=smoothstep(.42,.60,m)*(1.-smoothstep(.72,1.,m+(.5-o)*.5))*smoothstep(.15,.5,f); }
-      else if(k<2.5){ c.b=(1.-smoothstep(.30,1.,x))*f; }
+      else if(k<2.5){ float v=ns(vM*vec2(1.3,.75)+31.); c.b=(1.-smoothstep(.34,1.,x+n*.55+max(0.,.52-v)*2.4))*f; } // le ballon rebondit un peu : la ligne s'affine, s'interrompt, reprend
       else if(k<3.5){ c.g=(1.-smoothstep(.45,1.,length(vQ)+n*.7))*f; }
       else { c.b=(1.-smoothstep(.50,1.,length(vQ)+n*.3))*f; }
       gl_FragColor=vec4(c,1.); }` })); T.marques.frustumCulled=false; T.marques.renderOrder=1;
@@ -33,24 +33,24 @@ function traceCorps(f,A,Z,P,rt){ const T=TRACES, s=S.scroll, g=f.geant||1; let q
   // à pleine vitesse, le terrain file plus vite que les jambes : un pas tous les TRACES.foulee mètres, à gauche puis à droite. Au ralenti et à l'arrêt, les vrais appuis
   const mx=P[12]-(q.px??P[12]), my=P[14]-s-(q.py??P[14]-s), md=hypot(mx,my), vite=rt>0&&md/rt>5&&md<3; q.px=P[12]; q.py=P[14]-s;
   if(vite&&mx*sx+my*sy<-.3*md){ q.sol=false; q.bas[0]=q.bas[1]=true; return; } // en solo, le danger arrive moins vite que le sol : sa trace passerait devant lui
-  if(vite&&!loin&&!q.sol&&min(A[13],Z[13])<.34*g){ q.pas=(q.pas||0)+md; const ux=mx/md, uy=my/md; while(q.pas>T.foulee*g){ q.pas-=T.foulee*g; q.cote=-(q.cote||1); marqueSol(P[12]-uy*.13*g*q.cote-ux*q.pas,P[14]-s+ux*.13*g*q.cote-uy*q.pas,ux,uy,.29*g,.14*g,0); } }
-  for(let i=0;i<2;i++){ const E=i?Z:A, h=E[13]/g; if(vite) q.bas[i]=true; else if(q.bas[i]){ if(h>.19) q.bas[i]=false; } else if(h<.145){ q.bas[i]=true; if(!loin&&!q.sol) marqueSol(E[12]+sx*.07*g,E[14]-s+sy*.07*g,sx,sy,.29*g,.14*g,0); } }
+  if(vite&&!loin&&!q.sol&&min(A[13],Z[13])<.34*g){ q.pas=(q.pas||0)+md; const ux=mx/md, uy=my/md; while(q.pas>T.foulee*g){ q.pas-=T.foulee*g; q.cote=-(q.cote||1); marqueSol(P[12]-uy*.13*g*q.cote-ux*q.pas,P[14]-s+ux*.13*g*q.cote-uy*q.pas,ux,uy,.25*g,.12*g,0); } }
+  for(let i=0;i<2;i++){ const E=i?Z:A, h=E[13]/g; if(vite) q.bas[i]=true; else if(q.bas[i]){ if(h>.19) q.bas[i]=false; } else if(h<.145){ q.bas[i]=true; if(!loin&&!q.sol) marqueSol(E[12]+sx*.07*g,E[14]-s+sy*.07*g,sx,sy,.25*g,.12*g,0); } }
   const x=P[12], y=P[14]-s, sol=P[13]<.40*g&&!loin; if(sol&&q.sol){ const ox=q.x, oy=q.y, f=clamp(.3+q.v*.12), d=traceEntre(q,x,y,(.24+.30*f)*g,1,.4+.6*f); if(d){ const v=rt>0?d/rt:0; q.v=lerp(q.v,v,.4); q.d+=d; q.dx=(x-ox)/d; q.dy=(y-oy)/d; } else if(rt>0&&q.d>1.2){ // il s'arrête : la neige poussée devant lui reste en tas
       marqueSol(x+q.dx*.55*g,y+q.dy*.55*g,q.dx,q.dy,.30*g,.62*g,3); q.d=0; } }
   else if(sol){ q.x=x; q.y=y; q.v=0; q.d=0; if(f.act?.name!=='slide') marqueSol(x,y,sx,sy,.55*g,.34*g,4); } q.sol=sol; }
-function traceBalle(x,y,z,r){ const q=TRACES.balle, sol=y<r+.05&&!loinTrace(x,z); if(sol&&q.sol) traceEntre(q,x,z-S.scroll,.15*r/CFG.ball,2,1); else { q.x=x; q.y=z-S.scroll; } q.sol=sol; }
+function traceBalle(x,y,z,r){ const q=TRACES.balle, sol=y<r+.05&&!loinTrace(x,z); if(sol&&q.sol) traceEntre(q,x,z-S.scroll,.125*r/CFG.ball,2,1); else { q.x=x; q.y=z-S.scroll; } q.sol=sol; }
 /* Ce qu'ont laissé les actions d'avant : des files de pas qui traversent, un vieux sillon de temps en temps. La caméra regarde toujours devant, vers la neige que personne n'a encore foulée : sans elles, on ne verrait presque rien.
    On avance mètre par mètre dans la bande qui vient d'être effacée ; son propre hasard, pour ne pas décaler celui du match */
 function vieillesTraces(y1,y0){ const T=TRACES, r=T.alea, D=.5; for(let y=y1;y>y0;y-=D){
     if(T.pistes.length<6&&r()<D/3.6){ const c=r()<.5?-1:1, v=r()<.22; T.pistes.push(v?{ v:1, x:(r()*2-1)*8, p:(r()*2-1)*.9, l:3+3*r(), d:0 }:{ v:0, x:r()<.5?c*(7+4*r()):(r()*2-1)*9, p:-c*(.25+1.1*r()), l:14+20*r(), d:0, c:1, e:.85+.5*r(), s:r()<.5?-1:1 }); }
     for(const p of T.pistes){ const k=hypot(1,p.p), ux=p.p/k, uy=-1/k, l=D*k; p.x+=p.p*D; p.l-=l; p.d+=l; if(abs(p.x)>11.2) p.l=0;
-      if(p.v){ const f=clamp(min(p.d,p.l+.4)*.6,.25,1); marqueSol(p.x,y,ux,uy,l/2+.06,.24+.28*f,1,.4+.6*f); } else if(p.d>=p.e){ p.d-=p.e; p.c=-p.c; marqueSol(p.x-uy*.13*p.c,y+ux*.13*p.c,ux*p.s,uy*p.s,.27,.13,0); }
+      if(p.v){ const f=clamp(min(p.d,p.l+.4)*.6,.25,1); marqueSol(p.x,y,ux,uy,l/2+.06,.24+.28*f,1,.4+.6*f); } else if(p.d>=p.e){ p.d-=p.e; p.c=-p.c; marqueSol(p.x-uy*.13*p.c,y+ux*.13*p.c,ux*p.s,uy*p.s,.24,.115,0); }
       if(p.v&&p.l<=0) marqueSol(p.x+ux*.5,y+uy*.3,ux,uy,.30,.60,3); }
     T.pistes=T.pistes.filter(p=>p.l>0); } }
 // à la fin de chaque image : effacer ce qui entre au loin, poser les marques. Une image sur trois suffit
 function tracesPeint(){ const T=TRACES, on=T.actif(); G.uTraceOn.value=on?1:0; if(!on){ T.n=0; T.neuf=true; return; }
   if(!T.rt){ T.rt=new THREE.WebGLRenderTarget(T.px,T.px*T.h/T.l,{depthBuffer:false,generateMipmaps:false,wrapT:THREE.RepeatWrapping,colorSpace:THREE.NoColorSpace}); G.uTrace.value=T.rt.texture; }
   const d=(S.scroll-T.scroll+1200)%1200, tout=T.neuf||d>T.h-T.devant; if(!tout&&(++T.k<3||(!T.n&&d<1))) return; T.k=0; // la bande effacée garde un mètre d'avance
-  const H=T.h, b=T.bande.value, av=-S.scroll-T.devant; let de=T.de??av; if(tout){ b.set(0,H,0,0); T.pistes.length=0; de=av+H-2; } else { const y1=-T.scroll-T.devant+.5, y0=-S.scroll-T.devant-1, v=((y0%H)+H)%H; b.set(v-H,v-H+(y1-y0),0,0); } T.scroll=S.scroll; T.neuf=false; if(de-av>H) de=av+H-2; /* le tour du terrain : 1200 m */ while(de>av+1.8){ vieillesTraces(de,de-.5); de-=.5; } T.de=de;
+  const H=T.h, b=T.bande.value, av=-S.scroll-T.devant; let de=T.de??av; if(tout){ b.set(0,H,0,0); T.pistes.length=0; de=av+H-2; } else { const y1=-T.scroll-T.devant+.5, y0=-S.scroll-T.devant-1, v=((y0%H)+H)%H; b.set(v-H,v-H+(y1-y0),0,0); } T.scroll=S.scroll; T.neuf=false; if(de<av-600) de+=1200; /* le terrain vient de boucler */ if(de-av>H) de=av+H-2; while(de>av+1.8){ vieillesTraces(de,de-.5); de-=.5; } T.de=de;
   T.marques.geometry.instanceCount=T.n; T.marques.visible=T.n>0; if(T.n){ for(const a of [T.a,T.b]) a.needsUpdate=true; } T.n=0;
   const c=renderer.autoClear; renderer.autoClear=false; renderer.setRenderTarget(T.rt); film.raw(T.scene,T.cam); renderer.setRenderTarget(null); renderer.autoClear=c; }
