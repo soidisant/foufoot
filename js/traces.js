@@ -4,7 +4,7 @@
    Une seule image, attachée à la pelouse, qui tourne sur elle-même : TRACES.h mètres de long (1200, le tour du terrain, doit en être un multiple), on efface la bande qui entre au loin et on ajoute les nouvelles marques par-dessus.
    Rouge : neige enlevée ; vert : neige repoussée en tas ; bleu : neige tassée. Zéro partout : neige intacte, donc rien à refaire si le téléphone reprend la mémoire graphique.
    Le sol (monde.js) et les brins (gazon.js) la relisent ; c'est le sol qui tranche les bords, en à-plats. */
-const TRACES={ on:true, l:24, h:48, devant:37, px:1024, max:280, rt:null, n:0, k:0, neuf:true, scroll:0, etat:new WeakMap(), balle:{sol:false,x:0,y:0} };
+const TRACES={ on:true, l:24, h:48, devant:37, px:1024, max:280, pas:{ l:.30, lp:.21, r:.34, h:.185 }, rt:null, n:0, k:0, neuf:true, scroll:0, etat:new WeakMap(), balle:{sol:false,x:0,y:0} };
 { const T=TRACES, quad=()=>{ const g=new THREE.InstancedBufferGeometry(); g.setAttribute('position',new THREE.BufferAttribute(new Float32Array([-1,-1,0, 1,-1,0, 1,1,0, -1,1,0]),3)); g.setIndex([0,1,2,0,2,3]); return g; };
   T.scene=new THREE.Scene(); T.cam=new THREE.OrthographicCamera(-1,1,1,-1,0,1);
   const g=quad(), A=()=>{ const a=new THREE.InstancedBufferAttribute(new Float32Array(T.max*4),4); a.setUsage(THREE.DynamicDrawUsage); return a; }; g.setAttribute('aA',T.a=A()); g.setAttribute('aB',T.b=A());
@@ -36,7 +36,7 @@ function traceCorps(f,A,Z,P,rt){ const T=TRACES, s=S.scroll, g=f.geant||1; let q
   const mx=P[12]-(q.px??P[12]), my=P[14]-s-(q.py??P[14]-s), md=hypot(mx,my), vite=rt>0&&md/rt>5&&md<3; q.px=P[12]; q.py=P[14]-s;
   if(vite&&mx*sx+my*sy<-.3*md){ q.sol=false; q.bas[0]=q.bas[1]=true; q.pied[0]=q.pied[1]=null; return; } // en solo, le danger arrive moins vite que le sol : sa trace passerait devant lui
   for(let i=0;i<2;i++){ const E=i?Z:A, h=E[13]/g, X=E[12], Y=E[14]-s; if(q.bas[i]){ const p=q.pied[i];
-      if(p&&!loin&&!q.sol){ const dx=X-p.x, dy=Y-p.y, d=hypot(dx,dy); if(h<.165&&d<2.6&&d-p.l>.3){ p.l=d; marqueSol(p.x+dx/2,p.y+dy/2,dx/d,dy/d,d/2+.18*g,.185*g,5,1); } }
+      if(p&&!loin&&!q.sol){ const dx=X-p.x, dy=Y-p.y, d=hypot(dx,dy); if(h<T.pas.h&&d<3&&d-p.l>.3){ p.l=d; marqueSol(p.x+dx/2,p.y+dy/2,dx/d,dy/d,d/2+T.pas.r*g,(camera.aspect>1?T.pas.l:T.pas.lp)*g,5,1); } }
       if(h>.19){ q.bas[i]=false; q.pied[i]=null; } } else if(h<.145){ q.bas[i]=true; q.pied[i]={x:X,y:Y,l:.15}; if(!loin&&!q.sol&&!vite) marqueSol(X+sx*.07*g,Y+sy*.07*g,sx,sy,.25*g,.12*g,0); } }
   const x=P[12], y=P[14]-s, sol=P[13]<.40*g&&!loin; if(sol&&q.sol){ const ox=q.x, oy=q.y, f=clamp(.3+q.v*.12), d=traceEntre(q,x,y,(.24+.30*f)*g,1,.4+.6*f); if(d){ const v=rt>0?d/rt:0; q.v=lerp(q.v,v,.4); q.d+=d; q.dx=(x-ox)/d; q.dy=(y-oy)/d; } else if(rt>0&&q.d>1.2){ // il s'arrête : la neige poussée devant lui reste en tas
       marqueSol(x+q.dx*.55*g,y+q.dy*.55*g,q.dx,q.dy,.30*g,.62*g,3); q.d=0; } }
