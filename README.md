@@ -57,7 +57,7 @@ La difficulté y monte plus vite que dans le match normal, les terrains s'allong
 | Pause | Échap ou P | bouton en bas à droite (à gauche en mode gaucher) | les bras en croix |
 | Plein écran | F | bouton à l'accueil | – |
 
-Pour s'exercer à tirer, l'« Atelier de tir » de l'accueil donne douze frappes à placer, sans gardien. Au doigt, un dessin montre à la fin où chaque ballon est arrivé. Avec la caméra, il suit ton pied.
+Pour s'exercer à tirer, l'« Atelier de tir » de l'accueil donne des frappes à placer, sans gardien : douze au doigt, dix avec la caméra. Au doigt, un dessin montre à la fin où chaque ballon est arrivé. Avec la caméra, il suit ton pied.
 
 **Gaucher ?** Le menu pause et « Toutes les commandes » ont un mode gaucher : les boutons du jeu passent à gauche de l'écran, sous le pouce. Le choix est retenu.
 
@@ -92,7 +92,7 @@ Des fichiers simples, sans installation ni compilation :
 - `css/` : le style ;
 - `manifest.json`, `sw.js` et `icones/` : l'appli du téléphone (fiche d'installation, copie hors connexion, icônes dessinées par `python3 outils/icone.py`) ;
 - `js/` : le jeu, un fichier par sujet (langues, effectif, personnages, frappes et leurs effets, monde, son, règles, jauges, « Un pour tous », Méga-Foufoot, penalty, tirs au but, équipe, visite des stades, saisons, écran, musique, caméra, leçon, atelier, appli du téléphone) ;
-- `outils/` : les textes en cinq langues, et de quoi rassembler et essayer le jeu (`zsh outils/essais/tout.sh` lance tous les contrôles) ;
+- `outils/` : les textes en cinq langues, et de quoi rassembler et essayer le jeu (`zsh outils/essais/tout.sh` lance les contrôles automatiques) ;
 - `musique/` : les deux versions du générique ; seule celle qui va servir est téléchargée.
 
 Télécharge le dossier entier et ouvre `index.html` d'un double-clic pour y jouer chez toi.
